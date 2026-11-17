@@ -1,0 +1,300 @@
+[
+ {
+  "name": "bulb__none",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [],
+  "sec": 10.1,
+  "file": "bulb__none_s31.png",
+  "prompt": "Lighting: only the bare bulb above the chair is on, hard warm-white top light, like an interrogation scene. A tight hot circle of light on the chair and the floor, everything beyond two metres drops into black; the safelight is off and the window is dark. Deep eye-socket shadows, hard cord shadow on the floor. Warm amber-and-black grade with high contrast. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "dawn__none",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [],
+  "sec": 4.0,
+  "file": "dawn__none_s31.png",
+  "prompt": "Lighting: every lamp is off. Cold early-morning daylight cuts in through rips in the black window cloth as three sharp volumetric blue beams through thick haze, slashing across the hanging prints and landing on the chair; the rest of the room is dim blue darkness. Desaturated cold steel-blue and teal grade, melancholic. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "person__none",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [],
+  "sec": 6.1,
+  "file": "person__none_s31.png",
+  "prompt": "Lighting: only the darkroom safelight is on. The whole frame is lit in deep saturated crimson red from one small source high on the left wall, falling off into pure black; the bulb is off, the window is fully dark, there is no white, blue or warm light at all. Red rim light on the chair and the hanging prints, red glints on wet trays. Monochrome red-and-black grade. Camera: medium close-up at eye level, 50mm anamorphic lens, very shallow depth of field. In the right third of the frame sits a young Korean man in his early twenties with short messy black hair and a tired pale face, wearing a plain dark grey hoodie, slumped on the old wooden chair, just woken, staring toward the steel door off-screen left with a dazed, frightened expression; blurred hanging prints and film strips fill the out-of-focus foreground and background. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "bulb__cineV2",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinematic_v2.safetensors",
+    0.85
+   ]
+  ],
+  "sec": 14.2,
+  "file": "bulb__cineV2_s31.png",
+  "prompt": "Lighting: only the bare bulb above the chair is on, hard warm-white top light, like an interrogation scene. A tight hot circle of light on the chair and the floor, everything beyond two metres drops into black; the safelight is off and the window is dark. Deep eye-socket shadows, hard cord shadow on the floor. Warm amber-and-black grade with high contrast. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "dawn__cineV2",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinematic_v2.safetensors",
+    0.85
+   ]
+  ],
+  "sec": 6.0,
+  "file": "dawn__cineV2_s31.png",
+  "prompt": "Lighting: every lamp is off. Cold early-morning daylight cuts in through rips in the black window cloth as three sharp volumetric blue beams through thick haze, slashing across the hanging prints and landing on the chair; the rest of the room is dim blue darkness. Desaturated cold steel-blue and teal grade, melancholic. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "person__cineV2",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinematic_v2.safetensors",
+    0.85
+   ]
+  ],
+  "sec": 6.0,
+  "file": "person__cineV2_s31.png",
+  "prompt": "Lighting: only the darkroom safelight is on. The whole frame is lit in deep saturated crimson red from one small source high on the left wall, falling off into pure black; the bulb is off, the window is fully dark, there is no white, blue or warm light at all. Red rim light on the chair and the hanging prints, red glints on wet trays. Monochrome red-and-black grade. Camera: medium close-up at eye level, 50mm anamorphic lens, very shallow depth of field. In the right third of the frame sits a young Korean man in his early twenties with short messy black hair and a tired pale face, wearing a plain dark grey hoodie, slumped on the old wooden chair, just woken, staring toward the steel door off-screen left with a dazed, frightened expression; blurred hanging prints and film strips fill the out-of-focus foreground and background. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "bulb__texture01",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinema_texture_v01.safetensors",
+    0.85
+   ]
+  ],
+  "sec": 12.1,
+  "file": "bulb__texture01_s31.png",
+  "prompt": "Lighting: only the bare bulb above the chair is on, hard warm-white top light, like an interrogation scene. A tight hot circle of light on the chair and the floor, everything beyond two metres drops into black; the safelight is off and the window is dark. Deep eye-socket shadows, hard cord shadow on the floor. Warm amber-and-black grade with high contrast. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "dawn__texture01",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinema_texture_v01.safetensors",
+    0.85
+   ]
+  ],
+  "sec": 4.1,
+  "file": "dawn__texture01_s31.png",
+  "prompt": "Lighting: every lamp is off. Cold early-morning daylight cuts in through rips in the black window cloth as three sharp volumetric blue beams through thick haze, slashing across the hanging prints and landing on the chair; the rest of the room is dim blue darkness. Desaturated cold steel-blue and teal grade, melancholic. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "person__texture01",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinema_texture_v01.safetensors",
+    0.85
+   ]
+  ],
+  "sec": 6.0,
+  "file": "person__texture01_s31.png",
+  "prompt": "Lighting: only the darkroom safelight is on. The whole frame is lit in deep saturated crimson red from one small source high on the left wall, falling off into pure black; the bulb is off, the window is fully dark, there is no white, blue or warm light at all. Red rim light on the chair and the hanging prints, red glints on wet trays. Monochrome red-and-black grade. Camera: medium close-up at eye level, 50mm anamorphic lens, very shallow depth of field. In the right third of the frame sits a young Korean man in his early twenties with short messy black hair and a tired pale face, wearing a plain dark grey hoodie, slumped on the old wooden chair, just woken, staring toward the steel door off-screen left with a dazed, frightened expression; blurred hanging prints and film strips fill the out-of-focus foreground and background. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "bulb__realism",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_realism_people.safetensors",
+    0.8
+   ]
+  ],
+  "sec": 6.0,
+  "file": "bulb__realism_s31.png",
+  "prompt": "r34l1sm, Lighting: only the bare bulb above the chair is on, hard warm-white top light, like an interrogation scene. A tight hot circle of light on the chair and the floor, everything beyond two metres drops into black; the safelight is off and the window is dark. Deep eye-socket shadows, hard cord shadow on the floor. Warm amber-and-black grade with high contrast. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "dawn__realism",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_realism_people.safetensors",
+    0.8
+   ]
+  ],
+  "sec": 6.0,
+  "file": "dawn__realism_s31.png",
+  "prompt": "r34l1sm, Lighting: every lamp is off. Cold early-morning daylight cuts in through rips in the black window cloth as three sharp volumetric blue beams through thick haze, slashing across the hanging prints and landing on the chair; the rest of the room is dim blue darkness. Desaturated cold steel-blue and teal grade, melancholic. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "person__realism",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_realism_people.safetensors",
+    0.8
+   ]
+  ],
+  "sec": 6.1,
+  "file": "person__realism_s31.png",
+  "prompt": "r34l1sm, Lighting: only the darkroom safelight is on. The whole frame is lit in deep saturated crimson red from one small source high on the left wall, falling off into pure black; the bulb is off, the window is fully dark, there is no white, blue or warm light at all. Red rim light on the chair and the hanging prints, red glints on wet trays. Monochrome red-and-black grade. Camera: medium close-up at eye level, 50mm anamorphic lens, very shallow depth of field. In the right third of the frame sits a young Korean man in his early twenties with short messy black hair and a tired pale face, wearing a plain dark grey hoodie, slumped on the old wooden chair, just woken, staring toward the steel door off-screen left with a dazed, frightened expression; blurred hanging prints and film strips fill the out-of-focus foreground and background. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "bulb__cineV2+realism",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinematic_v2.safetensors",
+    0.6
+   ],
+   [
+    "h3_realism_people.safetensors",
+    0.6
+   ]
+  ],
+  "sec": 10.2,
+  "file": "bulb__cineV2_realism_s31.png",
+  "prompt": "r34l1sm, Lighting: only the bare bulb above the chair is on, hard warm-white top light, like an interrogation scene. A tight hot circle of light on the chair and the floor, everything beyond two metres drops into black; the safelight is off and the window is dark. Deep eye-socket shadows, hard cord shadow on the floor. Warm amber-and-black grade with high contrast. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "dawn__cineV2+realism",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinematic_v2.safetensors",
+    0.6
+   ],
+   [
+    "h3_realism_people.safetensors",
+    0.6
+   ]
+  ],
+  "sec": 6.0,
+  "file": "dawn__cineV2_realism_s31.png",
+  "prompt": "r34l1sm, Lighting: every lamp is off. Cold early-morning daylight cuts in through rips in the black window cloth as three sharp volumetric blue beams through thick haze, slashing across the hanging prints and landing on the chair; the rest of the room is dim blue darkness. Desaturated cold steel-blue and teal grade, melancholic. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "person__cineV2+realism",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "loras": [
+   [
+    "h3_cinematic_v2.safetensors",
+    0.6
+   ],
+   [
+    "h3_realism_people.safetensors",
+    0.6
+   ]
+  ],
+  "sec": 6.1,
+  "file": "person__cineV2_realism_s31.png",
+  "prompt": "r34l1sm, Lighting: only the darkroom safelight is on. The whole frame is lit in deep saturated crimson red from one small source high on the left wall, falling off into pure black; the bulb is off, the window is fully dark, there is no white, blue or warm light at all. Red rim light on the chair and the hanging prints, red glints on wet trays. Monochrome red-and-black grade. Camera: medium close-up at eye level, 50mm anamorphic lens, very shallow depth of field. In the right third of the frame sits a young Korean man in his early twenties with short messy black hair and a tired pale face, wearing a plain dark grey hoodie, slumped on the old wooden chair, just woken, staring toward the steel door off-screen left with a dazed, frightened expression; blurred hanging prints and film strips fill the out-of-focus foreground and background. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "cctv__vhs_none",
+  "seed": 31,
+  "size": [
+   2240,
+   1680
+  ],
+  "loras": [],
+  "sec": 6.1,
+  "file": "cctv__vhs_none_s31.png",
+  "prompt": "Grainy footage from a cheap ceiling security camera mounted high in a corner, wide-angle fisheye distortion, looking down at the whole room, with a timestamp overlay in the corner. a young Korean man in his early twenties with short messy black hair and a tired pale face, wearing a plain dark grey hoodie sits slumped on the wooden chair in the middle of the room under the dim bare bulb, the rest of the room in murky darkness, a faint red safelight glow on the left wall. "
+ },
+ {
+  "name": "cctv__vhs_light",
+  "seed": 31,
+  "size": [
+   2240,
+   1680
+  ],
+  "loras": [
+   [
+    "h3_vh5tape.safetensors",
+    1.0
+   ]
+  ],
+  "sec": 6.1,
+  "file": "cctv__vhs_light_s31.png",
+  "prompt": "vh5tape, lightly worn VHS tape with slight analog noise. Grainy footage from a cheap ceiling security camera mounted high in a corner, wide-angle fisheye distortion, looking down at the whole room, with a timestamp overlay in the corner. a young Korean man in his early twenties with short messy black hair and a tired pale face, wearing a plain dark grey hoodie sits slumped on the wooden chair in the middle of the room under the dim bare bulb, the rest of the room in murky darkness, a faint red safelight glow on the left wall. "
+ },
+ {
+  "name": "cctv__vhs_medium",
+  "seed": 31,
+  "size": [
+   2240,
+   1680
+  ],
+  "loras": [
+   [
+    "h3_vh5tape.safetensors",
+    1.0
+   ]
+  ],
+  "sec": 4.0,
+  "file": "cctv__vhs_medium_s31.png",
+  "prompt": "vh5tape, worn VHS tape recording with visible tape damage. Grainy footage from a cheap ceiling security camera mounted high in a corner, wide-angle fisheye distortion, looking down at the whole room, with a timestamp overlay in the corner. a young Korean man in his early twenties with short messy black hair and a tired pale face, wearing a plain dark grey hoodie sits slumped on the wooden chair in the middle of the room under the dim bare bulb, the rest of the room in murky darkness, a faint red safelight glow on the left wall. "
+ }
+]

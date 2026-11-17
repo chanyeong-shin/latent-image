@@ -1,0 +1,164 @@
+[
+ {
+  "name": "C1_red_safelight_lora000",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": null,
+  "sec": 10.1,
+  "file": "C1_red_safelight_lora000_s31.png",
+  "prompt": "Lighting: only the darkroom safelight is on. The whole frame is lit in deep saturated crimson red from one small source high on the left wall, falling off into pure black; the bulb is off, the window is fully dark, there is no white, blue or warm light at all. Red rim light on the chair and the hanging prints, red glints on wet trays. Monochrome red-and-black grade. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C1_red_safelight_lora085",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": [
+   "h3_cinematic_v2.safetensors",
+   0.85
+  ],
+  "sec": 16.1,
+  "file": "C1_red_safelight_lora085_s31.png",
+  "prompt": "Lighting: only the darkroom safelight is on. The whole frame is lit in deep saturated crimson red from one small source high on the left wall, falling off into pure black; the bulb is off, the window is fully dark, there is no white, blue or warm light at all. Red rim light on the chair and the hanging prints, red glints on wet trays. Monochrome red-and-black grade. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C2_bare_bulb_lora000",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": null,
+  "sec": 8.0,
+  "file": "C2_bare_bulb_lora000_s31.png",
+  "prompt": "Lighting: only the bare bulb above the chair is on, hard warm-white top light, like an interrogation scene. A tight hot circle of light on the chair and the floor, everything beyond two metres drops into black; the safelight is off and the window is dark. Deep eye-socket shadows, hard cord shadow on the floor. Warm amber-and-black grade with high contrast. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C2_bare_bulb_lora085",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": [
+   "h3_cinematic_v2.safetensors",
+   0.85
+  ],
+  "sec": 8.0,
+  "file": "C2_bare_bulb_lora085_s31.png",
+  "prompt": "Lighting: only the bare bulb above the chair is on, hard warm-white top light, like an interrogation scene. A tight hot circle of light on the chair and the floor, everything beyond two metres drops into black; the safelight is off and the window is dark. Deep eye-socket shadows, hard cord shadow on the floor. Warm amber-and-black grade with high contrast. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C3_dawn_blades_lora000",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": null,
+  "sec": 6.1,
+  "file": "C3_dawn_blades_lora000_s31.png",
+  "prompt": "Lighting: every lamp is off. Cold early-morning daylight cuts in through rips in the black window cloth as three sharp volumetric blue beams through thick haze, slashing across the hanging prints and landing on the chair; the rest of the room is dim blue darkness. Desaturated cold steel-blue and teal grade, melancholic. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C3_dawn_blades_lora085",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": [
+   "h3_cinematic_v2.safetensors",
+   0.85
+  ],
+  "sec": 18.3,
+  "file": "C3_dawn_blades_lora085_s31.png",
+  "prompt": "Lighting: every lamp is off. Cold early-morning daylight cuts in through rips in the black window cloth as three sharp volumetric blue beams through thick haze, slashing across the hanging prints and landing on the chair; the rest of the room is dim blue darkness. Desaturated cold steel-blue and teal grade, melancholic. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C4_flashlight_lora000",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": null,
+  "sec": 10.1,
+  "file": "C4_flashlight_lora000_s31.png",
+  "prompt": "Lighting: total darkness; the only light is a single handheld flashlight beam coming from behind the camera, a hard white cone visible in heavy dust, a bright oval hotspot on the chair, black everywhere outside the beam except a tiny green glow of the keypad on the far door. Horror-film grade, cold and neutral. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C4_flashlight_lora085",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": [
+   "h3_cinematic_v2.safetensors",
+   0.85
+  ],
+  "sec": 8.0,
+  "file": "C4_flashlight_lora085_s31.png",
+  "prompt": "Lighting: total darkness; the only light is a single handheld flashlight beam coming from behind the camera, a hard white cone visible in heavy dust, a bright oval hotspot on the chair, black everywhere outside the beam except a tiny green glow of the keypad on the far door. Horror-film grade, cold and neutral. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C5_enlarger_lora000",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": null,
+  "sec": 8.0,
+  "file": "C5_enlarger_lora000_s31.png",
+  "prompt": "Lighting: only the photographic enlarger on the left counter is on, throwing a sharp cold white rectangle of light down onto its easel and a hard spill across the room, which carves the chair and the hanging prints out of darkness in silhouette and sidelight. Cold white against black, with a faint red ember of the safelight in the far corner. Noir grade. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C5_enlarger_lora085",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": [
+   "h3_cinematic_v2.safetensors",
+   0.85
+  ],
+  "sec": 8.3,
+  "file": "C5_enlarger_lora085_s31.png",
+  "prompt": "Lighting: only the photographic enlarger on the left counter is on, throwing a sharp cold white rectangle of light down onto its easel and a hard spill across the room, which carves the chair and the hanging prints out of darkness in silhouette and sidelight. Cold white against black, with a faint red ember of the safelight in the far corner. Noir grade. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C6_red_vs_blue_lora000",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": null,
+  "sec": 6.0,
+  "file": "C6_red_vs_blue_lora000_s31.png",
+  "prompt": "Lighting: two opposing colours: the red safelight on the left wall and cold blue light leaking from the sealed window on the right wall, meeting on the chair in the middle so its left side is red and its right side is blue, with deep shadow between them; the bulb is off. Neo-noir red-and-blue grade. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ },
+ {
+  "name": "C6_red_vs_blue_lora085",
+  "seed": 31,
+  "size": [
+   3136,
+   1344
+  ],
+  "lora": [
+   "h3_cinematic_v2.safetensors",
+   0.85
+  ],
+  "sec": 12.1,
+  "file": "C6_red_vs_blue_lora085_s31.png",
+  "prompt": "Lighting: two opposing colours: the red safelight on the left wall and cold blue light leaking from the sealed window on the right wall, meeting on the chair in the middle so its left side is red and its right side is blue, with deep shadow between them; the bulb is off. Neo-noir red-and-blue grade. Camera: low and close behind the out-of-focus top rail of a drying line, from the near right corner, 35mm anamorphic lens at eye level, focus on the wooden chair in the middle of the room, the far door soft. The place is the back darkroom of a long-closed photo studio in a derelict building, secretly used as a young man's hideout: matte black walls peeling to grey concrete, stained checker linoleum floor. Left wall: a steel sink counter with developing trays and brown chemical bottles, with a darkroom safelight fixture above it. Far wall: a heavy light-tight steel door with a numeric keypad. Right wall: a planning wall of surveillance photographs, a street map and a calendar linked by red string, above a small desk with a cassette recorder; a window there is sealed with black cloth and tape. Two drying lines cross the room at head height, hung with curling black-and-white prints and film strips. In the centre an old wooden chair faces the door, with a bare bulb on a long cord above it. Shot on 35mm motion picture film with an anamorphic lens: shallow depth of field, oval bokeh, horizontal lens flare streaks from bright sources, soft halation, visible film grain, light haze in the air catching the light, crushed but rich blacks, a strong cinematic colour grade. A frame from a slow-burn psychological thriller, moody and claustrophobic. No text, captions or watermarks."
+ }
+]
