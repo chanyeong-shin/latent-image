@@ -69,7 +69,6 @@ bulb_m = mat("bulb_tungsten", (1.0, 0.85, 0.6), 0.2, emit=(1.0, 0.75, 0.45))
 string_m = mat("drying_line", (0.75, 0.72, 0.65), 0.9)
 wood = mat("clothespin_wood", (0.55, 0.42, 0.28), 0.8)
 board_m = mat("planning_board_cork", (0.35, 0.26, 0.17), 0.95)
-red_string = mat("red_string", (0.6, 0.02, 0.02), 0.8)
 vent_m = mat("vent_metal", (0.12, 0.12, 0.12), 0.5, 0.7)
 
 # --- shell ---
@@ -140,22 +139,18 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(0, 0, H - cord_len -
 bpy.context.object.name = "R08_bulb"
 bpy.context.object.data.materials.append(bulb_m)
 
-# --- two drying lines across the room (west -> east) at head height, with clothespins ---
+# --- two drying lines across the room (west -> east) at 2.2 m, above eye height, with clothespins ---
 for li, y in enumerate((0.6, -0.4)):
-    cyl(f"R09_drying_line_{li}", 0.002, W, (0, y, 1.85 + 0.03 * li), string_m, rot=(0, math.radians(90), 0), verts=6)
+    cyl(f"R09_drying_line_{li}", 0.002, W, (0, y, 2.2 + 0.03 * li), string_m, rot=(0, math.radians(90), 0), verts=6)
     for k in range(14):
         x = -W / 2 + 0.3 + k * (W - 0.6) / 13
-        box(f"R09_clothespin_{li}_{k}", (0.012, 0.01, 0.07), (x, y, 1.85 + 0.03 * li - 0.02), wood)
+        box(f"R09_clothespin_{li}_{k}", (0.012, 0.01, 0.07), (x, y, 2.2 + 0.03 * li - 0.02), wood)
 
 # --- planning wall board on the east wall, north of the window ---
 bx_y, bw, bh = 1.3, 2.4, 1.5
 box("R10_planning_board", (0.02, bw, bh), (W / 2 - 0.01, bx_y, 1.05 + bh / 2), board_m)
-pins = [(bx_y - 0.9, 1.6), (bx_y - 0.3, 2.2), (bx_y + 0.4, 1.4), (bx_y + 0.9, 2.0), (bx_y + 0.1, 1.9)]
-for i in range(len(pins) - 1):
-    (y0, z0), (y1, z1) = pins[i], pins[i + 1]
-    ln = math.hypot(y1 - y0, z1 - z0)
-    o = cyl(f"R10_red_string_{i}", 0.0015, ln, (W / 2 - 0.03, (y0 + y1) / 2, (z0 + z1) / 2), red_string, verts=6)
-    o.rotation_euler = (math.atan2(y1 - y0, z1 - z0) * -1, 0, 0)
+# No red string (2026-11-22): it is a detective-board cliche from the old scenario, not in 기획_마스터.
+# The wall is a photographer's wall: his own prints pinned by date (D-07 cropped prints, D-13 timetable, plan).
 
 # --- light-tight vent high on the west wall ---
 box("R11_vent", (0.05, 0.35, 0.35), (-W / 2 + 0.025, -1.5, 2.3), vent_m)

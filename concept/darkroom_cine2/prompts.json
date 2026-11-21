@@ -1,0 +1,770 @@
+[
+ {
+  "name": "cine1_worms_eye_chair",
+  "seed": 101,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine1_worms_eye_chair_lit.png",
+  "sec": 14.4,
+  "file": "cine1_worms_eye_chair_s101.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: worm's-eye view from the floor just behind the chair, the old wooden chair looming large in the foreground, looking up past it to the steel door and the planning wall corner, ceiling and drying lines overhead. Light: act 1, only the red safelight (#D92B2B), red rim on the chair, deep shadow. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine2_top_down_chair",
+  "seed": 101,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine2_top_down_chair_lit.png",
+  "sec": 12.1,
+  "file": "cine2_top_down_chair_s101.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: straight-down overhead shot from the ceiling, the bare bulb in the top of the frame, the lone wooden chair in a tight circle of light on the checker floor, the furniture around it at the edges, drying lines cutting diagonally across. Light: act 3, only the bare bulb (#FFF4E0), hard pool, black edges. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine3_long_lens_door",
+  "seed": 101,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine3_long_lens_door_lit.png",
+  "sec": 12.1,
+  "file": "cine3_long_lens_door_s101.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: long-lens compression (75 mm look) from the far corner onto the steel door, shallow focus on the door and keypad, the blackout curtain soft at the left, the edge of the planning wall at the right, the desk blurred in the foreground. Light: opening, darkness with only the green keypad digits and the red 'in use' lamp glowing on the door. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine4_dutch_private_corner",
+  "seed": 101,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine4_dutch_private_corner_lit.png",
+  "sec": 12.1,
+  "file": "cine4_dutch_private_corner_s101.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: Dutch angle, the frame tilted, wide lens from the dry-side corner toward the private corner: the planning wall at the left, the armchair, the camp cot, the shrine shelf and the covered mirror, the tall studio gear at the right. Light: act 3 opening, dim dark green (#1E5B3A), uneasy and unreal. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine5_through_enlarger",
+  "seed": 101,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine5_through_enlarger_lit.png",
+  "sec": 12.0,
+  "file": "cine5_through_enlarger_s101.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: foreground framing, shooting past the out-of-focus chrome column of the enlarger that fills the right third of the frame, into the room: the planning wall and sealed window at the left, the chair and the desk in the middle. Light: act 2, amber safelight (#E88A24) warm, honey highlights on chrome. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine6_silhouette_door",
+  "seed": 101,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine6_silhouette_door_lit.png",
+  "sec": 12.0,
+  "file": "cine6_silhouette_door_s101.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: low-angle backlit silhouette: the steel door stands slightly open and cold teal dawn light (#6BA8B8) pours through the gap and the haze, the wooden chair in the foreground and the drying lines in black silhouette against it, the planning wall edge at the right. Light: act 4 ending. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine7_high_diagonal_safe",
+  "seed": 101,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine7_high_diagonal_safe_lit.png",
+  "sec": 12.0,
+  "file": "cine7_high_diagonal_safe_s101.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: high-angle diagonal from the ceiling corner above the desk looking across the whole room down to the mother's studio corner and the small black safe on its crate, the sink along the right, the chair in the middle. Light: act 4, warm bare bulb against cold teal shadows. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine8_symmetry_door",
+  "seed": 101,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine8_symmetry_door_lit.png",
+  "sec": 12.0,
+  "file": "cine8_symmetry_door_s101.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: centred one-point perspective, symmetrical framing on the steel door at the end of the room, the drying lines and the bulb on the centre line, the sink and the planning wall framing the sides, the tall studio gear dark at the near left. Light: act 1 red safelight (#D92B2B) with the red 'in use' lamp, crushed blacks. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine1_worms_eye_chair",
+  "seed": 102,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine1_worms_eye_chair_lit.png",
+  "sec": 14.1,
+  "file": "cine1_worms_eye_chair_s102.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: worm's-eye view from the floor just behind the chair, the old wooden chair looming large in the foreground, looking up past it to the steel door and the planning wall corner, ceiling and drying lines overhead. Light: act 1, only the red safelight (#D92B2B), red rim on the chair, deep shadow. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine2_top_down_chair",
+  "seed": 102,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine2_top_down_chair_lit.png",
+  "sec": 10.1,
+  "file": "cine2_top_down_chair_s102.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: straight-down overhead shot from the ceiling, the bare bulb in the top of the frame, the lone wooden chair in a tight circle of light on the checker floor, the furniture around it at the edges, drying lines cutting diagonally across. Light: act 3, only the bare bulb (#FFF4E0), hard pool, black edges. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine3_long_lens_door",
+  "seed": 102,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine3_long_lens_door_lit.png",
+  "sec": 10.3,
+  "file": "cine3_long_lens_door_s102.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: long-lens compression (75 mm look) from the far corner onto the steel door, shallow focus on the door and keypad, the blackout curtain soft at the left, the edge of the planning wall at the right, the desk blurred in the foreground. Light: opening, darkness with only the green keypad digits and the red 'in use' lamp glowing on the door. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine4_dutch_private_corner",
+  "seed": 102,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine4_dutch_private_corner_lit.png",
+  "sec": 12.0,
+  "file": "cine4_dutch_private_corner_s102.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: Dutch angle, the frame tilted, wide lens from the dry-side corner toward the private corner: the planning wall at the left, the armchair, the camp cot, the shrine shelf and the covered mirror, the tall studio gear at the right. Light: act 3 opening, dim dark green (#1E5B3A), uneasy and unreal. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine5_through_enlarger",
+  "seed": 102,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine5_through_enlarger_lit.png",
+  "sec": 10.3,
+  "file": "cine5_through_enlarger_s102.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: foreground framing, shooting past the out-of-focus chrome column of the enlarger that fills the right third of the frame, into the room: the planning wall and sealed window at the left, the chair and the desk in the middle. Light: act 2, amber safelight (#E88A24) warm, honey highlights on chrome. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine6_silhouette_door",
+  "seed": 102,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine6_silhouette_door_lit.png",
+  "sec": 12.1,
+  "file": "cine6_silhouette_door_s102.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: low-angle backlit silhouette: the steel door stands slightly open and cold teal dawn light (#6BA8B8) pours through the gap and the haze, the wooden chair in the foreground and the drying lines in black silhouette against it, the planning wall edge at the right. Light: act 4 ending. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine7_high_diagonal_safe",
+  "seed": 102,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine7_high_diagonal_safe_lit.png",
+  "sec": 10.4,
+  "file": "cine7_high_diagonal_safe_s102.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: high-angle diagonal from the ceiling corner above the desk looking across the whole room down to the mother's studio corner and the small black safe on its crate, the sink along the right, the chair in the middle. Light: act 4, warm bare bulb against cold teal shadows. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine8_symmetry_door",
+  "seed": 102,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine8_symmetry_door_lit.png",
+  "sec": 12.1,
+  "file": "cine8_symmetry_door_s102.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: centred one-point perspective, symmetrical framing on the steel door at the end of the room, the drying lines and the bulb on the centre line, the sink and the planning wall framing the sides, the tall studio gear dark at the near left. Light: act 1 red safelight (#D92B2B) with the red 'in use' lamp, crushed blacks. The room: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house; the father lives upstairs, the son sleeps and works here. Lived in, not a ruin. Faded pale grey walls, matte black only around the enlarger corner; pale ceiling with one brown leak stain; black-and-white checker linoleum; a roomy 4.5 by 6 m room. North wall: heavy grey steel door without glass, keypad, inner timer lock, small red 'in use' lamp, black blackout curtain. West wall: long shallow stainless sink counter with four trays and brown bottles, a safelight above. North-west: wooden bench with a slim chrome column enlarger. East wall: planning wall of cropped surveillance photos of one man in a grey suit, a map with red string, above a small wooden desk with a cassette recorder and a folding chair, a small window sealed with black cloth. South-east: worn armchair, camp cot, low shrine shelf with framed photos and a candle, a mirror covered with black cloth, a burnt bucket. South-west: the mother's studio gear: large-format camera on a tripod, umbrella studio light, rolled cloud backdrop, chained grey flat-file cabinet, a wooden crate with a small black safe. Centre: one old wooden chair under a bare bulb. Two drying lines with prints.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine1_worms_eye_chair",
+  "seed": 103,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine1_worms_eye_chair_lit.png",
+  "sec": 14.0,
+  "file": "cine1_worms_eye_chair_s103.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: worm's-eye view from the floor. The old wooden chair fills the centre foreground seen from below, legs and seat underside large; beyond it the grey steel door with keypad on the far wall, the tall enlarger and the sink on the left, the planning wall high on the right, the ceiling and drying lines above. Light: act 1, only the red safelight (#D92B2B), red rim light on the chair, deep shadow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine2_top_down_chair",
+  "seed": 103,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine2_top_down_chair_lit.png",
+  "sec": 12.0,
+  "file": "cine2_top_down_chair_s103.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: overhead shot looking straight down from the ceiling. The lone wooden chair small in the centre in a tight circle of light, the bare bulb glowing at the top, the long sink counter running diagonally along the left, the desk and boxes at the upper right, a drying line cutting diagonally across. Light: act 3, only the bare bulb (#FFF4E0), hard pool, black edges. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine3_long_lens_door",
+  "seed": 103,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine3_long_lens_door_lit.png",
+  "sec": 12.1,
+  "file": "cine3_long_lens_door_s103.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: telephoto close framing, compressed and shallow focus. The grey steel door fills the centre of the frame with its keypad and handle sharp, the black blackout curtain at the left, a sliver of the planning wall at the right edge, the corner of the desk and boxes blurred in the lower right foreground. Light: opening, darkness; only the green keypad digits and the red 'in use' lamp glow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine4_dutch_private_corner",
+  "seed": 103,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine4_dutch_private_corner_lit.png",
+  "sec": 12.1,
+  "file": "cine4_dutch_private_corner_s103.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: Dutch angle, the whole frame tilted. The planning wall and the small sealed window on the left, the worn armchair in the centre, the camp cot low behind it, the tall rolled backdrop and studio light at the right, the shelf with framed photos in the corner. Light: dim dark green (#1E5B3A), uneasy. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine5_through_enlarger",
+  "seed": 103,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine5_through_enlarger_lit.png",
+  "sec": 12.1,
+  "file": "cine5_through_enlarger_s103.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: foreground framing. The chrome column and head of the enlarger, very close and out of focus, fill the right third; through the rest of the frame the planning wall and sealed window on the left wall and the wooden chair and the desk in the middle of the room. Light: act 2, amber safelight (#E88A24), honey highlights on chrome. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine6_silhouette_door",
+  "seed": 103,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine6_silhouette_door_lit.png",
+  "sec": 12.0,
+  "file": "cine6_silhouette_door_s103.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: low-angle backlit silhouette. The steel door in the centre stands slightly open and cold teal dawn light (#6BA8B8) pours through the gap into haze; the wooden chair in the centre foreground and the drying lines are black silhouettes; the curtain at the left of the door, the planning wall at the right. Light: act 4 ending. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine7_high_diagonal_safe",
+  "seed": 103,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine7_high_diagonal_safe_lit.png",
+  "sec": 12.1,
+  "file": "cine7_high_diagonal_safe_s103.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: high angle from a ceiling corner looking diagonally down across the room. The planning wall edge close on the left; in the middle distance the mother's studio corner: rolled backdrop, umbrella studio light, large-format camera, the chained flat-file cabinet and the small black safe on a crate; the long sink counter along the right; the chair in the lower centre. Light: act 4, warm bare bulb against cold teal shadows. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine8_symmetry_door",
+  "seed": 103,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine8_symmetry_door_lit.png",
+  "sec": 12.0,
+  "file": "cine8_symmetry_door_s103.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: centred one-point perspective, symmetrical. The steel door small at the far end on the centre line, the curtain beside it, the bare bulb and the drying lines on the centre line, the planning wall on the right wall, a tall dark studio light silhouette at the near left, boxes and the desk at the near right. Light: act 1 red safelight (#D92B2B) and the red 'in use' lamp, crushed blacks. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine1_worms_eye_chair",
+  "seed": 104,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine1_worms_eye_chair_lit.png",
+  "sec": 14.1,
+  "file": "cine1_worms_eye_chair_s104.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: worm's-eye view from the floor. The old wooden chair fills the centre foreground seen from below, legs and seat underside large; beyond it the grey steel door with keypad on the far wall, the tall enlarger and the sink on the left, the planning wall high on the right, the ceiling and drying lines above. Light: act 1, only the red safelight (#D92B2B), red rim light on the chair, deep shadow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine2_top_down_chair",
+  "seed": 104,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine2_top_down_chair_lit.png",
+  "sec": 12.0,
+  "file": "cine2_top_down_chair_s104.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: overhead shot looking straight down from the ceiling. The lone wooden chair small in the centre in a tight circle of light, the bare bulb glowing at the top, the long sink counter running diagonally along the left, the desk and boxes at the upper right, a drying line cutting diagonally across. Light: act 3, only the bare bulb (#FFF4E0), hard pool, black edges. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine3_long_lens_door",
+  "seed": 104,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine3_long_lens_door_lit.png",
+  "sec": 12.0,
+  "file": "cine3_long_lens_door_s104.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: telephoto close framing, compressed and shallow focus. The grey steel door fills the centre of the frame with its keypad and handle sharp, the black blackout curtain at the left, a sliver of the planning wall at the right edge, the corner of the desk and boxes blurred in the lower right foreground. Light: opening, darkness; only the green keypad digits and the red 'in use' lamp glow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine4_dutch_private_corner",
+  "seed": 104,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine4_dutch_private_corner_lit.png",
+  "sec": 12.0,
+  "file": "cine4_dutch_private_corner_s104.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: Dutch angle, the whole frame tilted. The planning wall and the small sealed window on the left, the worn armchair in the centre, the camp cot low behind it, the tall rolled backdrop and studio light at the right, the shelf with framed photos in the corner. Light: dim dark green (#1E5B3A), uneasy. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine5_through_enlarger",
+  "seed": 104,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine5_through_enlarger_lit.png",
+  "sec": 12.1,
+  "file": "cine5_through_enlarger_s104.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: foreground framing. The chrome column and head of the enlarger, very close and out of focus, fill the right third; through the rest of the frame the planning wall and sealed window on the left wall and the wooden chair and the desk in the middle of the room. Light: act 2, amber safelight (#E88A24), honey highlights on chrome. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine6_silhouette_door",
+  "seed": 104,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine6_silhouette_door_lit.png",
+  "sec": 12.1,
+  "file": "cine6_silhouette_door_s104.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: low-angle backlit silhouette. The steel door in the centre stands slightly open and cold teal dawn light (#6BA8B8) pours through the gap into haze; the wooden chair in the centre foreground and the drying lines are black silhouettes; the curtain at the left of the door, the planning wall at the right. Light: act 4 ending. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine7_high_diagonal_safe",
+  "seed": 104,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine7_high_diagonal_safe_lit.png",
+  "sec": 12.0,
+  "file": "cine7_high_diagonal_safe_s104.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: high angle from a ceiling corner looking diagonally down across the room. The planning wall edge close on the left; in the middle distance the mother's studio corner: rolled backdrop, umbrella studio light, large-format camera, the chained flat-file cabinet and the small black safe on a crate; the long sink counter along the right; the chair in the lower centre. Light: act 4, warm bare bulb against cold teal shadows. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine8_symmetry_door",
+  "seed": 104,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine8_symmetry_door_lit.png",
+  "sec": 12.0,
+  "file": "cine8_symmetry_door_s104.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: centred one-point perspective, symmetrical. The steel door small at the far end on the centre line, the curtain beside it, the bare bulb and the drying lines on the centre line, the planning wall on the right wall, a tall dark studio light silhouette at the near left, boxes and the desk at the near right. Light: act 1 red safelight (#D92B2B) and the red 'in use' lamp, crushed blacks. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine1_worms_eye_chair",
+  "seed": 105,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine1_worms_eye_chair_lit.png",
+  "sec": 14.1,
+  "file": "cine1_worms_eye_chair_s105.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: worm's-eye view from the floor. The old wooden chair fills the centre foreground seen from below, legs and seat underside large; beyond it the grey steel door with keypad on the far wall, the tall enlarger and the sink on the left, the planning wall high on the right, the ceiling and drying lines above. Light: act 1, only the red safelight (#D92B2B), red rim light on the chair, deep shadow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine2_top_down_chair",
+  "seed": 105,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine2_top_down_chair_lit.png",
+  "sec": 12.0,
+  "file": "cine2_top_down_chair_s105.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: overhead shot looking straight down from the ceiling. The lone wooden chair small in the centre in a tight circle of light, the bare bulb glowing at the top, the long sink counter running diagonally along the left, the desk and boxes at the upper right, a drying line cutting diagonally across. Light: act 3, only the bare bulb (#FFF4E0), hard pool, black edges. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine3_long_lens_door",
+  "seed": 105,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine3_long_lens_door_lit.png",
+  "sec": 12.0,
+  "file": "cine3_long_lens_door_s105.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: telephoto close framing, compressed and shallow focus. The grey steel door fills the centre of the frame with its keypad and handle sharp, the black blackout curtain at the left, a sliver of the planning wall at the right edge, the corner of the desk and boxes blurred in the lower right foreground. Light: opening, darkness; only the green keypad digits and the red 'in use' lamp glow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine4_dutch_private_corner",
+  "seed": 105,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine4_dutch_private_corner_lit.png",
+  "sec": 12.1,
+  "file": "cine4_dutch_private_corner_s105.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: Dutch angle, the whole frame tilted. The planning wall and the small sealed window on the left, the worn armchair in the centre, the camp cot low behind it, the tall rolled backdrop and studio light at the right, the shelf with framed photos in the corner. Light: dim dark green (#1E5B3A), uneasy. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine5_through_enlarger",
+  "seed": 105,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine5_through_enlarger_lit.png",
+  "sec": 12.1,
+  "file": "cine5_through_enlarger_s105.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: foreground framing. The chrome column and head of the enlarger, very close and out of focus, fill the right third; through the rest of the frame the planning wall and sealed window on the left wall and the wooden chair and the desk in the middle of the room. Light: act 2, amber safelight (#E88A24), honey highlights on chrome. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine6_silhouette_door",
+  "seed": 105,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine6_silhouette_door_lit.png",
+  "sec": 12.0,
+  "file": "cine6_silhouette_door_s105.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: low-angle backlit silhouette. The steel door in the centre stands slightly open and cold teal dawn light (#6BA8B8) pours through the gap into haze; the wooden chair in the centre foreground and the drying lines are black silhouettes; the curtain at the left of the door, the planning wall at the right. Light: act 4 ending. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine7_high_diagonal_safe",
+  "seed": 105,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine7_high_diagonal_safe_lit.png",
+  "sec": 12.1,
+  "file": "cine7_high_diagonal_safe_s105.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: high angle from a ceiling corner looking diagonally down across the room. The planning wall edge close on the left; in the middle distance the mother's studio corner: rolled backdrop, umbrella studio light, large-format camera, the chained flat-file cabinet and the small black safe on a crate; the long sink counter along the right; the chair in the lower centre. Light: act 4, warm bare bulb against cold teal shadows. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine8_symmetry_door",
+  "seed": 105,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine8_symmetry_door_lit.png",
+  "sec": 12.1,
+  "file": "cine8_symmetry_door_s105.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: centred one-point perspective, symmetrical. The steel door small at the far end on the centre line, the curtain beside it, the bare bulb and the drying lines on the centre line, the planning wall on the right wall, a tall dark studio light silhouette at the near left, boxes and the desk at the near right. Light: act 1 red safelight (#D92B2B) and the red 'in use' lamp, crushed blacks. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine1_worms_eye_chair",
+  "seed": 106,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine1_worms_eye_chair_lit.png",
+  "sec": 14.1,
+  "file": "cine1_worms_eye_chair_s106.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: worm's-eye view from the floor. The old wooden chair fills the centre foreground seen from below, legs and seat underside large; beyond it the grey steel door with keypad on the far wall, the tall enlarger and the sink on the left, the planning wall high on the right, the ceiling and drying lines above. Light: act 1, only the red safelight (#D92B2B), red rim light on the chair, deep shadow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine2_top_down_chair",
+  "seed": 106,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine2_top_down_chair_lit.png",
+  "sec": 12.0,
+  "file": "cine2_top_down_chair_s106.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: overhead shot looking straight down from the ceiling. The lone wooden chair small in the centre in a tight circle of light, the bare bulb glowing at the top, the long sink counter running diagonally along the left, the desk and boxes at the upper right, a drying line cutting diagonally across. Light: act 3, only the bare bulb (#FFF4E0), hard pool, black edges. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine3_long_lens_door",
+  "seed": 106,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine3_long_lens_door_lit.png",
+  "sec": 12.1,
+  "file": "cine3_long_lens_door_s106.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: telephoto close framing, compressed and shallow focus. The grey steel door fills the centre of the frame with its keypad and handle sharp, the black blackout curtain at the left, a sliver of the planning wall at the right edge, the corner of the desk and boxes blurred in the lower right foreground. Light: opening, darkness; only the green keypad digits and the red 'in use' lamp glow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine4_dutch_private_corner",
+  "seed": 106,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine4_dutch_private_corner_lit.png",
+  "sec": 12.1,
+  "file": "cine4_dutch_private_corner_s106.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: Dutch angle, the whole frame tilted. The planning wall and the small sealed window on the left, the worn armchair in the centre, the camp cot low behind it, the tall rolled backdrop and studio light at the right, the shelf with framed photos in the corner. Light: dim dark green (#1E5B3A), uneasy. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine5_through_enlarger",
+  "seed": 106,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine5_through_enlarger_lit.png",
+  "sec": 12.0,
+  "file": "cine5_through_enlarger_s106.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: foreground framing. The chrome column and head of the enlarger, very close and out of focus, fill the right third; through the rest of the frame the planning wall and sealed window on the left wall and the wooden chair and the desk in the middle of the room. Light: act 2, amber safelight (#E88A24), honey highlights on chrome. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine6_silhouette_door",
+  "seed": 106,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine6_silhouette_door_lit.png",
+  "sec": 12.0,
+  "file": "cine6_silhouette_door_s106.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: low-angle backlit silhouette. The steel door in the centre stands slightly open and cold teal dawn light (#6BA8B8) pours through the gap into haze; the wooden chair in the centre foreground and the drying lines are black silhouettes; the curtain at the left of the door, the planning wall at the right. Light: act 4 ending. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine7_high_diagonal_safe",
+  "seed": 106,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine7_high_diagonal_safe_lit.png",
+  "sec": 12.0,
+  "file": "cine7_high_diagonal_safe_s106.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: high angle from a ceiling corner looking diagonally down across the room. The planning wall edge close on the left; in the middle distance the mother's studio corner: rolled backdrop, umbrella studio light, large-format camera, the chained flat-file cabinet and the small black safe on a crate; the long sink counter along the right; the chair in the lower centre. Light: act 4, warm bare bulb against cold teal shadows. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine8_symmetry_door",
+  "seed": 106,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine8_symmetry_door_lit.png",
+  "sec": 12.1,
+  "file": "cine8_symmetry_door_s106.png",
+  "prompt": "Image 1 is a plain grey layout model of a room seen through a film camera: walls, ceiling, a steel door, a curtain, drying lines, a bulb, and every piece of furniture and prop as a simple box of its true size and place. Repaint it as a finished frame from a psychological mystery film, 2.39:1 anamorphic, shot on 35mm: film grain, halation, light haze, a strong cinematic grade. Trace Image 1: camera, perspective, room size, wall corners, door, curtain and every box stay where they are; each box becomes the object named for that place below. No extra doors or windows; nothing stays a white or grey placeholder box. Technique: centred one-point perspective, symmetrical. The steel door small at the far end on the centre line, the curtain beside it, the bare bulb and the drying lines on the centre line, the planning wall on the right wall, a tall dark studio light silhouette at the near left, boxes and the desk at the near right. Light: act 1 red safelight (#D92B2B) and the red 'in use' lamp, crushed blacks. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every grey box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine1_worms_eye_chair",
+  "seed": 121,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine1_worms_eye_chair_lit.png",
+  "sec": 14.1,
+  "file": "cine1_worms_eye_chair_s121.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: worm's-eye view from the floor. The old wooden chair fills the centre foreground seen from below, legs and seat underside large; beyond it the grey steel door with keypad on the far wall, the tall enlarger and the sink on the left, the planning wall high on the right, the ceiling and drying lines above. Light: act 1, only the red safelight (#D92B2B), red rim light on the chair, deep shadow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine2_top_down_chair",
+  "seed": 121,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine2_top_down_chair_lit.png",
+  "sec": 12.0,
+  "file": "cine2_top_down_chair_s121.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: overhead shot looking straight down from the ceiling. The lone wooden chair small in the centre in a tight circle of light, the bare bulb glowing at the top, the long sink counter running diagonally along the left, the desk and boxes at the upper right, a drying line cutting diagonally across. Light: act 3, only the bare bulb (#FFF4E0), hard pool, black edges. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine3_long_lens_door",
+  "seed": 121,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine3_long_lens_door_lit.png",
+  "sec": 12.1,
+  "file": "cine3_long_lens_door_s121.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: telephoto close framing, compressed and shallow focus. The grey steel door fills the centre of the frame with its keypad and handle sharp, the black blackout curtain at the left, a sliver of the planning wall at the right edge, the corner of the desk and boxes blurred in the lower right foreground. Light: opening, darkness; only the green keypad digits and the red 'in use' lamp glow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine4_dutch_private_corner",
+  "seed": 121,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine4_dutch_private_corner_lit.png",
+  "sec": 12.0,
+  "file": "cine4_dutch_private_corner_s121.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: Dutch angle, the whole frame tilted. The planning wall and the small sealed window on the left, the worn armchair in the centre, the camp cot low behind it, the tall rolled backdrop and studio light at the right, the shelf with framed photos in the corner. Light: dim dark green (#1E5B3A), uneasy. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine5_through_enlarger",
+  "seed": 121,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine5_through_enlarger_lit.png",
+  "sec": 12.0,
+  "file": "cine5_through_enlarger_s121.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: foreground framing. The chrome column and head of the enlarger, very close and out of focus, fill the right third; through the rest of the frame the planning wall and sealed window on the left wall and the wooden chair and the desk in the middle of the room. Light: act 2, amber safelight (#E88A24), honey highlights on chrome. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine6_silhouette_door",
+  "seed": 121,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine6_silhouette_door_lit.png",
+  "sec": 12.1,
+  "file": "cine6_silhouette_door_s121.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: low-angle backlit silhouette. The steel door in the centre stands slightly open and cold teal dawn light (#6BA8B8) pours through the gap into haze; the wooden chair in the centre foreground and the drying lines are black silhouettes; the curtain at the left of the door, the planning wall at the right. Light: act 4 ending. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine7_high_diagonal_safe",
+  "seed": 121,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine7_high_diagonal_safe_lit.png",
+  "sec": 12.0,
+  "file": "cine7_high_diagonal_safe_s121.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: high angle from a ceiling corner looking diagonally down across the room. The planning wall edge close on the left; in the middle distance the mother's studio corner: rolled backdrop, umbrella studio light, large-format camera, the chained flat-file cabinet and the small black safe on a crate; the long sink counter along the right; the chair in the lower centre. Light: act 4, warm bare bulb against cold teal shadows. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine8_symmetry_door",
+  "seed": 121,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine8_symmetry_door_lit.png",
+  "sec": 12.0,
+  "file": "cine8_symmetry_door_s121.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: centred one-point perspective, symmetrical. The steel door small at the far end on the centre line, the curtain beside it, the bare bulb and the drying lines on the centre line, the planning wall on the right wall, a tall dark studio light silhouette at the near left, boxes and the desk at the near right. Light: act 1 red safelight (#D92B2B) and the red 'in use' lamp, crushed blacks. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine1_worms_eye_chair",
+  "seed": 122,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine1_worms_eye_chair_lit.png",
+  "sec": 14.0,
+  "file": "cine1_worms_eye_chair_s122.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: worm's-eye view from the floor. The old wooden chair fills the centre foreground seen from below, legs and seat underside large; beyond it the grey steel door with keypad on the far wall, the tall enlarger and the sink on the left, the planning wall high on the right, the ceiling and drying lines above. Light: act 1, only the red safelight (#D92B2B), red rim light on the chair, deep shadow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine2_top_down_chair",
+  "seed": 122,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine2_top_down_chair_lit.png",
+  "sec": 12.0,
+  "file": "cine2_top_down_chair_s122.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: overhead shot looking straight down from the ceiling. The lone wooden chair small in the centre in a tight circle of light, the bare bulb glowing at the top, the long sink counter running diagonally along the left, the desk and boxes at the upper right, a drying line cutting diagonally across. Light: act 3, only the bare bulb (#FFF4E0), hard pool, black edges. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine3_long_lens_door",
+  "seed": 122,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine3_long_lens_door_lit.png",
+  "sec": 12.1,
+  "file": "cine3_long_lens_door_s122.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: telephoto close framing, compressed and shallow focus. The grey steel door fills the centre of the frame with its keypad and handle sharp, the black blackout curtain at the left, a sliver of the planning wall at the right edge, the corner of the desk and boxes blurred in the lower right foreground. Light: opening, darkness; only the green keypad digits and the red 'in use' lamp glow. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine4_dutch_private_corner",
+  "seed": 122,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine4_dutch_private_corner_lit.png",
+  "sec": 12.0,
+  "file": "cine4_dutch_private_corner_s122.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: Dutch angle, the whole frame tilted. The planning wall and the small sealed window on the left, the worn armchair in the centre, the camp cot low behind it, the tall rolled backdrop and studio light at the right, the shelf with framed photos in the corner. Light: dim dark green (#1E5B3A), uneasy. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine5_through_enlarger",
+  "seed": 122,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine5_through_enlarger_lit.png",
+  "sec": 12.1,
+  "file": "cine5_through_enlarger_s122.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: foreground framing. The chrome column and head of the enlarger, very close and out of focus, fill the right third; through the rest of the frame the planning wall and sealed window on the left wall and the wooden chair and the desk in the middle of the room. Light: act 2, amber safelight (#E88A24), honey highlights on chrome. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine6_silhouette_door",
+  "seed": 122,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine6_silhouette_door_lit.png",
+  "sec": 12.0,
+  "file": "cine6_silhouette_door_s122.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: low-angle backlit silhouette. The steel door in the centre stands slightly open and cold teal dawn light (#6BA8B8) pours through the gap into haze; the wooden chair in the centre foreground and the drying lines are black silhouettes; the curtain at the left of the door, the planning wall at the right. Light: act 4 ending. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine7_high_diagonal_safe",
+  "seed": 122,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine7_high_diagonal_safe_lit.png",
+  "sec": 12.1,
+  "file": "cine7_high_diagonal_safe_s122.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: high angle from a ceiling corner looking diagonally down across the room. The planning wall edge close on the left; in the middle distance the mother's studio corner: rolled backdrop, umbrella studio light, large-format camera, the chained flat-file cabinet and the small black safe on a crate; the long sink counter along the right; the chair in the lower centre. Light: act 4, warm bare bulb against cold teal shadows. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ },
+ {
+  "name": "cine8_symmetry_door",
+  "seed": 122,
+  "size": [
+   2048,
+   864
+  ],
+  "ref": "structure/view_cine8_symmetry_door_lit.png",
+  "sec": 12.0,
+  "file": "cine8_symmetry_door_s122.png",
+  "prompt": "Image 1 is a black-and-white line drawing of a room layout seen through a film camera: wall corners, a door, a curtain, drying lines, a bulb, and outlined boxes for every piece of furniture and prop at its true size and place. Paint the finished film frame on exactly these lines: same camera, perspective, room size and placement; each outlined box becomes the real object named for that place. No extra doors or windows. Cinematography: a frame from a slow-burn Korean psychological thriller, 2.39:1 anamorphic, 35mm film. Low-key lighting from the one motivated practical source named below; high contrast with crushed blacks and negative fill; most of the frame sits in shadow and the light falls only where it is aimed; a thin rim light separates shapes from the dark; haze in the air shows the beam; warm and cold light against each other; foreground, middle ground and background in separate layers; film grain, halation, a restrained grade. Technique: centred one-point perspective, symmetrical. The steel door small at the far end on the centre line, the curtain beside it, the bare bulb and the drying lines on the centre line, the planning wall on the right wall, a tall dark studio light silhouette at the near left, boxes and the desk at the near right. Light: act 1 red safelight (#D92B2B) and the red 'in use' lamp, crushed blacks. Background facts: the back darkroom-workroom of the late mother's closed photo studio in an old Korean shop-house; lived in, not a ruin; faded pale grey walls, matte black around the enlarger corner, pale ceiling with one leak stain, black-and-white checker linoleum.  Every outlined box must be painted as the real finished object with real materials and wear: the small dark wooden desk with drawers and a cassette recorder, tapes and a camera on it, brown cardboard boxes, the stainless-steel sink counter with trays, tongs and brown bottles, the wooden bench and chrome enlarger, the worn fabric armchair, the camp cot with an olive canvas bed, the wooden crate with paper notices and a small black dial safe, the grey steel flat-file cabinet with a chain, the tall rolled cloud-painted backdrop and the umbrella studio light. The planning wall is covered edge to edge with real black-and-white surveillance photographs of one man, a street map with red string and hand-written notes, never blank cards; the drying lines carry real prints and film strips. No person, no hands, no text, captions or watermarks."
+ }
+]
