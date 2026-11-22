@@ -446,6 +446,7 @@ public class GameFlow : MonoBehaviour
     IEnumerator Ending()
     {
         Act = 5;
+        insp.ForceExit();
         SetControl(false);
         var e = Tendency();
         lastEnding = e.ToString();

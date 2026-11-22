@@ -269,6 +269,21 @@ public class InspectController : MonoBehaviour
         StartCoroutine(Glide(h.inspectPosition, h.InspectRotation, h.inspectFov, 1f, null));
     }
 
+    // drop out of an inspect view at once (a staged moment takes the camera: endings). 2026-11-23: the door handle's
+    // inspect view stayed on screen through ending B, hiding the burning bucket.
+    public void ForceExit()
+    {
+        StopAllCoroutines();
+        Busy = false;
+        Current = null;
+        cam.transform.localPosition = new Vector3(0f, 1.6f, 0f);
+        cam.transform.localRotation = Quaternion.identity;
+        cam.fieldOfView = walkFov;
+        eyeAdjust.weight = 0f;
+        accent.intensity = 0f; accent.enabled = false;
+        SetHeldVisible(true);
+    }
+
     public void Leave()
     {
         if (Busy || Current == null) return;
