@@ -1,0 +1,97 @@
+{
+ "note": "기획_마스터.md 3장 전체 흐름의 물건·사용 데이터 (2026-11-22 v2). needs=그 막(이상)에서만, until=그 플래그가 서면 더 이상 안 됨. 들고 있을 때 안내 문구는 없다: 맞는 곳을 눌러야만 일어난다. 막 전환·선택 이벤트·금고 다이얼·엔딩은 GameFlow.cs.",
+ "items": [
+  {"id": "P04_key", "label": "황동 열쇠", "hidden": true, "move_to": "P12_dev_tank", "comment": "1막: 현상 탱크 안에 숨겨 둔 열쇠"},
+  {"id": "P04_key_2", "label": "작은 열쇠", "copy_of": "P04_key", "hidden": true, "pos": [0.85, 0.003, 1.33], "comment": "2막: 대형 카메라 벨로우즈를 뒤지면 앞 바닥으로 떨어지는 열쇠 (복제 임시, 보충안: 다른 모양으로 Blender 제작)"},
+  {"id": "P23_safelight_filters", "label": "안전등 필터(호박색)", "hidden": true},
+  {"id": "D01_id_card", "label": "신분증", "hidden": true, "pos": [-1.72, 0.801, -1.64]},
+  {"id": "P02_cassette_0", "label": "카세트 ① 파열음"},
+  {"id": "P02_cassette_1", "label": "카세트 ② 2층 생활음", "hidden": true},
+  {"id": "P02_cassette_2", "label": "카세트 ③ 침묵", "hidden": true, "pos": [1.58, 1.101, 1.32]},
+  {"id": "P02_cassette_3", "label": "카세트 ④ 상담실(끊어짐)"},
+  {"id": "P02_cassette_4", "label": "카세트 ⑤ 어머니"},
+  {"id": "P11_graduate", "label": "계량 실린더"},
+  {"id": "C04_chem_jug", "label": "약품 용기"},
+  {"id": "C03_water_bottle", "label": "생수병"},
+  {"id": "P10_tongs_0", "label": "집게"},
+  {"id": "P10_tongs_1", "label": "집게"},
+  {"id": "P10_tongs_2", "label": "집게"},
+  {"id": "P24_cassette_splicer", "label": "테이프 접합 키트"},
+  {"id": "FILM_cut_pieces", "label": "잘린 필름 조각", "create": "film_pieces", "pos": [1.80, 0.915, -2.85]},
+  {"id": "P05_lighter", "label": "라이터"},
+  {"id": "P18_film_camera", "label": "망원 필름 카메라"},
+  {"id": "P26_diy_camera_kit", "label": "수제 핀홀 카메라"},
+  {"id": "P19_pill_bottle", "label": "약병"},
+  {"id": "TOOL_knife", "label": "커터 칼", "create": "knife", "pos": [-1.72, 0.801, -1.28], "comment": "1막 A '실행 도구' (계획서에 정체가 없어 보충안대로 커터 칼, Blender 모델 필요)"},
+  {"id": "PRINT_surfacing", "label": "떠오른 인화지", "create": "print", "hidden": true, "move_to": "P07_dev_tray_0", "comment": "2막: 잘린 프레임 바깥(documents/D-07_original_uncropped)"},
+  {"id": "NEG_three_frames", "label": "3컷 네거티브", "create": "negatives", "hidden": true, "move_to": "P01_safe", "comment": "4막: 금고 속 2021.05.07 연속 3컷"}
+ ],
+ "targets": [
+  {"id": "P25_inner_lock_timer", "label": "안쪽 타이머 잠금", "uses": [
+    {"with": "", "needs": "act0", "effects": ["flag:lock_on"]}]},
+  {"id": "F15_in_use_lamp", "label": "사용 중 등", "uses": [
+    {"with": "", "needs": "act0", "effects": ["flag:lamp_on"]}]},
+  {"id": "F14_safelight", "label": "안전등(필터)", "uses": [
+    {"with": "", "needs": "act0", "effects": ["flag:safelight_on"]},
+    {"with": "P23_safelight_filters", "needs": "act1", "effects": ["consume", "flag:filter_amber"]}]},
+  {"id": "P12_dev_tank", "label": "필름 현상 탱크", "uses": [
+    {"with": "", "needs": "act1", "effects": ["reveal:P04_key", "flag:tank_opened"]}]},
+  {"id": "F02_desk", "label": "책상 서랍", "uses": [
+    {"with": "P04_key", "needs": "act1", "effects": ["consume", "reveal:P23_safelight_filters", "reveal:D01_id_card", "reveal:P02_cassette_1", "flag:desk_drawer_open"]},
+    {"with": "P18_film_camera|P26_diy_camera_kit|D01_id_card|P19_pill_bottle", "needs": "act4", "once": false, "effects": ["place", "flag:ending_c_item"]}]},
+  {"id": "P18_film_camera", "label": "망원 필름 카메라", "uses": [
+    {"with": "", "needs": "act1", "effects": ["flag:film_rewound"]}]},
+  {"id": "R10_plan_today", "label": "오늘 계획표", "uses": [
+    {"with": "TOOL_knife", "needs": "choice1_open", "until": "choice1_done", "effects": ["stick", "choice:1:A"]},
+    {"with": "FILM_cut_pieces", "needs": "choice3_open", "until": "choice3_done", "effects": ["stick", "choice:3:A"]}]},
+  {"id": "P06_photo_frame_broken", "label": "깨진 사진관 액자", "uses": [
+    {"with": "", "needs": "choice1_open", "until": "choice1_done", "effects": ["choice:1:B"]}]},
+  {"id": "R07_curtain_fold_3", "label": "암막 커튼", "uses": [
+    {"with": "", "needs": "choice1_open", "until": "choice1_done", "effects": ["choice:1:C"]}]},
+  {"id": "P07_dev_tray_0", "label": "현상 트레이", "uses": [
+    {"with": "P11_graduate|C04_chem_jug|C03_water_bottle", "needs": "act2", "effects": ["fill", "return", "flag:tray0_filled"]},
+    {"with": "P10_tongs_*", "needs": "act2", "effects": ["place", "flag:tray0_tongs"]}]},
+  {"id": "P07_dev_tray_1", "label": "현상 트레이", "uses": [
+    {"with": "P11_graduate|C04_chem_jug|C03_water_bottle", "needs": "act2", "effects": ["fill", "return", "flag:tray1_filled"]},
+    {"with": "P10_tongs_*", "needs": "act2", "effects": ["place", "flag:tray1_tongs"]}]},
+  {"id": "P07_dev_tray_2", "label": "현상 트레이", "uses": [
+    {"with": "P11_graduate|C04_chem_jug|C03_water_bottle", "needs": "act2", "effects": ["fill", "return", "flag:tray2_filled"]},
+    {"with": "P10_tongs_*", "needs": "act2", "effects": ["place", "flag:tray2_tongs"]}]},
+  {"id": "P07_dev_tray_3", "label": "현상 트레이", "uses": [
+    {"with": "C03_water_bottle|P11_graduate", "needs": "act2", "effects": ["fill", "return", "flag:tray3_filled"]}]},
+  {"id": "P14_light_box", "label": "라이트박스", "uses": [
+    {"with": "", "needs": "choice2_open", "until": "choice2_done", "effects": ["choice:2:A"]},
+    {"with": "", "needs": "act3", "effects": ["flag:neg_pos_compared"]},
+    {"with": "NEG_three_frames", "needs": "safe_open", "effects": ["place", "flag:negatives_seen"]}]},
+  {"id": "R09_drying_line_0", "label": "건조줄", "uses": [
+    {"with": "PRINT_surfacing", "needs": "choice2_open", "until": "choice2_done", "effects": ["hang", "choice:2:B"]}]},
+  {"id": "P26_diy_camera_kit", "label": "수제 핀홀 카메라", "uses": [
+    {"with": "", "needs": "act2", "effects": ["flag:pinhole_seen"]}]},
+  {"id": "F11_large_format_camera", "label": "대형 카메라(벨로우즈)", "uses": [
+    {"with": "", "needs": "pinhole_seen", "effects": ["reveal:P04_key_2", "flag:bellows_searched"]}]},
+  {"id": "F10_flat_file", "label": "도면함", "uses": [
+    {"with": "P04_key_2", "needs": "act2", "effects": ["consume", "reveal:P02_cassette_2", "flag:flat_file_open"]}]},
+  {"id": "R10_planning_board", "label": "계획 벽", "uses": [
+    {"with": "", "needs": "flat_file_open", "effects": ["flag:board1_done"]}]},
+  {"id": "F05_enlarger", "label": "확대기", "uses": [
+    {"with": "FILM_cut_pieces", "needs": "act3", "effects": ["return", "flag:film_in_enlarger"]},
+    {"with": "P24_cassette_splicer", "needs": "choice3_open", "until": "choice3_done", "effects": ["return", "choice:3:B"]}]},
+  {"id": "P02_cassette_3", "label": "카세트 ④ 상담실(끊어짐)", "uses": [
+    {"with": "P24_cassette_splicer", "needs": "act3", "effects": ["return", "flag:cassette4_spliced"]}]},
+  {"id": "P03_cassette_recorder", "label": "카세트 녹음기", "uses": [
+    {"with": "P02_cassette_*", "needs": "act1", "once": false, "effects": ["place", "flag:cassette_in_recorder"]}]},
+  {"id": "R08_bulb", "label": "맨전구 줄", "uses": [
+    {"with": "", "needs": "film_in_enlarger", "effects": ["flag:bulb_on"]}]},
+  {"id": "F16_covered_mirror", "label": "덮인 거울", "uses": [
+    {"with": "P18_film_camera", "needs": "choice3_open", "until": "choice3_done", "effects": ["return", "choice:3:C"]},
+    {"with": "", "needs": "act4", "effects": ["show:D05_mirror_memo", "flag:mirror_uncovered"]}]},
+  {"id": "P21_candle", "label": "타다 남은 초", "uses": [
+    {"with": "P05_lighter", "needs": "mirror_uncovered", "effects": ["return", "fire", "flag:candle_lit"]}]},
+  {"id": "P01_safe", "label": "금고", "uses": [
+    {"with": "", "needs": "candle_lit", "once": false, "until": "safe_open", "effects": ["event:safe_dial"]}]},
+  {"id": "R04_door_handle", "label": "철문 손잡이", "uses": [
+    {"with": "", "needs": "dawn", "effects": ["flag:door_open"]}]},
+  {"id": "F17_bucket", "label": "그을린 양동이", "uses": [
+    {"with": "R10_plan_today", "needs": "act4", "effects": ["place", "flag:memo_in_bucket"]}]}
+ ]
+}
