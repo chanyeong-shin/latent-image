@@ -262,6 +262,7 @@ public class InspectController : MonoBehaviour
         walker.enabled = false;
         SetHeldVisible(false);
         Current = h;
+        GameState.Raise("look:" + h.id);   // first look at a thing can prompt a line of monologue
         accent.color = ActColour();
         accent.enabled = true;
         accent.transform.LookAt(h.inspectLookAt);

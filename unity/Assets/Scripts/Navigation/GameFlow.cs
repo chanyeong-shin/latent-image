@@ -12,10 +12,13 @@ public class GameFlow : MonoBehaviour
 {
     public InspectController insp;
     public PlayerWalker walker;
+    GameMenu menu;
 
     public int Act { get; private set; } = -1;
-    public bool OverlayUp => titleOpen || flashWhite > 0.01f || dateAlpha > 0.05f || fadeBlack > 0.01f || negOpen || dialOpen || endingAlpha > 0;          // -1 title, 0 opening, 1..4, 5 ending
+    public bool OverlayUp => titleOpen || (menu != null && menu.Paused) || flashWhite > 0.01f || dateAlpha > 0.05f || fadeBlack > 0.01f || negOpen || dialOpen || endingAlpha > 0;          // -1 title, 0 opening, 1..4, 5 ending
     readonly Dictionary<int, char> choices = new Dictionary<int, char>();
+    public bool TitleOpen => titleOpen;
+    public string LastEnding => lastEnding;
     static string lastEnding = "";                     // remembered across replays (title changes after A / C)
 
     // overlay state
@@ -36,6 +39,40 @@ public class GameFlow : MonoBehaviour
     {
         if (insp == null) insp = GetComponent<InspectController>();
         if (walker == null) walker = GetComponent<PlayerWalker>();
+        menu = GetComponent<GameMenu>();
+    }
+
+    // ---- monologue (Resources/Story/monologue.json): short dry lines that keep the player oriented
+    [System.Serializable] class MonoEntry { public string key; public string[] lines; }
+    [System.Serializable] class MonoData { public MonoEntry[] entries; }
+    Dictionary<string, string[]> mono;
+    readonly HashSet<string> said = new HashSet<string>();
+    readonly Queue<string> monoQueue = new Queue<string>();
+    string monoLine = ""; float monoUntil, monoAlpha;
+
+    void LoadMonologue()
+    {
+        mono = new Dictionary<string, string[]>();
+        var ta = Resources.Load<TextAsset>("Story/monologue");
+        if (ta == null) return;
+        foreach (var e in JsonUtility.FromJson<MonoData>(ta.text).entries) mono[e.key] = e.lines;
+    }
+
+    void Say(string key)
+    {
+        if (mono == null || !mono.TryGetValue(key, out var lines) || !said.Add(key)) return;
+        foreach (var l in lines) monoQueue.Enqueue(l);
+    }
+
+    void UpdateMonologue()
+    {
+        if (Time.time > monoUntil && monoQueue.Count > 0)
+        {
+            monoLine = monoQueue.Dequeue();
+            monoUntil = Time.time + Mathf.Clamp(1.4f + monoLine.Length * 0.09f, 2.2f, 5f);
+        }
+        float target = Time.time < monoUntil ? 1f : 0f;
+        monoAlpha = Mathf.MoveTowards(monoAlpha, target, Time.deltaTime * 3f);
     }
 
     void OnEnable() => GameState.Changed += OnFlag;
@@ -43,6 +80,7 @@ public class GameFlow : MonoBehaviour
 
     void Start()
     {
+        LoadMonologue();
         negTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_negative")).ToArray();
         posTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_positive")).ToArray();
         BuildStandIns();
@@ -105,10 +143,101 @@ public class GameFlow : MonoBehaviour
         }
     }
 
-    void StartGame()
+    public void StartGame()
     {
         titleOpen = false;
-        Spawn("S01");
+        StartCoroutine(Intro());
+    }
+
+    // ------------------------------------------------------------------ intro (기획_마스터 0장)
+    // From the viewfinder title: he comes down the stairs from the father's floor at night, opens the steel door,
+    // steps into the darkroom and the door shuts behind him. Then the opening (lock, lamp, safelight) is his.
+    // Left click skips. No voice-over (plan: 주인공 대사·독백 전면 제거); only lines set in INTRO_LINES, if any.
+    public static string[] IntroLines = new string[0];
+    Light introStairLight; Color introStairColor; float introStairI;
+
+    IEnumerator ShutDoor()
+    {
+        var leaf = FindRoom("R04_door_leaf");
+        var seal = FindRoom("R04_door_seal");
+        float a0 = leaf != null ? leaf.localEulerAngles.y : 0f;
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.6f)
+        {
+            if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, Mathf.Lerp(a0, 0f, t * t), 0f);
+            yield return null;
+        }
+        if (leaf != null) leaf.localRotation = Quaternion.identity;
+        if (seal != null) seal.gameObject.SetActive(true);
+        if (introStairLight != null) { introStairLight.color = introStairColor; introStairLight.intensity = introStairI; }
+        Caption("[쾅]", 1.5f);
+        shake = 0.25f;
+    }
+    IEnumerator Intro()
+    {
+        SetControl(false);
+        ActRig.Set("Act0_Darkness");
+        var leaf = FindRoom("R04_door_leaf");
+        var seal = FindRoom("R04_door_seal");
+        var stairLight = FindRoom("dawn_window_light");
+        Light sl = stairLight != null ? stairLight.GetComponent<Light>() : null;
+        Color slc = sl != null ? sl.color : Color.white; float sli = sl != null ? sl.intensity : 0;
+        if (sl != null) { sl.color = new Color(1f, 0.78f, 0.5f); sl.intensity = 35f; }   // a weak stair bulb at night
+        // the shutter closes on the title, opens on the stairs
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.25f) { fadeBlack = t; yield return null; }
+        fadeBlack = 1;
+        var keys = new[] {   // feet position, look-at (Unity coords): down the stairs, onto the landing, to the door
+            (new Vector3(1.25f, 0.72f, -3.75f), new Vector3(-0.6f, 0.6f, -3.75f)),
+            (new Vector3(0.45f, 0.18f, -3.75f), new Vector3(-0.6f, 1.0f, -3.2f)),
+            (new Vector3(-0.6f, 0f, -3.65f), new Vector3(-0.6f, 1.05f, -3.0f)),
+        };
+        walker.PlaceAndLook(keys[0].Item1, keys[0].Item2);
+        yield return new WaitForSeconds(0.6f);
+        Caption("[2층에서 TV 소리가 낮게 새어 나온다]", 4f);
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.8f) { fadeBlack = 1 - t; yield return null; }
+        fadeBlack = 0;
+        bool skip = false;
+        Say("intro_start");
+        for (int k = 0; k + 1 < keys.Length && !skip; k++)
+        {
+            for (float t = 0; t < 1 && !skip; t += Time.deltaTime / 2.2f)
+            {
+                float e = Mathf.SmoothStep(0, 1, t);
+                var feet = Vector3.Lerp(keys[k].Item1, keys[k + 1].Item1, e);
+                feet.y += Mathf.Abs(Mathf.Sin(t * Mathf.PI * 4f)) * 0.015f;   // steps
+                walker.PlaceAndLook(feet, Vector3.Lerp(keys[k].Item2, keys[k + 1].Item2, e));
+                skip = Input.GetMouseButtonDown(0);
+                yield return null;
+            }
+        }
+        if (!skip)
+        {
+            Caption("[철문이 무겁게 밀린다]", 2.5f);
+            if (seal != null) seal.gameObject.SetActive(false);
+            for (float t = 0; t < 1; t += Time.deltaTime / 1.2f)
+            {
+                if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, Mathf.Lerp(0f, 80f, Mathf.SmoothStep(0, 1, t)), 0f);
+                yield return null;
+            }
+            var inside = new Vector3(-0.6f, 0f, -2.35f);
+            for (float t = 0; t < 1 && !skip; t += Time.deltaTime / 1.8f)
+            {
+                walker.PlaceAndLook(Vector3.Lerp(keys[2].Item1, inside, Mathf.SmoothStep(0, 1, t)), new Vector3(0f, 1.2f, 0.5f));
+                skip = Input.GetMouseButtonDown(0);
+                yield return null;
+            }
+            // turn back to the open door: shutting it is the player's own act (plan 7장 오프닝 조작)
+            for (float t = 0; t < 1 && !skip; t += Time.deltaTime / 1.0f)
+            {
+                var look = Vector3.Lerp(new Vector3(0f, 1.2f, 0.5f), new Vector3(-0.6f, 1.1f, -3f), Mathf.SmoothStep(0, 1, t));
+                walker.PlaceAndLook(inside, look);
+                yield return null;
+            }
+        }
+        if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, 80f, 0f);
+        if (seal != null) seal.gameObject.SetActive(false);
+        walker.PlaceAndLook(new Vector3(-0.6f, 0f, -2.35f), new Vector3(-0.6f, 1.1f, -3f));
+        introStairLight = sl; introStairColor = slc; introStairI = sli;
+        GameState.Set("intro_done");
         StartCoroutine(EnterAct(0));
     }
 
@@ -118,7 +247,14 @@ public class GameFlow : MonoBehaviour
         walker.PlaceAndLook(new Vector3(-0.45f, 0f, -2.45f), new Vector3(0f, 1.2f, 0f));
     }
 
-    void SetControl(bool on)
+    // pause menu 'back to title': a fresh room, the ending tendencies of this run are dropped
+    public void BackToTitle()
+    {
+        GameState.Clear();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+    public void SetControl(bool on)
     {
         walker.enabled = on;
         insp.enabled = on;
@@ -158,8 +294,12 @@ public class GameFlow : MonoBehaviour
 
     void OnFlag(string f)
     {
+        if (!negOpen) Say(f);
         switch (f)
         {
+            case "door_shut":
+                StartCoroutine(ShutDoor());
+                break;
             // opening: lock the door, light the 'in use' lamp, switch on the safelight
             case "lock_on": case "lamp_on": case "safelight_on":
                 if (f == "lamp_on") SetLamp(true);
@@ -251,9 +391,9 @@ public class GameFlow : MonoBehaviour
             openEvent = 0;
             GameState.Set($"choice{n}_C");   // froze: did nothing
         }
-        if (titleOpen && Input.GetMouseButtonDown(0) && lastEnding != "A") StartGame();
         if (titleOpen && Input.GetKeyDown(KeyCode.F5)) lastEnding = "";   // dev: undo ending A's locked title
         captions.RemoveAll(c => c.until < Time.time);
+        UpdateMonologue();
         if (shake > 0)
         {
             shake = Mathf.Max(0, shake - Time.deltaTime);
@@ -573,7 +713,6 @@ public class GameFlow : MonoBehaviour
             GUI.Label(new Rect(0, H * 0.44f, W, H * 0.06f), "닫힌 방의 기억", mid);
             GUI.color = new Color(1, 1, 1, 0.6f);
             GUI.Label(new Rect(0, H * 0.18f, W, H * 0.05f), "2026 · 05 · 07", small);
-            if (lastEnding != "A") GUI.Label(new Rect(0, H * 0.66f, W, H * 0.05f), "클릭하여 시작", mid);
         }
         if (dateAlpha > 0)
         {
@@ -604,6 +743,14 @@ public class GameFlow : MonoBehaviour
             if (!string.IsNullOrEmpty(endingText)) GUI.Label(new Rect(0, H * 0.85f, W, H * 0.08f), endingText, mid);
         }
 
+        if (monoAlpha > 0.01f && !string.IsNullOrEmpty(monoLine) && !negOpen && endingAlpha <= 0)
+        {
+            var ms = new GUIStyle(mid) { fontSize = (int)(H / 30) };
+            GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
+            GUI.Label(new Rect(2, H * 0.735f + 2, W, H * 0.06f), monoLine, ms);
+            GUI.color = new Color(0.96f, 0.94f, 0.9f, monoAlpha);
+            GUI.Label(new Rect(0, H * 0.735f, W, H * 0.06f), monoLine, ms);
+        }
         GUI.color = new Color(1, 1, 1, 0.75f);
         float y = H * 0.82f;
         foreach (var c in captions) { GUI.Label(new Rect(0, y, W, H * 0.04f), c.text, small); y += H * 0.04f; }

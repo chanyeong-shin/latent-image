@@ -169,7 +169,7 @@
    "uses": [
     {
      "with": "",
-     "needs": "act0",
+     "needs": "door_shut",
      "effects": [
       "flag:lock_on"
      ]
@@ -182,7 +182,7 @@
    "uses": [
     {
      "with": "",
-     "needs": "act0",
+     "needs": "door_shut",
      "effects": [
       "flag:lamp_on"
      ]
@@ -195,7 +195,7 @@
    "uses": [
     {
      "with": "",
-     "needs": "act0",
+     "needs": "door_shut",
      "effects": [
       "flag:safelight_on"
      ]
@@ -622,6 +622,14 @@
    "id": "R04_door_handle",
    "label": "철문 손잡이",
    "uses": [
+    {
+     "with": "",
+     "needs": "intro_done",
+     "until": "door_shut",
+     "effects": [
+      "flag:door_shut"
+     ]
+    },
     {
      "with": "",
      "needs": "dawn",

@@ -1,0 +1,171 @@
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.HighDefinition;
+
+// Title menu, pause menu (Esc) and settings (2026-11-23, user: "per the plan there should be a title with a
+// '게임 시작' menu"). 기획_마스터 5장: after ending A '게임 시작' disappears from the title.
+// Settings (mouse sensitivity, brightness, volume) are kept in PlayerPrefs.
+public class GameMenu : MonoBehaviour
+{
+    public GameFlow flow;
+    public PlayerWalker walker;
+    public InspectController insp;
+
+    public bool Paused { get; private set; }
+    enum Page { Main, Settings }
+    Page page = Page.Main;
+    int hover = -1;
+
+    float sens, bright, vol;
+    Volume brightVol;
+    Exposure brightExp;
+    float baseEv = 4.2f;
+
+    void Awake()
+    {
+        if (flow == null) flow = GetComponent<GameFlow>();
+        if (walker == null) walker = GetComponent<PlayerWalker>();
+        if (insp == null) insp = GetComponent<InspectController>();
+        sens = PlayerPrefs.GetFloat("opt_sensitivity", 2f);
+        bright = PlayerPrefs.GetFloat("opt_brightness", 0f);
+        vol = PlayerPrefs.GetFloat("opt_volume", 1f);
+        foreach (var v in FindObjectsByType<Volume>(FindObjectsSortMode.None))
+            if (v.isGlobal && v.sharedProfile != null && v.sharedProfile.TryGet<Exposure>(out var e) && e.fixedExposure.overrideState)
+                baseEv = e.fixedExposure.value;
+        var go = new GameObject("BrightnessVolume");
+        go.transform.SetParent(transform, false);
+        brightVol = go.AddComponent<Volume>();
+        brightVol.isGlobal = true;
+        brightVol.priority = 5f;        // under the inspect eye-adjust (10), which adds its own +1 EV on top
+        var prof = ScriptableObject.CreateInstance<VolumeProfile>();
+        brightExp = prof.Add<Exposure>(true);
+        brightExp.mode.Override(ExposureMode.Fixed);
+        brightVol.profile = prof;
+        Apply();
+    }
+
+    void Apply()
+    {
+        walker.mouseSensitivity = sens;
+        brightExp.fixedExposure.Override(baseEv - bright);   // lower EV = brighter picture
+        AudioListener.volume = vol;
+        PlayerPrefs.SetFloat("opt_sensitivity", sens);
+        PlayerPrefs.SetFloat("opt_brightness", bright);
+        PlayerPrefs.SetFloat("opt_volume", vol);
+    }
+
+    void Update()
+    {
+        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (flow.TitleOpen) { page = Page.Main; return; }
+        if (Paused) { if (page == Page.Settings) page = Page.Main; else Resume(); return; }
+        // Esc leaves an inspect view first (InspectController); only while walking freely does it pause
+        if (insp.enabled && insp.Current == null && !insp.Busy && !flow.OverlayUp) Pause();
+    }
+
+    void Pause()
+    {
+        Paused = true;
+        page = Page.Main;
+        Time.timeScale = 0f;
+        flow.SetControl(false);
+    }
+
+    void Resume()
+    {
+        Paused = false;
+        Time.timeScale = 1f;
+        flow.SetControl(true);
+    }
+
+    void Quit()
+    {
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
+    }
+
+    // ------------------------------------------------------------------ drawing
+    void OnGUI()
+    {
+        if (!flow.TitleOpen && !Paused) return;
+        GUI.depth = -10;
+        float W = Screen.width, H = Screen.height;
+        if (Paused)
+        {
+            GUI.color = new Color(0, 0, 0, 0.72f);
+            GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
+            GUI.color = new Color(1, 1, 1, 0.5f);
+            var head = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 30) };
+            GUI.Label(new Rect(0, H * 0.26f, W, H * 0.06f), "일시정지", head);
+        }
+        GUI.color = Color.white;
+        if (page == Page.Settings) { DrawSettings(W, H); return; }
+
+        var items = new System.Collections.Generic.List<(string label, System.Action act)>();
+        if (flow.TitleOpen)
+        {
+            if (flow.LastEnding != "A") items.Add(("게임 시작", () => flow.StartGame()));
+            items.Add(("설정", () => page = Page.Settings));
+            items.Add(("종료", Quit));
+        }
+        else
+        {
+            items.Add(("계속하기", Resume));
+            items.Add(("설정", () => page = Page.Settings));
+            items.Add(("타이틀로", () => { Time.timeScale = 1f; Paused = false; flow.BackToTitle(); }));
+            items.Add(("종료", Quit));
+        }
+        float y0 = flow.TitleOpen ? H * 0.6f : H * 0.38f, step = H * 0.065f;
+        for (int i = 0; i < items.Count; i++)
+            if (MenuItem(new Rect(W * 0.35f, y0 + i * step, W * 0.3f, step), items[i].label, i)) items[i].act();
+    }
+
+    bool MenuItem(Rect r, string text, int idx)
+    {
+        bool over = r.Contains(Event.current.mousePosition);
+        if (over && Event.current.type == EventType.Repaint) hover = idx;
+        var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(Screen.height / 30) };
+        GUI.color = over ? Color.white : new Color(1, 1, 1, 0.55f);
+        GUI.Label(r, over ? "—  " + text + "  —" : text, st);
+        GUI.color = Color.white;
+        return over && Event.current.type == EventType.MouseUp && Event.current.button == 0 && Use();
+    }
+
+    static bool Use() { Event.current.Use(); return true; }
+
+    void DrawSettings(float W, float H)
+    {
+        if (flow.TitleOpen)
+        {
+            GUI.color = new Color(0, 0, 0, 0.6f);
+            GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
+        }
+        var lab = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, fontSize = (int)(H / 36) };
+        var head = new GUIStyle(lab) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 26) };
+        GUI.color = new Color(1, 1, 1, 0.85f);
+        GUI.Label(new Rect(0, H * 0.24f, W, H * 0.07f), "설정", head);
+        float x = W * 0.3f, w = W * 0.4f, y = H * 0.36f, rowH = H * 0.08f;
+        float before = sens + bright + vol;
+        sens = Row("마우스 감도", sens, 0.5f, 5f, sens.ToString("0.0"), x, y, w, lab); y += rowH;
+        bright = Row("밝기", bright, -1f, 1.5f, (bright >= 0 ? "+" : "") + bright.ToString("0.0"), x, y, w, lab); y += rowH;
+        vol = Row("음량", vol, 0f, 1f, Mathf.RoundToInt(vol * 100) + "%", x, y, w, lab); y += rowH;
+        if (!Mathf.Approximately(before, sens + bright + vol)) Apply();
+        GUI.color = new Color(1, 1, 1, 0.45f);
+        var hint = new GUIStyle(lab) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 46) };
+        GUI.Label(new Rect(0, y, W, H * 0.05f), "밝기: 화면이 어두워 물건이 안 보일 때만 올리세요", hint);
+        GUI.color = Color.white;
+        if (MenuItem(new Rect(W * 0.35f, y + H * 0.08f, W * 0.3f, H * 0.065f), "돌아가기", 99)) { PlayerPrefs.Save(); page = Page.Main; }
+    }
+
+    static float Row(string name, float v, float lo, float hi, string shown, float x, float y, float w, GUIStyle lab)
+    {
+        GUI.color = new Color(1, 1, 1, 0.8f);
+        GUI.Label(new Rect(x, y, w * 0.32f, 30), name, lab);
+        GUI.Label(new Rect(x + w * 0.86f, y, w * 0.14f, 30), shown, lab);
+        GUI.color = Color.white;
+        return GUI.HorizontalSlider(new Rect(x + w * 0.32f, y + 12, w * 0.5f, 20), v, lo, hi);
+    }
+}

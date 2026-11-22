@@ -440,6 +440,8 @@ public static class SetupFreeWalk
         insp.walker = walker; insp.cam = cam; insp.reach = Reach;
         var flow = player.AddComponent<GameFlow>();
         flow.insp = insp; flow.walker = walker;
+        var menu = player.AddComponent<GameMenu>();
+        menu.flow = flow; menu.walker = walker; menu.insp = insp;
 
         EditorSceneManager.MarkSceneDirty(player.scene);
         EditorSceneManager.SaveScene(player.scene);
