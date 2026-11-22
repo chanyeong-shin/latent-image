@@ -140,10 +140,10 @@ bpy.context.object.name = "R08_bulb"
 bpy.context.object.data.materials.append(bulb_m)
 
 # --- two drying lines across the room (west -> east), sagging under their own weight (2026-11-22: the straight
-# rods read as stiff bars, not string). Hooks on the walls at 2.2 m, about 12 cm of sag in the middle.
+# rods read as stiff bars, not string). Hooks on the walls at 2.2 m. Sag 12 cm -> 28 cm (2026-11-22, user: "줄이 늘어지면 좋겠음").
 # Pins sit where assemble_room.py hangs prints (line 0) and film strips (line 1), plus a few empty ones.
 LINE_Y = (0.6, -0.4)
-SAG = 0.12
+SAG = 0.28
 
 
 def line_z(li, x):

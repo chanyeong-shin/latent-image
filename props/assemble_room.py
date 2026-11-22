@@ -420,7 +420,7 @@ card("D13_street_map", (0.004, 0.42, 0.3), (xw, 1.75, 1.2), (0, 0, 0), tex_mat("
 card("D07_cropped", (0.004, 0.2, 0.27), (xw, 1.15, 1.25), (0, 0, 0), tex_mat("D-07_cropped.png"))
 for k in range(0 if MASSING else 6):  # D-12 prints and film strips hanging from the drying lines
     x = -1.7 + k * 0.62
-    sag = lambda li, xx: 2.2 + 0.03 * li - 0.12 * (1 - (2 * xx / 4.5) ** 2)  # same sag as room_shell.py
+    sag = lambda li, xx: 2.2 + 0.03 * li - 0.28 * (1 - (2 * xx / 4.5) ** 2)  # same sag as room_shell.py (SAG)
     card(f"D12_print_{k}", (0.2, 0.004, 0.25), (x, 0.6, sag(0, x) - 0.15), (0, math.radians(rng.uniform(-3, 3)), 0), rng.choice(photo_ms))
     card(f"R09_film_{k}", (0.035, 0.002, 0.3), (x + 0.3, -0.4, sag(1, x + 0.3) - 0.17), (0, math.radians(rng.uniform(-2, 2)), 0), film)
 
@@ -445,6 +445,9 @@ spot.location = (0.0, 0.0, BULB_Z - 0.02)
 scene.collection.objects.link(spot)
 
 os.makedirs(out_dir, exist_ok=True)
+if not MASSING:  # sink height, resting props, overlaps found in the 2026-11-22 review (props/room_fixups.py)
+    exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "room_fixups.py"), encoding="utf-8").read(),
+         {"__name__": "room_fixups"})
 bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out_dir, "room_layout.blend"))
 bpy.ops.export_scene.gltf(filepath=os.path.join(out_dir, "room_layout.glb"), export_format="GLB", export_lights=True)
 
