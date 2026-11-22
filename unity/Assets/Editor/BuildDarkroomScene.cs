@@ -66,7 +66,7 @@ public static class BuildDarkroomScene
         // 2026-11-23 audit: the opening was pitch black, nothing to click could be seen.
         // Glow of the timer lock's luminous dial by the door, the safelight's pilot LED, and a faint cold spill
         // under the steel door: just enough to read the door wall and find the three switches.
-        AddLight(a0, "LockDialGlow", LightType.Point, B(0.95f, 2.85f, 1.27f), "#3CFF7A", 1.5f, null, 60f, 0.4f, 0.04f);
+        AddLight(a0, "LockDialGlow", LightType.Point, B(0.95f, 2.75f, 1.27f), "#3CFF7A", 0.5f, null, 60f, 0.4f, 0.04f);
         AddLight(a0, "SafelightPilot", LightType.Point, B(-2.1f, 0f, 1.92f), "#FF3020", 1.5f, null, 60f, 0.4f, 0.02f);
         AddLight(a0, "DoorSill", LightType.Spot, B(0.6f, 3.05f, 0.03f), "#8FB4C8", 18f, B(0.6f, 1.8f, 0f), 70f, 0.6f);
         var a1 = Act("Act1_Red");
@@ -82,7 +82,7 @@ public static class BuildDarkroomScene
         // 2026-11-23 audit: act 3 was mostly black and the enlarger beam blew out to a white disc
         AddLight(a3a, "GreenSafelight", LightType.Point, B(-2.12f, 0f, 1.85f), "#1E5B3A", 150f, null, 60f, 0.4f, 0.3f);
         AddLight(a3a, "GreenBounce", LightType.Point, B(0f, 0.5f, 2.3f), "#2E7A52", 40f, null, 60f, 0.4f, 0.8f);
-        AddLight(a3a, "EnlargerBeam", LightType.Spot, B(-1.85f, 2.3f, 1.4f), "#FFFFFF", 60f, B(-1.85f, 2.25f, 0.9f), 30f, 0.3f);
+        AddLight(a3a, "EnlargerBeam", LightType.Spot, B(-1.85f, 2.3f, 1.4f), "#FFFFFF", 25f, B(-1.85f, 2.25f, 0.9f), 34f, 0.5f);
         var a3b = Act("Act3b_Bulb");
         var bulbSpot = AddLight(a3b, "Bulb", LightType.Spot, B(0f, 0f, 2.05f), "#FFF4E0", 260f, B(0f, 0f, 0f), 85f, 0.5f, 0.03f);
         bulbSpot.GetComponent<HDAdditionalLightData>().volumetricDimmer = 4f;   // Blender's haze shows the cone clearly

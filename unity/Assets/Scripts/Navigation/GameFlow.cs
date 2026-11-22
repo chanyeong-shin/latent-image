@@ -13,7 +13,8 @@ public class GameFlow : MonoBehaviour
     public InspectController insp;
     public PlayerWalker walker;
 
-    public int Act { get; private set; } = -1;          // -1 title, 0 opening, 1..4, 5 ending
+    public int Act { get; private set; } = -1;
+    public bool OverlayUp => titleOpen || flashWhite > 0.01f || dateAlpha > 0.05f || fadeBlack > 0.01f || negOpen || dialOpen || endingAlpha > 0;          // -1 title, 0 opening, 1..4, 5 ending
     readonly Dictionary<int, char> choices = new Dictionary<int, char>();
     static string lastEnding = "";                     // remembered across replays (title changes after A / C)
 
@@ -231,12 +232,12 @@ public class GameFlow : MonoBehaviour
             case 10: Caption("[낮고 날카로운 현이 길게 당겨진다]", 4f); StopHandle(); break;
             case 11: Caption("[손잡이가 멈춘다 · 계단을 올라가는 발소리]", 5f); StopHandle(); RaiseFrame(); break;
             case 12: Caption("[거친 숨 · 타이머 소리가 손바닥에 묻힌다]", 5f); StartCoroutine(Hide()); break;
-            case 20: Caption("[치익]", 2f); TintPrint(Color.black); break;
+            case 20: Caption("[치익]", 2f); StartCoroutine(BurnPrint()); break;
             case 21: Caption("[물방울이 떨어진다]", 4f); break;
             case 22: Caption("[인화지가 액체 아래로 가라앉는다]", 4f); TintPrint(new Color(0.08f, 0.07f, 0.05f)); break;
             case 30: Caption("[백열등 아래 묵직한 저음]", 4f); break;
             case 31: Caption("[찢긴 금 너머로 벽 가득 비친다]", 4f); Show("PROJ_family", true); break;
-            case 32: Caption("[빈 셔터 · 철컥]", 2f); ActRig.Set("Act3a_Green"); break;
+            case 32: StartCoroutine(EmptyShutter()); break;
         }
         GameState.Set($"choice{n}_done");   // the other two actions stop working
         if (n == 3) StartCoroutine(AfterEvent(3, () => StartCoroutine(EnterAct(4))));
@@ -288,8 +289,46 @@ public class GameFlow : MonoBehaviour
         if (f != null) f.rotation = Quaternion.Euler(0, f.eulerAngles.y, 0) * Quaternion.Euler(-80, 0, 0);
     }
 
+    // 1막 C: he slips behind the blackout curtain and watches the door through the gap (2026-11-23 audit: the old
+    // version only darkened the screen where he stood)
     IEnumerator Hide()
     {
+        var curtain = FindRoom("R07_curtain_fold_3");
+        if (curtain != null)
+        {
+            SetControl(false);
+            walker.enabled = false;
+            var cam = insp.cam.transform;
+            var b = curtain.GetComponentInChildren<Renderer>().bounds;
+            var door = FindRoom("R04_door_handle");
+            var hr = door != null ? door.GetComponentInChildren<Renderer>() : null;   // the handle's pivot is not on the handle
+            var look = hr != null ? hr.bounds.center : new Vector3(-0.6f, 1.05f, -3f);
+            var p0 = cam.position; var r0 = cam.rotation;
+            // pressed against the curtain, peeking past its edge at the door (inside the folds was pitch black)
+            var cb = b;
+            foreach (var t2 in curtain.parent.GetComponentsInChildren<Renderer>())
+                if (t2.name.StartsWith("R07_curtain_fold") || t2.transform.parent.name.StartsWith("R07_curtain_fold")) cb.Encapsulate(t2.bounds);
+            var p1 = new Vector3(cb.max.x - 0.08f, 1.42f, cb.max.z + 0.16f);
+            var r1 = Quaternion.LookRotation(look - p1);
+            for (float t = 0; t < 1; t += Time.deltaTime / 0.5f)
+            {
+                cam.SetPositionAndRotation(Vector3.Lerp(p0, p1, Mathf.SmoothStep(0, 1, t)), Quaternion.Slerp(r0, r1, Mathf.SmoothStep(0, 1, t)));
+                vignette = Mathf.Lerp(0.2f, 0.42f, t);
+                yield return null;
+            }
+            yield return new WaitForSeconds(6f);
+            for (float t = 0; t < 1; t += Time.deltaTime / 0.6f)
+            {
+                cam.SetPositionAndRotation(Vector3.Lerp(p1, p0, Mathf.SmoothStep(0, 1, t)), Quaternion.Slerp(r1, r0, Mathf.SmoothStep(0, 1, t)));
+                vignette = Mathf.Lerp(0.42f, 0f, t);
+                yield return null;
+            }
+            cam.localPosition = new Vector3(0f, cam.localPosition.y, 0f);
+            vignette = 0;
+            walker.SyncLookFromHead();
+            SetControl(true);
+            yield break;
+        }
         for (float t = 0; t < 1; t += Time.deltaTime / 0.5f) { vignette = Mathf.Lerp(0.35f, 0.8f, t); yield return null; }
         yield return new WaitForSeconds(5f);
         for (float t = 0; t < 1; t += Time.deltaTime / 2f) { vignette = Mathf.Lerp(0.8f, 0f, t); yield return null; }
@@ -316,6 +355,33 @@ public class GameFlow : MonoBehaviour
             if (r != null && !choices.ContainsKey(2)) r.material.SetFloat("_Reveal", t / 15f);
             yield return null;
         }
+    }
+
+    // 2막 A: he holds the print under the light box glare: it fogs and goes black in front of him
+    IEnumerator BurnPrint()
+    {
+        var p = FindRoom("PRINT_surfacing");
+        if (p == null) yield break;
+        var r = p.GetComponentInChildren<Renderer>();
+        LookFrom(GameObject.Find("HOT_P07_dev_tray_0")?.transform, 0.9f);
+        var m = r.material;
+        var c0 = m.GetColor("_BaseColor");
+        for (float t = 0; t < 1; t += Time.deltaTime / 2.5f)
+        {
+            m.SetColor("_BaseColor", Color.Lerp(c0, new Color(0.03f, 0.025f, 0.02f), Mathf.SmoothStep(0, 1, t)));
+            yield return null;
+        }
+    }
+
+    // 3막 C: the empty shutter at the scratched mirror, then the bulb goes off again
+    IEnumerator EmptyShutter()
+    {
+        Caption("[철컥]", 2f);
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.08f) { fadeBlack = 1; yield return null; }   // the shutter blinks shut
+        fadeBlack = 0;
+        yield return new WaitForSeconds(1.2f);
+        Caption("[딸깍]", 1.5f);
+        ActRig.Set("Act3a_Green");
     }
 
     void TintPrint(Color c)
@@ -460,7 +526,7 @@ public class GameFlow : MonoBehaviour
             l.type = LightType.Point;
             l.color = new Color(1f, 0.16f, 0.1f);
             l.range = 1.6f;
-            l.intensity = 10f;   // was 40: drowned the green of act 3 in red (2026-11-23 audit)
+            l.intensity = 4f;   // was 40: drowned the green of act 3 in red (2026-11-23 audit)
         }
         l.enabled = on;
     }

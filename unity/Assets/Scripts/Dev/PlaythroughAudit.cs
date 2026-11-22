@@ -27,6 +27,9 @@ public class PlaythroughAudit : MonoBehaviour
 
     public static void Run(char route)
     {
+        // one audit at a time: a resent MCP command once started two that fought over the camera (2026-11-23)
+        if (Instance != null && !Instance.Done) { Debug.LogWarning("PlaythroughAudit already running " + Instance.Route); return; }
+        if (Instance != null) Destroy(Instance.gameObject);
         var go = new GameObject("PlaythroughAudit");
         DontDestroyOnLoad(go);   // the ending reloads the scene
         Instance = go.AddComponent<PlaythroughAudit>();
@@ -186,7 +189,8 @@ public class PlaythroughAudit : MonoBehaviour
 
     IEnumerator WaitIdle()
     {
-        for (int i = 0; i < 600 && insp.Busy; i++) yield return null;
+        // also wait while a staged moment has taken control away (hiding behind the curtain, act changes)
+        for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled && insp.Current == null); i++) yield return null;
         yield return null;
     }
 
@@ -213,6 +217,12 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Aim(id, s);
         if (s.result != null) { yield return ShotFor(s); yield break; }
         insp.Click(insp.Aimed);
+        if (expect == "door_open")   // the ending takes over and later reloads the scene: record and stop waiting
+        {
+            yield return null;
+            s.result = GameState.Has(expect) ? "ok" : "FLAG MISSING";
+            yield break;
+        }
         yield return WaitIdle();
         yield return new WaitForSeconds(0.4f);
         yield return ShotFor(s);
@@ -236,6 +246,7 @@ public class PlaythroughAudit : MonoBehaviour
 
     IEnumerator UseHeld(string target, string expect)
     {
+        yield return WaitIdle();
         var s = new Step { n = ++n, what = "use", target = target, item = insp.Held != null ? insp.Held.id : "", expect = expect };
         report.steps.Add(s);
         yield return Aim(target, s);

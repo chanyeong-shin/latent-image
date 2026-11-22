@@ -55,8 +55,8 @@ public class InspectController : MonoBehaviour
         if (go.GetComponent<HDAdditionalLightData>() == null) go.AddComponent<HDAdditionalLightData>();
         accent.type = LightType.Spot;
         accent.lightUnit = LightUnit.Lumen;
-        accent.spotAngle = 55f;
-        accent.innerSpotAngle = 20f;
+        accent.spotAngle = 95f;      // wide and soft: a 55 deg cone drew a hard circle on flat walls (2026-11-23 audit)
+        accent.innerSpotAngle = 5f;
         accent.range = 4f;
         accent.shadows = LightShadows.Soft;
         accent.intensity = 0f;
@@ -124,7 +124,8 @@ public class InspectController : MonoBehaviour
             return use != null ? (string.IsNullOrEmpty(use.hint) ? "사용" : use.hint) : null;
         }
         use = target != null ? target.Find(null) : null;
-        if (use != null) return string.IsNullOrEmpty(use.hint) ? "사용" : use.hint;   // e.g. rewind the camera first
+        // empty hand: the same word for every object, so the label does not give the puzzle away (2026-11-23 audit)
+        if (use != null) return "살펴보기";
         pick = a.GetComponent<Pickable>();
         if (pick != null && pick.Visible && !pick.Gone) return "집기";
         pick = null;
@@ -140,6 +141,8 @@ public class InspectController : MonoBehaviour
             var item = Held;
             if (target.Apply(use, item) && item != null) DropFromHand();
             if (item != null || !a.hasInspect) return;   // used an item: stay walking
+            // a choice (hide behind the curtain, raise the frame...) is staged by GameFlow: no inspect view on top
+            if (System.Array.Exists(use.effects, e => e.StartsWith("choice"))) return;
         }
         if (a.hasInspect && Held == null) Inspect(a);   // empty-hand use (open the tank) also shows it up close
     }
@@ -316,6 +319,8 @@ public class InspectController : MonoBehaviour
         var c = new Vector2(Screen.width / 2f, Screen.height / 2f);
         var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.Max(14, Screen.height / 40) };
         if (Busy) return;
+        var flow = GetComponent<GameFlow>();
+        if (flow != null && flow.OverlayUp) return;   // no hints over act transitions, date cards and endings
         var act = ActionFor(Aimed, out _, out _, out _);
         // carrying something: no hint about where it fits (it is a puzzle, user 2026-11-22). Every object shows
         // just its name, the same way, whether the held item works on it or not; only clicking tells.
