@@ -13,6 +13,7 @@ public class Hotspot : MonoBehaviour
     public float yawLimit = 20f;
     public float pitchLimit = 15f;
     public Bounds bounds;               // world bounds of the object's meshes (for checks and gizmos)
+    public bool hasInspect = true;      // false for things that are only picked up or used (a key, a tong)
 
     public Quaternion InspectRotation => Quaternion.LookRotation(inspectLookAt - inspectPosition);
 

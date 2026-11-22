@@ -3,6 +3,8 @@
 //  - adds box colliders for walls, door and floor-standing furniture (so the player cannot walk through them)
 //  - adds a trigger box + Hotspot component (framed inspect view) to each clickable object
 //  - replaces the static PlayerCamera with a walking Player (CharacterController + PlayerWalker + InspectController)
+//  - reads Assets/Room/puzzles.json: Pickable items (carried in front of the camera) and UseTargets (where they are
+//    used), creating the puzzle objects the room did not have (second key, cut film pieces)
 //  - CheckWalkable(): top-down map of where the player can stand, and whether every hotspot can be clicked from there
 using System.Collections.Generic;
 using System.IO;
@@ -23,6 +25,167 @@ public static class SetupFreeWalk
     [System.Serializable] public class Data { public float eye_height; public Spawn[] spawn; public Hot[] hotspots; }
 
     static Vector3 V(float[] a) => new Vector3(a[0], a[1], a[2]);
+
+    const string PuzzlePath = "Assets/Room/puzzles.json";
+
+    [System.Serializable] public class PItem { public string id, label, move_to, copy_of, create, comment; public bool hidden; public float[] pos; }
+    [System.Serializable] public class PTarget { public string id, label; public UseTarget.Use[] uses; }
+    [System.Serializable] public class PuzzleData { public PItem[] items; public PTarget[] targets; }
+
+    // top-most objects under the room whose name matches the id (the door handle is a child of the door leaf)
+    static List<Transform> TopMatches(GameObject room, string id) =>
+        room.GetComponentsInChildren<Transform>(true)
+            .Where(t => Matches(t.name, id) && (t.parent == null || !Matches(t.parent.name, id))).ToList();
+
+    // move a group so the bottom centre of its bounds sits at p
+    static void PutBottomAt(List<Transform> objs, Vector3 p)
+    {
+        var b = BoundsOf(objs);
+        if (b == null) return;
+        var d = p - new Vector3(b.Value.center.x, b.Value.min.y, b.Value.center.z);
+        foreach (var t in objs) t.position += d;
+    }
+
+    // the Hotspot for this id: the inspect one from nav_data if there is one, else a new pick/use-only one
+    static Hotspot EnsureHotspot(Transform hotRoot, Dictionary<string, Hotspot> byId, string id, string label, List<Transform> objs)
+    {
+        if (!byId.TryGetValue(id, out var hs))
+        {
+            var b = BoundsOf(objs).Value;
+            var go = new GameObject("HOT_" + id);
+            go.transform.SetParent(hotRoot, false);
+            go.transform.position = b.center;
+            hs = go.AddComponent<Hotspot>();
+            hs.id = id; hs.label = label; hs.bounds = b; hs.hasInspect = false;
+            byId[id] = hs;
+        }
+        foreach (var o in objs)
+            foreach (var mf in o.GetComponentsInChildren<MeshFilter>(true))
+            {
+                var part = mf.GetComponent<HotspotPart>();
+                if (part != null) { part.owner = hs; continue; }    // an item sitting on a bigger hotspot: the item wins
+                var mc = mf.gameObject.AddComponent<MeshCollider>();
+                mc.sharedMesh = mf.sharedMesh;
+                mf.gameObject.layer = HotLayer;
+                mf.gameObject.AddComponent<HotspotPart>().owner = hs;
+            }
+        // string-thin things (drying line) cannot be hit by the centre dot: add an invisible 6 cm thick click box
+        var tb = BoundsOf(objs);
+        if (tb != null && Mathf.Min(tb.Value.size.x, tb.Value.size.z) < 0.02f && hs.transform.Find("ClickBox") == null)
+        {
+            var box = new GameObject("ClickBox");
+            box.transform.SetParent(hs.transform, false);
+            // only around the lowest middle of the sagging string (where a print gets hung), so it hides nothing
+            var sz = tb.Value.size;
+            box.transform.position = new Vector3(tb.Value.center.x, tb.Value.min.y + 0.03f, tb.Value.center.z);
+            box.layer = HotLayer;
+            box.AddComponent<BoxCollider>().size = new Vector3(sz.x > sz.z ? 1.6f : 0.06f, 0.1f, sz.x > sz.z ? 0.06f : 1.6f);
+            box.AddComponent<HotspotPart>().owner = hs;
+        }
+        return hs;
+    }
+
+    static Material LitMat(string name, Color c, float smooth, Texture2D tex = null, bool emissive = false)
+    {
+        var m = new Material(Shader.Find("HDRP/Lit")) { name = name };
+        m.SetColor("_BaseColor", c);
+        m.SetFloat("_Smoothness", smooth);
+        if (tex != null) m.SetTexture("_BaseColorMap", tex);
+        if (emissive && tex != null)
+        {
+            m.EnableKeyword("_EMISSIVE_COLOR_MAP");
+            m.SetTexture("_EmissiveColorMap", tex);
+            m.SetColor("_EmissiveColor", Color.white * 2f);
+        }
+        var path = "Assets/Room/Textures/" + name + ".mat";
+        AssetDatabase.DeleteAsset(path);
+        AssetDatabase.CreateAsset(m, path);
+        return m;
+    }
+
+    // stand-in: folding cutter knife for 1막 A (Blender model to come, 구현_보충안.md)
+    static void CreateKnife(Transform room, string id)
+    {
+        var root = new GameObject(id).transform;
+        root.SetParent(room, false);
+        var body = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(body.GetComponent<Collider>());
+        body.name = id + "_handle";
+        body.transform.SetParent(root, false);
+        body.transform.localScale = new Vector3(0.018f, 0.012f, 0.13f);
+        body.GetComponent<Renderer>().sharedMaterial = LitMat("knife_handle", new Color(0.55f, 0.42f, 0.08f), 0.4f);
+        var blade = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(blade.GetComponent<Collider>());
+        blade.name = id + "_blade";
+        blade.transform.SetParent(root, false);
+        blade.transform.localScale = new Vector3(0.012f, 0.002f, 0.05f);
+        blade.transform.localPosition = new Vector3(0f, 0f, 0.088f);
+        blade.GetComponent<Renderer>().sharedMaterial = LitMat("knife_blade", new Color(0.75f, 0.76f, 0.78f), 0.85f);
+        root.localRotation = Quaternion.Euler(0f, 25f, 0f);
+    }
+
+    // a photo card (print in the tray, wall projection)
+    static GameObject CreateCard(Transform room, string id, string texRes, float w, float h, bool lying)
+    {
+        var tex = Resources.Load<Texture2D>(texRes);
+        var go = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        Object.DestroyImmediate(go.GetComponent<Collider>());
+        go.name = id;
+        go.transform.SetParent(room, false);
+        go.transform.localScale = new Vector3(w, h, 1f);
+        if (lying) go.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+        go.GetComponent<Renderer>().sharedMaterial = LitMat(id.ToLower(), Color.white, 0.3f, tex, !lying);
+        return go;
+    }
+
+    // the uncut 3-frame negative strip from the safe
+    static void CreateNegativeStrip(Transform room, string id)
+    {
+        var root = new GameObject(id).transform;
+        root.SetParent(room, false);
+        var baseQ = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(baseQ.GetComponent<Collider>());
+        baseQ.name = id + "_base";
+        baseQ.transform.SetParent(root, false);
+        baseQ.transform.localScale = new Vector3(0.13f, 0.001f, 0.035f);
+        baseQ.GetComponent<Renderer>().sharedMaterial = LitMat("negative_base", new Color(0.6f, 0.35f, 0.18f), 0.8f);
+        for (int i = 0; i < 3; i++)
+        {
+            var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            Object.DestroyImmediate(q.GetComponent<Collider>());
+            q.name = id + "_frame" + (i + 1);
+            q.transform.SetParent(root, false);
+            q.transform.localScale = new Vector3(0.036f, 0.024f, 1f);
+            q.transform.localPosition = new Vector3(-0.04f + i * 0.04f, 0.0007f, 0f);
+            q.transform.localRotation = Quaternion.Euler(90f, 0f, 0f);
+            q.GetComponent<Renderer>().sharedMaterial = LitMat("negative_frame" + (i + 1), Color.white, 0.8f,
+                Resources.Load<Texture2D>($"Story/frame{i + 1}_negative"));
+        }
+    }
+
+    // cut negative strips lying by the negative file (3rd act): three short dark film pieces
+    static void CreateFilmPieces(Transform room, string id)
+    {
+        var root = new GameObject(id).transform;
+        root.SetParent(room, false);
+        var mat = new Material(Shader.Find("HDRP/Lit"));
+        mat.SetColor("_BaseColor", new Color(0.18f, 0.12f, 0.07f, 1f));   // orange-brown negative base
+        mat.SetFloat("_Smoothness", 0.85f);
+        var rng = new System.Random(7);
+        for (int i = 0; i < 3; i++)
+        {
+            var q = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            Object.DestroyImmediate(q.GetComponent<Collider>());
+            q.name = id + "_" + i;
+            q.transform.SetParent(root, false);
+            q.transform.localScale = new Vector3(0.035f, 0.001f, 0.07f + 0.04f * (float)rng.NextDouble());
+            q.transform.localPosition = new Vector3(i * 0.045f, 0.0006f + i * 0.0012f, (float)rng.NextDouble() * 0.03f);
+            q.transform.localRotation = Quaternion.Euler(0f, -15f + 30f * (float)rng.NextDouble(), 0f);
+            q.GetComponent<Renderer>().sharedMaterial = mat;
+        }
+        AssetDatabase.DeleteAsset("Assets/Room/Textures/film_pieces.mat");
+        AssetDatabase.CreateAsset(mat, "Assets/Room/Textures/film_pieces.mat");
+    }
 
     static bool Matches(string name, string prefix) =>
         name == prefix || name.StartsWith(prefix + ".") || name.StartsWith(prefix + "_");
@@ -121,10 +284,74 @@ public static class SetupFreeWalk
                 }
         }
 
+        // --- carry-and-use puzzles (Assets/Room/puzzles.json) ---
+        var pz = JsonUtility.FromJson<PuzzleData>(File.ReadAllText(PuzzlePath));
+        foreach (var n in new[] { "P04_key_2", "FILM_cut_pieces", "TOOL_knife", "PRINT_surfacing", "NEG_three_frames", "PROJ_family" })
+            foreach (var t in room.GetComponentsInChildren<Transform>(true).Where(t => t != null && t.name == n).ToList())
+                Object.DestroyImmediate(t.gameObject);
+        var hotById = hotRoot.GetComponentsInChildren<Hotspot>().ToDictionary(h => h.id);
+        foreach (var it in pz.items)
+        {
+            if (!string.IsNullOrEmpty(it.copy_of))
+            {
+                var src = TopMatches(room, it.copy_of).FirstOrDefault();
+                if (src == null) { missing.Add(it.id); continue; }
+                var copy = Object.Instantiate(src.gameObject, room.transform);
+                copy.name = it.id;
+            }
+            else if (it.create == "film_pieces")
+                CreateFilmPieces(room.transform, it.id);
+            else if (it.create == "knife")
+                CreateKnife(room.transform, it.id);
+            else if (it.create == "print")
+                CreateCard(room.transform, it.id, "Story/print_uncropped", 0.2f, 0.25f, true);
+            else if (it.create == "negatives")
+                CreateNegativeStrip(room.transform, it.id);
+            var objs = TopMatches(room, it.id);
+            if (objs.Count == 0) { missing.Add(it.id); continue; }
+            if (it.pos != null && it.pos.Length == 3) PutBottomAt(objs, V(it.pos));
+            else if (!string.IsNullOrEmpty(it.move_to))
+            {
+                var tb = BoundsOf(TopMatches(room, it.move_to));
+                if (tb != null)
+                {
+                    // on the target's top surface a little off centre (its centre is often a knob or handle)
+                    Physics.SyncTransforms();
+                    var c = tb.Value.center + new Vector3(tb.Value.extents.x * 0.4f, 0f, 0f);
+                    float y = tb.Value.max.y;
+                    if (Physics.Raycast(new Vector3(c.x, tb.Value.max.y + 0.3f, c.z), Vector3.down, out var hit, 1f,
+                                        1 << HotLayer, QueryTriggerInteraction.Ignore))
+                        y = hit.point.y;
+                    PutBottomAt(objs, new Vector3(c.x, y + 0.002f, c.z));
+                }
+            }
+            var hs = EnsureHotspot(hotRoot, hotById, it.id, it.label, objs);
+            var pk = hs.GetComponent<Pickable>();
+            if (pk == null) pk = hs.gameObject.AddComponent<Pickable>();
+            pk.id = it.id; pk.label = it.label; pk.startHidden = it.hidden;
+            pk.parts = objs;
+        }
+        foreach (var tg in pz.targets)
+        {
+            var objs = TopMatches(room, tg.id);
+            if (objs.Count == 0) { missing.Add(tg.id); continue; }
+            var hs = EnsureHotspot(hotRoot, hotById, tg.id, tg.label, objs);
+            var ut = hs.GetComponent<UseTarget>();
+            if (ut == null) ut = hs.gameObject.AddComponent<UseTarget>();
+            ut.id = tg.id; ut.label = tg.label; ut.parts = objs;
+            ut.uses = tg.uses.ToList();
+        }
+
+        // wall projection for choice 3 B (enlarger -> north wall): the old family photo
+        var proj = CreateCard(room.transform, "PROJ_family", "Story/projection_family", 1.3f, 0.86f, false);
+        proj.transform.position = new Vector3(1.35f, 1.75f, -2.985f);
+        proj.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+
         // --- player: walks from the middle of the room, facing the steel door ---
         var sp = data.spawn.First(s => s.id == "S06_centre");
         var feet = V(sp.pos); feet.y = 0f;
         var player = new GameObject("Player");
+        player.layer = 2;   // Ignore Raycast: looking steeply down, click rays started inside the body and hit it
         player.transform.position = feet;
         var dir = V(sp.look) - V(sp.pos); dir.y = 0f;
         player.transform.rotation = Quaternion.LookRotation(dir);
@@ -146,6 +373,8 @@ public static class SetupFreeWalk
         walker.head = camGo.transform;
         var insp = player.AddComponent<InspectController>();
         insp.walker = walker; insp.cam = cam; insp.reach = Reach;
+        var flow = player.AddComponent<GameFlow>();
+        flow.insp = insp; flow.walker = walker;
 
         EditorSceneManager.MarkSceneDirty(player.scene);
         EditorSceneManager.SaveScene(player.scene);

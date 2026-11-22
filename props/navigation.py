@@ -19,9 +19,18 @@ import sys
 import bpy
 from mathutils import Vector
 
-src, out = sys.argv[1:3]
+LIVE = "NAV_LIVE_OUT" in globals()   # exec()'d inside the open Blender (MCP) with NAV_LIVE_OUT = output dir
+if LIVE:
+    out = NAV_LIVE_OUT  # noqa: F821
+    for o in [o for o in bpy.data.objects if o.name.startswith(("NAV_", "DBG_"))]:
+        bpy.data.objects.remove(o, do_unlink=True)
+    for cname in ("NAV", "NAV_debug"):
+        if bpy.data.collections.get(cname):
+            bpy.data.collections.remove(bpy.data.collections[cname])
+else:
+    src, out = sys.argv[1:3]
+    bpy.ops.wm.open_mainfile(filepath=src)
 os.makedirs(out, exist_ok=True)
-bpy.ops.wm.open_mainfile(filepath=src)
 sc = bpy.context.scene
 EYE = 1.6
 LENS = 17.5  # Unity default camera: 60 deg vertical FOV at 16:9
@@ -141,7 +150,7 @@ for a, b in EDGES:
     dbg.objects.link(vis)
 
 missing = []
-HOT = []  # (prefix, label, sid, dist, meshes, ctr, lo, hi)
+HOT = []  # (prefix, label, sid, dist, meshes, ctr, lo, hi, objs)
 for prefix, label, sid, dist in HOTSPOTS:
     objs = [o for o in bpy.data.objects if o.name == prefix or o.name.startswith(prefix + ".") or o.name.startswith(prefix + "_")]
     objs = [o for o in objs if not o.name.startswith(("NAV", "DBG"))]
@@ -160,7 +169,7 @@ for prefix, label, sid, dist in HOTSPOTS:
     hi = Vector((max(p.x for p in pts), max(p.y for p in pts), max(p.z for p in pts)))
     ctr = (lo + hi) / 2
     meshes = {m for o in objs for m in [o] + list(o.children_recursive) if m.type == "MESH"}
-    HOT.append((prefix, label, sid, dist, meshes, ctr, lo, hi))
+    HOT.append((prefix, label, sid, dist, meshes, ctr, lo, hi, objs))
     e = link(bpy.data.objects.new(f"NAV_HOT_{prefix}", None), nav)
     e.empty_display_type, e.empty_display_size = "SPHERE", 0.08
     e.location = ctr
@@ -175,15 +184,22 @@ for prefix, label, sid, dist in HOTSPOTS:
 print("hotspots missing:", missing)
 
 # --- framed inspect view per hotspot (free-walk design: click -> glide here) ---
-# Direction: from the object towards its station (the side the player naturally approaches from).
-# Distance: far enough that the whole object fits the frame, at least the plan's inspect distance.
-# Occlusion: ray from the object to the camera must not hit another object; otherwise rotate / raise and retry.
+# 2026-11-22 v2 (user: "the angle changes, it looks odd; show the object properly from the front"):
+# the camera looks at the object's FRONT, square on, centred. Front = the prop's facing from the layout (its local -Y
+# turned by the placement), or the wall normal for things on a wall. Flat things lying on a surface are seen from
+# above (from their front side). Low things are looked down on a little more, as a person bending over would.
+# Distance: the whole object fits the frame with a margin. If something is in the way: look down more, then
+# come closer with a wider lens; only as a last resort fall back to the side angle (reported).
 INSPECT_LENS, WIDE_LENS, SENSOR = 28.0, 18.0, 36.0
 dg = bpy.context.evaluated_depsgraph_get()
 
 
 def vfov(lens):  # vertical FOV at 16:9, Blender sensor fit horizontal
     return 2 * math.atan(SENSOR * 9 / 16 / 2 / lens)
+
+
+def hfov(lens):
+    return 2 * math.atan(SENSOR / 2 / lens)
 
 
 def blocked(target_meshes, a, b):
@@ -194,84 +210,111 @@ def blocked(target_meshes, a, b):
         hit, loc, _n, _i, ob, _m = sc.ray_cast(dg, o, d, distance=left)
         if not hit:
             return None
-        if ob.original not in target_meshes and not ob.name.startswith(("NAV", "DBG", "R03_ceiling", "R08_bulb_cord")):
+        top = ob.original
+        while top.parent:
+            top = top.parent
+        # drying lines, pins, hanging prints and film strips are thin; looking past them is fine.
+        # Things touching the target (photos pinned on the board, papers on the desk) are part of what we look at.
+        near = CUR_BOX is not None and all(CUR_BOX[0][k] - 0.03 <= loc[k] <= CUR_BOX[1][k] + 0.03 for k in range(3))
+        if (not near and ob.original not in target_meshes and not ob.name.startswith(("NAV", "DBG", "R03_ceiling", "R08_bulb_cord"))
+                and not top.name.startswith(("R09", "D12"))):
             return ob.name
         step = (loc - o).length + 0.005
         o, left = loc + d * 0.005, left - step
     return None
 
 
-# hand-framed views where the automatic choice failed the review (oblique, blocked or too far):
-# prefix: (camera xyz, look-at xyz or None = object centre, lens mm)
-OVERRIDE = {
-    "R07_curtain_fold_3": ((0.55, 1.55, 1.55), (-0.35, 2.85, 1.15), 18.0),   # whole curtain beside the door
-    "R10_planning_board": ((-0.15, 1.3, 1.62), (2.24, 1.3, 1.72), 18.0),     # square-on to the wall
-    "P12_dev_tank": ((-1.5, 0.6, 1.6), None, 28.0),                          # steep top-down into the sink, past the rim
-    "P13_paper_safe": ((-1.3, 1.6, 0.8), None, 28.0),                        # crouched, under the enlarger bench
-    "P21_candle": ((1.82, -1.93, 0.88), None, 28.0),                         # close, looking down at the altar
-    "F13_backdrop_roll": ((-1.35, -1.55, 1.55), None, 18.0),                 # beside the large camera, not behind it
-    # the auto pick sat between the large camera's tripod legs (Unity check 2026-11-22): lean over from the gap
-    # between the large camera and the flat file instead
-    "P01_safe": ((-1.4, -1.75, 1.45), None, 28.0),
+def top_level(o):
+    while o.parent:
+        o = o.parent
+    return o
+
+
+def front_of(objs, lo, hi):
+    """(horizontal front direction, mode) of a hotspot object"""
+    size, c = hi - lo, (lo + hi) / 2
+    if size.x < 0.04 and size.z > 0.05:          # thin card / board on an east or west wall
+        return Vector((-math.copysign(1, c.x), 0, 0)), "front"
+    if size.y < 0.04 and size.z > 0.05:          # on a north or south wall
+        return Vector((0, -math.copysign(1, c.y), 0)), "front"
+    root = top_level(objs[0])
+    rz = root.matrix_world.to_euler("XYZ").z
+    f = Vector((math.sin(rz), -math.cos(rz), 0))  # local -Y turned by the placement
+    # lying flat on a surface (seen from above): props and papers only, not fittings like the door handle
+    flat = size.z < 0.1 and size.z < 0.3 * max(size.x, size.y) and not objs[0].name.startswith("R")
+    return f, ("top" if flat else "front")
+
+
+# where the automatic front view is not the right one: prefix -> (camera, look-at, lens)
+FRONT_OVERRIDE = {
+    # the curtain hangs beside the door; look at the whole curtain, not one fold
+    "R07_curtain_fold_3": ((-0.2, 1.55, 1.3), (-0.2, 2.88, 1.1), 18.0),
+    # the hotspot box includes the cord up to the ceiling; frame the bulb and its pull string
+    "R08_bulb": ((0.0, -0.6, 1.7), (0.0, 0.0, 1.98), 28.0),
 }
 
 INSPECT = []
-for prefix, label, sid, dist, meshes, ctr, lo, hi in HOT:
+CUR_BOX = None
+for prefix, label, sid, dist, meshes, ctr, lo, hi, objs in HOT:
     size = hi - lo
-    if prefix in OVERRIDE:
-        cam_xyz, look_xyz, lens = OVERRIDE[prefix]
-        cam, look = Vector(cam_xyz), Vector(look_xyz) if look_xyz else ctr
-        who = blocked(meshes, look, cam)
-        if who:
-            print("override view crosses", prefix, who)
-        cd = bpy.data.cameras.new(f"NAV_INSPECT_{prefix}")
-        cd.lens = lens
-        c = link(bpy.data.objects.new(f"NAV_INSPECT_{prefix}", cd), nav)
-        c.location = cam
-        c.rotation_euler = (look - cam).to_track_quat("-Z", "Y").to_euler()
-        c["nav_label"], c["target_object"], c["yaw_limit"], c["pitch_limit"] = label, prefix, 20, 15
-        INSPECT.append(dict(id=prefix, label=label, station=sid, lens=lens, turn="manual",
-                            cam=[round(v, 3) for v in cam], look=[round(v, 3) for v in look],
-                            size=[round(v, 3) for v in size]))
-        continue
-    st = Vector((*STATIONS[sid][1], EYE))
-    base = (st - ctr).to_2d()
-    base = base.normalized() if base.length > 1e-3 else Vector((0, 1))
-    best = None
-    for lens in (INSPECT_LENS, WIDE_LENS):
-        half = 0.5 * max(size.z, math.hypot(size.x, size.y)) * 1.15
-        d = max(dist + 0.5 * min(size.x, size.y), half / math.tan(vfov(lens) / 2))
-        if d > 1.8 and lens == INSPECT_LENS:
-            continue
-        for turn in (0, 25, -25, 50, -50, 75, -75):
-            r = math.radians(turn)
-            dirv = Vector((base.x * math.cos(r) - base.y * math.sin(r), base.x * math.sin(r) + base.y * math.cos(r)))
-            for lift in (0.25, 0.5, 0.0, 0.8):
-                h = min(1.75, max(0.45, ctr.z + lift * d))
-                horiz = math.sqrt(max(0.01, d * d - (h - ctr.z) ** 2))
-                cam = Vector((ctr.x + dirv.x * horiz, ctr.y + dirv.y * horiz, h))
-                inside = -2.2 < cam.x < 2.2 and -2.95 < cam.y < 2.95
-                if inside and not blocked(meshes, ctr, cam):
-                    best = (cam, lens, turn, lift)
+    CUR_BOX = (lo, hi)
+    how = "front"
+    if prefix in FRONT_OVERRIDE:
+        cam_xyz, look_xyz, lens = FRONT_OVERRIDE[prefix]
+        cam, look, how = Vector(cam_xyz), Vector(look_xyz), "manual"
+    else:
+        f, mode = front_of(objs, lo, hi)
+        look = ctr.copy()
+        depth = abs(size.x * f.x) + abs(size.y * f.y)
+        width = abs(size.x * f.y) + abs(size.y * f.x)
+        tall = depth if mode == "top" else size.z
+        if mode == "top":
+            el0 = 65
+        else:
+            el0 = 35 if ctr.z < 0.45 else 20 if ctr.z < 0.95 else 6
+        best = None
+        for lens in (INSPECT_LENS, WIDE_LENS):
+            d_fit = max(tall / 2 / math.tan(vfov(lens) / 2), width / 2 / math.tan(hfov(lens) / 2)) * 1.3 + depth / 2
+            d = max(d_fit, 0.22, dist * 0.6)
+            if d > 1.6 and lens == INSPECT_LENS:
+                continue
+            for el in range(el0, 86, 10):
+                for k in (1.0, 0.8, 0.65):
+                    r = math.radians(el)
+                    cam = ctr + (f * math.cos(r) + Vector((0, 0, 1)) * math.sin(r)) * d * k
+                    inside = -2.22 < cam.x < 2.22 and -2.97 < cam.y < 2.97 and 0.15 < cam.z < 2.6
+                    if inside and not blocked(meshes, ctr, cam):
+                        best = (cam, lens, el, k)
+                        break
+                if best:
                     break
             if best:
                 break
         if best:
-            break
-    if not best:
-        print("inspect view blocked:", prefix)
-        cam = Vector((ctr.x + base.x * d, ctr.y + base.y * d, min(1.75, ctr.z + 0.3)))
-        best = (cam, WIDE_LENS, None, None)
-    cam, lens, turn, lift = best
+            cam, lens, el, k = best
+            how = f"{mode} el{el} x{k}"
+        else:   # last resort: the side angle from its station, as before
+            st = Vector((*STATIONS[sid][1], EYE))
+            base = (st - ctr).to_2d().normalized()
+            lens, how = WIDE_LENS, "fallback"
+            d = max(0.6, dist + 0.3)
+            for turn in (0, 25, -25, 50, -50, 75, -75):
+                rr = math.radians(turn)
+                dirv = Vector((base.x * math.cos(rr) - base.y * math.sin(rr), base.x * math.sin(rr) + base.y * math.cos(rr), 0))
+                cam = ctr + dirv * d + Vector((0, 0, 0.35))
+                if not blocked(meshes, ctr, cam):
+                    break
+            print("inspect view: no clear front view for", prefix)
     cd = bpy.data.cameras.new(f"NAV_INSPECT_{prefix}")
     cd.lens = lens
     c = link(bpy.data.objects.new(f"NAV_INSPECT_{prefix}", cd), nav)
     c.location = cam
-    c.rotation_euler = (ctr - cam).to_track_quat("-Z", "Y").to_euler()
-    c["nav_label"], c["target_object"], c["yaw_limit"], c["pitch_limit"] = label, prefix, 20, 15
-    INSPECT.append(dict(id=prefix, label=label, station=sid, lens=lens, turn=turn,
-                        cam=[round(v, 3) for v in cam], look=[round(v, 3) for v in ctr],
+    c.rotation_euler = (look - cam).to_track_quat("-Z", "Y").to_euler()
+    c["nav_label"], c["target_object"], c["yaw_limit"], c["pitch_limit"], c["how"] = label, prefix, 20, 15, how
+    INSPECT.append(dict(id=prefix, label=label, station=sid, lens=lens, how=how,
+                        cam=[round(v, 3) for v in cam], look=[round(v, 3) for v in look],
                         size=[round(v, 3) for v in size]))
+print("inspect views:", {h["id"]: h["how"] for h in INSPECT})
 
 
 def to_unity(v):  # Blender (x, y, z) -> Unity (-x, z, -y)
@@ -291,7 +334,8 @@ data = {
 with open(os.path.join(out, "nav_data.json"), "w", encoding="utf-8") as f:
     json.dump(data, f, ensure_ascii=False, indent=1)
 
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, "room_nav.blend"))
+if not LIVE:
+    bpy.ops.wm.save_as_mainfile(filepath=os.path.join(out, "room_nav.blend"))
 # export only NAV objects (cameras, curves as extras, empties)
 bpy.ops.object.select_all(action="DESELECT")
 for o in nav.objects:
@@ -300,6 +344,7 @@ bpy.ops.export_scene.gltf(filepath=os.path.join(out, "nav.glb"), export_format="
                           export_cameras=True, export_extras=True)
 
 # --- renders ---
+prev_engine, prev_cam, prev_res = sc.render.engine, sc.camera, (sc.render.resolution_x, sc.render.resolution_y)
 sc.render.engine = "BLENDER_WORKBENCH"
 sc.display.shading.light = "STUDIO"
 sc.display.shading.color_type = "MATERIAL"
@@ -317,14 +362,16 @@ mapcam.location, mapcam.rotation_euler = (0, 0, 8), (0, 0, 0)
 sc.camera = mapcam
 sc.render.resolution_x, sc.render.resolution_y = 1200, 1500
 sc.render.filepath = os.path.join(out, "nav_map.png")
-bpy.ops.render.render(write_still=True)
+if not LIVE:
+    bpy.ops.render.render(write_still=True)
+bpy.data.objects.remove(mapcam, do_unlink=True)
 
 for o in dbg.objects:
     o.hide_render = True
 for o in hide:
     o.hide_render = False
 sc.render.resolution_x, sc.render.resolution_y = 960, 540
-for sid, cam in cams.items():
+for sid, cam in (cams.items() if not LIVE else []):
     base = cam.rotation_euler.copy()
     sc.camera = cam
     for tag, dyaw in (("L", 1), ("C", 0), ("R", -1)):
@@ -340,4 +387,6 @@ for c in [o for o in nav.objects if o.name.startswith("NAV_INSPECT_")]:
     sc.camera = c
     sc.render.filepath = os.path.join(out, "inspect", c.name[len("NAV_INSPECT_"):] + ".png")
     bpy.ops.render.render(write_still=True)
+sc.render.engine, sc.camera = prev_engine, prev_cam
+sc.render.resolution_x, sc.render.resolution_y = prev_res
 print("done", out)

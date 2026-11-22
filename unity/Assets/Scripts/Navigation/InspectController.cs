@@ -5,6 +5,9 @@ using UnityEngine.Rendering.HighDefinition;
 
 // Free walk -> click an object -> the camera glides into that object's framed view (like a fixed shot),
 // where the player can only look around a little. Right click / Esc glides back to where they stood.
+// Carrying (2026-11-22): left click on a Pickable takes it in hand (it hangs in front of the camera and moves with
+// the view); left click on a UseTarget with it uses it there (key -> drawer, filter -> safelight ...);
+// right click puts it back where it was found. Same two buttons as inspecting.
 public class InspectController : MonoBehaviour
 {
     public PlayerWalker walker;
@@ -23,6 +26,9 @@ public class InspectController : MonoBehaviour
     public Hotspot Current { get; private set; }
     public Hotspot Aimed { get; private set; }
     public bool Busy { get; private set; }
+    public Pickable Held { get; private set; }
+    Transform holdPivot;
+    Light handLight;    // short-range fill on the carried item only (range 0.6 m), act-tinted
 
     float walkFov;
     Vector3 backPos;
@@ -92,14 +98,112 @@ public class InspectController : MonoBehaviour
         if (Current == null)
         {
             Aimed = FindAimed();
-            if (Aimed != null && Input.GetMouseButtonDown(0)) Inspect(Aimed);
+            if (Input.GetMouseButtonDown(0)) Click(Aimed);
+            else if (Input.GetMouseButtonDown(1) && Held != null) PutBack();
             return;
         }
         // limited look inside the framed view
         yawOff = Mathf.Clamp(yawOff + Input.GetAxis("Mouse X") * lookSensitivity, -Current.yawLimit, Current.yawLimit);
         pitchOff = Mathf.Clamp(pitchOff - Input.GetAxis("Mouse Y") * lookSensitivity, -Current.pitchLimit, Current.pitchLimit);
         cam.transform.rotation = Current.InspectRotation * Quaternion.Euler(pitchOff, yawOff, 0f);
-        if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape)) Leave();
+        Aimed = FindAimed();
+        if (Input.GetMouseButtonDown(0) && Aimed != null && Aimed != Current) ClickInInspect(Aimed);
+        else if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape)) Leave();
+    }
+
+    // ---- carrying ----------------------------------------------------------------------------------------
+    // what a left click on `a` would do right now (also the HUD hint); null = nothing
+    public string ActionFor(Hotspot a, out UseTarget target, out UseTarget.Use use, out Pickable pick)
+    {
+        target = null; use = null; pick = null;
+        if (a == null) return null;
+        target = a.GetComponent<UseTarget>();
+        if (Held != null)
+        {
+            use = target != null ? target.Find(Held) : null;
+            return use != null ? (string.IsNullOrEmpty(use.hint) ? "사용" : use.hint) : null;
+        }
+        use = target != null ? target.Find(null) : null;
+        if (use != null) return string.IsNullOrEmpty(use.hint) ? "사용" : use.hint;   // e.g. rewind the camera first
+        pick = a.GetComponent<Pickable>();
+        if (pick != null && pick.Visible && !pick.Gone) return "집기";
+        pick = null;
+        return a.hasInspect ? "살펴보기" : null;
+    }
+
+    public void Click(Hotspot a)
+    {
+        if (ActionFor(a, out var target, out var use, out var pick) == null) return;
+        if (pick != null) { TakeInHand(pick); return; }
+        if (use != null)
+        {
+            var item = Held;
+            if (target.Apply(use, item) && item != null) DropFromHand();
+            if (item != null || !a.hasInspect) return;   // used an item: stay walking
+        }
+        if (a.hasInspect && Held == null) Inspect(a);   // empty-hand use (open the tank) also shows it up close
+    }
+
+    void ClickInInspect(Hotspot a)
+    {
+        if (ActionFor(a, out var target, out var use, out var pick) == null) return;
+        if (pick != null) { TakeInHand(pick); SetHeldVisible(false); return; }
+        if (use != null)
+        {
+            var item = Held;
+            if (target.Apply(use, item) && item != null) DropFromHand();
+        }
+    }
+
+    public void TakeInHand(Pickable p)
+    {
+        if (Held != null) return;
+        Held = p;
+        holdPivot = p.PickUp(cam.transform);
+        var size = p.WorldBounds().size;
+        float ext = Mathf.Max(size.x, size.y, size.z);
+        float show = Mathf.Max(1f, 0.12f / Mathf.Max(ext, 0.01f));   // shown at least 12 cm big in the hand
+        holdPivot.localScale = Vector3.one * show;
+        ext *= show;
+        // lower right of the view, far enough that long things (cylinder, memo) still fit
+        // small things (key) close and big enough to read, long things (cylinder) further and lower
+        holdPivot.localPosition = new Vector3(0.12f + ext * 0.25f, -0.1f - ext * 0.35f, 0.28f + ext * 1.1f);
+        holdPivot.localRotation = Quaternion.Euler(12f, -20f, 0f);
+        if (handLight == null)
+        {
+            var go = new GameObject("HandLight");
+            go.transform.SetParent(cam.transform, false);
+            handLight = go.AddComponent<Light>();
+            go.AddComponent<HDAdditionalLightData>();
+            handLight.type = LightType.Point;
+            handLight.lightUnit = LightUnit.Lumen;
+            handLight.range = 0.6f;
+            handLight.shadows = LightShadows.None;
+        }
+        handLight.transform.localPosition = holdPivot.localPosition + new Vector3(-0.1f, 0.12f, -0.15f);
+        handLight.color = ActColour();
+        handLight.intensity = 25f;
+        handLight.enabled = true;
+    }
+
+    public void PutBack()
+    {
+        if (Held == null) return;
+        Held.ReturnToOrigin();
+        DropFromHand();
+    }
+
+    void DropFromHand()
+    {
+        Held = null;
+        holdPivot = null;
+        if (handLight != null) handLight.enabled = false;
+    }
+
+    void SetHeldVisible(bool v)
+    {
+        if (holdPivot != null) holdPivot.gameObject.SetActive(v);
+        if (handLight != null) handLight.enabled = v && Held != null;
     }
 
     // what the centre of the screen points at: the first clickable mesh hit
@@ -119,6 +223,7 @@ public class InspectController : MonoBehaviour
         backPos = cam.transform.position;
         backRot = cam.transform.rotation;
         walker.enabled = false;
+        SetHeldVisible(false);
         Current = h;
         accent.color = ActColour();
         accent.enabled = true;
@@ -136,6 +241,7 @@ public class InspectController : MonoBehaviour
             cam.transform.localPosition = new Vector3(0f, cam.transform.localPosition.y, 0f);
             walker.SyncLookFromHead();
             walker.enabled = true;
+            SetHeldVisible(true);
         }));
     }
 
@@ -175,16 +281,23 @@ public class InspectController : MonoBehaviour
     {
         var c = new Vector2(Screen.width / 2f, Screen.height / 2f);
         var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.Max(14, Screen.height / 40) };
-        if (Current == null && !Busy)
+        if (Busy) return;
+        var act = ActionFor(Aimed, out _, out _, out _);
+        // carrying something: no hint about where it fits (it is a puzzle, user 2026-11-22). Every object shows
+        // just its name, the same way, whether the held item works on it or not; only clicking tells.
+        if (Held != null && Aimed != null) act = "";
+        if (Current == null || (Aimed != null && Aimed != Current))
         {
-            GUI.color = new Color(1f, 1f, 1f, Aimed != null ? 0.9f : 0.35f);
-            GUI.DrawTexture(new Rect(c.x - 2, c.y - 2, 4, 4), Texture2D.whiteTexture);
-            if (Aimed != null) GUI.Label(new Rect(c.x - 200, c.y + 14, 400, 30), Aimed.label, style);
+            GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.35f);
+            if (Current == null) GUI.DrawTexture(new Rect(c.x - 2, c.y - 2, 4, 4), Texture2D.whiteTexture);
+            if (Aimed != null)
+            {
+                GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.4f);
+                GUI.Label(new Rect(c.x - 250, c.y + 14, 500, 30), !string.IsNullOrEmpty(act) ? Aimed.label + "   [좌클릭] " + act : Aimed.label, style);
+            }
         }
-        else if (Current != null && !Busy)
-        {
-            GUI.color = new Color(1f, 1f, 1f, 0.5f);
-            GUI.Label(new Rect(c.x - 200, Screen.height - 50, 400, 30), "우클릭: 돌아가기", style);
-        }
+        GUI.color = new Color(1f, 1f, 1f, 0.55f);
+        var bottom = Current != null ? "우클릭: 돌아가기" : Held != null ? Held.label + " 들고 있음  ·  우클릭: 제자리에 두기" : "";
+        if (bottom != "") GUI.Label(new Rect(c.x - 300, Screen.height - 50, 600, 30), bottom, style);
     }
 }
