@@ -1,0 +1,285 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+// Plays the whole game through the REAL input path, for one ending route (A, B or C), and records every step:
+// finds a floor spot the player can stand on from which the centre-of-screen ray hits the target, turns the
+// head there, checks what the crosshair reports (InspectController.Aimed), clicks it with InspectController.Click
+// (the same call a left click makes), waits for glides, takes a screenshot, and checks the expected flag.
+// Report: Assets/Screenshots/audit/<route>/report.json + NN_step.png.  Start: PlaythroughAudit.Run('A') in play mode.
+public class PlaythroughAudit : MonoBehaviour
+{
+    public static PlaythroughAudit Instance;
+    public bool Done { get; private set; }
+    public string Route { get; private set; }
+
+    [System.Serializable] public class Step { public int n; public string what, target, item, expect, result, aimed, shot; public float standX, standZ, dist; }
+    [System.Serializable] class Report { public string route; public List<Step> steps = new List<Step>(); public string flags; public string ending; }
+    readonly Report report = new Report();
+
+    InspectController insp;
+    PlayerWalker walker;
+    GameFlow flow;
+    string dir;
+    int n;
+
+    public static void Run(char route)
+    {
+        var go = new GameObject("PlaythroughAudit");
+        DontDestroyOnLoad(go);   // the ending reloads the scene
+        Instance = go.AddComponent<PlaythroughAudit>();
+        Instance.Route = route.ToString();
+        Instance.StartCoroutine(Instance.Play(route));
+    }
+
+    IEnumerator Play(char r)
+    {
+        var p = GameObject.Find("Player");
+        insp = p.GetComponent<InspectController>();
+        walker = p.GetComponent<PlayerWalker>();
+        flow = p.GetComponent<GameFlow>();
+        report.route = r.ToString();
+        dir = "Assets/Screenshots/audit/" + r;
+        Directory.CreateDirectory(dir);
+        foreach (var f in Directory.GetFiles(dir, "*.png")) File.Delete(f);
+
+        yield return Shot("title");
+        typeof(GameFlow).GetMethod("StartGame", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(flow, null);
+        yield return new WaitForSeconds(4f);
+        yield return Shot("opening");
+
+        // ---- 0. opening
+        yield return Click("P25_inner_lock_timer", "lock_on");
+        yield return Click("F15_in_use_lamp", "lamp_on");
+        yield return Click("F14_safelight", "safelight_on");
+        yield return new WaitForSeconds(4.5f);
+        yield return Shot("act1_start");
+        // ---- 1
+        yield return Click("R10_planning_board", null);
+        yield return Click("D07_cropped", null);
+        yield return Click("R10_plan_today", null);
+        yield return Click("D13_timetable", null);
+        yield return Click("P18_film_camera", "film_rewound");
+        yield return Use("P02_cassette_0", "P03_cassette_recorder", "cassette_in_recorder");
+        yield return Click("P12_dev_tank", "tank_opened");
+        yield return Use("P04_key", "F02_desk", "desk_drawer_open");
+        if (r == 'A') yield return Pick("TOOL_knife");         // be ready before the footsteps come
+        yield return new WaitForSeconds(8.5f);                // footsteps, the handle starts turning
+        yield return Shot("door_event");
+        if (r == 'A') yield return UseHeld("R10_plan_today", "choice1_A");
+        if (r == 'B') yield return Click("P06_photo_frame_broken", "choice1_B");
+        if (r == 'C') yield return Click("R07_curtain_fold_3", "choice1_C");
+        yield return new WaitForSeconds(2f);
+        yield return Shot("after_choice1");
+        yield return Use("P23_safelight_filters", "F14_safelight", "filter_amber");
+        yield return new WaitForSeconds(4.5f);
+        yield return Shot("act2_start");
+        // ---- 2
+        yield return Use("C04_chem_jug", "P07_dev_tray_0", "tray0_filled");
+        yield return Use("P11_graduate", "P07_dev_tray_1", "tray1_filled");
+        yield return Use("C04_chem_jug", "P07_dev_tray_2", "tray2_filled");
+        yield return Use("C03_water_bottle", "P07_dev_tray_3", "tray3_filled");
+        yield return Use("P10_tongs_0", "P07_dev_tray_0", "tray0_tongs");
+        yield return Use("P10_tongs_1", "P07_dev_tray_1", "tray1_tongs");
+        yield return Use("P10_tongs_2", "P07_dev_tray_2", "print_event");
+        yield return Look("P07_dev_tray_0");
+        yield return new WaitForSeconds(4f);
+        yield return Shot("print_rising");
+        if (r == 'A') yield return Click("P14_light_box", "choice2_A");
+        if (r == 'B') yield return Use("PRINT_surfacing", "R09_drying_line_0", "choice2_B");
+        if (r == 'C') yield return new WaitForSeconds(13f);
+        yield return Shot("after_choice2");
+        yield return Click("P26_diy_camera_kit", "pinhole_seen");
+        yield return Click("F11_large_format_camera", "bellows_searched");
+        yield return Use("P04_key_2", "F10_flat_file", "flat_file_open");
+        yield return Click("R10_planning_board", "board1_done");
+        yield return new WaitForSeconds(4.5f);
+        yield return Shot("act3_start");
+        // ---- 3
+        yield return Click("P14_light_box", "neg_pos_compared");
+        yield return Use("FILM_cut_pieces", "F05_enlarger", "film_in_enlarger");
+        yield return Use("P24_cassette_splicer", "P02_cassette_3", "cassette4_spliced");
+        yield return Click("R08_bulb", "bulb_on");
+        yield return new WaitForSeconds(2f);
+        yield return Shot("bulb_on");
+        if (r == 'A') yield return Use("FILM_cut_pieces", "R10_plan_today", "choice3_A");
+        if (r == 'B') yield return Use("P24_cassette_splicer", "F05_enlarger", "choice3_B");
+        if (r == 'C') yield return Use("P18_film_camera", "F16_covered_mirror", "choice3_C");
+        yield return new WaitForSeconds(1.5f);
+        yield return Shot("after_choice3");
+        yield return new WaitForSeconds(4.5f);
+        yield return Shot("act4_start");
+        // ---- 4
+        yield return Click("F16_covered_mirror", "mirror_uncovered");
+        yield return Use("P05_lighter", "P21_candle", "candle_lit");
+        yield return Click("P01_safe", null);
+        yield return Shot("safe_dial");
+        foreach (var d in "0507") { Dial(d); yield return null; }
+        yield return new WaitForSeconds(1f);
+        Note("dial 0507", "", "safe_open");
+        yield return Use("NEG_three_frames", "P14_light_box", "negatives_seen");
+        yield return new WaitForSeconds(4f);
+        yield return Shot("negatives");
+        yield return new WaitForSeconds(6f);
+        yield return Shot("dawn");
+        yield return Click("R04_door_handle", "door_open");
+        report.flags = string.Join(",", GameState.All);
+        report.ending = typeof(GameFlow).GetField("lastEnding", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null) as string;
+        File.WriteAllText(dir + "/report.json", JsonUtility.ToJson(report, true));
+        for (int i = 0; i < 6; i++) { yield return new WaitForSeconds(1.5f); yield return Capture($"{++n:00}_shot_ending_{i}.png"); }
+        yield return new WaitForSeconds(4f);
+        yield return Capture($"{++n:00}_shot_title_after.png");
+        Done = true;
+    }
+
+    // ------------------------------------------------------------------ helpers
+    void Note(string what, string target, string expect, string result = null)
+    {
+        var ok = string.IsNullOrEmpty(expect) || GameState.Has(expect);
+        report.steps.Add(new Step { n = ++n, what = what, target = target, expect = expect, result = result ?? (ok ? "ok" : "FLAG MISSING") });
+    }
+
+    void Dial(char d)
+    {
+        var f = typeof(GameFlow).GetField("dialInput", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        var s = (string)f.GetValue(flow) + d;
+        f.SetValue(flow, s);
+        if (s.Length == 4) typeof(GameFlow).GetMethod("TryDial", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(flow, null);
+    }
+
+    static Hotspot Hot(string id) { var g = GameObject.Find("HOT_" + id); return g != null ? g.GetComponent<Hotspot>() : null; }
+
+    // a floor spot from which the crosshair lands on the target (prefers 0.8-1.6 m away)
+    bool FindStand(Hotspot h, out Vector3 feet, out Vector3 look, out float dist)
+    {
+        feet = look = Vector3.zero; dist = 0;
+        // live bounds of the clickable meshes (the door handle moves when the door opens in act 4)
+        var b = h.bounds;
+        var parts = FindObjectsByType<HotspotPart>(FindObjectsSortMode.None).Where(q => q.owner == h)
+            .Select(q => q.GetComponent<Renderer>()).Where(r => r != null && r.enabled).ToList();
+        if (parts.Count > 0) { b = parts[0].bounds; foreach (var r in parts) b.Encapsulate(r.bounds); }
+        var cc = walker.GetComponent<CharacterController>();
+        bool was = cc.enabled; cc.enabled = false;
+        Physics.SyncTransforms();
+        float best = float.MaxValue;
+        var targets = new[] { b.center, b.center + Vector3.up * b.extents.y * 0.5f, b.center - Vector3.up * b.extents.y * 0.4f };
+        for (float x = -2.0f; x <= 2.0f; x += 0.1f)
+            for (float z = -2.8f; z <= 2.8f; z += 0.1f)
+            {
+                var f = new Vector3(x, 0, z);
+                if (Physics.CheckCapsule(f + Vector3.up * 0.43f, f + Vector3.up * 1.48f, 0.22f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                var eye = f + Vector3.up * 1.6f;
+                foreach (var t in targets)
+                {
+                    var d = t - eye;
+                    if (d.magnitude > 2.1f) continue;
+                    if (InspectController.Aim(new Ray(eye, d.normalized), 2.2f) != h) continue;
+                    float score = Mathf.Abs(d.magnitude - 1.2f) + Mathf.Max(0, -d.normalized.y - 0.85f) * 3f;   // not straight down
+                    if (score < best) { best = score; feet = f; look = t; dist = d.magnitude; }
+                }
+            }
+        cc.enabled = was;
+        return best < float.MaxValue;
+    }
+
+    IEnumerator WaitIdle()
+    {
+        for (int i = 0; i < 600 && insp.Busy; i++) yield return null;
+        yield return null;
+    }
+
+    IEnumerator Aim(string id, Step s)
+    {
+        var h = Hot(id);
+        if (h == null) { s.result = "NO HOTSPOT"; yield break; }
+        if (!FindStand(h, out var feet, out var look, out var dist)) { s.result = "NO STANDING SPOT"; yield break; }
+        walker.PlaceAndLook(feet, look);
+        s.standX = feet.x; s.standZ = feet.z; s.dist = dist;
+        yield return null; yield return null;
+        walker.PlaceAndLook(walker.transform.position, look);   // the body may settle a few mm: look again
+        yield return null; yield return null;
+        s.aimed = insp.Aimed != null ? insp.Aimed.id : "none";
+        if (insp.Aimed != h) s.result = "AIM MISMATCH";
+    }
+
+    IEnumerator Click(string id, string expect)
+    {
+        yield return WaitIdle();
+        if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
+        var s = new Step { n = ++n, what = "click", target = id, expect = expect };
+        report.steps.Add(s);
+        yield return Aim(id, s);
+        if (s.result != null) { yield return ShotFor(s); yield break; }
+        insp.Click(insp.Aimed);
+        yield return WaitIdle();
+        yield return new WaitForSeconds(0.4f);
+        yield return ShotFor(s);
+        s.result = string.IsNullOrEmpty(expect) || GameState.Has(expect) ? "ok" : "FLAG MISSING";
+        if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
+    }
+
+    IEnumerator Pick(string item)
+    {
+        yield return WaitIdle();
+        if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
+        var s = new Step { n = ++n, what = "pick", target = item, item = item };
+        report.steps.Add(s);
+        yield return Aim(item, s);
+        if (s.result != null) { yield return ShotFor(s); yield break; }
+        insp.Click(insp.Aimed);
+        yield return WaitIdle();
+        s.result = insp.Held != null && insp.Held.id == item ? "ok" : "NOT IN HAND (" + (insp.Held != null ? insp.Held.id : "empty") + ")";
+        if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
+    }
+
+    IEnumerator UseHeld(string target, string expect)
+    {
+        var s = new Step { n = ++n, what = "use", target = target, item = insp.Held != null ? insp.Held.id : "", expect = expect };
+        report.steps.Add(s);
+        yield return Aim(target, s);
+        if (s.result == null) yield return ShotFor(s);        // what the player sees just before clicking (item in hand)
+        if (s.result != null) { if (insp.Held != null) insp.PutBack(); yield break; }
+        insp.Click(insp.Aimed);
+        yield return WaitIdle();
+        yield return new WaitForSeconds(0.4f);
+        s.result = string.IsNullOrEmpty(expect) || GameState.Has(expect) ? "ok" : "FLAG MISSING";
+        if (insp.Held != null) { s.result += " (still holding " + insp.Held.id + ")"; insp.PutBack(); }
+        if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
+    }
+
+    IEnumerator Use(string item, string target, string expect)
+    {
+        yield return Pick(item);
+        if (insp.Held == null) { report.steps.Add(new Step { n = ++n, what = "use", target = target, item = item, expect = expect, result = "SKIPPED (pick failed)" }); yield break; }
+        yield return UseHeld(target, expect);
+    }
+
+    IEnumerator Look(string id)
+    {
+        var h = Hot(id);
+        if (h != null && FindStand(h, out var feet, out var look, out _)) walker.PlaceAndLook(feet, look);
+        yield return null;
+    }
+
+    IEnumerator ShotFor(Step s)
+    {
+        s.shot = $"{n:00}_{s.what}_{s.target}.png";
+        yield return Capture(s.shot);
+    }
+
+    IEnumerator Shot(string name)
+    {
+        var s = new Step { n = ++n, what = "shot", target = name, result = "ok", shot = $"{n:00}_shot_{name}.png" };
+        report.steps.Add(s);
+        yield return Capture(s.shot);
+    }
+
+    IEnumerator Capture(string file)
+    {
+        yield return new WaitForEndOfFrame();
+        ScreenCapture.CaptureScreenshot(Path.Combine(dir, file));
+        yield return null;
+    }
+}

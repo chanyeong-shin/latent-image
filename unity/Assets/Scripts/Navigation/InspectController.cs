@@ -212,9 +212,43 @@ public class InspectController : MonoBehaviour
 
     public static Hotspot Aim(Ray ray, float reach)
     {
-        if (!Physics.Raycast(ray, out var hit, reach, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore)) return null;
-        var part = hit.collider.GetComponent<HotspotPart>();
-        return part != null ? part.owner : null;
+        Hotspot primary = null;
+        float pd = reach;
+        if (Physics.Raycast(ray, out var hit, reach, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            var part = hit.collider.GetComponent<HotspotPart>();
+            primary = part != null ? part.owner : null;
+            pd = hit.distance;
+        }
+        // aim assist for small things (tongs, key, door handle): the 2-pixel dot rarely lands exactly on a 1 cm
+        // object. A small clickable within 3.5 cm of the ray wins over the big surface it lies on, unless it is
+        // clearly behind that surface. (found by the playthrough audit 2026-11-23: tongs in the trays, the key on the
+        // floor and the door handle could not be clicked)
+        float primarySize = float.MaxValue;
+        if (primary != null)
+        {
+            var ppk = primary.GetComponent<Pickable>();
+            var ps = ppk != null ? ppk.WorldBounds().size : primary.bounds.size;
+            primarySize = Mathf.Max(ps.x, ps.y, ps.z);
+        }
+        Hotspot best = null;
+        float bd = float.MaxValue;
+        foreach (var h in Physics.SphereCastAll(ray, 0.035f, reach, Physics.DefaultRaycastLayers, QueryTriggerInteraction.Ignore))
+        {
+            var part = h.collider.GetComponent<HotspotPart>();
+            if (part == null || part.owner == null || part.owner == primary) continue;
+            var o = part.owner;
+            var pk = o.GetComponent<Pickable>();
+            if (pk != null && (!pk.Visible || pk.Gone)) continue;
+            var size = pk != null ? pk.WorldBounds().size : o.bounds.size;
+            float ext = Mathf.Max(size.x, size.y, size.z);
+            // only a small thing lying on/against something big (tongs in a tray, key on the floor, handle on the
+            // door). Next to another small object (recorder beside the camera) the dot decides alone.
+            if (ext > 0.25f || primarySize < 0.3f) continue;
+            if (h.distance > pd + 0.12f) continue;
+            if (h.distance < bd) { bd = h.distance; best = o; }
+        }
+        return best != null ? best : primary;
     }
 
     public void Inspect(Hotspot h)

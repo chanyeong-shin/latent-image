@@ -286,6 +286,7 @@ public class GameFlow : MonoBehaviour
     // ------------------------------------------------------------------ act 4: safe, negatives
     void TryDial()
     {
+        if (!dialOpen) return;   // only while the dial is up (the audit could type into a closed dial)
         if (dialInput == "0507")
         {
             dialOpen = false;
