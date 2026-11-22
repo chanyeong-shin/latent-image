@@ -459,8 +459,8 @@ public class GameFlow : MonoBehaviour
             go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
             l.type = LightType.Point;
             l.color = new Color(1f, 0.16f, 0.1f);
-            l.range = 2f;
-            l.intensity = 40f;
+            l.range = 1.6f;
+            l.intensity = 10f;   // was 40: drowned the green of act 3 in red (2026-11-23 audit)
         }
         l.enabled = on;
     }

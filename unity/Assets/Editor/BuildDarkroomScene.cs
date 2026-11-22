@@ -63,6 +63,12 @@ public static class BuildDarkroomScene
         AddLight(a0, "Timer", LightType.Point, B(-2.0f, 0.82f, 1.05f), "#3CFF7A", 0.6f);
         AddLight(a0, "Keypad", LightType.Point, B(1.3f, 2.9f, 1.4f), "#3CFF7A", 2.5f);
         AddLight(a0, "InUseLamp", LightType.Point, B(0.6f, 2.85f, 2.2f), "#FF2A1A", 2f);
+        // 2026-11-23 audit: the opening was pitch black, nothing to click could be seen.
+        // Glow of the timer lock's luminous dial by the door, the safelight's pilot LED, and a faint cold spill
+        // under the steel door: just enough to read the door wall and find the three switches.
+        AddLight(a0, "LockDialGlow", LightType.Point, B(0.95f, 2.85f, 1.27f), "#3CFF7A", 1.5f, null, 60f, 0.4f, 0.04f);
+        AddLight(a0, "SafelightPilot", LightType.Point, B(-2.1f, 0f, 1.92f), "#FF3020", 1.5f, null, 60f, 0.4f, 0.02f);
+        AddLight(a0, "DoorSill", LightType.Spot, B(0.6f, 3.05f, 0.03f), "#8FB4C8", 18f, B(0.6f, 1.8f, 0f), 70f, 0.6f);
         var a1 = Act("Act1_Red");
         AddLight(a1, "Safelight", LightType.Spot, B(-2.12f, 0f, 1.85f), "#D92B2B", 260f, B(0.4f, -0.2f, 0f), 75f, 0.5f);
         AddLight(a1, "SafelightFill", LightType.Point, B(-1.9f, 0f, 1.8f), "#D92B2B", 25f, null, 60f, 0.4f, 0.15f);
@@ -70,9 +76,13 @@ public static class BuildDarkroomScene
         var a2 = Act("Act2_Amber");
         AddLight(a2, "Safelight", LightType.Spot, B(-2.12f, 0f, 1.85f), "#E88A24", 160f, B(-1.6f, -0.2f, 0.9f), 80f, 0.6f);
         AddLight(a2, "ShelfGlow", LightType.Point, B(1.7f, -1.9f, 1.0f), "#E88A24", 6f, null, 60f, 0.4f, 0.3f);
+        // 2026-11-23 audit: outside the sink the room was black. A wide soft amber bounce so shapes read.
+        AddLight(a2, "AmberBounce", LightType.Point, B(-0.6f, 0.2f, 2.3f), "#E88A24", 20f, null, 60f, 0.4f, 0.8f);
         var a3a = Act("Act3a_Green");
-        AddLight(a3a, "GreenSafelight", LightType.Point, B(-2.12f, 0f, 1.85f), "#1E5B3A", 60f, null, 60f, 0.4f, 0.3f);
-        AddLight(a3a, "EnlargerBeam", LightType.Spot, B(-1.85f, 2.3f, 1.4f), "#FFFFFF", 160f, B(-1.85f, 2.25f, 0.9f), 30f, 0.1f);
+        // 2026-11-23 audit: act 3 was mostly black and the enlarger beam blew out to a white disc
+        AddLight(a3a, "GreenSafelight", LightType.Point, B(-2.12f, 0f, 1.85f), "#1E5B3A", 150f, null, 60f, 0.4f, 0.3f);
+        AddLight(a3a, "GreenBounce", LightType.Point, B(0f, 0.5f, 2.3f), "#2E7A52", 40f, null, 60f, 0.4f, 0.8f);
+        AddLight(a3a, "EnlargerBeam", LightType.Spot, B(-1.85f, 2.3f, 1.4f), "#FFFFFF", 60f, B(-1.85f, 2.25f, 0.9f), 30f, 0.3f);
         var a3b = Act("Act3b_Bulb");
         var bulbSpot = AddLight(a3b, "Bulb", LightType.Spot, B(0f, 0f, 2.05f), "#FFF4E0", 260f, B(0f, 0f, 0f), 85f, 0.5f, 0.03f);
         bulbSpot.GetComponent<HDAdditionalLightData>().volumetricDimmer = 4f;   // Blender's haze shows the cone clearly
@@ -83,6 +93,22 @@ public static class BuildDarkroomScene
         AddLight(a4, "TealFill", LightType.Point, B(0.6f, 2.8f, 2.2f), "#6BA8B8", 40f, null, 60f, 0.4f, 0.6f);
         AddLight(a4, "Bulb", LightType.Point, B(0f, 0f, 2.1f), "#FFF4E0", 5f);
         foreach (Transform t in root) t.gameObject.SetActive(t.name == "Act1_Red");
+    }
+
+    [MenuItem("Darkroom/Rebuild Act Lights")]
+    public static void RebuildLights()
+    {
+        var old = GameObject.Find("Lights");
+        string active = "Act1_Red";
+        if (old != null)
+        {
+            foreach (Transform t in old.transform) if (t.gameObject.activeSelf) active = t.name;
+            Object.DestroyImmediate(old);
+        }
+        BuildRigs(new GameObject("Lights").transform);
+        SetAct(active);
+        EditorSceneManager.MarkSceneDirty(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+        EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
     }
 
     // also usable on an existing scene: reuses the PostAndFog object and rewrites the profile asset
