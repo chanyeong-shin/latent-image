@@ -50,10 +50,14 @@ public class PlaythroughAudit : MonoBehaviour
 
         yield return Shot("title");
         typeof(GameFlow).GetMethod("StartGame", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(flow, null);
-        yield return new WaitForSeconds(4f);
-        yield return Shot("opening");
+        yield return new WaitForSeconds(2.5f);
+        yield return Shot("intro_stairs");
+        yield return new WaitForSeconds(6f);
+        yield return Shot("intro_inside");
 
-        // ---- 0. opening
+        // ---- 0. opening: the player shuts the steel door, then lock, lamp, safelight
+        yield return Click("R04_door_handle", "door_shut");
+        yield return Shot("opening");
         yield return Click("P25_inner_lock_timer", "lock_on");
         yield return Click("F15_in_use_lamp", "lamp_on");
         yield return Click("F14_safelight", "safelight_on");
