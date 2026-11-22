@@ -28,6 +28,8 @@ public class GameFlow : MonoBehaviour
     float eventEnds;
     Texture2D[] negTex, posTex;
     float negPhase;           // 0..1 negative -> positive
+    Texture2D endingTex;
+    float endingAlpha, viewfinderClose;
 
     void Awake()
     {
@@ -53,6 +55,53 @@ public class GameFlow : MonoBehaviour
         titleOpen = true;
         ActRig.Set("Act0_Darkness");
         SetControl(false);
+        if (lastEnding == "C")
+        {
+            // "the lights off, only the belongings left on the desk" (plan 5장): a faint cold light on the desk top
+            LayOutBelongings();
+            LookFrom(FindRoom("F02_desk"), 1.5f);
+            var desk = FindRoom("F02_desk");
+            var go = new GameObject("title_desk_light");
+            go.transform.position = desk.position + new Vector3(0.2f, 1.6f, 0f);
+            go.transform.rotation = Quaternion.LookRotation(Vector3.down);
+            var l = go.AddComponent<Light>();
+            go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+            l.type = LightType.Spot; l.spotAngle = 50f; l.range = 3f; l.intensity = 120f; l.color = new Color(0.55f, 0.7f, 0.78f);
+        }
+        if (lastEnding == "A") walker.PlaceAndLook(new Vector3(-0.6f, 0f, -2.55f), new Vector3(0f, 0.7f, 0.3f));
+    }
+
+    // stand somewhere in front of a thing and look at it (ending shots, title)
+    void LookFrom(Transform t, float dist)
+    {
+        if (t == null) return;
+        var b = new Bounds(t.position, Vector3.zero);
+        foreach (var r in t.GetComponentsInChildren<Renderer>()) if (b.size == Vector3.zero) b = r.bounds; else b.Encapsulate(r.bounds);
+        var dir = new Vector3(-b.center.x, 0f, -b.center.z).normalized;   // towards the middle of the room
+        var feet = new Vector3(b.center.x, 0f, b.center.z) + dir * dist;
+        feet.x = Mathf.Clamp(feet.x, -1.9f, 1.9f); feet.z = Mathf.Clamp(feet.z, -2.6f, 2.6f);
+        walker.PlaceAndLook(feet, b.center);
+    }
+
+    void LayOutBelongings()
+    {
+        var desk = FindRoom("F02_desk");
+        if (desk == null) return;
+        var db = new Bounds(desk.position, Vector3.zero);
+        foreach (var r in desk.GetComponentsInChildren<Renderer>()) if (db.size == Vector3.zero) db = r.bounds; else db.Encapsulate(r.bounds);
+        var ids = new[] { "P18_film_camera", "P26_diy_camera_kit", "D01_id_card", "P19_pill_bottle" };
+        float z0 = db.min.z + 0.18f, step = (db.size.z - 0.36f) / 3f;
+        // clear the front strip of the desk top first: whatever else stands there moves back
+        for (int i = 0; i < ids.Length; i++)
+        {
+            var p = FindPickable(ids[i]);
+            if (p == null) continue;
+            p.SetVisible(true);
+            var b = p.WorldBounds();
+            var target = new Vector3(db.max.x - 0.16f, db.max.y + 0.002f, z0 + step * i);
+            var d = target - new Vector3(b.center.x, b.min.y, b.center.z);
+            foreach (var part in p.parts) { part.position += d; part.rotation = Quaternion.Euler(0f, part.eulerAngles.y, 0f); }
+        }
     }
 
     void StartGame()
@@ -334,22 +383,51 @@ public class GameFlow : MonoBehaviour
         SetControl(false);
         var e = Tendency();
         lastEnding = e.ToString();
+        if (e == 'A')
+        {
+            // he leaves the plan on the wall and goes up the stairs; the door swings shut behind the viewer
+            LookFrom(FindRoom("R04_door_leaf"), 1.4f);
+            Caption("[계단을 올라가는 발소리]", 4f);
+            yield return new WaitForSeconds(3.5f);
+        }
         if (e == 'B')
         {
-            Caption("[계획표가 양동이 속에서 탄다]", 4f);
-            yield return new WaitForSeconds(3f);
+            // the plan sheet goes into the scorched bucket and burns (plan 5장 엔딩 B)
+            var bucket = GameObject.Find("HOT_F17_bucket");
+            var plan = FindRoom("R10_plan_today");
+            if (bucket != null && plan != null)
+            {
+                var bb = bucket.GetComponent<UseTarget>().WorldBounds();
+                plan.SetPositionAndRotation(new Vector3(bb.center.x, bb.max.y - 0.06f, bb.center.z), Quaternion.Euler(80f, 20f, 0f));
+                bucket.GetComponent<UseTarget>().AddFire();
+                LookFrom(bucket.transform, 1.2f);
+            }
+            Caption("[종이가 오그라들며 탄다]", 4f);
+            yield return new WaitForSeconds(4.5f);
         }
         if (e == 'C')
         {
-            Caption("[카메라 · 신분증 · 약병을 책상 위에 나란히 놓는다]", 4f);
-            for (float t = 0; t < 1; t += Time.deltaTime / 4f) { vignette = t; yield return null; }
+            // camera, pinhole camera, ID card and pill bottle laid out squarely on the desk
+            LayOutBelongings();
+            LookFrom(FindRoom("F02_desk"), 1.3f);
+            Caption("[하나씩, 각을 맞춰 내려놓는다]", 4f);
+            yield return new WaitForSeconds(4.5f);
         }
-        for (float t = 0; t < 1; t += Time.deltaTime / 2f) { fadeBlack = t; yield return null; }
+        for (float t = 0; t < 1; t += Time.deltaTime / 1.5f) { fadeBlack = t; yield return null; }
         fadeBlack = 1;
-        endingText = e == 'A' ? "속보\n자택에서 50대 남성 숨진 채 발견 · 용의자 도주"
-                   : e == 'B' ? "[똑 · 똑]"
-                   : "";
-        yield return new WaitForSeconds(e == 'C' ? 2f : 6f);
+        endingTex = Resources.Load<Texture2D>(e == 'A' ? "Story/ending_A_news" : e == 'B' ? "Story/ending_B_knock" : "Story/ending_C_dawn");
+        for (float t = 0; t < 1; t += Time.deltaTime / 1.5f) { endingAlpha = t; yield return null; }
+        endingAlpha = 1;
+        if (e == 'B') { yield return new WaitForSeconds(2f); endingText = "[똑 · 똑]"; yield return new WaitForSeconds(1.5f); endingText = ""; yield return new WaitForSeconds(2.5f); }
+        if (e == 'A') yield return new WaitForSeconds(5f);
+        if (e == 'C')
+        {
+            yield return new WaitForSeconds(2f);
+            for (float t = 0; t < 1; t += Time.deltaTime / 3f) { viewfinderClose = t; yield return null; }   // the frame closes
+            viewfinderClose = 1;
+            yield return new WaitForSeconds(1f);
+        }
+        endingAlpha = 0; endingTex = null;
         // back to the title in a fresh room (every carried item, flag and light back to the start)
         GameState.Clear();
         UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().buildIndex >= 0
@@ -362,6 +440,7 @@ public class GameFlow : MonoBehaviour
         // stand-in objects are created by the editor setup (SetupFreeWalk); here only what shows up later is hidden
         Show("D05_mirror_memo", false);   // revealed when the mirror cloth comes off (act 4)
         Show("PROJ_family", false);       // the wall projection of choice 3 B
+        Show("MIRROR_bare", false);       // the scratched mirror under the cloth (act 4)
     }
 
     void SetLamp(bool on)
@@ -434,11 +513,7 @@ public class GameFlow : MonoBehaviour
             GUI.color = new Color(1, 1, 1, dateAlpha * 0.85f);
             GUI.Label(new Rect(0, H * 0.4f, W, H * 0.12f), dateCard, big);
         }
-        if (!string.IsNullOrEmpty(endingText))
-        {
-            GUI.color = new Color(1, 1, 1, 0.9f);
-            GUI.Label(new Rect(0, H * 0.4f, W, H * 0.2f), endingText, mid);
-        }
+
         if (dialOpen)
         {
             GUI.color = new Color(0, 0, 0, 0.6f);
@@ -453,6 +528,14 @@ public class GameFlow : MonoBehaviour
             if (GUI.Button(new Rect(W * 0.45f, H * 0.64f, W * 0.1f, H * 0.04f), "닫기")) { dialOpen = false; SetControl(true); }
         }
         if (negOpen) DrawNegatives(W, H, negTex, posTex, negPhase);
+        if (endingTex != null && endingAlpha > 0)
+        {
+            GUI.color = new Color(1, 1, 1, endingAlpha);
+            GUI.DrawTexture(new Rect(0, 0, W, H), endingTex, ScaleMode.ScaleToFit);
+            if (viewfinderClose > 0) DrawVignette(W, H, viewfinderClose);
+            GUI.color = Color.white;
+            if (!string.IsNullOrEmpty(endingText)) GUI.Label(new Rect(0, H * 0.85f, W, H * 0.08f), endingText, mid);
+        }
 
         GUI.color = new Color(1, 1, 1, 0.75f);
         float y = H * 0.82f;
@@ -460,14 +543,37 @@ public class GameFlow : MonoBehaviour
         GUI.color = Color.white;
     }
 
+    static Texture2D vigTex;
+
+    // soft oval darkness closing in like a viewfinder (2026-11-23 audit: the old one was a hard rectangle)
     static void DrawVignette(float W, float H, float k)
     {
-        GUI.color = new Color(0, 0, 0, Mathf.Clamp01(k * 1.2f));
-        float bw = W * 0.5f * k, bh = H * 0.5f * k;
-        GUI.DrawTexture(new Rect(0, 0, W, bh), Texture2D.whiteTexture);
-        GUI.DrawTexture(new Rect(0, H - bh, W, bh), Texture2D.whiteTexture);
-        GUI.DrawTexture(new Rect(0, 0, bw, H), Texture2D.whiteTexture);
-        GUI.DrawTexture(new Rect(W - bw, 0, bw, H), Texture2D.whiteTexture);
+        if (vigTex == null)
+        {
+            const int S = 256;
+            vigTex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float dx = (x + 0.5f) / S * 2 - 1, dy = (y + 0.5f) / S * 2 - 1;
+                    float rr = Mathf.Sqrt(dx * dx + dy * dy);
+                    vigTex.SetPixel(x, y, new Color(0, 0, 0, Mathf.SmoothStep(0f, 1f, (rr - 0.55f) / 0.45f)));
+                }
+            vigTex.Apply();
+        }
+        k = Mathf.Clamp01(k);
+        // the clear oval shrinks from bigger than the screen to nothing
+        float s = Mathf.Lerp(2.2f, 0.0f, k);
+        float w = W * s, h = H * s;
+        var r = new Rect((W - w) / 2, (H - h) / 2, w, h);
+        GUI.color = Color.white;
+        if (w > 1) GUI.DrawTexture(r, vigTex);
+        GUI.color = Color.black;
+        GUI.DrawTexture(new Rect(0, 0, W, Mathf.Max(0, r.y + 1)), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(0, r.yMax - 1, W, Mathf.Max(0, H - r.yMax + 1)), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(0, 0, Mathf.Max(0, r.x + 1), H), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(r.xMax - 1, 0, Mathf.Max(0, W - r.xMax + 1), H), Texture2D.whiteTexture);
+        if (w <= 1) GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
     }
 
     static void DrawViewfinder(float W, float H)

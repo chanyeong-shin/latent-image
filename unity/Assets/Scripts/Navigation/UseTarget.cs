@@ -204,7 +204,7 @@ public class UseTarget : MonoBehaviour
     }
 
     // burning paper in the bucket: a flickering warm light (the flame mesh comes later)
-    void AddFire()
+    public void AddFire()
     {
         if (transform.Find("Fire") != null) return;
         var b = WorldBounds();

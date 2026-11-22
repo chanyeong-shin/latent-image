@@ -580,6 +580,8 @@
      "with": "",
      "needs": "act4",
      "effects": [
+      "hide_room:F16_covered_mirror",
+      "show:MIRROR_bare",
       "show:D05_mirror_memo",
       "flag:mirror_uncovered"
      ]

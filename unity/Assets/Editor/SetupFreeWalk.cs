@@ -138,6 +138,68 @@ public static class SetupFreeWalk
         return go;
     }
 
+    // under the cloth (act 4): a scratched old mirror in a dark frame, same place and size as the covered one
+    static void CreateBareMirror(GameObject room)
+    {
+        var cov = room.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "F16_covered_mirror");
+        if (cov == null) return;
+        var b = BoundsOf(new[] { cov }).Value;
+        var root = new GameObject("MIRROR_bare").transform;
+        root.SetParent(room.transform, false);
+        bool onX = b.size.x < b.size.z;                 // hangs on an east/west wall
+        float sign = onX ? -Mathf.Sign(b.center.x) : -Mathf.Sign(b.center.z);
+        var frame = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(frame.GetComponent<Collider>());
+        frame.name = "MIRROR_frame"; frame.transform.SetParent(root, false);
+        frame.transform.position = b.center;
+        frame.transform.localScale = onX ? new Vector3(0.03f, b.size.y, b.size.z) : new Vector3(b.size.x, b.size.y, 0.03f);
+        frame.GetComponent<Renderer>().sharedMaterial = LitMat("mirror_frame", new Color(0.18f, 0.13f, 0.09f), 0.35f);
+        var glass = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(glass.GetComponent<Collider>());
+        glass.name = "MIRROR_glass"; glass.transform.SetParent(root, false);
+        var off = onX ? new Vector3(sign * 0.017f, 0, 0) : new Vector3(0, 0, sign * 0.017f);
+        glass.transform.position = b.center + off;
+        glass.transform.localScale = onX ? new Vector3(0.004f, b.size.y * 0.86f, b.size.z * 0.86f) : new Vector3(b.size.x * 0.86f, b.size.y * 0.86f, 0.004f);
+        // old silvered glass, scratched and fogged: half matte so it reads as a mirror without a reflection probe
+        var m = LitMat("mirror_glass", Color.white, 0.8f, Resources.Load<Texture2D>("Story/mirror_scratched"));
+        m.SetFloat("_Metallic", 0.2f);
+        glass.GetComponent<Renderer>().sharedMaterial = m;
+    }
+
+    // outside the steel door: a short landing and the stairs up to the father's floor (blockout, act 4 / endings).
+    // Before this the open door showed empty blue space (2026-11-23 audit).
+    static void CreateOutside(Transform room)
+    {
+        var root = new GameObject("OUTSIDE_stairs").transform;
+        root.SetParent(room, false);
+        var wall = LitMat("outside_wall", new Color(0.32f, 0.33f, 0.31f), 0.15f);
+        var floor = LitMat("outside_floor", new Color(0.22f, 0.21f, 0.2f), 0.25f);
+        void Box(string n, Vector3 c, Vector3 s, Material mat)
+        {
+            var g = GameObject.CreatePrimitive(PrimitiveType.Cube);
+            Object.DestroyImmediate(g.GetComponent<Collider>());
+            g.name = n; g.transform.SetParent(root, false);
+            g.transform.position = c; g.transform.localScale = s;
+            g.GetComponent<Renderer>().sharedMaterial = mat;
+        }
+        // landing in front of the door (door opening x -1.08..-0.13 at z -3.0..-3.15)
+        Box("landing", new Vector3(-0.6f, -0.05f, -3.75f), new Vector3(1.6f, 0.1f, 1.2f), floor);
+        Box("wall_far", new Vector3(-0.6f, 1.6f, -4.4f), new Vector3(1.8f, 3.4f, 0.1f), wall);
+        Box("wall_left", new Vector3(-1.45f, 1.6f, -3.75f), new Vector3(0.1f, 3.4f, 1.4f), wall);
+        Box("ceiling", new Vector3(-0.6f, 2.75f, -3.75f), new Vector3(1.8f, 0.1f, 1.4f), wall);
+        // stairs going up to the right (towards +x), behind the right wall edge
+        for (int i = 0; i < 9; i++)
+            Box("step_" + i, new Vector3(0.05f + i * 0.27f, 0.09f + i * 0.18f - 0.09f, -3.75f), new Vector3(0.28f, 0.18f * (i + 1), 1.0f), floor);
+        // cold dawn from a small window high on the far wall
+        var lg = new GameObject("dawn_window_light");
+        lg.transform.SetParent(root, false);
+        lg.transform.position = new Vector3(-0.6f, 2.3f, -4.2f);
+        var l = lg.AddComponent<Light>();
+        lg.AddComponent<HDAdditionalLightData>();
+        l.type = LightType.Point; l.color = new Color(0.42f, 0.66f, 0.72f); l.range = 4f; l.intensity = 120f;
+        lg.SetActive(true);
+    }
+
     // the uncut 3-frame negative strip from the safe
     static void CreateNegativeStrip(Transform room, string id)
     {
@@ -286,7 +348,7 @@ public static class SetupFreeWalk
 
         // --- carry-and-use puzzles (Assets/Room/puzzles.json) ---
         var pz = JsonUtility.FromJson<PuzzleData>(File.ReadAllText(PuzzlePath));
-        foreach (var n in new[] { "P04_key_2", "FILM_cut_pieces", "TOOL_knife", "PRINT_surfacing", "NEG_three_frames", "PROJ_family" })
+        foreach (var n in new[] { "P04_key_2", "FILM_cut_pieces", "TOOL_knife", "PRINT_surfacing", "NEG_three_frames", "PROJ_family", "MIRROR_bare", "OUTSIDE_stairs" })
             foreach (var t in room.GetComponentsInChildren<Transform>(true).Where(t => t != null && t.name == n).ToList())
                 Object.DestroyImmediate(t.gameObject);
         var hotById = hotRoot.GetComponentsInChildren<Hotspot>().ToDictionary(h => h.id);
@@ -341,6 +403,9 @@ public static class SetupFreeWalk
             ut.id = tg.id; ut.label = tg.label; ut.parts = objs;
             ut.uses = tg.uses.ToList();
         }
+
+        CreateBareMirror(room);
+        CreateOutside(room.transform);
 
         // wall projection for choice 3 B (enlarger -> north wall): the old family photo
         var proj = CreateCard(room.transform, "PROJ_family", "Story/projection_family", 1.3f, 0.86f, false);
