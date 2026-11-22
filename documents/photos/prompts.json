@@ -1,0 +1,16 @@
+[
+ {
+  "name": "id_portrait",
+  "seed": 901,
+  "sec": 12.0,
+  "file": "id_portrait.png",
+  "prompt": "A realistic Korean ID-card photograph of a 19-year-old Korean young man: front-facing, neutral expression, slightly tired eyes, messy dark black hair falling over the forehead, plain white collared shirt, plain pale grey background, even flat studio light, passport photo framing from the chest up."
+ },
+ {
+  "name": "graduation",
+  "seed": 901,
+  "sec": 16.5,
+  "file": "graduation.png",
+  "prompt": "A real faded colour photograph from 2021: a 16-year-old Korean boy in a dark navy middle-school uniform blazer and striped tie, messy dark hair over his forehead, a faint gentle smile, holding a rolled diploma tied with a red ribbon and a bouquet of carnations and baby's breath, in front of a school building with balloons and other students blurred behind; slightly warm, film grain."
+ }
+]

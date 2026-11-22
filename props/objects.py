@@ -102,8 +102,9 @@ add("P06_photo_frame", "액자 (선반의 졸업사진용)", (18, 3, 24),
     "A simple thin dark wooden photo frame standing on a fold-out easel back, the glass has a fine crack across "
     "one corner, the picture area shows a plain warm cream blank card.", 15000)
 add("P07_dev_tray", "현상 트레이", (30, 40, 6),
-    "A shallow rectangular plastic darkroom developing tray with ribbed bottom and a pouring spout at one corner, "
-    "chemical-stained, half filled with clear liquid.", 15000)
+    "A shallow rectangular photographic developing tray of white-grey plastic, 30 x 40 cm and only 6 cm deep, "
+    "straight low walls with a small pouring lip at one corner, a ribbed flat bottom, half filled with clear liquid, "
+    "faint brown chemical stains; a simple open rectangle, not a sink and not a basin.", 15000)
 add("P08_chem_bottle", "갈색 약품병", (10, 10, 24),
     "A tall amber-brown glass chemical bottle with a black screw cap, with a plain white paper label on the front "
     "left blank, a few drips dried on the side.", 12000)
@@ -123,8 +124,9 @@ add("P13_paper_safe", "인화지 보관함", (32, 28, 12),
     "A light-tight photographic paper safe: a black metal box with a drop-down front flap and a small black handle, "
     "scratched paint.", 15000)
 add("P14_light_box", "라이트박스", (40, 30, 8),
-    "A flat negative viewing light box: a thin grey metal case with a milky white translucent acrylic top glowing "
-    "evenly, a small switch on the side, a coiled cable; a few strips of film negatives lying on it.", 15000)
+    "A flat negative viewing light box: a thin rectangular grey metal case only 8 cm high with a large milky white "
+    "acrylic top panel glowing evenly across almost the whole top, a small rocker switch on the side, a coiled cable; "
+    "a few strips of black film negatives lying on the glowing panel. Flat and level, not a slanted desk.", 15000)
 add("P15_easel", "인화 이젤", (40, 35, 5),
     "A darkroom printing easel: a flat white-painted metal base with two adjustable black steel masking blades at "
     "right angles and engraved ruler marks along the edges, worn.", 15000)

@@ -49,7 +49,10 @@ for f, (sid, light) in STAGES.items():
     if wanted and not any(w in f for w in wanted):
         continue
     ref = c.upload(os.path.join(SRC, f + ".png"))
-    prompt = EDIT + SCENES[sid][1] + " " + light + END
+    end = END
+    if sid == "A1-7_door_handle":  # master 3장: the handle turns by itself from outside; v1 i2i added a hand
+        end = END.replace("only the young man's hands may enter the frame", "no hands at all, nobody inside; the handle moves by itself")
+    prompt = EDIT + SCENES[sid][1] + " " + light + end
     name = f.replace("view_", "")
     saved, sec = c.run(c.h3_graph(prompt, seed=seed, width=W, height=H, ref_images=[ref], loras=CINE,
                                   prefix=f"darkroom_stage/{name}"), out, f"{name}_s{seed}")

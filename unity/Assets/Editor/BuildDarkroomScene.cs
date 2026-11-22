@@ -1,0 +1,215 @@
+// Builds Assets/Scenes/Darkroom.unity from the Blender room export (2026-11-22).
+// Source: props/assemble_room.py writes room_layout.glb (room shell + every prop at its planned place + documents).
+// glTFast imports the .glb; this script instantiates it and rebuilds the Blender lighting in HDRP:
+//   per-act light rigs from models/room/조명_설계.md (same positions, colours, cone angles; Blender watts -> lumens
+//   with one factor, WattToLumen, tuned by comparing renders), volumetric fog = Blender's haze volume, fixed exposure,
+//   ACES tonemapping, film grain and vignette. Only the act-1 rig is active; the others are prepared for the game.
+// Coordinates: the glTF export turns Blender Z-up into Y-up and glTFast mirrors X for Unity, so Blender (x, y, z)
+// lands at Unity (-x, z, -y). Check: the door (Blender y = +3) ends up at Unity z = -3.
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.HighDefinition;
+
+public static class BuildDarkroomScene
+{
+    const string RoomAsset = "Assets/Room/room_layout.glb";
+    const string ScenePath = "Assets/Scenes/Darkroom.unity";
+    public static float WattToLumen = 12f;   // Blender light watts -> HDRP lumens
+    public static float ExposureEV = 4.2f;   // fixed exposure (EV100), matched to the Blender act-1 render
+    public static float FogMeanFree = 14f;   // volumetric fog mean free path (m)
+
+    static Vector3 B(float x, float y, float z) => new Vector3(-x, z, -y);
+
+    static Color Hex(string h)
+    {
+        ColorUtility.TryParseHtmlString(h, out var c);
+        return c;
+    }
+
+    static GameObject AddLight(Transform parent, string name, LightType type, Vector3 pos, string hex, float watts,
+                               Vector3? aim = null, float spot = 60f, float blend = 0.4f, float radius = 0.05f)
+    {
+        var go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.position = pos;
+        if (aim.HasValue) go.transform.rotation = Quaternion.LookRotation(aim.Value - pos);
+        var l = go.AddComponent<Light>();
+        l.type = type;
+        l.color = Hex(hex);
+        l.shadows = LightShadows.Soft;
+        l.range = 8f;
+        if (type == LightType.Spot)
+        {
+            l.spotAngle = spot;
+            l.innerSpotAngle = spot * (1f - blend);
+        }
+        var hd = go.GetComponent<HDAdditionalLightData>();
+        if (hd == null) hd = go.AddComponent<HDAdditionalLightData>();
+        l.lightUnit = LightUnit.Lumen;
+        l.intensity = watts * WattToLumen;
+        hd.shapeRadius = radius;
+        hd.affectsVolumetric = true;
+        hd.volumetricDimmer = 1f;
+        return go;
+    }
+
+    // per-act rigs, values from models/room/조명_설계.md (Blender metres / watts)
+    static void BuildRigs(Transform root)
+    {
+        Transform Act(string n) { var t = new GameObject(n).transform; t.SetParent(root, false); return t; }
+        var a0 = Act("Act0_Darkness");
+        AddLight(a0, "Timer", LightType.Point, B(-2.0f, 0.82f, 1.05f), "#3CFF7A", 0.6f);
+        AddLight(a0, "Keypad", LightType.Point, B(1.3f, 2.9f, 1.4f), "#3CFF7A", 2.5f);
+        AddLight(a0, "InUseLamp", LightType.Point, B(0.6f, 2.85f, 2.2f), "#FF2A1A", 2f);
+        var a1 = Act("Act1_Red");
+        AddLight(a1, "Safelight", LightType.Spot, B(-2.12f, 0f, 1.85f), "#D92B2B", 260f, B(0.4f, -0.2f, 0f), 75f, 0.5f);
+        AddLight(a1, "SafelightFill", LightType.Point, B(-1.9f, 0f, 1.8f), "#D92B2B", 25f, null, 60f, 0.4f, 0.15f);
+        AddLight(a1, "InUseLamp", LightType.Point, B(0.6f, 2.85f, 2.2f), "#FF2A1A", 8f);
+        var a2 = Act("Act2_Amber");
+        AddLight(a2, "Safelight", LightType.Spot, B(-2.12f, 0f, 1.85f), "#E88A24", 160f, B(-1.6f, -0.2f, 0.9f), 80f, 0.6f);
+        AddLight(a2, "ShelfGlow", LightType.Point, B(1.7f, -1.9f, 1.0f), "#E88A24", 6f, null, 60f, 0.4f, 0.3f);
+        var a3a = Act("Act3a_Green");
+        AddLight(a3a, "GreenSafelight", LightType.Point, B(-2.12f, 0f, 1.85f), "#1E5B3A", 60f, null, 60f, 0.4f, 0.3f);
+        AddLight(a3a, "EnlargerBeam", LightType.Spot, B(-1.85f, 2.3f, 1.4f), "#FFFFFF", 160f, B(-1.85f, 2.25f, 0.9f), 30f, 0.1f);
+        var a3b = Act("Act3b_Bulb");
+        var bulbSpot = AddLight(a3b, "Bulb", LightType.Spot, B(0f, 0f, 2.05f), "#FFF4E0", 260f, B(0f, 0f, 0f), 85f, 0.5f, 0.03f);
+        bulbSpot.GetComponent<HDAdditionalLightData>().volumetricDimmer = 4f;   // Blender's haze shows the cone clearly
+        AddLight(a3b, "BulbGlow", LightType.Point, B(0f, 0f, 2.1f), "#FFF4E0", 6f, null, 60f, 0.4f, 0.03f);
+        var a4 = Act("Act4_Dawn");
+        var gap = AddLight(a4, "DoorGap", LightType.Spot, B(0.75f, 2.95f, 1.9f), "#6BA8B8", 700f, B(-0.3f, -1.5f, 0f), 24f, 0.15f);
+        gap.GetComponent<HDAdditionalLightData>().volumetricDimmer = 4f;
+        AddLight(a4, "TealFill", LightType.Point, B(0.6f, 2.8f, 2.2f), "#6BA8B8", 40f, null, 60f, 0.4f, 0.6f);
+        AddLight(a4, "Bulb", LightType.Point, B(0f, 0f, 2.1f), "#FFF4E0", 5f);
+        foreach (Transform t in root) t.gameObject.SetActive(t.name == "Act1_Red");
+    }
+
+    // also usable on an existing scene: reuses the PostAndFog object and rewrites the profile asset
+    [MenuItem("Darkroom/Rebuild Volume Profile")]
+    public static void BuildVolume()
+    {
+        var go = GameObject.Find("PostAndFog");
+        if (go == null) go = new GameObject("PostAndFog");
+        var vol = go.GetComponent<Volume>();
+        if (vol == null) vol = go.AddComponent<Volume>();   // (no ?? : Unity's fake-null breaks it)
+        vol.isGlobal = true;
+        if (!AssetDatabase.IsValidFolder("Assets/Settings")) AssetDatabase.CreateFolder("Assets", "Settings");
+        AssetDatabase.DeleteAsset("Assets/Settings/Darkroom_Volume.asset");
+        var profile = ScriptableObject.CreateInstance<VolumeProfile>();
+        AssetDatabase.CreateAsset(profile, "Assets/Settings/Darkroom_Volume.asset");
+        vol.sharedProfile = profile;
+
+        var fog = profile.Add<Fog>(true);
+        fog.enabled.Override(true);
+        fog.enableVolumetricFog.Override(true);
+        fog.meanFreePath.Override(FogMeanFree);
+        fog.albedo.Override(new Color(0.9f, 0.9f, 0.9f));
+        fog.colorMode.Override(FogColorMode.ConstantColor);   // the haze is lit only by the room lights, no sky colour
+        fog.color.Override(Color.black);
+        fog.tint.Override(Color.black);
+        fog.maximumHeight.Override(3f);
+        fog.baseHeight.Override(0f);
+        var exp = profile.Add<Exposure>(true);
+        exp.mode.Override(ExposureMode.Fixed);
+        exp.fixedExposure.Override(ExposureEV);
+        var tone = profile.Add<Tonemapping>(true);
+        tone.mode.Override(TonemappingMode.ACES);
+        var grain = profile.Add<FilmGrain>(true);
+        grain.intensity.Override(0.25f);
+        var vig = profile.Add<Vignette>(true);
+        vig.intensity.Override(0.3f);
+        var sky = profile.Add<VisualEnvironment>(true);
+        sky.skyType.Override(0);                                 // closed room, no sky
+        var gi = profile.Add<GlobalIllumination>(true);           // screen-space bounce, close to Cycles' indirect light
+        gi.enable.Override(true);
+        var amb = profile.Add<IndirectLightingController>(true);
+        amb.indirectDiffuseLightingMultiplier.Override(0f);   // closed room: no sky light
+        amb.reflectionLightingMultiplier.Override(0.2f);
+        // the overrides are separate ScriptableObjects: without this they live only in memory and the saved
+        // profile comes back empty after a reload (found 2026-11-22: play mode showed sky light, no fog, auto exposure)
+        foreach (var c in profile.components)
+        {
+            c.hideFlags = HideFlags.HideInInspector | HideFlags.HideInHierarchy;
+            AssetDatabase.AddObjectToAsset(c, profile);
+        }
+        EditorUtility.SetDirty(profile);
+        AssetDatabase.SaveAssets();
+        EditorSceneManager.MarkSceneDirty(go.scene);
+    }
+
+    static void ApplySurface(GameObject room, string prefix, string tex, Vector2 tilePerMeter, float smooth)
+    {
+        var t = AssetDatabase.LoadAssetAtPath<Texture2D>("Assets/Room/Textures/" + tex + ".png");
+        foreach (var r in room.GetComponentsInChildren<MeshRenderer>(true))
+        {
+            if (!r.name.StartsWith(prefix)) continue;
+            var size = r.bounds.size;
+            var big = (prefix == "R02_floor" || prefix == "R03_ceiling")
+                ? new Vector2(size.x, size.z)
+                : new Vector2(Mathf.Max(size.x, size.z), size.y);
+            var mat = new Material(Shader.Find("HDRP/Lit")) { name = tex + "_" + r.name };
+            mat.SetTexture("_BaseColorMap", t);
+            mat.SetFloat("_Smoothness", smooth);
+            // the Blender cube's UVs give each face only a slice of 0..1: project the texture in world space instead
+            mat.SetFloat("_UVBase", 5f);                        // triplanar
+            mat.SetFloat("_TexWorldScale", tilePerMeter.x);
+            mat.EnableKeyword("_MAPPING_TRIPLANAR");
+            var path = "Assets/Room/Textures/" + mat.name + ".mat";
+            AssetDatabase.DeleteAsset(path);
+            AssetDatabase.CreateAsset(mat, path);
+            r.sharedMaterial = mat;
+        }
+    }
+
+    [MenuItem("Darkroom/Build Scene From Blender Export")]
+    public static void Build()
+    {
+        var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(RoomAsset);
+        if (prefab == null)
+        {
+            Debug.LogError("Darkroom: " + RoomAsset + " not imported (is com.unity.cloud.gltfast installed?)");
+            return;
+        }
+        var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+        var room = (GameObject)PrefabUtility.InstantiatePrefab(prefab);
+        room.name = "Room";
+        foreach (var l in room.GetComponentsInChildren<Light>(true)) l.gameObject.SetActive(false);
+        foreach (var c in room.GetComponentsInChildren<Camera>(true)) c.gameObject.SetActive(false);
+
+        ApplySurface(room, "R02_floor", "floor_checker", new Vector2(1f / 1.2f, 1f / 1.2f), 0.45f);
+        ApplySurface(room, "R01_wall", "wall_paint", new Vector2(0.4f, 0.4f), 0.1f);
+        ApplySurface(room, "R03_ceiling", "ceiling_stain", new Vector2(0.25f, 0.25f), 0.05f);
+        foreach (var r in room.GetComponentsInChildren<Renderer>(true))
+            if (r.name.StartsWith("R08_bulb") && !r.name.StartsWith("R08_bulb_"))
+                r.enabled = false;   // the glowing bulb mesh is hidden while the bulb is off (act 1)
+
+        BuildRigs(new GameObject("Lights").transform);
+        BuildVolume();
+
+        var camGo = new GameObject("PlayerCamera");
+        camGo.tag = "MainCamera";
+        camGo.transform.position = B(0.0f, -1.6f, 1.6f);
+        camGo.transform.rotation = Quaternion.LookRotation(B(0.6f, 3.0f, 1.0f) - camGo.transform.position);
+        var cam = camGo.AddComponent<Camera>();
+        cam.fieldOfView = 60f;
+        cam.nearClipPlane = 0.03f;
+        camGo.AddComponent<HDAdditionalCameraData>();
+        camGo.AddComponent<AudioListener>();
+
+        EditorSceneManager.SaveScene(scene, ScenePath);
+        Debug.Log("Darkroom: scene built at " + ScenePath);
+    }
+
+    // switch the active act rig, e.g. SetAct("Act3b_Bulb")
+    public static void SetAct(string act)
+    {
+        var root = GameObject.Find("Lights");
+        foreach (Transform t in root.transform) t.gameObject.SetActive(t.name == act);
+        // act 4: the steel door stands ajar (Blender rig: 25 deg into the room; X is mirrored in Unity)
+        var leaf = GameObject.Find("R04_door_leaf");
+        if (leaf != null) leaf.transform.localRotation = Quaternion.Euler(0f, act == "Act4_Dawn" ? 25f : 0f, 0f);
+        var seal = GameObject.Find("R04_door_seal");
+        if (seal != null) seal.SetActive(act != "Act4_Dawn");
+    }
+}

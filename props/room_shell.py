@@ -139,12 +139,40 @@ bpy.ops.mesh.primitive_uv_sphere_add(radius=0.04, location=(0, 0, H - cord_len -
 bpy.context.object.name = "R08_bulb"
 bpy.context.object.data.materials.append(bulb_m)
 
-# --- two drying lines across the room (west -> east) at 2.2 m, above eye height, with clothespins ---
-for li, y in enumerate((0.6, -0.4)):
-    cyl(f"R09_drying_line_{li}", 0.002, W, (0, y, 2.2 + 0.03 * li), string_m, rot=(0, math.radians(90), 0), verts=6)
-    for k in range(14):
-        x = -W / 2 + 0.3 + k * (W - 0.6) / 13
-        box(f"R09_clothespin_{li}_{k}", (0.012, 0.01, 0.07), (x, y, 2.2 + 0.03 * li - 0.02), wood)
+# --- two drying lines across the room (west -> east), sagging under their own weight (2026-11-22: the straight
+# rods read as stiff bars, not string). Hooks on the walls at 2.2 m, about 12 cm of sag in the middle.
+# Pins sit where assemble_room.py hangs prints (line 0) and film strips (line 1), plus a few empty ones.
+LINE_Y = (0.6, -0.4)
+SAG = 0.12
+
+
+def line_z(li, x):
+    return 2.2 + 0.03 * li - SAG * (1 - (2 * x / W) ** 2)
+
+
+PIN_X = ([-1.7 + k * 0.62 for k in range(6)] + [-1.4, 0.55, 1.6],
+         [-1.4 + k * 0.62 for k in range(6)] + [-1.9, 0.2, 1.75])
+for li, y in enumerate(LINE_Y):
+    pts = [(-W / 2 + W * t / 24, y, line_z(li, -W / 2 + W * t / 24)) for t in range(25)]
+    cu = bpy.data.curves.new(f"R09_drying_line_{li}", "CURVE")
+    cu.dimensions, cu.bevel_depth, cu.bevel_resolution = "3D", 0.0015, 2
+    sp = cu.splines.new("POLY")
+    sp.points.add(len(pts) - 1)
+    for pnt, (x, yy, z) in zip(sp.points, pts):
+        pnt.co = (x, yy, z, 1)
+    ob = bpy.data.objects.new(f"R09_drying_line_{li}", cu)
+    ob.data.materials.append(string_m)
+    bpy.context.scene.collection.objects.link(ob)
+    bpy.context.view_layer.objects.active = ob
+    ob.select_set(True)
+    bpy.ops.object.convert(target="MESH")
+    ob.select_set(False)
+    for side in (-1, 1):  # small wall hooks
+        box(f"R09_hook_{li}_{side}", (0.03, 0.01, 0.01), (side * (W / 2 - 0.015), y, line_z(li, side * W / 2)), steel)
+    for k, x in enumerate(PIN_X[li]):
+        slope = -SAG * 8 * x / W ** 2  # dz/dx of the sag, so the pin sits square on the string
+        o = box(f"R09_clothespin_{li}_{k}", (0.012, 0.01, 0.07), (x, y, line_z(li, x) - 0.02), wood)
+        o.rotation_euler = (0, -math.atan(slope), 0)
 
 # --- planning wall board on the east wall, north of the window ---
 bx_y, bw, bh = 1.3, 2.4, 1.5

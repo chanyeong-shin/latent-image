@@ -1,0 +1,261 @@
+[
+ {
+  "id": "A0-1_timer_lock",
+  "seed": 701,
+  "sec": 10.0,
+  "file": "A0-1_timer_lock_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Insert shot, 50mm, low side angle along the inside face of a heavy grey steel door: a small black lock box with a white mechanical minute dial and a steel bolt; a hand turns the dial, the bolt slides shut. Light: almost total darkness; only the green glow of a keypad beside the door rakes across the scratched steel and the knuckles, everything else black. Light: near darkness, green keypad and red lamp glow. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A0-2_in_use_switch",
+  "seed": 701,
+  "sec": 8.1,
+  "file": "A0-2_in_use_switch_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 85mm, from below: a small red 'in use' lamp box above a dark steel door frame flickering on, its red glow blooming in the haze; a finger on an old toggle switch in the soft-focus foreground. Light: the red lamp is the only source, red light falls in a fan down the door, the rest is black. Light: near darkness, green keypad and red lamp glow. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-1_hook_floor",
+  "seed": 701,
+  "sec": 8.1,
+  "file": "A1-1_hook_floor_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Low ground-level shot, 24mm, camera on the checker floor: in the foreground broken glass shards catching red light, a large wooden studio display frame lying face down, a crumpled navy apron with a white name tag, a torn wall calendar page for May 2021, a broken green bottle; the bottom of a steel door in the dark background. Light: red darkroom safelight from high left (#D92B2B), glints on glass, long shadows. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; no hands, nobody in the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-2_planning_wall",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A1-2_planning_wall_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Medium close-up, 40mm, slightly low, slow push-in on an empty wall with nobody in front of it and no hands: a wall of black-and-white surveillance photos of one middle-aged office worker in a grey suit seen from far away, several cut with scissors, a street map with taut red string, a commute timetable, a plan sheet for today. Light: a single red safelight from the left rakes across the wall (#D92B2B), the photos half in shadow, the right side black. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; no hands, nobody in the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-3_cassette_1",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A1-3_cassette_1_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Extreme close-up, 100mm macro, eye level with a desk: the window of a grey 1990s portable cassette recorder, the tape reels starting to turn, a finger lifting off the play key; a row of labelled cassettes out of focus behind. Light: red safelight glow from behind (#D92B2B) as a rim on the plastic, the front side in shadow. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-4_film_rewind",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A1-4_film_rewind_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Insert, 100mm macro, top three-quarter angle: the top plate of a black 35mm SLR, fingers unfolding and turning the rewind crank while a thumb holds the release button on the base, the long telephoto lens leading out of frame. Light: a hard red key from the side (#D92B2B), specular highlights on the chrome edges, black background. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-5_dev_tank_key",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A1-5_dev_tank_key_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Overhead insert, 50mm: on dark wet stainless steel a black film developing tank with its lid off, a spiral reel lying beside it, and an open palm holding a small tarnished brass key with a paper tag. Light: red safelight from above (#D92B2B), reflections in the water drops, edges of the frame black. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-6_drawer_filter_note",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A1-6_drawer_filter_note_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: High angle close-up, 35mm, looking down into an old wooden desk drawer just pulled open, the brass key in its lock in the foreground: two square filter glasses, amber and dark green, in thin black frames and a folded hand-written note. Light: red light spills into the drawer from above, the amber glass glows faintly. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-7_door_handle",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A1-7_door_handle_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Tense close-up, 85mm, tight on the lever handle of a heavy steel door from inside: the handle slowly turns down by itself and stops against the drawn bolt. Under the door, a thin bright line of hallway light broken by the shadow of two feet. Nobody is visible. Light: the red safelight from behind camera, the door half in black, the bright gap the only clean light. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; no hands, nobody in the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-8A_hostility",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A1-8A_hostility_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 50mm, low angle against the planning wall: a utility knife pushed blade-first into the cork, pinning today's plan sheet; behind it, out of focus, the dark steel door. Light: hard red side light (#D92B2B) making the blade gleam, heavy shadow, tension. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-8B_upright_frame",
+  "seed": 701,
+  "sec": 8.1,
+  "file": "A1-8B_upright_frame_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Medium close-up, 50mm, low side angle: two hands stand a broken wooden studio frame upright against a dark wall; through the cracked glass a faded photo of a smiling woman in front of a small photo studio. Light: soft red glow from the side and a faint warm reflection in the glass; quiet, tender. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A1-8C_hide_curtain",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A1-8C_hide_curtain_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Claustrophobic close-up, 35mm, inside the folds of a heavy black blackout curtain: a darkroom timer clutched against a dark sleeve, its luminous green hands the only light; a vertical sliver of red light through the curtain gap; strong vignette. Light: red safelight (#D92B2B). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-1_filter_swap_ink",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A2-1_filter_swap_ink_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 50mm, below a wall-mounted black safelight lamp: a hand slides a glowing amber filter glass into its slot; on the steel counter below, out of focus then sharp, a contact sheet where red pencil circles have just appeared. Light: the new amber light (#E88A24) floods down in a cone through haze, deep brown around. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-2_dilution",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A2-2_dilution_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Medium close-up, 85mm, eye level with a clear measuring graduate held up against the light: brown developer being poured in, the liquid glowing amber; four shallow trays in a row on the steel sink soft behind, coloured tongs beside each. Light: amber safelight (#E88A24) behind the graduate as a backlight, black background. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-3A_burn_print",
+  "seed": 701,
+  "sec": 8.1,
+  "file": "A2-3A_burn_print_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 50mm, low angle: a wet print pressed flat on a glowing white light box, the image of a man seen from behind turning black from the edges; the harsh white glow lights the underside of a hand from below against the amber dark. Light: hard white from below, amber rim. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-3B_hang_print",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A2-3B_hang_print_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 85mm, nobody in the frame and no hands: only a drying line with a wooden clothespin holding a wet black-and-white print showing a middle-aged man seen from behind, seated before a memorial portrait, hangs from a wooden clothespin, a drop of water falling from its corner frozen in the amber backlight; other prints soft in the foreground. Light: amber safelight behind (#E88A24), silhouettes, haze. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-3C_sink_print",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A2-3C_sink_print_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Top-down extreme close-up, 100mm: the surface of a dark tray of liquid; under it a print lies submerged, only a blurred shape and the reflection of the amber lamp on the surface. Light: a single amber reflection (#E88A24), everything else black, still. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-3_crop_reveal",
+  "seed": 701,
+  "sec": 8.1,
+  "file": "A2-3_crop_reveal_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Overhead close-up, 50mm, looking straight down into a developing tray: bamboo tongs rock a black-and-white print under shimmering liquid; the image is surfacing: the back of a middle-aged man seated motionless before a memorial portrait with a bottle in his hand, seen from behind, his face not visible. Light: amber (#E88A24) reflections rippling on the liquid, black around the tray. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-4_pinhole",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A2-4_pinhole_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Macro close-up, 100mm, over the shoulder of a small home-made black pinhole camera box: on its frosted ground-glass back glows an upside-down, mirrored image of a wooden large-format studio camera; a pencil sketch of crossing light rays out of focus beside it. Light: the faint glowing image is the brightest thing, amber rim on the box. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-5_bellows_key",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A2-5_bellows_key_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 50mm, side angle: fingers reach into the deep folds of the black leather bellows of a wooden large-format camera with brass fittings and draw out a small brass key. Light: amber key light from the side catching brass and varnished wood, the bellows' folds in deep shadow. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-6_flatfile_notices",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A2-6_flatfile_notices_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Medium close-up, 35mm, low angle: a heavy chain slipping off a grey steel flat-file cabinet, the brass padlock hanging open; beside it the side of a wooden crate with two curling official paper notices; a half-burnt clinic record and an orange pill bottle on the open drawer. Light: amber from above left, hard shadows of the chain. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A2-7_board_1",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A2-7_board_1_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: High angle close-up, 35mm, over a dark wooden bench: a board like a giant contact sheet with empty frame slots, hands placing small photo and document cards into them, dates running in reverse along the edges. Light: a pool of amber light on the board, the bench edges falling to black. Light: warm amber safelight (#E88A24). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A3-1_neg_pos",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A3-1_neg_pos_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 85mm, low angle across a glowing light box: a negative strip and a positive print side by side under a loupe; in the negative a dark figure seems to glare, in the print the same figure is a man seen from behind in a dark corridor holding a door handle. Light: the light box glows white from below, dim dark-green ambience (#1E5B3A) around, black background. Light: dim dark green with the white enlarger light. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A3-2_aperture_focus",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A3-2_aperture_focus_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 50mm, from the side of a photographic enlarger (a chrome column with a lamp head and bellows fixed above a baseboard, not a hand-held camera): fingers turn the aperture ring on the enlarger's lens; a sharp cone of white light falls through haze onto the easel below, where the projected image shows a sharp kitchen table with a broken cup and a hospital receipt. Light: the white beam (#FFFFFF) is the only bright light, dark green (#1E5B3A) in the shadows. Light: dim dark green with the white enlarger light. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A3-3_tape_splice",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A3-3_tape_splice_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Macro insert, 100mm: on an aluminium splicing block a razor blade and white splicing tape join two ends of brown cassette tape; a recorder's speed dial soft behind. Light: a small hard green-tinted key (#1E5B3A) from the side, specular on the blade, black background. Light: dim dark green. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A3-4_backdrop_papersafe",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A3-4_backdrop_papersafe_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Wide-ish shot, 28mm, low: a tall painted-cloud studio backdrop pulled down to the floor, its pale inner side covered with old pencil notes and taped prints, lit by a single narrow beam of projected white light; the rest of the room pitch dark green-black. Light: dim dark green. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A3-5_pull_cord",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A3-5_pull_cord_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Low angle medium shot, 24mm, from the floor: a hand pulls the cord of a bare bulb hanging over a lone wooden chair; the bulb just flaring on (#FFF4E0), its hard light exploding through the haze, the chair's shadow thrown long across the checker floor, the walls revealed for the first time. Light: the bare bulb (#FFF4E0). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A3-6A_pin_film",
+  "seed": 701,
+  "sec": 8.1,
+  "file": "A3-6A_pin_film_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 85mm: a hand pushes a pin through cut and torn strips of film negatives over a plan sheet on a wall; hard top light from a bare bulb (#FFF4E0), the film strips casting sharp little shadows, low bass mood. Light: the bare bulb (#FFF4E0). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A3-6B_project_wall",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A3-6B_project_wall_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Wide shot, 24mm, from behind a lone wooden chair in silhouette: an enlarger turned to the wall throws a large projected image across the pale wall through haze, visible through splice lines and scratches: a young family of three in front of a small photo studio, faces small and soft. The projector beam is the only light. Light: the bare bulb (#FFF4E0). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; no hands, nobody in the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A3-6C_empty_shutter",
+  "seed": 701,
+  "sec": 8.1,
+  "file": "A3-6C_empty_shutter_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 50mm: a black cloth half pulled off a wall mirror whose centre is so scratched that no reflection of a face shows, only smeared light; a camera raised toward it; the bare bulb behind about to go dark. Light: hard bulb backlight, the mirror flaring, deep shadow. Light: the bare bulb (#FFF4E0). Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A4-1_mirror_memo",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A4-1_mirror_memo_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Extreme close-up, 100mm macro: fingertips trace small hand-written pencil lines on the wooden rim of a scratched mirror, black cloth and silver tape hanging off the corner. Light: warm bulb (#FFF4E0) from above, a cold teal tone (#6BA8B8) in the scratched glass. Light: cold teal (#6BA8B8) with a warm bulb accent. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A4-2_candle_wax",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A4-2_candle_wax_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Macro close-up, 100mm, eye level with a small shrine shelf: a red plastic lighter's flame melts the hardened wax of a burnt-down candle on a saucer, a tiny rolled slip of paper appearing in the wax; a framed graduation photo out of focus behind. Light: the flame is the key light, warm orange on the wax, teal darkness around. Light: cold teal (#6BA8B8) with a warm bulb accent. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A4-3_safe_dial",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A4-3_safe_dial_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Close-up, 85mm, low angle on a small old black steel safe standing on a wooden crate with paper notices: fingers turn the brass combination dial, the worn numbers catching warm bulb light (#FFF4E0), cold teal (#6BA8B8) on the black steel, the background black. Light: cold teal (#6BA8B8) with a warm bulb accent. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A4-4_three_frames",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "A4-4_three_frames_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Top-down close-up, 85mm, on a glowing light box: an uncut strip of three negative frames beside a black light-tight envelope: a woman walking across a street, then a violently blurred frame, then an indistinct dark rainy street (not graphic); between the first and second frame a tiny half-made scissor nick in the film edge, the focal point. Light: white from below only, everything around black. Silence. Light: cold teal (#6BA8B8) with a warm bulb accent. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "A4-5_door_unlocked",
+  "seed": 701,
+  "sec": 8.1,
+  "file": "A4-5_door_unlocked_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Medium shot, 35mm, low and slightly behind a dark wooden chair: the heavy steel door, its timer lock box at zero and its bolt drawn back; cold teal dawn light (#6BA8B8) leaks in thin lines around the door edges and through haze; warm bulb light fading behind. Nobody in the frame. Light: cold teal (#6BA8B8) with a warm bulb accent. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; no hands, nobody in the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "END-B_burn_plan",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "END-B_burn_plan_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Ending B: a hand drops the folded plan notes from the planning wall into the fire-blackened tin bucket and lights them with a red plastic lighter; small flames, ash rising. Light: cold teal dawn (#6BA8B8) with a warm bulb accent. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ },
+ {
+  "id": "END-C_belongings_desk",
+  "seed": 701,
+  "sec": 8.0,
+  "file": "END-C_belongings_desk_s701.png",
+  "prompt": "Image 1 is a lit 3D render of a game scene: keep its camera, composition, objects and placement, and keep its light (sources, colour, direction, falloff, haze). The object lit by the key light is the puzzle target and must stay the clearest, brightest thing in the frame. Finish it as a frame of a high-quality first-person narrative mystery game with cinematic film lighting, refine materials, add the small action of the beat: Ending C: on the small wooden desk the telephoto film camera, the home-made pinhole camera, an ID card and the orange pill bottle laid out squarely side by side, hands just leaving them. Light: cold teal dawn (#6BA8B8) with a warm bulb accent. Darkroom of the late mother's closed photo studio; lived in, not a ruin. Never a face or a body; only the young man's hands may enter the frame. No text, captions or watermarks."
+ }
+]

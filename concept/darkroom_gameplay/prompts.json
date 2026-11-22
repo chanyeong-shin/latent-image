@@ -1,0 +1,482 @@
+[
+ {
+  "id": "G00_title",
+  "title": "타이틀: 카메라 뷰파인더 프레임 너머의 닫힌 철문 (2026-xx-xx)",
+  "seed": 801,
+  "sec": 22.2,
+  "file": "G00_title_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Title screen of the game seen through a camera viewfinder frame: thin focusing marks and a date stamp area in the corners (no readable text), through it a heavy grey steel door at the end of a dark room, faint green keypad glow. Light: near darkness, only small glows (green keypad, luminous timer, red lamp). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G01_enter",
+  "title": "오프닝: 문을 열고 계단 쪽에서 암실로 들어선다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G01_enter_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person view just inside a darkroom doorway, the heavy steel door swung open behind, faint hallway light from the stairs falling in a long wedge across a black-and-white checker floor into a pitch-dark room. Light: near darkness, only small glows (green keypad, luminous timer, red lamp). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G02_close_door",
+  "title": "오프닝: 철문을 닫는다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G02_close_door_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: hands pushing a heavy grey steel door shut from the inside, the last thin line of hallway light narrowing at the edge, rubber seals, darkness. Light: near darkness, only small glows (green keypad, luminous timer, red lamp). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G03_timer_lock",
+  "title": "오프닝: 안쪽 타이머 잠금을 스스로 건다",
+  "seed": 801,
+  "sec": 14.1,
+  "file": "G03_timer_lock_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person close shot: a hand turns the white minute dial of a small black timer lock box on the inside of a steel door and the steel bolt slides shut; green keypad glow beside it. Light: near darkness, only small glows (green keypad, luminous timer, red lamp). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G04_in_use",
+  "title": "오프닝: '사용 중' 등을 켠다",
+  "seed": 801,
+  "sec": 18.1,
+  "file": "G04_in_use_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Looking up at a small red 'in use' lamp box above a steel door flickering on, red glow blooming in the dark. Light: near darkness, only small glows (green keypad, luminous timer, red lamp). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G05_safelight_on",
+  "title": "오프닝: 벽의 안전등 스위치를 눌러 빨간 빛이 켜진다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G05_safelight_on_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: a finger presses an old wall switch and a red darkroom safelight above a long stainless sink comes on, deep red light spreading over trays and brown bottles, the rest of the room emerging from black. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G10_first_look",
+  "title": "1막: 빨간 빛 속 방 전체를 처음 둘러본다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G10_first_look_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Wide first-person view of a darkroom-workroom under one red safelight: sink with trays on the left, enlarger bench in the far corner, steel door ahead, pinned photographs on the right wall, a lone wooden chair in the middle. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G11_hook_floor",
+  "title": "1막 훅: 문 앞 바닥의 깨진 사진관 액자·앞치마·달력·술병",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G11_hook_floor_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Looking down at the floor inside the door under red light: a large wooden photo-studio frame face down in broken glass, a crumpled navy studio apron with a name tag, a torn shop calendar of May 2021, a broken green bottle. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G12_planning_wall",
+  "title": "1막: 동쪽 벽 계획 벽 — 오늘 날짜 계획표, 출퇴근 시간표, 잘린 감시 사진",
+  "seed": 801,
+  "sec": 14.1,
+  "file": "G12_planning_wall_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person facing a wall of pinned black-and-white prints of one middle-aged office worker taken from a distance, several cut with scissors, a hand-written commute timetable, a map with pen marks, a plan sheet for today, above a small wooden desk; red safelight light. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G13_cropped_photo",
+  "title": "1막: 계획 벽의 잘린 감시 사진을 집어 본다 (D-07)",
+  "seed": 801,
+  "sec": 16.1,
+  "file": "G13_cropped_photo_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close first-person: a hand holds a scissor-cropped black-and-white photo of a middle-aged man raising his fist toward something cut out of the frame; red light; the pinned wall behind out of focus. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G14_cassette_1",
+  "title": "1막: 책상 녹음기로 카세트 1번 재생 — 파열음",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G14_cassette_1_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person at a small wooden desk: a finger presses play on a grey 1990s cassette recorder, a cassette turning in the window, other labelled cassettes in a row; red light. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G15_film_rewind",
+  "title": "1막 기믹: 망원 필름 카메라 되감기 해제 + 크랭크",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G15_film_rewind_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person close: two hands on a black 35mm SLR with a telephoto lens, a thumb pressing the rewind release button underneath while the other hand turns the rewind crank on top; red light. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G16_dev_tank_key",
+  "title": "1막: 싱크대 필름 현상 탱크를 열어 황동 열쇠를 꺼낸다",
+  "seed": 801,
+  "sec": 4.0,
+  "file": "G16_dev_tank_key_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person at a stainless darkroom sink: a black film developing tank opened, its spiral reel set aside, a small brass key with a paper tag in the palm; red light glinting on wet steel. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G17_drawer",
+  "title": "1막: 열쇠로 책상 서랍을 열고 호박색 필터와 3인칭 쪽지를 얻는다",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G17_drawer_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person looking into a pulled-open wooden desk drawer with the brass key in its lock: two square safelight filters, amber and dark green, and a folded hand-written note; red light. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G18_footsteps",
+  "title": "1막 이벤트: 천장 위 2층에서 발소리가 계단으로 내려온다",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G18_footsteps_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person looking up at a stained ceiling of a red-lit darkroom, a bare bulb on a cord swaying slightly, dust falling from the ceiling as footsteps pass overhead. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G19_door_handle",
+  "title": "1막 이벤트: 철문 손잡이가 바깥에서 돌아간다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G19_door_handle_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. The lever handle of a heavy steel door turning down by itself from outside and stopping against the bolt; a thin line of hallway light under the door broken by the shadow of two feet; red light; nobody inside. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G1A_choice_A",
+  "title": "1막 선택 A (적의): 계획표 위에 칼을 꽂고 문을 노려본다",
+  "seed": 801,
+  "sec": 10.0,
+  "file": "G1A_choice_A_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: a utility knife pushed blade-first into the wall over today's plan sheet, the door glimpsed at the edge; hard red light, tension. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G1B_choice_B",
+  "title": "1막 선택 B (마주할 여지): 깨진 어머니 액자를 바로 세운다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G1B_choice_B_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: two hands stand a broken wooden studio frame upright against the wall by the door; through cracked glass a faded photo of a smiling woman in front of a small photo studio; red light. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G1C_choice_C",
+  "title": "1막 선택 C (회피): 커튼 뒤에 숨어 타이머 소리를 막는다",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G1C_choice_C_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Claustrophobic first-person from inside the folds of a black blackout curtain, a darkroom timer pressed against the chest, a sliver of red light through the curtain gap. Light: one red darkroom safelight (#D92B2B), deep red and black. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G20_filter_swap",
+  "title": "2막: 안전등 필터를 호박색으로 바꾼다",
+  "seed": 801,
+  "sec": 12.0,
+  "file": "G20_filter_swap_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: a hand slides an amber filter into a black safelight on the wall above a stainless sink, the light turning from red to warm amber. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G21_hidden_ink",
+  "title": "2막 기믹: 호박색 빛에서 숨은 빨간 잉크 동그라미가 드러난다",
+  "seed": 801,
+  "sec": 10.4,
+  "file": "G21_hidden_ink_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close first-person over a contact sheet of small black-and-white frames on a steel counter: red ink circles that were invisible under red light now clearly visible under amber light. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G22_dilution",
+  "title": "2막 퍼즐: 계량 실린더로 약품을 희석해 트레이 4개를 채운다",
+  "seed": 801,
+  "sec": 16.1,
+  "file": "G22_dilution_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: pouring brown developer from a brown bottle into a clear measuring graduate held up against the amber light, four shallow trays in a row on the steel sink, coloured tongs beside each. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G23_develop",
+  "title": "2막 퍼즐: 4단계 트레이로 인화지를 현상한다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G23_develop_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: bamboo tongs rocking a sheet of photo paper in the second of four developing trays, the image starting to appear; amber light rippling on the liquid. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G24_crop_reveal",
+  "title": "2막 반전 ①: 잘려 나간 프레임 바깥 — 영정 앞 아버지의 뒷모습",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G24_crop_reveal_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close over a developing tray: the print shows the back of a middle-aged man sitting motionless before a memorial portrait, a bottle in his hand, his face unseen; amber reflections. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G25A_burn",
+  "title": "2막 선택 A: 라이트박스에 대어 인화지를 태운다",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G25A_burn_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: a wet print pressed onto a glowing white light box, the image of the man going black from the edges; harsh white against amber. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G25B_hang",
+  "title": "2막 선택 B: 끝까지 현상해 건조줄에 건다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G25B_hang_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: a hand clips a wet print of the man seen from behind onto a sagging drying line with a wooden clothespin, water dripping, amber backlight. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G25C_sink",
+  "title": "2막 선택 C: 물속에 가라앉혀 둔다",
+  "seed": 801,
+  "sec": 10.0,
+  "file": "G25C_sink_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Looking down into a dark developing tray: a print lies submerged, only a blurred shape and the reflection of the amber lamp on the surface. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G26_pinhole",
+  "title": "2막 기믹: 수제 핀홀 카메라 간유리에 뒤집힌 상 — 대형 카메라 속 열쇠",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G26_pinhole_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close first-person: a home-made black pinhole camera box on a desk, its frosted ground glass showing an upside-down image of a wooden large-format camera with a small key shape inside its bellows; a sketch of crossing rays. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G27_bellows_key",
+  "title": "2막: 대형 카메라 벨로우즈 속에서 열쇠를 꺼낸다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G27_bellows_key_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: fingers reaching into the folds of the black bellows of a wooden large-format studio camera on a tripod and drawing out a small brass key; amber light on brass and wood. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G28_flat_file",
+  "title": "2막: 사슬 자물쇠를 풀고 도면함을 연다 — 휴업 신고서·재개발 안내문",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G28_flat_file_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: a heavy chain sliding off a grey steel flat-file cabinet, the brass padlock hanging open, a wide drawer pulled out with old drawings; on the wooden crate beside it two curling official paper notices. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G29_record",
+  "title": "2막: 그을린 상담 기록과 약병을 찾는다",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G29_record_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close first-person: a half-burnt clinic record with only a few words and a number 7 readable, and an orange prescription pill bottle, on top of a grey cabinet; amber light. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G2A_board_1",
+  "title": "2막 퍼즐: 1차 밀착 인화지 보드 — 사진·문서 카드를 역순으로 맞춘다",
+  "seed": 801,
+  "sec": 16.1,
+  "file": "G2A_board_1_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Top-down first-person over a wooden bench: a board like a giant contact sheet with frame slots, hands placing photo and document cards into them, dates running in reverse order; amber light. Light: warm amber safelight (#E88A24), deep brown shadow. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G30_green",
+  "title": "3막: 필터를 짙은 초록으로 바꾼다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G30_green_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Wide first-person: the darkroom drowned in a dim sickly dark-green safelight, the room looking underwater and unreal, the lone chair in the middle. Light: dim dark-green safelight (#1E5B3A), cold white enlarger beam where present. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G31_neg_pos",
+  "title": "3막 반전 ②: 라이트박스 위 네거티브와 포지티브 — 문고리 앞의 망설임",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G31_neg_pos_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close over a glowing light box: a negative strip where a dark figure seems to glare, beside a positive print where the same man stands in a dark corridor holding a door handle, neither entering nor leaving; loupe beside them. Light: dim dark-green safelight (#1E5B3A), cold white enlarger beam where present. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G32_aperture",
+  "title": "3막 반전 ③: 확대기 조리개 f/2.8→f/11, 배경의 깨진 컵·병원 영수증이 선명해진다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G32_aperture_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person at a photographic enlarger: fingers turning the aperture ring, a sharp white cone of light onto the easel where the projected image shows a kitchen table with a broken cup and a hospital receipt in sharp focus. Light: dim dark-green safelight (#1E5B3A), cold white enlarger beam where present. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G33_splice",
+  "title": "3막 퍼즐: 끊어진 테이프를 접합한다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G33_splice_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Macro first-person: two ends of brown cassette tape joined on an aluminium splicing block with a razor blade and white splicing tape; dim green light. Light: dim dark-green safelight (#1E5B3A), cold white enlarger beam where present. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G34_speed_dial",
+  "title": "3막 퍼즐: 녹음기 속도 다이얼을 맞춰 침묵과 한숨을 복원한다",
+  "seed": 801,
+  "sec": 4.0,
+  "file": "G34_speed_dial_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close first-person: a finger turning a small speed dial on a grey cassette recorder, the spliced tape turning in the window; dim green light. Light: dim dark-green safelight (#1E5B3A), cold white enlarger beam where present. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G35_board_2",
+  "title": "3막 퍼즐: 카세트 5개·졸업사진·테스트 스트립으로 2차 타임라인",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G35_board_2_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Top-down over a bench: five cassette tapes, a middle-school graduation photo and test strips being arranged into a timeline on the contact-sheet board; dim green light. Light: dim dark-green safelight (#1E5B3A), cold white enlarger beam where present. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G36_backdrop",
+  "title": "3막: 배경지를 끝까지 내려 안쪽 면의 기록을 본다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G36_backdrop_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: a tall painted-cloud studio backdrop pulled down, its inner side covered with old pencil notes and taped prints, lit by one narrow beam; dark green room. Light: dim dark-green safelight (#1E5B3A), cold white enlarger beam where present. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G37_paper_safe",
+  "title": "3막: 완전한 어둠 속에서 인화지 보관함을 연다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G37_paper_safe_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Almost total darkness: a hand opening the drop-front of a black light-tight paper safe, only the faint luminous green timer hands giving shape. Light: near darkness, only small glows (green keypad, luminous timer, red lamp). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G38_mirror_hint",
+  "title": "3막: '밝은 빛 아래서 거울과 방을 마주하라'는 단서 투사",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G38_mirror_hint_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person facing a small private corner: a wall mirror covered with black cloth and silver tape lit by a faint projected rectangle of light; dim green. Light: dim dark-green safelight (#1E5B3A), cold white enlarger beam where present. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G39_pull_cord",
+  "title": "3막: 맨전구 줄을 당겨 방을 처음으로 환하게 켠다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G39_pull_cord_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Low first-person: a hand pulling the cord of a bare bulb over a lone wooden chair, the bulb flaring on, the whole room lit plainly for the first time, the chair's shadow on the checker floor. Light: one bare bulb (#FFF4E0), plain warm white, hard shadows. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G3A_lit_room",
+  "title": "3막: 처음 밝아진 방 전체",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G3A_lit_room_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Wide first-person of the whole darkroom-workroom under one bare bulb: every corner readable for the first time, honest and exposed, faded pale walls, the chair in the middle. Light: one bare bulb (#FFF4E0), plain warm white, hard shadows. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G3B_choice_A",
+  "title": "3막 선택 A (복수 고정): 찢긴 필름을 계획표 위에 핀으로 꽂는다",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G3B_choice_A_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: a hand pinning cut and torn film strips over today's plan sheet on the wall; hard bulb light. Light: one bare bulb (#FFF4E0), plain warm white, hard shadows. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G3C_choice_B",
+  "title": "3막 선택 B: 접합한 필름을 확대기로 벽에 투사 — 옛 가족",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G3C_choice_B_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Wide first-person: an enlarger turned to the wall throws a large projected image through haze: a young family of three in front of a small photo studio, visible through splice lines; the lone chair in silhouette. Light: one bare bulb (#FFF4E0), plain warm white, hard shadows. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G3D_choice_C",
+  "title": "3막 선택 C: 거울 천을 벗기고 긁힌 거울에 빈 셔터",
+  "seed": 801,
+  "sec": 4.0,
+  "file": "G3D_choice_C_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: the black cloth pulled off a wall mirror whose centre is scratched so no face shows; a camera raised toward it, the shutter clicking on nothing. Light: one bare bulb (#FFF4E0), plain warm white, hard shadows. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G40_mirror_memo",
+  "title": "4막: 긁힌 거울 테두리의 자필 메모",
+  "seed": 801,
+  "sec": 4.0,
+  "file": "G40_mirror_memo_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close first-person: fingertips tracing small hand-written pencil lines on the wooden rim of a scratched mirror. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G41_candle",
+  "title": "4막: 라이터로 촛농을 녹여 마지막 단서를 꺼낸다",
+  "seed": 801,
+  "sec": 4.0,
+  "file": "G41_candle_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close first-person: a red lighter flame melting a burnt-down candle on a small shrine shelf, a tiny rolled slip of paper appearing in the wax, a framed graduation photo behind. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G42_board_3",
+  "title": "4막 퍼즐: 3차 보드 — 반복 숫자로 금고 번호를 맞춘다",
+  "seed": 801,
+  "sec": 16.1,
+  "file": "G42_board_3_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Top-down over the contact-sheet board now full: cards and notes connected, the repeated numbers 2021 05 07 and exposure notes circled; warm bulb against teal shadows. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G43_safe_dial",
+  "title": "4막 퍼즐: 금고 다이얼을 돌린다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G43_safe_dial_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Close first-person: fingers turning the brass dial of a small old black safe on a wooden crate; warm key on the brass, teal shadows. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G44_safe_open",
+  "title": "4막: 금고 문이 열리고 차광 봉투가 보인다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G44_safe_open_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: the door of a small black safe swung open, inside a single black light-tight envelope; warm light spilling in. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G45_three_frames",
+  "title": "4막 클라이맥스: 2021.05.07 연속 3컷 네거티브와 가위 흠집",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G45_three_frames_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Top-down close on a glowing light box: an uncut strip of three negatives: a woman crossing a street smiling, a violently blurred frame, an indistinct rainy street; a tiny half-made scissor nick between frame one and two. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G46_door_free",
+  "title": "4막: 타이머 잠금이 풀린 철문 앞에 선다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "G46_door_free_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person standing before the steel door, the timer lock box at zero and its bolt drawn; cold teal dawn light at the door edges, the warm room behind. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "GEA_1_stairs",
+  "title": "엔딩 A: 문을 열고 2층 계단으로 올라간다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "GEA_1_stairs_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person through an open steel door: a narrow dark staircase going up to the family home, cold light from above, footsteps. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "GEA_2_news",
+  "title": "엔딩 A: 암전 후 뉴스 속보 — 자택에서 50대 사망",
+  "seed": 801,
+  "sec": 12.1,
+  "file": "GEA_2_news_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. Black screen fading to a grainy newspaper front page lying on a dark floor, headline area blurred and unreadable, a photo of a house; cold light. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "GEB_1_burn",
+  "title": "엔딩 B: 계획 메모를 양동이에 넣고 라이터로 태운다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "GEB_1_burn_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: folded plan notes dropped into a fire-blackened tin bucket and lit with a red lighter, small flames and rising ash; warm firelight against teal. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "GEB_2_knock",
+  "title": "엔딩 B: 2층 방문 앞에서 처음으로 노크한다",
+  "seed": 801,
+  "sec": 8.1,
+  "file": "GEB_2_knock_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person at the top of a narrow staircase before a closed wooden apartment door, a hand raised to knock, warm light under the door. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "GEC_1_belongings",
+  "title": "엔딩 C: 카메라·신분증·약병을 책상에 각 맞춰 내려놓는다",
+  "seed": 801,
+  "sec": 6.0,
+  "file": "GEC_1_belongings_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person: on a small wooden desk a telephoto film camera, a home-made pinhole camera, an ID card and an orange pill bottle laid out squarely side by side, hands just leaving them. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "GEC_2_dawn",
+  "title": "엔딩 C: 빈손으로 문밖 새벽빛 속으로 나간다",
+  "seed": 801,
+  "sec": 6.5,
+  "file": "GEC_2_dawn_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. First-person walking toward an open steel door into cold teal dawn light flooding the doorway, the frame narrowing like a viewfinder vignette. Light: warm bare bulb against cold teal dawn (#6BA8B8). Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ },
+ {
+  "id": "G99_title_return",
+  "title": "타이틀 복귀: '게임 시작'이 사라진 메뉴, 빈 암실",
+  "seed": 801,
+  "sec": 8.0,
+  "file": "G99_title_return_s801.png",
+  "prompt": "A frame from a high-quality first-person narrative mystery video game with cinematic film lighting, 16:9, 35mm look, film grain, low-key motivated light, the interactive object clearly the brightest and sharpest thing in frame. The title screen again through a camera viewfinder frame: the empty darkroom, the chair alone in the middle, everything still; no readable text. Light: one bare bulb (#FFF4E0), plain warm white, hard shadows. Setting: the back darkroom-workroom of the late mother's closed neighbourhood photo studio on the ground floor of an old Korean shop-house, faded pale grey walls, black-and-white checker floor, lived in, not a ruin.  Never a face or a body; only the young man's hands may enter the frame. No UI, no text, captions or watermarks; any writing is small and illegible."
+ }
+]
