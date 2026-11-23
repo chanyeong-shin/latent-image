@@ -57,7 +57,7 @@ public class GameMenu : MonoBehaviour
 
     void Update()
     {
-        if (!Input.GetKeyDown(KeyCode.Escape)) return;
+        if (!PlayInput.GetKeyDown(KeyCode.Escape)) return;
         if (flow.TitleOpen) { page = Page.Main; return; }
         if (Paused) { if (page == Page.Settings) page = Page.Main; else Resume(); return; }
         // Esc leaves an inspect view first (InspectController); only while walking freely does it pause

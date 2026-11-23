@@ -212,7 +212,7 @@ public class GameFlow : MonoBehaviour
                 var feet = Vector3.Lerp(keys[k].Item1, keys[k + 1].Item1, e);
                 feet.y += Mathf.Abs(Mathf.Sin(t * Mathf.PI * 4f)) * 0.015f;   // steps
                 walker.PlaceAndLook(feet, Vector3.Lerp(keys[k].Item2, keys[k + 1].Item2, e));
-                skip = Input.GetMouseButtonDown(0);
+                skip = PlayInput.GetMouseButtonDown(0);
                 yield return null;
             }
         }
@@ -229,7 +229,7 @@ public class GameFlow : MonoBehaviour
             for (float t = 0; t < 1 && !skip; t += Time.deltaTime / 1.8f)
             {
                 walker.PlaceAndLook(Vector3.Lerp(keys[2].Item1, inside, Mathf.SmoothStep(0, 1, t)), new Vector3(0f, 1.2f, 0.5f));
-                skip = Input.GetMouseButtonDown(0);
+                skip = PlayInput.GetMouseButtonDown(0);
                 yield return null;
             }
             // turn back to the open door: shutting it is the player's own act (plan 7장 오프닝 조작)
@@ -401,7 +401,7 @@ public class GameFlow : MonoBehaviour
             openEvent = 0;
             GameState.Set($"choice{n}_C");   // froze: did nothing
         }
-        if (titleOpen && Input.GetKeyDown(KeyCode.F5)) lastEnding = "";   // dev: undo ending A's locked title
+        if (titleOpen && PlayInput.GetKeyDown(KeyCode.F5)) lastEnding = "";   // dev: undo ending A's locked title
         captions.RemoveAll(c => c.until < Time.time);
         UpdateMonologue();
         if (shake > 0)

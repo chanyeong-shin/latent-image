@@ -98,17 +98,17 @@ public class InspectController : MonoBehaviour
         if (Current == null)
         {
             Aimed = FindAimed();
-            if (Input.GetMouseButtonDown(0)) Click(Aimed);
-            else if (Input.GetMouseButtonDown(1) && Held != null) PutBack();
+            if (PlayInput.GetMouseButtonDown(0)) Click(Aimed);
+            else if (PlayInput.GetMouseButtonDown(1) && Held != null) PutBack();
             return;
         }
         // limited look inside the framed view
-        yawOff = Mathf.Clamp(yawOff + Input.GetAxis("Mouse X") * lookSensitivity, -Current.yawLimit, Current.yawLimit);
-        pitchOff = Mathf.Clamp(pitchOff - Input.GetAxis("Mouse Y") * lookSensitivity, -Current.pitchLimit, Current.pitchLimit);
+        yawOff = Mathf.Clamp(yawOff + PlayInput.GetAxis("Mouse X") * lookSensitivity, -Current.yawLimit, Current.yawLimit);
+        pitchOff = Mathf.Clamp(pitchOff - PlayInput.GetAxis("Mouse Y") * lookSensitivity, -Current.pitchLimit, Current.pitchLimit);
         cam.transform.rotation = Current.InspectRotation * Quaternion.Euler(pitchOff, yawOff, 0f);
         Aimed = FindAimed();
-        if (Input.GetMouseButtonDown(0) && Aimed != null && Aimed != Current) ClickInInspect(Aimed);
-        else if (Input.GetMouseButtonDown(1) || Input.GetKeyDown(KeyCode.Escape)) Leave();
+        if (PlayInput.GetMouseButtonDown(0) && Aimed != null && Aimed != Current) ClickInInspect(Aimed);
+        else if (PlayInput.GetMouseButtonDown(1) || PlayInput.GetKeyDown(KeyCode.Escape)) Leave();
     }
 
     // ---- carrying ----------------------------------------------------------------------------------------

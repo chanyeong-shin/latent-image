@@ -56,11 +56,11 @@ public class PlayerWalker : MonoBehaviour
 
     void Update()
     {
-        yaw += Input.GetAxis("Mouse X") * mouseSensitivity;
-        pitch = Mathf.Clamp(pitch - Input.GetAxis("Mouse Y") * mouseSensitivity, -pitchLimit, pitchLimit);
+        yaw += PlayInput.GetAxis("Mouse X") * mouseSensitivity;
+        pitch = Mathf.Clamp(pitch - PlayInput.GetAxis("Mouse Y") * mouseSensitivity, -pitchLimit, pitchLimit);
         transform.rotation = Quaternion.Euler(0f, yaw, 0f);
 
-        var input = new Vector3(Input.GetAxisRaw("Horizontal"), 0f, Input.GetAxisRaw("Vertical"));
+        var input = new Vector3(PlayInput.GetAxisRaw("Horizontal"), 0f, PlayInput.GetAxisRaw("Vertical"));
         input = Vector3.ClampMagnitude(input, 1f);
         var move = transform.TransformDirection(input) * walkSpeed;
         fallSpeed = cc.isGrounded ? -0.5f : fallSpeed - 9.81f * Time.deltaTime;
