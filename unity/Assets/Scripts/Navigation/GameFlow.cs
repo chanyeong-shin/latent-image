@@ -340,6 +340,9 @@ public class GameFlow : MonoBehaviour
             case "door_open":
                 if (Act == 4) StartCoroutine(Ending());
                 break;
+            case "tongs_wrong":   // a tray takes only the tongs of its colour (process chart D-11), 2026-11-24
+                Caption("[다른 약품이 묻은 집게다 · 약품이 섞이면 인화지가 얼룩진다]", 3f);
+                break;
             case "mirror_uncovered":
                 Caption("[천이 미끄러져 내린다]", 2f);
                 break;
@@ -416,6 +419,9 @@ public class GameFlow : MonoBehaviour
         Caption("[철문 손잡이가 돌아간다]", 5f);
         OpenEvent(1, 20f);
         var handle = FindRoom("R04_door_handle");
+        // the lever model turns on its own spindle; the old handle's pivot sat on the door hinge (2026-11-24)
+        var lever = FindRoom("R04_handle_lever");
+        if (lever != null) handle = lever;
         var rest = handle != null ? handle.localRotation : Quaternion.identity;
         // 2026-11-24 audit: the player was looking at the desk and never saw the handle move. The head turns to the
         // door (the player keeps control afterwards), and a cold line of stair light under the door flickers with
@@ -436,7 +442,10 @@ public class GameFlow : MonoBehaviour
         slit.transform.rotation = Quaternion.LookRotation(new Vector3(0f, -0.05f, 1f));
         while (openEvent == 1)
         {
-            if (handle != null) handle.localRotation = rest * Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 9f) * 18f);
+            if (handle != null)
+                handle.localRotation = lever != null
+                    ? rest * Quaternion.Euler(0, 0, -32f * Mathf.Pow(Mathf.Abs(Mathf.Sin(Time.time * 2.2f)), 0.6f))   // pressed down, let up
+                    : rest * Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 9f) * 18f);
             sl.intensity = 30f * (0.55f + 0.45f * Mathf.PerlinNoise(Time.time * 2.3f, 0.7f));   // feet moving outside
             shake = 0.1f;
             vignette = Mathf.MoveTowards(vignette, 0.35f, Time.deltaTime);
@@ -720,6 +729,8 @@ public class GameFlow : MonoBehaviour
             l.intensity = 4f;   // was 40: drowned the green of act 3 in red (2026-11-23 audit)
         }
         l.enabled = on;
+        var text = lamp.Find("F15_in_use_text");   // the lettering glows only while the lamp is on (2026-11-24)
+        if (text != null) text.GetComponent<Renderer>().enabled = on;
     }
 
     static Transform FindRoom(string name)

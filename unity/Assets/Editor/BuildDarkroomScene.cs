@@ -92,7 +92,41 @@ public static class BuildDarkroomScene
         gap.GetComponent<HDAdditionalLightData>().volumetricDimmer = 4f;
         AddLight(a4, "TealFill", LightType.Point, B(0.6f, 2.8f, 2.2f), "#6BA8B8", 40f, null, 60f, 0.4f, 0.6f);
         AddLight(a4, "Bulb", LightType.Point, B(0f, 0f, 2.1f), "#FFF4E0", 5f);
+        Fixes20261124(a0, a1, a2, a3a, a3b, a4);
         foreach (Transform t in root) t.gameObject.SetActive(t.name == "Act1_Red");
+    }
+
+    // 2026-11-24 overnight audit, matched to the i2i target frames in concept/fix_2026-11-24/ (Unity coordinates).
+    // Strict readability pass: every puzzle object has to read in its act; colours stay the plan's (red / amber /
+    // green / bare bulb / teal dawn), only where the light falls changes.
+    static void Fixes20261124(Transform a0, Transform a1, Transform a2, Transform a3a, Transform a3b, Transform a4)
+    {
+        GameObject Range(GameObject g, float r) { g.GetComponent<Light>().range = r; return g; }
+        // act 0: the keypad LED flooded the steel door green. It lights its own face only now, and the cold spill
+        // under the door is a thin line along the threshold (the old narrow spot read as a flashlight on the floor).
+        var kp = a0.Find("Keypad"); if (kp != null) { var l = kp.GetComponent<Light>(); l.intensity = 0.25f * WattToLumen; l.range = 0.45f; }
+        var sill = a0.Find("DoorSill"); if (sill != null) Object.DestroyImmediate(sill.gameObject);
+        for (int i = 0; i < 4; i++)
+            Range(AddLight(a0, "DoorSillLine" + i, LightType.Point, new Vector3(-1.0f + i * 0.27f, 0.015f, -2.96f), "#8FB4C8", 0.9f), 0.55f);
+        // act 1: a red pool over the desk (camera, recorder, cassettes, drawer, filters were black shapes) and red
+        // light grazing the planning wall so the photo grid reads
+        var desk = AddLight(a1, "DeskPool", LightType.Spot, new Vector3(-1.75f, 2.6f, -1.3f), "#D92B2B", 70f, new Vector3(-1.95f, 0.75f, -1.3f), 80f, 0.6f, 0.2f);
+        var board = AddLight(a1, "BoardGraze", LightType.Spot, new Vector3(-1.65f, 2.65f, 0.6f), "#D92B2B", 95f, new Vector3(-2.24f, 1.7f, -1.4f), 55f, 0.5f, 0.1f);
+        // act 2: amber under the sink counter (the tongs lay in black shadow) and a faint amber over the desk side
+        Range(AddLight(a2, "UnderSink", LightType.Point, new Vector3(1.6f, 0.5f, 0.3f), "#E88A24", 6f, null, 60f, 0.4f, 0.2f), 1.1f);
+        Range(AddLight(a2, "DeskAmber", LightType.Point, new Vector3(-1.5f, 1.9f, -1.1f), "#E88A24", 14f, null, 60f, 0.4f, 0.4f), 3.0f);
+        Range(AddLight(a2, "SouthAmber", LightType.Point, new Vector3(0.9f, 1.9f, 2.2f), "#E88A24", 12f, null, 60f, 0.4f, 0.4f), 3.0f);
+        // act 3 (green): the desk (cassettes, splicer) and the south corner were black
+        Range(AddLight(a3a, "GreenDesk", LightType.Point, new Vector3(-1.5f, 1.9f, -1.1f), "#2E7A52", 22f, null, 60f, 0.4f, 0.4f), 3.0f);
+        Range(AddLight(a3a, "GreenSouth", LightType.Point, new Vector3(0.9f, 1.9f, 2.2f), "#2E7A52", 18f, null, 60f, 0.4f, 0.4f), 3.0f);
+        // act 3 bulb / act 4: "the room seen in plain light for the first time" - the bulb lights the whole room
+        // (it lit only a cone on the chair); its glow no longer throws the socket's black disc on the ceiling
+        var bulb = a3b.Find("Bulb"); if (bulb != null) bulb.GetComponent<Light>().intensity = 520f * WattToLumen;
+        var glow = a3b.Find("BulbGlow");
+        if (glow != null) { var l = glow.GetComponent<Light>(); l.intensity = 140f * WattToLumen; l.shadows = LightShadows.None; l.range = 7f; }
+        // act 4 dawn: the teal had to be seen across the room, the warm bulb behind stays as the counter colour
+        var tf = a4.Find("TealFill"); if (tf != null) tf.GetComponent<Light>().intensity = 110f * WattToLumen;
+        var b4 = a4.Find("Bulb"); if (b4 != null) b4.GetComponent<Light>().intensity = 45f * WattToLumen;
     }
 
     [MenuItem("Darkroom/Rebuild Act Lights")]
