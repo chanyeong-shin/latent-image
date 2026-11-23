@@ -461,7 +461,14 @@ public class GameFlow : MonoBehaviour
     void RaiseFrame()
     {
         var f = FindRoom("P06_photo_frame_broken");
-        if (f != null) f.rotation = Quaternion.Euler(0, f.eulerAngles.y, 0) * Quaternion.Euler(-80, 0, 0);
+        // 2026-11-24 audit: the frame lies flat at x=-90, so the old -80 only tilted it 10 deg and it still read as lying
+        // down. Now it stands on its bottom edge, leaning back a little, photo toward the room (+z).
+        if (f == null) return;
+        var r = f.GetComponentInChildren<Renderer>();
+        float h = r != null ? Mathf.Max(r.bounds.size.x, r.bounds.size.z) * 0.88f : 0.36f;   // its height once upright
+        float y0 = r != null ? r.bounds.min.y : f.position.y;
+        f.rotation = Quaternion.Euler(-12f, f.eulerAngles.y, 0);
+        f.position = new Vector3(f.position.x, y0 + h * 0.5f * Mathf.Cos(12f * Mathf.Deg2Rad) + 0.005f, f.position.z);
     }
 
     // 1막 C: he slips behind the blackout curtain and watches the door through the gap (2026-11-23 audit: the old

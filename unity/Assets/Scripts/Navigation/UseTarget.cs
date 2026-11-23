@@ -151,7 +151,11 @@ public class UseTarget : MonoBehaviour
         // a print lying flat (in the tray) hangs upright from the line, facing along the room
         foreach (var part in item.parts)
         {
-            part.rotation = Quaternion.identity;
+            // the print (a quad, front -z) turns its image toward whoever hung it; identity showed some players the
+            // culled back and the line looked empty (2026-11-24 audit)
+            var cam = Camera.main != null ? Camera.main.transform.position : p + Vector3.back;
+            var away = new Vector3(p.x - cam.x, 0, b.center.z - cam.z);
+            part.rotation = away.sqrMagnitude > 1e-4f ? Quaternion.LookRotation(away.normalized) : Quaternion.identity;
             var r = part.GetComponentInChildren<Renderer>();
             float h = r != null ? r.bounds.size.y : 0.25f;
             part.position = new Vector3(p.x, b.min.y - 0.015f - h / 2f, b.center.z);

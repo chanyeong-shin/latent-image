@@ -38,8 +38,8 @@ public static class ApplyFixes20261124
         if (outside != null)
         {
             Remove(outside, "OUTSIDE_stairwell_model");
+            // the glb carries its placement in the node (built in room coordinates): keep it
             var sw = Instantiate("Assets/Room/Models/OUTSIDE_stairwell.glb", outside, "OUTSIDE_stairwell_model");
-            sw.transform.position = Vector3.zero; sw.transform.rotation = Quaternion.identity;
             foreach (Transform t in outside.transform)
                 if (t != sw.transform && t.GetComponent<Renderer>() != null) t.GetComponent<Renderer>().enabled = false;
         }
@@ -71,6 +71,23 @@ public static class ApplyFixes20261124
             q.GetComponent<Renderer>().sharedMaterial = m;
             q.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
             q.GetComponent<Renderer>().enabled = false;            // GameFlow.SetLamp turns it on with the lamp
+        }
+
+        // --- keypad display: its emission bloomed into a green halo over the whole steel door in the dark opening
+        // (the imported glTF material is read-only: a dimmer copy is assigned instead)
+        var disp = Find(room, "R05_keypad_display");
+        if (disp != null)
+        {
+            var r = disp.GetComponent<Renderer>();
+            var src = AssetDatabase.LoadAssetAtPath<Material>("Assets/Room/Textures/keypad_display_dim.mat");
+            if (src == null)
+            {
+                src = new Material(r.sharedMaterial) { name = "keypad_display_dim" };
+                AssetDatabase.CreateAsset(src, "Assets/Room/Textures/keypad_display_dim.mat");
+            }
+            src.SetColor("emissiveFactor", new Color(0.111f, 1f, 0.333f) * 0.07f);   // still readable as a lit LED
+            EditorUtility.SetDirty(src);
+            r.sharedMaterial = src;
         }
 
         // --- print tongs: coloured rubber tips matching the mother's process chart (D-11: developer red, stop yellow,

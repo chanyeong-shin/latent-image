@@ -91,12 +91,14 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Use("P10_tongs_0", "P07_dev_tray_0", "tray0_tongs");
         yield return Use("P10_tongs_1", "P07_dev_tray_1", "tray1_tongs");
         yield return Use("P10_tongs_2", "P07_dev_tray_2", "print_event");
-        yield return Look("P07_dev_tray_0");
+        // the game itself now leans over the developer tray when the image surfaces (GameFlow.PrintEvent,
+        // 2026-11-24): do not re-place the player here, the shot must show what the game shows
         yield return new WaitForSeconds(4f);
         yield return Shot("print_rising");
         if (r == 'A') yield return Click("P14_light_box", "choice2_A");
         if (r == 'B') yield return Use("PRINT_surfacing", "R09_drying_line_0", "choice2_B");
         if (r == 'C') yield return new WaitForSeconds(13f);
+        else yield return new WaitForSeconds(3f);   // the burn (A) darkens over 2.5 s
         yield return Shot("after_choice2");
         yield return Click("P26_diy_camera_kit", "pinhole_seen");
         yield return Click("F11_large_format_camera", "bellows_searched");
@@ -162,10 +164,11 @@ public class PlaythroughAudit : MonoBehaviour
     bool FindStand(Hotspot h, out Vector3 feet, out Vector3 look, out float dist)
     {
         feet = look = Vector3.zero; dist = 0;
-        // live bounds of the clickable meshes (the door handle moves when the door opens in act 4)
+        // live bounds of the clickable meshes (the door handle moves when the door opens in act 4); hidden meshes count
+        // too: the old handle is hidden behind the lever model (2026-11-24) but still carries the click
         var b = h.bounds;
         var parts = FindObjectsByType<HotspotPart>(FindObjectsSortMode.None).Where(q => q.owner == h)
-            .Select(q => q.GetComponent<Renderer>()).Where(r => r != null && r.enabled).ToList();
+            .Select(q => q.GetComponent<Renderer>()).Where(r => r != null).ToList();
         if (parts.Count > 0) { b = parts[0].bounds; foreach (var r in parts) b.Encapsulate(r.bounds); }
         var cc = walker.GetComponent<CharacterController>();
         bool was = cc.enabled; cc.enabled = false;
@@ -324,7 +327,40 @@ public class PlaythroughAudit : MonoBehaviour
         v.StartCoroutine(v.StageView(name, act, feet, look));
     }
 
-    IEnumerator StageView(string name, string act, Vector3 feet, Vector3 look)
+    // several views in a row: lines "name|act|standX|standZ|hotspotId" (re-shooting failed audit frames from the
+    // same spot at the same target after a fix)
+    public static void Views(string[] lines)
+    {
+        var go = new GameObject("AuditViews");
+        var v = go.AddComponent<PlaythroughAudit>();
+        v.dir = "Assets/Screenshots/fix";
+        Directory.CreateDirectory(v.dir);
+        v.StartCoroutine(v.RunViews(lines));
+    }
+
+    IEnumerator RunViews(string[] lines)
+    {
+        foreach (var line in lines)
+        {
+            var f = line.Split('|');
+            if (f.Length < 5) continue;
+            var h = Hot(f[4]);
+            if (h == null) continue;
+            var b = h.bounds;
+            var parts = FindObjectsByType<HotspotPart>(FindObjectsSortMode.None).Where(q => q.owner == h)
+                .Select(q => q.GetComponent<Renderer>()).Where(r => r != null).ToList();
+            if (parts.Count > 0) { b = parts[0].bounds; foreach (var r in parts) b.Encapsulate(r.bounds); }
+            var feet = new Vector3(float.Parse(f[2], System.Globalization.CultureInfo.InvariantCulture), 0f,
+                                   float.Parse(f[3], System.Globalization.CultureInfo.InvariantCulture));
+            yield return StageView(f[0], f[1], feet, b.center, false);
+        }
+        Done = true;
+        Destroy(gameObject);
+    }
+
+    IEnumerator StageView(string name, string act, Vector3 feet, Vector3 look) => StageView(name, act, feet, look, true);
+
+    IEnumerator StageView(string name, string act, Vector3 feet, Vector3 look, bool destroy)
     {
         var p = GameObject.Find("Player");
         walker = p.GetComponent<PlayerWalker>();
@@ -334,7 +370,7 @@ public class PlaythroughAudit : MonoBehaviour
         walker.PlaceAndLook(walker.transform.position, look);
         yield return new WaitForSeconds(0.5f);
         yield return Capture(name + ".png");
-        Destroy(gameObject);
+        if (destroy) Destroy(gameObject);
     }
 
     static void SetAlbedo(bool on)
