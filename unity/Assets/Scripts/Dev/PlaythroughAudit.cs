@@ -46,7 +46,7 @@ public class PlaythroughAudit : MonoBehaviour
         report.route = r.ToString();
         dir = "Assets/Screenshots/audit/" + r;
         Directory.CreateDirectory(dir);
-        foreach (var f in Directory.GetFiles(dir, "*.png")) File.Delete(f);
+        foreach (var f in Directory.GetFiles(dir, "*.png", SearchOption.AllDirectories)) File.Delete(f);
 
         yield return Shot("title");
         flow.StartGame();
@@ -220,6 +220,7 @@ public class PlaythroughAudit : MonoBehaviour
         report.steps.Add(s);
         yield return Aim(id, s);
         if (s.result != null) { yield return ShotFor(s); yield break; }
+        yield return Capture($"{n:00}_aim_{id}.png");   // what the player sees just before clicking: can it be told apart?
         insp.Click(insp.Aimed);
         if (expect == "door_open")   // the ending takes over and later reloads the scene: record and stop waiting
         {
@@ -242,6 +243,7 @@ public class PlaythroughAudit : MonoBehaviour
         report.steps.Add(s);
         yield return Aim(item, s);
         if (s.result != null) { yield return ShotFor(s); yield break; }
+        yield return Capture($"{n:00}_aim_{item}.png");
         insp.Click(insp.Aimed);
         yield return WaitIdle();
         s.result = insp.Held != null && insp.Held.id == item ? "ok" : "NOT IN HAND (" + (insp.Held != null ? insp.Held.id : "empty") + ")";
@@ -291,10 +293,58 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Capture(s.shot);
     }
 
+    // Every capture also gets a composition guide in guide/: the same frame with HDRP's albedo debug view (no
+    // lighting, flat material colours). Image generation then works from the layout, not from the failed lighting.
     IEnumerator Capture(string file)
     {
         yield return new WaitForEndOfFrame();
         ScreenCapture.CaptureScreenshot(Path.Combine(dir, file));
         yield return null;
+        if (!Guides) yield break;
+        Directory.CreateDirectory(Path.Combine(dir, "guide"));
+        SetAlbedo(true);
+        yield return null; yield return null;
+        yield return new WaitForEndOfFrame();
+        ScreenCapture.CaptureScreenshot(Path.Combine(dir, "guide", file));
+        yield return null;
+        SetAlbedo(false);
+        yield return null;
+    }
+
+    public static bool Guides = true;
+
+    // A staged view for target images (2026-11-24): set the act light rig, put the player at feet looking at look,
+    // then capture the frame and its albedo guide into Assets/Screenshots/fix/<name>.png (+ guide/).
+    public static void View(string name, string act, Vector3 feet, Vector3 look)
+    {
+        var go = new GameObject("AuditView_" + name);
+        var v = go.AddComponent<PlaythroughAudit>();
+        v.dir = "Assets/Screenshots/fix";
+        Directory.CreateDirectory(v.dir);
+        v.StartCoroutine(v.StageView(name, act, feet, look));
+    }
+
+    IEnumerator StageView(string name, string act, Vector3 feet, Vector3 look)
+    {
+        var p = GameObject.Find("Player");
+        walker = p.GetComponent<PlayerWalker>();
+        if (!string.IsNullOrEmpty(act)) ActRig.Set(act);
+        walker.PlaceAndLook(feet, look);
+        yield return new WaitForSeconds(1.0f);
+        walker.PlaceAndLook(walker.transform.position, look);
+        yield return new WaitForSeconds(0.5f);
+        yield return Capture(name + ".png");
+        Destroy(gameObject);
+    }
+
+    static void SetAlbedo(bool on)
+    {
+        const System.Reflection.BindingFlags any = System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static;
+        var pipe = typeof(UnityEngine.Rendering.HighDefinition.HDRenderPipeline).GetProperty("currentPipeline", any)?.GetValue(null);
+        if (pipe == null) return;
+        var dds = pipe.GetType().GetProperty("debugDisplaySettings", System.Reflection.BindingFlags.Public | System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)?.GetValue(pipe);
+        dds?.GetType().GetMethod("SetDebugViewCommonMaterialProperty")?.Invoke(dds, new object[] {
+            on ? UnityEngine.Rendering.HighDefinition.Attributes.MaterialSharedProperty.Albedo
+               : UnityEngine.Rendering.HighDefinition.Attributes.MaterialSharedProperty.None });
     }
 }

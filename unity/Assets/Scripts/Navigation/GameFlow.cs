@@ -61,6 +61,13 @@ public class GameFlow : MonoBehaviour
     void Say(string key)
     {
         if (mono == null || !mono.TryGetValue(key, out var lines) || !said.Add(key)) return;
+        // 2026-11-24 audit: a queued line about the previous object came up while looking at the next one.
+        // A new look line replaces whatever look lines are still waiting, and cuts the current one short.
+        if (key.StartsWith("look:"))
+        {
+            monoQueue.Clear();
+            if (Time.time < monoUntil) monoUntil = Time.time + 0.25f;
+        }
         foreach (var l in lines) monoQueue.Enqueue(l);
     }
 
@@ -410,13 +417,32 @@ public class GameFlow : MonoBehaviour
         OpenEvent(1, 20f);
         var handle = FindRoom("R04_door_handle");
         var rest = handle != null ? handle.localRotation : Quaternion.identity;
+        // 2026-11-24 audit: the player was looking at the desk and never saw the handle move. The head turns to the
+        // door (the player keeps control afterwards), and a cold line of stair light under the door flickers with
+        // the shadow of feet on the other side.
+        var hr = handle != null ? handle.GetComponentInChildren<Renderer>() : null;
+        if (hr != null)
+        {
+            if (insp.Current != null) insp.ForceExit();   // reading something: look up from it
+            StartCoroutine(TurnHeadTo(hr.bounds.center, 0.9f));
+        }
+        var slit = new GameObject("DoorEventSlit");
+        var sl = slit.AddComponent<Light>();
+        slit.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+        sl.type = LightType.Spot; sl.spotAngle = 120f; sl.innerSpotAngle = 90f; sl.range = 2.2f;
+        sl.color = new Color(0.62f, 0.76f, 0.86f); sl.shadows = LightShadows.None;
+        var dpos = hr != null ? hr.bounds.center : new Vector3(-0.9f, 1f, -2.95f);
+        slit.transform.position = new Vector3(dpos.x + 0.35f, 0.02f, -2.97f);
+        slit.transform.rotation = Quaternion.LookRotation(new Vector3(0f, -0.05f, 1f));
         while (openEvent == 1)
         {
             if (handle != null) handle.localRotation = rest * Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 9f) * 18f);
+            sl.intensity = 30f * (0.55f + 0.45f * Mathf.PerlinNoise(Time.time * 2.3f, 0.7f));   // feet moving outside
             shake = 0.1f;
             vignette = Mathf.MoveTowards(vignette, 0.35f, Time.deltaTime);
             yield return null;
         }
+        Destroy(slit);
         if (handle != null) handle.localRotation = rest;
         if (!choices.TryGetValue(1, out var c) || c != 'C') vignette = 0;
     }
@@ -486,6 +512,9 @@ public class GameFlow : MonoBehaviour
         if (liquid != null && pr != null)
             foreach (var part in pr.parts) part.position = new Vector3(part.position.x, liquid.position.y + 0.003f, part.position.z);
         Caption("[트레이 속에서 상이 떠오른다]", 4f);
+        // 2026-11-24 audit: the key moment of act 2 happened wherever the player happened to look (the shot showed
+        // the whole sink from afar). Lean over the developer tray, close, while the image comes up.
+        LookFrom(trayHot != null ? trayHot.transform : null, 0.7f);
         OpenEvent(2, 15f);
         var print = FindRoom("PRINT_surfacing");
         var r = print != null ? print.GetComponentInChildren<Renderer>() : null;
@@ -522,6 +551,27 @@ public class GameFlow : MonoBehaviour
         yield return new WaitForSeconds(1.2f);
         Caption("[딸깍]", 1.5f);
         ActRig.Set("Act3a_Green");
+        // 2026-11-24 audit: the bulb stayed off for the whole of act 4 (it starts while this runs), so the safe,
+        // the lighter and the candle could not be seen. The room stays dark through the date card, then he pulls
+        // the cord again: act 4 is lit by the bare bulb as planned.
+        while (Act < 4) yield return null;
+        yield return new WaitForSeconds(4.5f);
+        Caption("[딸깍]", 1.5f);
+        ActRig.Set("Act3b_Bulb");
+    }
+
+    // smooth head turn toward a point, used when something happens out of view (door handle)
+    IEnumerator TurnHeadTo(Vector3 target, float seconds)
+    {
+        var cam = insp.cam.transform;
+        var from = cam.position + cam.forward * 2f;
+        for (float t = 0; t < 1; t += Time.deltaTime / seconds)
+        {
+            var look = Vector3.Lerp(from, target, Mathf.SmoothStep(0, 1, t));
+            walker.PlaceAndLook(walker.transform.position, look);
+            yield return null;
+        }
+        walker.PlaceAndLook(walker.transform.position, target);
     }
 
     void TintPrint(Color c)
@@ -746,16 +796,25 @@ public class GameFlow : MonoBehaviour
             if (!string.IsNullOrEmpty(endingText)) GUI.Label(new Rect(0, H * 0.85f, W, H * 0.08f), endingText, mid);
         }
 
+        // 2026-11-24 audit: in an inspect view the object fills the middle of the screen and the lines sat on top of
+        // the text being read (timer dial, plan sheet, light box): move them to the bottom band then, over a soft bar.
+        bool inspecting = insp != null && insp.Current != null;
+        float monoY = inspecting ? H * 0.855f : H * 0.735f;
         if (monoAlpha > 0.01f && !string.IsNullOrEmpty(monoLine) && !negOpen && endingAlpha <= 0)
         {
             var ms = new GUIStyle(mid) { fontSize = (int)(H / 30) };
+            if (inspecting)
+            {
+                GUI.color = new Color(0, 0, 0, monoAlpha * 0.45f);
+                GUI.DrawTexture(new Rect(0, monoY - H * 0.005f, W, H * 0.07f), Texture2D.whiteTexture);
+            }
             GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
-            GUI.Label(new Rect(2, H * 0.735f + 2, W, H * 0.06f), monoLine, ms);
+            GUI.Label(new Rect(2, monoY + 2, W, H * 0.06f), monoLine, ms);
             GUI.color = new Color(0.96f, 0.94f, 0.9f, monoAlpha);
-            GUI.Label(new Rect(0, H * 0.735f, W, H * 0.06f), monoLine, ms);
+            GUI.Label(new Rect(0, monoY, W, H * 0.06f), monoLine, ms);
         }
         GUI.color = new Color(1, 1, 1, 0.75f);
-        float y = H * 0.82f;
+        float y = inspecting ? H * 0.915f : H * 0.82f;
         foreach (var c in captions) { GUI.Label(new Rect(0, y, W, H * 0.04f), c.text, small); y += H * 0.04f; }
         GUI.color = Color.white;
     }

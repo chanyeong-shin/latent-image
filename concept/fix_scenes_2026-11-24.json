@@ -1,0 +1,90 @@
+{
+ "opening_door": {
+  "guide": "unity/Assets/Screenshots/audit/C/guide/04_aim_R04_door_handle.png",
+  "capture": "unity/Assets/Screenshots/audit/C/04_aim_R04_door_handle.png",
+  "plan": "Opening, total darkness just after coming down from the house above: the player has just closed the heavy light-tight steel door from inside. Only tiny luminous points: the green glowing hands of a timer lock on the door, a small green keypad LED. Ventilation fan hum. The player is about to grab the steel door's lever handle.",
+  "read": "A nearly black room where the steel door, its lever handle, the round timer lock and the small keypad on the wall are still readable as shapes: a faint cold line of light leaks under the door along the floor, the timer dial glows softly green, the keypad shows a tiny green LED that lights only its own face. The lever handle catches a thin highlight. Nothing else is lit.",
+  "film": "Low-key night interior, contrast ratio 16:1. Practical sources only: a 2 cm green LED on the keypad (lights a 20 cm radius), the luminous timer dial, and a thin cold blue-grey sliver under the door as a floor-level edge light. The door handle is rim-lit by that sliver. Deep blacks, no colour wash on the walls.",
+  "mood": "Claustrophobic, quiet dread before a ritual; darkness that feels deliberate, the green points like eyes; cold, still, the edge of a decision."
+ },
+ "act1_desk": {
+  "guide": "unity/Assets/Screenshots/audit/C/guide/14_aim_P18_film_camera.png",
+  "capture": "unity/Assets/Screenshots/audit/C/14_aim_P18_film_camera.png",
+  "plan": "Act 1, the darkroom under a red safelight (#D92B2B). The work desk under the planning wall: a telephoto film camera, a cassette recorder, cassettes, a film developing tank, notes; a city map with a drawn route pinned above. The present murder plan, observed coldly.",
+  "read": "Under deep red light, every object on the desk is clearly separated from the desk top and from each other: the black film camera with its long lens, the silver cassette recorder, the small cassettes and papers each have a readable red-lit top edge and a dark side. A soft red pool falls on the desk from above-left so the desk is the brightest area of the frame; the floor and walls fall away to darker red.",
+  "film": "Single red safelight as key from high left, a weak red bounce fill from the wall at 1/4 the key, specular highlights on the camera lens and recorder grille. Desk surface at middle grey in red, background two stops under. Shallow haze.",
+  "mood": "Cold, methodical, a stalker's desk; red light like a warning; quiet before violence."
+ },
+ "act1_board": {
+  "guide": "unity/Assets/Screenshots/audit/C/guide/10_aim_R10_planning_board.png",
+  "capture": "unity/Assets/Screenshots/audit/C/10_aim_R10_planning_board.png",
+  "plan": "Act 1 start: the planning wall on the east side: rows of surveillance photographs of a middle-aged man, a map with a route, today's timetable and plan sheets, all pinned to a dark board. Under the red safelight (#D92B2B).",
+  "read": "The planning wall reads clearly under red light: every pinned black-and-white photograph shows a recognisable image (a man walking, a doorway, a bus stop), the pinned papers are bright red-white rectangles. The wall is evenly grazed by red light from the side so the photo grid is readable at a glance; the door and ceiling stay dark.",
+  "film": "Red key from the side at a low grazing angle across the board, giving each photo a soft shadow edge; photos sit one stop above the board; the rest of the room two to three stops under. Slight haze.",
+  "mood": "Obsessive order, a hunter's wall; the red makes it feel like a crime scene before the crime."
+ },
+ "act2_tongs": {
+  "guide": "unity/Assets/Screenshots/audit/C/guide/34_aim_P10_tongs_0.png",
+  "capture": "unity/Assets/Screenshots/audit/C/34_aim_P10_tongs_0.png",
+  "plan": "Act 2 under amber safelight (#E88A24): the sink counter with the four developing trays filled with chemistry; three print tongs with coloured tips (red, yellow, blue) lie on the open shelf under the sink, ready to be matched to the trays as the mother's process chart says.",
+  "read": "The three print tongs on the shelf under the sink are clearly visible and distinct: each has a coloured rubber tip (red, yellow, blue) catching amber light, lying apart on a pale shelf. Amber light spills below the counter edge onto the shelf. The trays above read as liquid surfaces.",
+  "film": "Amber key overhead above the sink, a low amber bounce from the floor tiles lighting the under-sink shelf at 1/2 the key, small specular glints on the steel tongs.",
+  "mood": "Patient, ritual, chemical warmth; waiting for an image to appear."
+ },
+ "act4_safe": {
+  "guide": "unity/Assets/Screenshots/audit/C/guide/62_aim_P01_safe.png",
+  "capture": "unity/Assets/Screenshots/audit/C/62_aim_P01_safe.png",
+  "plan": "Act 4: a bare bulb (#FFF4E0) on a long cord lights the room plainly for the first time. In the corner on a wooden crate stands the old black safe with a brass dial: the final destination, holding the 2021.05.07 negatives.",
+  "read": "The old black safe on the crate is the clear subject: its brass dial and handle catch warm light, its edges separate from the dark backdrop curtain behind. Warm bulb light from above falls into the corner, enough to read the crate, the folded backdrop paper and the blanket on the cot.",
+  "film": "Warm tungsten key from a bare bulb above and behind the camera, falling off toward the corner; brass dial with a hot specular; contrast ratio 6:1; no coloured wash.",
+  "mood": "Plain, exposed, final: nothing hidden by coloured light any more; quiet weight."
+ },
+ "act4_candle": {
+  "guide": "unity/Assets/Screenshots/audit/C/guide/61_use_P21_candle.png",
+  "capture": "unity/Assets/Screenshots/audit/C/61_use_P21_candle.png",
+  "plan": "Act 4 under the bare bulb: the personal corner with the old green armchair, the cot and a small shelf; a half-burnt candle on the shelf, the player holds a red lighter to light it; numbers will show in the melted wax.",
+  "read": "The small shelf and the half-burnt candle on it are clearly visible beside the armchair; the red lighter in the player's hand is readable in the foreground. Warm bulb light reaches the corner so the armchair, blanket and shelf have form.",
+  "film": "Warm bulb key from above, soft falloff into the corner, the lighter rim-lit, the candle wax catching a highlight.",
+  "mood": "Intimate, tired, a place where someone slept and hid; quiet."
+ },
+ "act4_dawn_door": {
+  "guide": "unity/Assets/Screenshots/audit/C/guide/69_aim_R04_door_handle.png",
+  "capture": "unity/Assets/Screenshots/audit/C/69_aim_R04_door_handle.png",
+  "plan": "Act 4 end: the timer lock has released and the heavy steel door stands ajar; cold teal dawn light (#6BA8B8) from the stairwell cuts into the room across the floor, against the warm bare bulb behind the viewer.",
+  "read": "The ajar steel door and its gap are the brightest part of the frame: a hard-edged wedge of cold teal light comes through the gap and lies across the checkered floor; the door edge and handle are clearly lit. The rest of the room is warm and dim.",
+  "film": "Cold teal key through the door gap (strong, hard, slightly volumetric), warm tungsten fill from behind at 1/8, complementary colour contrast.",
+  "mood": "Release, an ending that has not yet been chosen; morning outside, night inside."
+ },
+ "ending_c_desk": {
+  "guide": "unity/Assets/Screenshots/audit/C/guide/70_shot_ending_0.png",
+  "capture": "unity/Assets/Screenshots/audit/C/70_shot_ending_0.png",
+  "plan": "Ending C: on the desk the player has laid down the film camera, the pinhole camera, the ID card and a pill bottle, each squared to the desk edge, then walks out empty-handed into the dawn light. Cold dawn fills the room.",
+  "read": "The desk top is clearly lit and the four belongings on it are each readable, set in a neat row squared to the edge: a film camera, a small box camera, an ID card, a pill bottle. Cold dawn light from the open door rakes across the desk.",
+  "film": "Cold teal dawn key from the side (door), low angle across the desk top, objects throwing long soft shadows; warm bulb off; quiet.",
+  "mood": "Renunciation, emptiness, cold morning; things left behind in order."
+ },
+ "act2_print_rising": {
+  "guide": "unity/Assets/Screenshots/fix/guide/print_rising_close.png",
+  "capture": "unity/Assets/Screenshots/audit/C/40_shot_print_rising.png",
+  "plan": "Act 2, the key moment: under the amber safelight (#E88A24), in the developer tray on the sink counter, an image slowly surfaces on the white photographic paper under the liquid: the cut-away outside of a photo, a man's back sitting still before a memorial portrait, a bottle in his hand, no face. The player leans over the tray.",
+  "read": "The developer tray is the clear focus: amber light pools on the liquid surface, the photographic paper under the shallow liquid shows a half-developed grey image (a man's back, a portrait frame) emerging from white. Gentle ripples, a faint reflection of the safelight on the liquid. The rest of the counter falls into darker amber.",
+  "film": "Amber safelight as a top key straight above the tray, small specular highlight on the liquid, the print one stop above everything else, edges of frame falling off two stops; close, intimate framing looking down at 45 degrees.",
+  "mood": "Breath-held, revelation slowly arriving, like memory coming up through water; warm but uneasy."
+ },
+ "act3_bulb_room": {
+  "guide": "unity/Assets/Screenshots/fix/guide/bulb_room_wide.png",
+  "capture": "unity/Assets/Screenshots/fix/bulb_room_wide.png",
+  "plan": "Act 3 climax: the player pulls the cord of the bare bulb (#FFF4E0) hanging on a long cord over the chair in the middle of the room. For the first time in years the darkroom is seen in plain light: the planning wall with photos, the desk, the drying lines with prints, the old large-format camera and umbrella light, the sink counter.",
+  "read": "The whole room is readable at once under a single warm bare bulb: the chair in the centre under the bulb, the photo wall on the left with each picture visible, the drying lines across the room, the large-format camera on the right, the sink counter, the checkered floor. Walls are lit enough to read their stains; corners are only a little darker.",
+  "film": "One bare tungsten bulb as key overhead with a wide falloff, bounce off walls and floor giving soft fill at 1/3; slight haze in the bulb's cone; neutral warm white, no coloured light.",
+  "mood": "Exposure, everything plainly seen; quiet shock of ordinary light after hours of red and green."
+ },
+ "act1_door_event": {
+  "guide": "unity/Assets/Screenshots/fix/guide/door_event_handle.png",
+  "capture": "unity/Assets/Screenshots/fix/door_event_handle.png",
+  "plan": "Act 1 event: footsteps come down the stairs from the house above and someone on the other side slowly turns the lever handle of the closed steel door. Seen from inside the red-lit darkroom; the handle is the focus of terror. No person visible.",
+  "read": "The steel door's lever handle is clearly the brightest, most readable point: it is caught mid-turn, angled down; a thin cold line of light under the door shows shadows of feet moving outside; the timer lock and keypad beside it are visible. Red safelight from the room side lights the door edge.",
+  "film": "Red key from the room side grazing the door, a cold blue-white sliver of light under the door as a hard edge light on the floor, the handle with a sharp specular; everything else in deep red shadow.",
+  "mood": "Suspense, held breath, someone is right there; the room suddenly small."
+ }
+}
