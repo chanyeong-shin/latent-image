@@ -186,8 +186,8 @@ public class GameFlow : MonoBehaviour
         for (float t = 0; t < 1; t += Time.deltaTime / 0.25f) { fadeBlack = t; yield return null; }
         fadeBlack = 1;
         var keys = new[] {   // feet position, look-at (Unity coords): down the stairs, onto the landing, to the door
-            (new Vector3(1.25f, 0.72f, -3.75f), new Vector3(-0.6f, 0.6f, -3.75f)),
-            (new Vector3(0.45f, 0.18f, -3.75f), new Vector3(-0.6f, 1.0f, -3.2f)),
+            (new Vector3(1.7f, 1.26f, -3.75f), new Vector3(-0.6f, 0.8f, -3.75f)),     // on the 7th step
+            (new Vector3(0.45f, 0.36f, -3.75f), new Vector3(-0.6f, 1.0f, -3.2f)),     // the 2nd step
             (new Vector3(-0.6f, 0f, -3.65f), new Vector3(-0.6f, 1.05f, -3.0f)),
         };
         walker.PlaceAndLook(keys[0].Item1, keys[0].Item2);
@@ -707,12 +707,15 @@ public class GameFlow : MonoBehaviour
         {
             GUI.color = new Color(0, 0, 0, 0.55f);
             GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
-            DrawViewfinder(W, H);
-            GUI.color = new Color(1, 1, 1, 0.9f);
-            GUI.Label(new Rect(0, H * 0.32f, W, H * 0.12f), "잠상", big);
-            GUI.Label(new Rect(0, H * 0.44f, W, H * 0.06f), "닫힌 방의 기억", mid);
-            GUI.color = new Color(1, 1, 1, 0.6f);
-            GUI.Label(new Rect(0, H * 0.18f, W, H * 0.05f), "2026 · 05 · 07", small);
+            DrawViewfinder(W, H, false);
+            if (menu == null || !menu.InSettings)
+            {
+                GUI.color = new Color(1, 1, 1, 0.9f);
+                GUI.Label(new Rect(0, H * 0.3f, W, H * 0.12f), "잠상", big);
+                GUI.Label(new Rect(0, H * 0.42f, W, H * 0.06f), "닫힌 방의 기억", mid);
+                GUI.color = new Color(1, 1, 1, 0.6f);
+                GUI.Label(new Rect(0, H * 0.18f, W, H * 0.05f), "2026 · 05 · 07", small);
+            }
         }
         if (dateAlpha > 0)
         {
@@ -790,7 +793,7 @@ public class GameFlow : MonoBehaviour
         if (w <= 1) GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
     }
 
-    static void DrawViewfinder(float W, float H)
+    static void DrawViewfinder(float W, float H, bool cross = true)
     {
         GUI.color = new Color(1, 1, 1, 0.7f);
         float m = H * 0.08f, L = H * 0.08f, t = 2f;
@@ -799,6 +802,7 @@ public class GameFlow : MonoBehaviour
             GUI.DrawTexture(new Rect(sx > 0 ? x : x - L, sy > 0 ? y : y - t, L, t), Texture2D.whiteTexture);
             GUI.DrawTexture(new Rect(sx > 0 ? x : x - t, sy > 0 ? y : y - L, t, L), Texture2D.whiteTexture);
         }
+        if (!cross) return;
         GUI.DrawTexture(new Rect(W / 2 - 12, H / 2, 24, 1), Texture2D.whiteTexture);
         GUI.DrawTexture(new Rect(W / 2, H / 2 - 12, 1, 24), Texture2D.whiteTexture);
     }

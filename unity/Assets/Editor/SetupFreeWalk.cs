@@ -188,8 +188,27 @@ public static class SetupFreeWalk
         Box("wall_left", new Vector3(-1.45f, 1.6f, -3.75f), new Vector3(0.1f, 3.4f, 1.4f), wall);
         Box("ceiling", new Vector3(-0.6f, 2.75f, -3.75f), new Vector3(1.8f, 0.1f, 1.4f), wall);
         // stairs going up to the right (towards +x), behind the right wall edge
+        // step i: 27 cm deep, its top at 18 cm x (i+1)
         for (int i = 0; i < 9; i++)
-            Box("step_" + i, new Vector3(0.05f + i * 0.27f, 0.09f + i * 0.18f - 0.09f, -3.75f), new Vector3(0.28f, 0.18f * (i + 1), 1.0f), floor);
+            Box("step_" + i, new Vector3(0.05f + i * 0.27f, 0.09f * (i + 1), -3.75f), new Vector3(0.27f, 0.18f * (i + 1), 1.0f), floor);
+        // stairwell: side walls and a sloping ceiling so it reads as stairs going up to the father's floor
+        Box("stair_wall_n", new Vector3(1.2f, 2.2f, -4.3f), new Vector3(2.6f, 4.4f, 0.1f), wall);
+        Box("stair_wall_s", new Vector3(1.25f, 2.2f, -3.2f), new Vector3(2.5f, 4.4f, 0.1f), wall);
+        Box("stair_end", new Vector3(2.5f, 2.2f, -3.75f), new Vector3(0.1f, 4.4f, 1.2f), wall);
+        var ceil = GameObject.CreatePrimitive(PrimitiveType.Cube);
+        Object.DestroyImmediate(ceil.GetComponent<Collider>());
+        ceil.name = "stair_ceiling"; ceil.transform.SetParent(root, false);
+        ceil.transform.position = new Vector3(1.2f, 3.6f, -3.75f);
+        ceil.transform.rotation = Quaternion.Euler(0f, 0f, 33.7f);
+        ceil.transform.localScale = new Vector3(3.0f, 0.1f, 1.2f);
+        ceil.GetComponent<Renderer>().sharedMaterial = wall;
+        // a weak bulb halfway up the stairs (night; act 4 swaps the window light to dawn)
+        var bg = new GameObject("stair_bulb");
+        bg.transform.SetParent(root, false);
+        bg.transform.position = new Vector3(1.3f, 2.9f, -3.75f);
+        var bl = bg.AddComponent<Light>();
+        bg.AddComponent<HDAdditionalLightData>();
+        bl.type = LightType.Point; bl.color = new Color(1f, 0.74f, 0.45f); bl.range = 5f; bl.intensity = 450f;
         // cold dawn from a small window high on the far wall
         var lg = new GameObject("dawn_window_light");
         lg.transform.SetParent(root, false);

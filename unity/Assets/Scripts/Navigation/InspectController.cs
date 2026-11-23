@@ -144,6 +144,9 @@ public class InspectController : MonoBehaviour
             // a choice (hide behind the curtain, raise the frame...) is staged by GameFlow: no inspect view on top
             if (System.Array.Exists(use.effects, e => e.StartsWith("choice"))) return;
         }
+        // the use may have started a staged moment that took control (the steel door starts the ending):
+        // then no inspect view on top of it (this was why ending B showed the door instead of the burning bucket)
+        if (!enabled) return;
         if (a.hasInspect && Held == null) Inspect(a);   // empty-hand use (open the tank) also shows it up close
     }
 

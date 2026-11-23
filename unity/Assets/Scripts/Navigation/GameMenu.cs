@@ -12,6 +12,7 @@ public class GameMenu : MonoBehaviour
     public InspectController insp;
 
     public bool Paused { get; private set; }
+    public bool InSettings => page == Page.Settings;
     enum Page { Main, Settings }
     Page page = Page.Main;
     int hover = -1;
@@ -165,6 +166,11 @@ public class GameMenu : MonoBehaviour
         GUI.color = new Color(1, 1, 1, 0.8f);
         GUI.Label(new Rect(x, y, w * 0.32f, 30), name, lab);
         GUI.Label(new Rect(x + w * 0.86f, y, w * 0.14f, 30), shown, lab);
+        // a visible track: the default slider is almost invisible on the dark title
+        GUI.color = new Color(1, 1, 1, 0.35f);
+        GUI.DrawTexture(new Rect(x + w * 0.32f, y + 20, w * 0.5f, 2), Texture2D.whiteTexture);
+        GUI.color = new Color(1, 1, 1, 0.9f);
+        GUI.DrawTexture(new Rect(x + w * 0.32f, y + 20, w * 0.5f * Mathf.InverseLerp(lo, hi, v), 2), Texture2D.whiteTexture);
         GUI.color = Color.white;
         return GUI.HorizontalSlider(new Rect(x + w * 0.32f, y + 12, w * 0.5f, 20), v, lo, hi);
     }

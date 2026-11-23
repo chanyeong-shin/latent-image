@@ -49,7 +49,7 @@ public class PlaythroughAudit : MonoBehaviour
         foreach (var f in Directory.GetFiles(dir, "*.png")) File.Delete(f);
 
         yield return Shot("title");
-        typeof(GameFlow).GetMethod("StartGame", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance).Invoke(flow, null);
+        flow.StartGame();
         yield return new WaitForSeconds(2.5f);
         yield return Shot("intro_stairs");
         yield return new WaitForSeconds(6f);
