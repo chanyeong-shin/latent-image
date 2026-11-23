@@ -7,7 +7,7 @@ so the layout carries over but the broken lighting does not. Several prompt appr
   mood  - the act's colour and atmosphere pushed, same layout
 Outputs concept/fix_2026-11-24/<scene>/<approach>_s<seed>.png and a sheet with the guide + capture.
 
-usage: python concept/fix_i2i.py <3d folder> scenes.json [scene ...] [--seeds 2]
+usage: python concept/fix_i2i.py <3d folder> scenes.json [scene ...] [--seeds 2] [--out folder]
 scenes.json: {scene: {"guide": path, "capture": path, "plan": "...", "read": "...", "film": "...", "mood": "..."}}
 """
 import json
@@ -21,12 +21,13 @@ base = sys.argv[1]
 spec = json.load(open(sys.argv[2], encoding="utf-8"))
 args = sys.argv[3:]
 seeds = int(args[args.index("--seeds") + 1]) if "--seeds" in args else 2
-wanted = [a for a in args if not a.startswith("--") and a != str(seeds)]
+out_name = args[args.index("--out") + 1] if "--out" in args else "fix_2026-11-24"
+wanted = [a for a in args if not a.startswith("--") and a not in (str(seeds), out_name)]
 sys.path.insert(0, os.path.join(base, "runtime", "tools"))
 import comfy_api as c  # noqa: E402
 
 here = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(here, "fix_2026-11-24")
+OUT = os.path.join(here, out_name)   # --out title_2026-11-24 for the title screen drafts
 LEAD = ("Image 1 is a flat, unlit layout render (albedo only) of a frame from a first-person narrative mystery game. "
         "Keep EXACTLY its camera position, framing, perspective, room layout, object shapes and positions. Render it as a "
         "finished, lit, photoreal cinematic game frame. Remove all on-screen text, labels, dots and UI. ")
@@ -64,7 +65,7 @@ for scene, s in spec.items():
         if ap not in s:
             continue
         for sd in range(1, seeds + 1):
-            g = c.h3_graph(LEAD + s[ap] + TAIL, seed=700 + sd, width=w, height=h, ref_images=[ref], prefix=f"fix/{scene}_{ap}")
+            g = c.h3_graph(LEAD + s[ap] + TAIL, seed=700 + sd, width=w, height=h, ref_images=[ref], prefix=f"{out_name}/{scene}_{ap}")
             files, sec = c.run(g, d, f"{ap}_s{sd}")
             made += files
             print(scene, ap, sd, f"{sec}s", flush=True)

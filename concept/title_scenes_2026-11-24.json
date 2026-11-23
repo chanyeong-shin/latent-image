@@ -1,0 +1,50 @@
+{
+ "base_door": {
+  "guide": "unity/Assets/Screenshots/title/guide/title_base.png",
+  "capture": "unity/Assets/Screenshots/title/title_base_noui.png",
+  "plan": "Title screen of 'Latent Image: Memories of a Closed Room'. Night, total darkness inside a darkroom in the late mother's closed photo studio. Seen as if through a camera viewfinder. Only tiny luminous points: the green glowing hands of the timer lock on the steel door, a small green keypad LED, a dim red 'in use' lamp above the door unlit, a cold thin line of light under the door. Before a decision; the room has not been lit yet.",
+  "read": "Mostly black frame with a clear focal point in the middle third: the heavy steel door, readable only by its edges: a cold blue-grey sliver of light under it, the green glow of the round timer lock and the keypad LED, a faint highlight on the lever handle. The enlarger and the planning wall exist only as dim silhouettes at the frame edges. Large calm dark area in the upper centre where a title can sit.",
+  "film": "Low-key night interior, 20:1 contrast, practicals only: two tiny green emissive sources and a floor-level cold edge light under the door, faint ambient bounce, deep crushed blacks, subtle film grain, slight haze catching the green glow, 35mm lens, centred symmetrical composition like a viewfinder frame.",
+  "mood": "Quiet dread before a ritual, a held breath, the stillness of an undeveloped photograph; cold, intimate, the green points like watching eyes."
+ },
+ "base_wide": {
+  "guide": "unity/Assets/Screenshots/fix/guide/t_base_low.png",
+  "capture": "unity/Assets/Screenshots/fix/t_base_low.png",
+  "plan": "Title screen of 'Latent Image: Memories of a Closed Room'. The whole darkroom at night before anything is switched on, seen from the far end toward the closed steel door: the photo enlarger on the left, the planning wall covered with surveillance photos on the right, the work desk, a single wooden chair in the foreground, a drying line with blank prints across the ceiling, a small safe on a crate. Total darkness with only luminous points: green timer lock, keypad LED, a cold line under the door. A camera viewfinder frame over it.",
+  "read": "The room reads as a layered silhouette in near darkness: the drying line with pale blank prints forms a soft upper band, the steel door with a cold light line at its foot is the centre of the frame, the enlarger head and the photo wall are dark shapes rimmed by faint light. The upper middle stays calm and dark for the title text.",
+  "film": "Night interior, practicals only, very low key, 24mm lens at eye level, one-point perspective toward the door, cold blue-grey floor light from under the door as the only key, green LED accents, gentle haze, blacks at 2-3 percent, fine grain, slight vignette.",
+  "mood": "Melancholic, suspended, a room holding its breath, memories waiting in the dark like latent images on unexposed paper; cinematic and restrained."
+ },
+ "base_tray": {
+  "guide": "unity/Assets/Screenshots/fix/guide/t_base_tray.png",
+  "capture": "unity/Assets/Screenshots/fix/t_base_tray.png",
+  "plan": "Title screen of 'Latent Image: Memories of a Closed Room' (latent image = the invisible picture on exposed paper before development). A developing tray on the darkroom sink, filled with still developer liquid, a blank sheet of photo paper under the surface with the faintest ghost of an image starting to appear. Very dark room at night, the dim red safelight barely on, a chained grey flat file cabinet beside it.",
+  "read": "The developer tray is the brightest, clearest shape: its white rim and the pale paper under the liquid surface glow softly in dim red; the faint ghost image on the paper is barely there. Everything else (sink, faucet, chained cabinet, bottles) falls off into deep dark red-black.",
+  "film": "Single dim red safelight from high right as key, liquid surface catching a soft specular sheen, macro-ish 50mm, shallow depth of field on the tray, background two to three stops under, subtle haze, film grain.",
+  "mood": "An image waiting to surface, intimate and ominous, the moment before a memory becomes visible; quiet, red, held breath."
+ },
+ "after_A": {
+  "guide": "unity/Assets/Screenshots/fix/guide/t_a_room.png",
+  "capture": "unity/Assets/Screenshots/fix/t_a_room.png",
+  "plan": "Title screen after the ending where he went upstairs and carried out the plan. The darkroom is empty and abandoned: seen from the open steel door, the room lies still under flat cold grey-blue light from the stairwell, the single chair in the middle, the armchair, the large-format camera, the sink, everything left exactly as it was, nobody there. Like a frozen news photograph of a crime scene's neighbour room; the 'start' option is gone.",
+  "read": "An evenly visible empty room in cold grey-blue light falling in from behind the viewer: the chair in the centre casts a long pale shadow forward, every object is clear but drained of warmth. No warm light anywhere. The upper centre is a quiet grey wall for the title.",
+  "film": "Cold top-and-back light through the open door as the only key, low saturation, slightly desaturated documentary photograph look, 28mm, eye level from the doorway, long soft shadows, no practicals lit, fine grain, slight overexposure of the floor near the door.",
+  "mood": "Hollow aftermath, silence after something irreversible, cold and empty like a still news photo; nothing will happen here again."
+ },
+ "after_B": {
+  "guide": "unity/Assets/Screenshots/fix/guide/t_b_bucket.png",
+  "capture": "unity/Assets/Screenshots/fix/t_b_bucket.png",
+  "plan": "Title screen after the ending where he burned the murder plan in the metal bucket and went upstairs to knock on his father's door. Morning: soft early light reaches the darkroom, the scorched metal bucket stands on the checkered floor by the green armchair and the cot, a little ash and a curled burnt paper edge in it, a thin wisp of smoke long gone. Quiet, a little warmer than before, uncertain but open.",
+  "read": "The scorched metal bucket is the focal point in the lower middle, lit by a soft warm morning beam slanting in; ash and a curled black paper edge readable inside. The armchair and the cot are softly visible around it. Gentle contrast, nothing harsh.",
+  "film": "Soft warm low-angle morning light as key from the left (window or door gap), cool ambient fill, 35mm, gentle falloff, light dust in the beam, natural colour, fine grain, no practicals.",
+  "mood": "A fragile beginning, the quiet after letting go, tentative hope without sentimentality; morning, ash, stillness."
+ },
+ "after_C": {
+  "guide": "unity/Assets/Screenshots/title/guide/title_after_C.png",
+  "capture": "unity/Assets/Screenshots/title/title_after_C_noui.png",
+  "plan": "Title screen after the ending where he laid down his camera, the pinhole camera, his ID card and a pill bottle squarely on the desk and walked out empty-handed into the dawn. The lights are off; on the dark desk only those belongings remain, lined up neatly, caught in a pale cold dawn light from the half-open steel door. Nobody in the room.",
+  "read": "The desk top is the only lit area: the film camera, the small wooden pinhole camera box, the ID card and the pill bottle stand in a neat row and are clearly readable in cold teal-grey dawn light; the rest of the room (chair, planning wall, floor) sinks into dark blue-black.",
+  "film": "Single cold teal dawn light (#6BA8B8) as a soft key from the door side, low angle across the desk top, objects rim-lit, room 3 stops under, 35mm from slightly above, deep vignette like a closing viewfinder, fine grain.",
+  "mood": "Absence, quiet disappearance, things left behind instead of a person; cold dawn, closure, a tunnel of vision narrowing."
+ }
+}

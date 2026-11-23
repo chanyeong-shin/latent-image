@@ -141,7 +141,7 @@ public class PlaythroughAudit : MonoBehaviour
         report.ending = typeof(GameFlow).GetField("lastEnding", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static).GetValue(null) as string;
         File.WriteAllText(dir + "/report.json", JsonUtility.ToJson(report, true));
         for (int i = 0; i < 6; i++) { yield return new WaitForSeconds(1.5f); yield return Capture($"{++n:00}_shot_ending_{i}.png"); }
-        yield return new WaitForSeconds(4f);
+        yield return new WaitForSeconds(9f);   // ending B runs ~14 s; the title must be up (2026-11-24)
         yield return Capture($"{++n:00}_shot_title_after.png");
         Done = true;
     }
@@ -346,6 +346,52 @@ public class PlaythroughAudit : MonoBehaviour
 
     // A staged view for target images (2026-11-24): set the act light rig, put the player at feet looking at look,
     // then capture the frame and its albedo guide into Assets/Screenshots/fix/<name>.png (+ guide/).
+    // the title screen as the game shows it for each remembered ending ("" = first start, A, B, C): the scene is
+    // reloaded like after an ending, then three frames: with UI, without UI, and the albedo layout guide without UI.
+    // Assets/Screenshots/title/<name>.png, <name>_noui.png, guide/<name>.png (2026-11-24 title staging)
+    public static void Titles(string[] endings = null)
+    {
+        var go = new GameObject("AuditTitles");
+        DontDestroyOnLoad(go);
+        var v = go.AddComponent<PlaythroughAudit>();
+        v.dir = "Assets/Screenshots/title";
+        Directory.CreateDirectory(v.dir);
+        Directory.CreateDirectory(v.dir + "/guide");
+        v.StartCoroutine(v.RunTitles(endings ?? new[] { "", "A", "B", "C" }));
+    }
+
+    IEnumerator RunTitles(string[] endings)
+    {
+        var f = typeof(GameFlow).GetField("lastEnding", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
+        foreach (var e in endings)
+        {
+            f.SetValue(null, e);
+            GameState.Clear();
+            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            yield return new WaitForSeconds(3.0f);
+            var name = e == "" ? "title_base" : "title_after_" + e;
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(Path.Combine(dir, name + ".png"));
+            yield return null;
+            GameFlow.HideOverlay = true;
+            yield return null; yield return null;
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(Path.Combine(dir, name + "_noui.png"));
+            yield return null;
+            SetAlbedo(true);
+            yield return null; yield return null;
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(Path.Combine(dir, "guide", name + ".png"));
+            yield return null;
+            SetAlbedo(false);
+            GameFlow.HideOverlay = false;
+            yield return null;
+        }
+        f.SetValue(null, "");
+        Debug.Log("PlaythroughAudit.Titles: done");
+        Destroy(gameObject);
+    }
+
     public static void View(string name, string act, Vector3 feet, Vector3 look)
     {
         var go = new GameObject("AuditView_" + name);

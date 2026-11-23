@@ -91,6 +91,7 @@ public class GameMenu : MonoBehaviour
     // ------------------------------------------------------------------ drawing
     void OnGUI()
     {
+        if (GameFlow.HideOverlay) return;
         if (!flow.TitleOpen && !Paused) return;
         GUI.depth = -10;
         float W = Screen.width, H = Screen.height;

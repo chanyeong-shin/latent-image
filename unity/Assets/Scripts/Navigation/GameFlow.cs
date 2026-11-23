@@ -95,6 +95,7 @@ public class GameFlow : MonoBehaviour
         BuildStandIns();
         ShowTitle();
         StartCoroutine(PrewarmRigs());
+        if (startOnLoad) StartGame();
     }
 
     // 2026-11-24 human playtest (H11): every act change hitched for 0.1 s+ the first time its light rig came on
@@ -117,26 +118,96 @@ public class GameFlow : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ title
+    // 2026-11-24 title staging (타이틀_개선_2026-11-24.md): the title is the room itself, framed through the viewfinder.
+    // Each variant was drafted from a layout guide with i2i (concept/title_2026-11-24), staged in Blender
+    // (blender.png there) and rebuilt here with title-only lights. After an ending the title stays changed until the
+    // game is closed (lastEnding is static):
+    //   ""  night before anything is switched on: a cold line under the steel door, two green points, silhouettes
+    //   A   the empty room in cold grey light from the open door; no 'start' (GameMenu)
+    //   B   morning leaking through the covered window onto the scorched bucket with the burnt plan in it
+    //   C   lights off, cold teal dawn on the desk top where his belongings were left in a row
+    // the stairwell bulb (outside, no shadows) also lit the west wall orange through it, and the sink timer's green
+    // flooded the developer tray in the corner of the frame
+    static readonly string[] TitleOff = { "LockNook", "InUseLamp", "SafelightPilot", "Timer", "stair_bulb" };
+    static bool startOnLoad;          // 'start' from a dressed title reloads a clean room first
+    GameObject titleRig;
+
     void ShowTitle()
     {
         Act = -1;
         titleOpen = true;
         ActRig.Set("Act0_Darkness");
         SetControl(false);
-        if (lastEnding == "C")
+        if (titleRig != null) Destroy(titleRig);
+        titleRig = new GameObject("TitleLights");
+        // the warm light at the lock, the red 'in use' lamp and the safelight pilot belong to playing the opening:
+        // left on under the title they washed the cold night red-orange (2026-11-24 title compare)
+        foreach (var n in TitleOff) SetRigLight(n, false);
+        if (startOnLoad) return;
+        switch (lastEnding)
         {
-            // "the lights off, only the belongings left on the desk" (plan 5장): a faint cold light on the desk top
-            LayOutBelongings();
-            LookFrom(FindRoom("F02_desk"), 1.5f);
-            var desk = FindRoom("F02_desk");
-            var go = new GameObject("title_desk_light");
-            go.transform.position = desk.position + new Vector3(0.2f, 1.6f, 0f);
-            go.transform.rotation = Quaternion.LookRotation(Vector3.down);
-            var l = go.AddComponent<Light>();
-            go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
-            l.type = LightType.Spot; l.spotAngle = 50f; l.range = 3f; l.intensity = 120f; l.color = new Color(0.55f, 0.7f, 0.78f);
+            case "A":
+                walker.PlaceAndLook(new Vector3(-0.6f, 0f, -2.4f), new Vector3(0f, 0.43f, -0.05f));
+                TitleLight(LightType.Spot, new Vector3(-0.6f, 2.2f, -2.9f), new Color(0.73f, 0.79f, 0.85f), 2600f, new Vector3(0.1f, 0f, 0.6f), 70f, 9f, true);
+                TitleLight(LightType.Point, new Vector3(0f, 2.4f, 0.5f), new Color(0.62f, 0.69f, 0.77f), 380f, null, 0f, 9f, false);
+                break;
+            case "B":
+                // aimed a little right of the bucket: it sits in the left third, clear of the title words
+                walker.PlaceAndLook(new Vector3(0.1f, 0f, 0.8f), new Vector3(-0.52f, 0.25f, 2.36f));
+                DressBucket();
+                TitleLight(LightType.Spot, new Vector3(-2.15f, 1.95f, 0.45f), new Color(1f, 0.82f, 0.6f), 2400f, new Vector3(-0.9f, 0f, 1.9f), 42f, 6f, true);
+                TitleLight(LightType.Point, new Vector3(-1.0f, 0.6f, 1.6f), new Color(1f, 0.72f, 0.5f), 25f, null, 0f, 1.5f, false);
+                TitleLight(LightType.Point, new Vector3(0f, 2.4f, 1.0f), new Color(0.49f, 0.56f, 0.65f), 220f, null, 0f, 8f, false);
+                Show("R06_window_leak", true);
+                break;
+            case "C":
+                LayOutBelongings();
+                // the desk in the left third (the words sat on the belongings when it was centred)
+                walker.PlaceAndLook(new Vector3(-0.69f, 0f, -0.46f), new Vector3(-2.32f, 0.55f, -0.72f));
+                TitleLight(LightType.Spot, new Vector3(-1.0f, 2.2f, -2.4f), new Color(0.42f, 0.66f, 0.72f), 2600f, new Vector3(-1.8f, 0.78f, -1.25f), 32f, 5f, true);
+                TitleLight(LightType.Point, new Vector3(-1.2f, 1.6f, -0.6f), new Color(0.42f, 0.66f, 0.72f), 90f, null, 0f, 3f, false);
+                break;
+            default:
+                walker.PlaceAndLook(new Vector3(0.6f, 0f, 1.6f), new Vector3(-0.96f, 1.05f, -2.92f));
+                // cold stair light leaking under the steel door and spreading on the floor; a faint cold night fill
+                TitleLight(LightType.Spot, new Vector3(-0.6f, 0.15f, -3.1f), new Color(0.56f, 0.71f, 0.78f), 380f, new Vector3(-0.4f, 0f, -1.6f), 110f, 3.6f, false);
+                TitleLight(LightType.Point, new Vector3(0f, 2.5f, 0f), new Color(0.36f, 0.45f, 0.56f), 420f, null, 0f, 8f, false);
+                break;
         }
-        if (lastEnding == "A") walker.PlaceAndLook(new Vector3(-0.6f, 0f, -2.55f), new Vector3(0f, 0.7f, 0.3f));
+    }
+
+    Light TitleLight(LightType type, Vector3 pos, Color c, float lumen, Vector3? aim, float angle, float range, bool shadows)
+    {
+        var go = new GameObject("title_light");
+        go.transform.SetParent(titleRig.transform, false);
+        go.transform.position = pos;
+        if (aim.HasValue) go.transform.rotation = Quaternion.LookRotation(aim.Value - pos);
+        var l = go.AddComponent<Light>();
+        var hd = go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+        l.type = type; l.color = c; l.range = range;
+        l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen;
+        l.intensity = lumen;
+        if (type == LightType.Spot) { l.spotAngle = angle; l.innerSpotAngle = angle * 0.45f; }
+        l.shadows = shadows ? LightShadows.Soft : LightShadows.None;
+        return l;
+    }
+
+    static void SetRigLight(string name, bool on)
+    {
+        foreach (var l in FindObjectsByType<Light>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (l.name == name) l.enabled = on;
+    }
+
+    // ending B's trace for the title: the plan sheet lies scorched in the bucket, the fire long out
+    void DressBucket()
+    {
+        var bucket = GameObject.Find("HOT_F17_bucket");
+        var plan = FindRoom("R10_plan_today");
+        if (bucket == null || plan == null) return;
+        var bb = bucket.GetComponent<UseTarget>().WorldBounds();
+        plan.SetPositionAndRotation(new Vector3(bb.center.x, bb.max.y - 0.05f, bb.center.z), Quaternion.Euler(80f, 20f, 0f));
+        foreach (var r in plan.GetComponentsInChildren<Renderer>())
+            r.material.SetColor("_BaseColor", new Color(0.12f, 0.1f, 0.08f));
     }
 
     // stand somewhere in front of a thing and look at it (ending shots, title)
@@ -174,7 +245,18 @@ public class GameFlow : MonoBehaviour
 
     public void StartGame()
     {
+        // a title dressed by an ending (moved belongings, burnt plan) is not the room the game starts in: reload clean
+        if (!string.IsNullOrEmpty(lastEnding) && !startOnLoad)
+        {
+            startOnLoad = true;
+            GameState.Clear();
+            UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+            return;
+        }
+        startOnLoad = false;
         titleOpen = false;
+        if (titleRig != null) Destroy(titleRig);
+        foreach (var n in TitleOff) SetRigLight(n, true);
         StartCoroutine(Intro());
     }
 
@@ -865,8 +947,11 @@ public class GameFlow : MonoBehaviour
     void Caption(string text, float seconds) => captions.Add((text, Time.time + seconds));
 
     // ------------------------------------------------------------------ overlay
+    public static bool HideOverlay;   // dev captures: the frame without any UI (composition guides for image drafts)
+
     void OnGUI()
     {
+        if (HideOverlay) return;
         float W = Screen.width, H = Screen.height;
         var big = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 14), fontStyle = FontStyle.Bold };
         var mid = new GUIStyle(big) { fontSize = (int)(H / 28), fontStyle = FontStyle.Normal };
@@ -878,8 +963,11 @@ public class GameFlow : MonoBehaviour
 
         if (titleOpen)
         {
-            GUI.color = new Color(0, 0, 0, 0.55f);
-            GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
+            // the room is the title: no full-screen dim (it was 55 % black over every title, 2026-11-24); a soft
+            // dark patch behind the words only
+            if (titleShade == null) titleShade = RadialShade(128);
+            GUI.color = new Color(0, 0, 0, 0.62f);
+            GUI.DrawTexture(new Rect(W * 0.28f, H * 0.12f, W * 0.44f, H * 0.78f), titleShade);
             DrawViewfinder(W, H, false);
             if (menu == null || !menu.InSettings)
             {
@@ -933,6 +1021,21 @@ public class GameFlow : MonoBehaviour
     static Texture2D vigTex;
 
     // soft oval darkness closing in like a viewfinder (2026-11-23 audit: the old one was a hard rectangle)
+    Texture2D titleShade;
+    static Texture2D RadialShade(int n)
+    {
+        var t = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float dx = (x + 0.5f) / n * 2f - 1f, dy = (y + 0.5f) / n * 2f - 1f;
+                float a = Mathf.Clamp01(1f - Mathf.Sqrt(dx * dx + dy * dy));
+                t.SetPixel(x, y, new Color(1, 1, 1, a * a * (3f - 2f * a)));
+            }
+        t.Apply();
+        return t;
+    }
+
     static Texture2D Solid(Color c) { var t = new Texture2D(1, 1); t.SetPixel(0, 0, c); t.Apply(); return t; }
 
     // the dial panel: a dark steel plate with brass edges to the right of the safe (the safe stays visible on the
