@@ -4,6 +4,9 @@
 EditorBuildSettings:
   m_ObjectHideFlags: 0
   serializedVersion: 2
-  m_Scenes: []
+  m_Scenes:
+  - enabled: 1
+    path: Assets/Scenes/Darkroom.unity
+    guid: e075142ba27c7214eaec41c8917f0d32
   m_configObjects: {}
   m_UseUCBPForAssetBundles: 0
