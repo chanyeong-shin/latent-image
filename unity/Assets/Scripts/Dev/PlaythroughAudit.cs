@@ -123,9 +123,12 @@ public class PlaythroughAudit : MonoBehaviour
         // ---- 4
         yield return Click("F16_covered_mirror", "mirror_uncovered");
         yield return Use("P05_lighter", "P21_candle", "candle_lit");
-        yield return Click("P01_safe", null);
+        yield return Click("P01_safe", null, leave: false);   // the dial is up inside the safe's view (2026-11-24)
+        yield return new WaitForSeconds(0.6f);
         yield return Shot("safe_dial");
-        foreach (var d in "0507") { Dial(d); yield return null; }
+        foreach (var d in "0507") { PlayInput.Scripted = true; PlayInput.PressKey(KeyCode.Alpha0 + (d - '0')); yield return null; yield return null; }
+        PlayInput.Scripted = false;
+        yield return new WaitForSeconds(2.2f);
         yield return new WaitForSeconds(1f);
         Note("dial 0507", "", "safe_open");
         yield return Use("NEG_three_frames", "P14_light_box", "negatives_seen");
@@ -175,11 +178,12 @@ public class PlaythroughAudit : MonoBehaviour
         Physics.SyncTransforms();
         float best = float.MaxValue;
         var targets = new[] { b.center, b.center + Vector3.up * b.extents.y * 0.5f, b.center - Vector3.up * b.extents.y * 0.4f };
+        var reach = Walkable();
         for (float x = -2.0f; x <= 2.0f; x += 0.1f)
             for (float z = -2.8f; z <= 2.8f; z += 0.1f)
             {
                 var f = new Vector3(x, 0, z);
-                if (Physics.CheckCapsule(f + Vector3.up * 0.43f, f + Vector3.up * 1.48f, 0.22f, ~0, QueryTriggerInteraction.Ignore)) continue;
+                if (!reach.Contains((Mathf.RoundToInt(x * 10), Mathf.RoundToInt(z * 10)))) continue;
                 var eye = f + Vector3.up * 1.6f;
                 foreach (var t in targets)
                 {
@@ -192,6 +196,30 @@ public class PlaythroughAudit : MonoBehaviour
             }
         cc.enabled = was;
         return best < float.MaxValue;
+    }
+
+    // floor cells (10 cm, keys x*10,z*10) the body fits on and can walk to from the middle of the room
+    HashSet<(int, int)> Walkable()
+    {
+        bool Free(int i, int k)
+        {
+            var f = new Vector3(i / 10f, 0, k / 10f);
+            return !Physics.CheckCapsule(f + Vector3.up * 0.43f, f + Vector3.up * 1.48f, 0.22f, ~0, QueryTriggerInteraction.Ignore);
+        }
+        var seen = new HashSet<(int, int)>();
+        var q = new Queue<(int, int)>();
+        foreach (var s0 in new[] { (0, 5), (0, 10), (-6, -23), (0, -10) }) if (Free(s0.Item1, s0.Item2)) { q.Enqueue(s0); seen.Add(s0); break; }
+        while (q.Count > 0)
+        {
+            var c = q.Dequeue();
+            foreach (var d in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+            {
+                var n = (c.Item1 + d.Item1, c.Item2 + d.Item2);
+                if (n.Item1 < -22 || n.Item1 > 22 || n.Item2 < -29 || n.Item2 > 29 || seen.Contains(n) || !Free(n.Item1, n.Item2)) continue;
+                seen.Add(n); q.Enqueue(n);
+            }
+        }
+        return seen;
     }
 
     IEnumerator WaitIdle()
@@ -215,7 +243,7 @@ public class PlaythroughAudit : MonoBehaviour
         if (insp.Aimed != h) s.result = "AIM MISMATCH";
     }
 
-    IEnumerator Click(string id, string expect)
+    IEnumerator Click(string id, string expect, bool leave = true)
     {
         yield return WaitIdle();
         if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
@@ -235,7 +263,7 @@ public class PlaythroughAudit : MonoBehaviour
         yield return new WaitForSeconds(0.4f);
         yield return ShotFor(s);
         s.result = string.IsNullOrEmpty(expect) || GameState.Has(expect) ? "ok" : "FLAG MISSING";
-        if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
+        if (leave && insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
     }
 
     IEnumerator Pick(string item)

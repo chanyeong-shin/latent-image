@@ -26,6 +26,8 @@ public class GameFlow : MonoBehaviour
     float dateAlpha, fadeBlack, flashWhite, vignette, shake;
     readonly List<(string text, float until)> captions = new List<(string, float)>();
     bool titleOpen, dialOpen, negOpen;
+    float dialShake;
+    Texture2D dialBg, dialEdge, dialKey, dialKeyHot;
     string dialInput = "";
     string endingText = "";
     int openEvent;            // 1..3 while a choice event is running
@@ -92,6 +94,26 @@ public class GameFlow : MonoBehaviour
         posTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_positive")).ToArray();
         BuildStandIns();
         ShowTitle();
+        StartCoroutine(PrewarmRigs());
+    }
+
+    // 2026-11-24 human playtest (H11): every act change hitched for 0.1 s+ the first time its light rig came on
+    // (shadow maps, volumetrics). Each rig is switched on for a few frames behind black at load, then the title.
+    IEnumerator PrewarmRigs()
+    {
+        var root = GameObject.Find("Lights");
+        if (root == null) yield break;
+        fadeBlack = 1f;
+        var first = ActRig.Current;
+        foreach (Transform t in root.transform)
+        {
+            ActRig.Set(t.name);
+            for (int i = 0; i < 3; i++) yield return null;
+        }
+        ActRig.Set(first);
+        yield return null;
+        for (float k = 0; k < 1; k += Time.deltaTime / 0.4f) { fadeBlack = 1 - k; yield return null; }
+        fadeBlack = 0f;
     }
 
     // ------------------------------------------------------------------ title
@@ -283,6 +305,8 @@ public class GameFlow : MonoBehaviour
             flashWhite = 1;
         }
         Act = act;
+        // 3막 C turned the bulb off: he pulls the cord again as the room comes back (before act 4's first line)
+        if (act == 4 && choices.TryGetValue(3, out var c3) && c3 == 'C') Caption("[다시 전구 줄을 당긴다]", 2.5f);
         ActRig.Set(Rig[act]);
         GameState.Set("act" + act);
         dateCard = Date[act];
@@ -332,7 +356,7 @@ public class GameFlow : MonoBehaviour
                 if (Act == 3) StartCoroutine(ChoiceThree());
                 break;
             case "safe_dial":
-                if (!GameState.Has("safe_open")) { dialOpen = true; dialInput = ""; SetControl(false); }
+                if (!GameState.Has("safe_open") && !dialOpen) StartCoroutine(OpenDial());
                 break;
             case "negatives_seen":
                 StartCoroutine(Negatives());
@@ -357,6 +381,12 @@ public class GameFlow : MonoBehaviour
         new[] { "tray0_filled", "tray1_filled", "tray2_filled", "tray3_filled", "tray0_tongs", "tray1_tongs", "tray2_tongs" }
             .All(GameState.Has);
 
+    IEnumerator Later(float seconds, System.Action next)
+    {
+        yield return new WaitForSeconds(seconds);
+        next();
+    }
+
     IEnumerator AfterEvent(int ev, System.Action next)
     {
         while (openEvent == ev) yield return null;     // let a running choice finish first
@@ -380,17 +410,19 @@ public class GameFlow : MonoBehaviour
         switch (n * 10 + (c - 'A'))
         {
             case 10: Caption("[낮고 날카로운 현이 길게 당겨진다]", 4f); StopHandle(); break;
-            case 11: Caption("[손잡이가 멈춘다 · 계단을 올라가는 발소리]", 5f); StopHandle(); RaiseFrame(); break;
+            case 11: Caption("[손잡이가 멈춘다 · 계단을 올라가는 발소리]", 5f); StopHandle(); RaiseFrame(); GlowOn("P06_photo_frame_broken", new Color(1f, 0.55f, 0.48f), 40f, 8f); break;
             case 12: Caption("[거친 숨 · 타이머 소리가 손바닥에 묻힌다]", 5f); StartCoroutine(Hide()); break;
             case 20: Caption("[치익]", 2f); StartCoroutine(BurnPrint()); break;
-            case 21: Caption("[물방울이 떨어진다]", 4f); break;
+            case 21: Caption("[물방울이 떨어진다]", 4f); GlowOn("PRINT_surfacing", new Color(1f, 0.72f, 0.42f), 30f, 8f); break;
             case 22: Caption("[인화지가 액체 아래로 가라앉는다]", 4f); TintPrint(new Color(0.08f, 0.07f, 0.05f)); break;
             case 30: Caption("[백열등 아래 묵직한 저음]", 4f); break;
             case 31: Caption("[찢긴 금 너머로 벽 가득 비친다]", 4f); Show("PROJ_family", true); break;
             case 32: StartCoroutine(EmptyShutter()); break;
         }
         GameState.Set($"choice{n}_done");   // the other two actions stop working
-        if (n == 3) StartCoroutine(AfterEvent(3, () => StartCoroutine(EnterAct(4))));
+        // 2026-11-24 human playtest: act 4 flashed in the same frame as choice 3, so its result (the cut plan, the
+        // family on the wall, the empty shutter) was never seen. Four seconds to take it in first.
+        if (n == 3) StartCoroutine(AfterEvent(3, () => StartCoroutine(Later(4f, () => StartCoroutine(EnterAct(4))))));
     }
 
     void Update()
@@ -402,6 +434,7 @@ public class GameFlow : MonoBehaviour
             GameState.Set($"choice{n}_C");   // froze: did nothing
         }
         if (titleOpen && PlayInput.GetKeyDown(KeyCode.F5)) lastEnding = "";   // dev: undo ending A's locked title
+        UpdateDial();
         captions.RemoveAll(c => c.until < Time.time);
         UpdateMonologue();
         if (shake > 0)
@@ -457,6 +490,31 @@ public class GameFlow : MonoBehaviour
     }
 
     void StopHandle() { }
+
+    // 2026-11-24 human playtest (H10): the raised frame and the hung print were right but read as dark shapes in the
+    // act's dim light. A small soft light comes up on the result for a few seconds, from the room side.
+    void GlowOn(string id, Color c, float lumen, float seconds)
+    {
+        var t = FindRoom(id);
+        var r = t != null ? t.GetComponentInChildren<Renderer>() : null;
+        if (r != null) StartCoroutine(Glow(r.bounds.center, c, lumen, seconds));
+    }
+
+    IEnumerator Glow(Vector3 at, Color c, float lumen, float seconds)
+    {
+        var go = new GameObject("ChoiceGlow");
+        var dir = new Vector3(-at.x, 0f, -at.z).normalized;            // toward the middle of the room
+        go.transform.position = at + dir * 0.35f + Vector3.up * 0.25f;
+        var l = go.AddComponent<Light>();
+        var hd = go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+        l.type = LightType.Point; l.color = c; l.range = 1.0f; l.shadows = LightShadows.None;
+        l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen;
+        hd.affectsVolumetric = false;
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.6f) { l.intensity = lumen * t; yield return null; }
+        yield return new WaitForSeconds(seconds);
+        for (float t = 0; t < 1; t += Time.deltaTime / 1.5f) { l.intensity = lumen * (1 - t); yield return null; }
+        Destroy(go);
+    }
 
     void RaiseFrame()
     {
@@ -565,15 +623,10 @@ public class GameFlow : MonoBehaviour
         for (float t = 0; t < 1; t += Time.deltaTime / 0.08f) { fadeBlack = 1; yield return null; }   // the shutter blinks shut
         fadeBlack = 0;
         yield return new WaitForSeconds(1.2f);
-        Caption("[딸깍]", 1.5f);
-        ActRig.Set("Act3a_Green");
-        // 2026-11-24 audit: the bulb stayed off for the whole of act 4 (it starts while this runs), so the safe,
-        // the lighter and the candle could not be seen. The room stays dark through the date card, then he pulls
-        // the cord again: act 4 is lit by the bare bulb as planned.
-        while (Act < 4) yield return null;
-        yield return new WaitForSeconds(4.5f);
-        Caption("[딸깍]", 1.5f);
-        ActRig.Set("Act3b_Bulb");
+        // he pulls the cord: back to the green dark for the beat before act 4. Act 4 itself is lit by the bulb again
+        // (EnterAct, with its own caption), so the light changes once each way (2026-11-24: the old version switched
+        // to green after act 4 had started and back 4.5 s later, two identical clicks that read as nothing)
+        if (Act < 4) { Caption("[딸깍 · 전구가 꺼진다]", 1.5f); ActRig.Set("Act3a_Green"); }
     }
 
     // smooth head turn toward a point, used when something happens out of view (door handle)
@@ -605,19 +658,63 @@ public class GameFlow : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ act 4: safe, negatives
+    // 2026-11-24 human playtest: the click on the safe started the dial at once and took control away, so the
+    // inspect view never came and the panel floated over whatever the player happened to see. Now the view glides
+    // to the safe first and the dial sits beside it; digits by mouse or number keys, right click / Esc to stop.
+    IEnumerator OpenDial()
+    {
+        yield return null;                                       // InspectController.Click starts the glide after the use
+        for (float t = 0; t < 1.5f && (insp.Busy || insp.Current == null); t += Time.deltaTime) yield return null;
+        if (GameState.Has("safe_open")) yield break;
+        dialOpen = true; dialInput = ""; dialShake = 0f;
+        insp.LookFrozen = true;
+        Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
+    }
+
+    void CloseDial()
+    {
+        dialOpen = false;
+        insp.LookFrozen = false;
+        if (insp.enabled) { Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false; }
+    }
+
+    void DialDigit(int d)
+    {
+        if (!dialOpen || dialInput.Length >= 4) return;
+        dialInput += d;
+        Caption("[딸깍]", 0.6f);
+        if (dialInput.Length == 4) TryDial();
+    }
+
+    void UpdateDial()
+    {
+        if (!dialOpen) return;
+        if (insp.Current == null && !insp.Busy) { CloseDial(); return; }   // he looked away (right click)
+        for (int d = 0; d < 10; d++)
+            if (PlayInput.GetKeyDown(KeyCode.Alpha0 + d) || PlayInput.GetKeyDown(KeyCode.Keypad0 + d)) DialDigit(d);
+        if (PlayInput.GetKeyDown(KeyCode.Backspace) && dialInput.Length > 0) dialInput = dialInput.Substring(0, dialInput.Length - 1);
+        if (dialShake > 0) dialShake = Mathf.Max(0, dialShake - Time.deltaTime);
+    }
+
     void TryDial()
     {
         if (!dialOpen) return;   // only while the dial is up (the audit could type into a closed dial)
         if (dialInput == "0507")
         {
-            dialOpen = false;
-            SetControl(true);
+            CloseDial();
             GameState.Set("safe_open");
             Caption("[철컥 · 금고 문이 열린다]", 3f);
             var neg = FindPickable("NEG_three_frames");
             if (neg != null) neg.SetVisible(true);
+            StartCoroutine(LeaveSoon(1.6f));                   // he sees the strip on the safe, then steps back
         }
-        else { Caption("[다이얼이 헛돈다]", 1.5f); dialInput = ""; }
+        else { Caption("[다이얼이 헛돈다]", 1.5f); dialInput = ""; dialShake = 0.4f; }
+    }
+
+    IEnumerator LeaveSoon(float s)
+    {
+        yield return new WaitForSeconds(s);
+        if (insp.Current != null) insp.Leave();
     }
 
     IEnumerator Negatives()
@@ -626,10 +723,11 @@ public class GameFlow : MonoBehaviour
         negPhase = 0;
         captions.Clear();
         SetControl(false);
-        yield return new WaitForSeconds(3f);     // the uncut strip as a negative on the light box
-        for (float t = 0; t < 1; t += Time.deltaTime / 2.5f) { negPhase = t; yield return null; }   // reads as positive
+        // 2026-11-24 human playtest: 9.5 s without control felt long; 6.7 s now
+        yield return new WaitForSeconds(2.2f);   // the uncut strip as a negative on the light box
+        for (float t = 0; t < 1; t += Time.deltaTime / 2.0f) { negPhase = t; yield return null; }   // reads as positive
         negPhase = 1;
-        yield return new WaitForSeconds(4f);     // the scratch between frame 1 and 2, and silence
+        yield return new WaitForSeconds(2.5f);   // the scratch between frame 1 and 2, and silence
         negOpen = false;
         SetControl(true);
         ActRig.Set("Act4_Dawn");                 // the timer lock releases, dawn through the ajar door
@@ -681,10 +779,17 @@ public class GameFlow : MonoBehaviour
         if (e == 'C')
         {
             // camera, pinhole camera, ID card and pill bottle laid out squarely on the desk
+            // 2026-11-24 human playtest: all four appeared at once and the scene cut away after 4.5 s. They are
+            // put down one at a time now, with a beat on the finished row.
             LayOutBelongings();
             LookFrom(FindRoom("F02_desk"), 1.3f);
-            Caption("[하나씩, 각을 맞춰 내려놓는다]", 4f);
-            yield return new WaitForSeconds(4.5f);
+            var row = new[] { "P18_film_camera", "P26_diy_camera_kit", "D01_id_card", "P19_pill_bottle" }
+                .Select(FindPickable).Where(x => x != null).ToList();
+            foreach (var x in row) x.SetVisible(false);
+            Caption("[하나씩, 각을 맞춰 내려놓는다]", 5f);
+            yield return new WaitForSeconds(1.0f);
+            foreach (var x in row) { x.SetVisible(true); Caption("[탁]", 0.8f); yield return new WaitForSeconds(1.3f); }
+            yield return new WaitForSeconds(2.5f);
         }
         for (float t = 0; t < 1; t += Time.deltaTime / 1.5f) { fadeBlack = t; yield return null; }
         fadeBlack = 1;
@@ -791,19 +896,7 @@ public class GameFlow : MonoBehaviour
             GUI.Label(new Rect(0, H * 0.4f, W, H * 0.12f), dateCard, big);
         }
 
-        if (dialOpen)
-        {
-            GUI.color = new Color(0, 0, 0, 0.6f);
-            GUI.DrawTexture(new Rect(W * 0.35f, H * 0.3f, W * 0.3f, H * 0.4f), Texture2D.whiteTexture);
-            GUI.color = Color.white;
-            GUI.Label(new Rect(W * 0.35f, H * 0.32f, W * 0.3f, H * 0.08f), dialInput.PadRight(4, '·'), big);
-            for (int d = 0; d < 10; d++)
-            {
-                var r = new Rect(W * 0.37f + (d % 5) * W * 0.053f, H * 0.45f + (d / 5) * H * 0.09f, W * 0.048f, H * 0.075f);
-                if (GUI.Button(r, d.ToString(), mid) && dialInput.Length < 4) { dialInput += d; if (dialInput.Length == 4) TryDial(); }
-            }
-            if (GUI.Button(new Rect(W * 0.45f, H * 0.64f, W * 0.1f, H * 0.04f), "닫기")) { dialOpen = false; SetControl(true); }
-        }
+        if (dialOpen) DrawDial(W, H);
         if (negOpen) DrawNegatives(W, H, negTex, posTex, negPhase);
         if (endingTex != null && endingAlpha > 0)
         {
@@ -840,6 +933,55 @@ public class GameFlow : MonoBehaviour
     static Texture2D vigTex;
 
     // soft oval darkness closing in like a viewfinder (2026-11-23 audit: the old one was a hard rectangle)
+    static Texture2D Solid(Color c) { var t = new Texture2D(1, 1); t.SetPixel(0, 0, c); t.Apply(); return t; }
+
+    // the dial panel: a dark steel plate with brass edges to the right of the safe (the safe stays visible on the
+    // left of the inspect view), four number wheels and a keypad; clicks or number keys, Backspace, right click leaves
+    void DrawDial(float W, float H)
+    {
+        if (dialBg == null)
+        {
+            dialBg = Solid(new Color(0.07f, 0.065f, 0.06f, 0.92f));
+            dialEdge = Solid(new Color(0.62f, 0.48f, 0.24f, 1f));
+            dialKey = Solid(new Color(0.16f, 0.15f, 0.14f, 1f));
+            dialKeyHot = Solid(new Color(0.30f, 0.25f, 0.17f, 1f));
+        }
+        float shake = dialShake > 0 ? Mathf.Sin(Time.time * 70f) * H * 0.006f * (dialShake / 0.4f) : 0f;
+        var panel = new Rect(W * 0.62f + shake, H * 0.16f, W * 0.26f, H * 0.62f);
+        GUI.color = Color.white;
+        GUI.DrawTexture(new Rect(panel.x - 2, panel.y - 2, panel.width + 4, panel.height + 4), dialEdge);
+        GUI.DrawTexture(panel, dialBg);
+        var title = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 34) };
+        title.normal.textColor = new Color(0.85f, 0.72f, 0.45f);
+        GUI.Label(new Rect(panel.x, panel.y + H * 0.01f, panel.width, H * 0.05f), "금고 다이얼", title);
+        var wheel = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 16), fontStyle = FontStyle.Bold };
+        wheel.normal.textColor = new Color(0.95f, 0.9f, 0.8f);
+        float ww = panel.width * 0.19f, gap = panel.width * 0.04f, x0 = panel.x + (panel.width - 4 * ww - 3 * gap) / 2f;
+        for (int i = 0; i < 4; i++)
+        {
+            var r = new Rect(x0 + i * (ww + gap), panel.y + H * 0.07f, ww, H * 0.11f);
+            GUI.DrawTexture(new Rect(r.x - 1, r.y - 1, r.width + 2, r.height + 2), dialEdge);
+            GUI.DrawTexture(r, dialKey);
+            GUI.Label(r, i < dialInput.Length ? dialInput[i].ToString() : "", wheel);
+        }
+        var key = new GUIStyle(GUI.skin.button) { fontSize = (int)(H / 26), fontStyle = FontStyle.Bold };
+        key.normal.background = dialKey; key.hover.background = dialKeyHot; key.active.background = dialEdge;
+        key.normal.textColor = key.hover.textColor = new Color(0.92f, 0.86f, 0.74f);
+        key.active.textColor = Color.black;
+        float kw = panel.width * 0.24f, kh = H * 0.075f, kg = panel.width * 0.04f;
+        float kx0 = panel.x + (panel.width - 3 * kw - 2 * kg) / 2f, ky0 = panel.y + H * 0.21f;
+        for (int n = 0; n < 12; n++)
+        {
+            var r = new Rect(kx0 + (n % 3) * (kw + kg), ky0 + (n / 3) * (kh + H * 0.012f), kw, kh);
+            if (n < 9) { if (GUI.Button(r, (n + 1).ToString(), key)) DialDigit(n + 1); }
+            else if (n == 9) { if (GUI.Button(r, "\u2190", key) && dialInput.Length > 0) dialInput = dialInput.Substring(0, dialInput.Length - 1); }
+            else if (n == 10) { if (GUI.Button(r, "0", key)) DialDigit(0); }
+        }
+        var hint = new GUIStyle(title) { fontSize = (int)(H / 48) };
+        hint.normal.textColor = new Color(0.7f, 0.66f, 0.6f);
+        GUI.Label(new Rect(panel.x, panel.yMax - H * 0.055f, panel.width, H * 0.04f), "숫자 키 · 클릭    우클릭: 그만두기", hint);
+    }
+
     static void DrawVignette(float W, float H, float k)
     {
         if (vigTex == null)

@@ -24,6 +24,7 @@ public class InspectController : MonoBehaviour
     public float accentActTint = 0.6f;
 
     public Hotspot Current { get; private set; }
+    public bool LookFrozen;             // set by GameFlow while the safe dial is up
     public Hotspot Aimed { get; private set; }
     public bool Busy { get; private set; }
     public Pickable Held { get; private set; }
@@ -100,6 +101,12 @@ public class InspectController : MonoBehaviour
             Aimed = FindAimed();
             if (PlayInput.GetMouseButtonDown(0)) Click(Aimed);
             else if (PlayInput.GetMouseButtonDown(1) && Held != null) PutBack();
+            return;
+        }
+        // a panel is up over this view (the safe dial): the mouse is for its buttons, right click / Esc still leaves
+        if (LookFrozen)
+        {
+            if (PlayInput.GetMouseButtonDown(1) || PlayInput.GetKeyDown(KeyCode.Escape)) Leave();
             return;
         }
         // limited look inside the framed view

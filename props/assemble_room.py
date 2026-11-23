@@ -71,8 +71,8 @@ LAYOUT = {
     "P19_pill_bottle": [(2.1, -1.75, 0.6, Wd, 0)],
     "P21_candle": [(2.1, -2.2, 0.6, Wd, 0)],
     # south / south-west: the old studio and the safe on its crate (act 4)
-    "F09_crate": [(-1.45, -2.72, 0, N, 0)],
-    "P01_safe": [(-1.45, -2.72, 0.4, N, 0)],
+    "F09_crate": [(1.97, -0.10, 0, Wd, 0)],   # 2026-11-24: out of the corner behind the large camera (직접플레이_점검 H1)
+    "P01_safe": [(1.97, -0.10, 0.4, Wd, 0)],
     "F10_flat_file": [(-1.83, -1.6, 0, E, 0)],
     "F11_large_format_camera": [(-0.85, -2.5, 0, N, 0)],
     "F12_studio_light": [(-0.15, -2.5, 0, N, 0)],

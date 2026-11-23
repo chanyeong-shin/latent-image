@@ -140,8 +140,12 @@ public class HumanPlaytest : MonoBehaviour
         yield return Use("P05_lighter", "P21_candle", "candle_lit");
         yield return Click("P01_safe", null, leave: false);
         yield return Shot("safe_dial");
-        Log("note", "safe dial: OnGUI digit buttons cannot be pressed by script: digits entered through the same field");
-        foreach (var d in "0507") { Dial(d); yield return new WaitForSeconds(0.6f); }
+        // the dial takes number keys too (2026-11-24): typed like a player, one digit at a time
+        var dialF = typeof(GameFlow).GetField("dialOpen", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        for (float w = 0; w < 3f && !(bool)dialF.GetValue(flow); w += Time.deltaTime) yield return null;
+        if (!(bool)dialF.GetValue(flow)) Log("NO DIAL", "the safe dial did not open after clicking the safe");
+        yield return new WaitForSeconds(1.2f);                 // reads the panel
+        foreach (var d in "0507") { PlayInput.PressKey(KeyCode.Alpha0 + (d - '0')); yield return new WaitForSeconds(0.7f); }
         yield return Idle(1.5f);
         if (!GameState.Has("safe_open")) Log("FLAG MISSING", "safe_open after 0507");
         if (insp.Current != null) yield return LeaveInspect();
@@ -408,6 +412,7 @@ public class HumanPlaytest : MonoBehaviour
 
     List<Vector3> FindPath(Vector3 from, Vector3 to)
     {
+        computeFrame = Time.frameCount;
         int nx = NX, nz = NZ;
         var free = FreeGrid();
         Vector3 P((int, int) c) => new Vector3(X0 + c.Item1 * Cell, 0, Z0 + c.Item2 * Cell);
@@ -480,8 +485,11 @@ public class HumanPlaytest : MonoBehaviour
     }
 
     // a floor spot from which the crosshair lands on the target: prefers 0.8-1.6 m away and close to where he is
+    int computeFrame = -10;
+
     bool FindStand(Hotspot h, out Vector3 feet, out Vector3 look)
     {
+        computeFrame = Time.frameCount;
         feet = look = Vector3.zero;
         var b = h.bounds;
         var parts = FindObjectsByType<HotspotPart>(FindObjectsSortMode.None).Where(q => q.owner == h)
@@ -558,7 +566,8 @@ public class HumanPlaytest : MonoBehaviour
             }
             var m = monoF.GetValue(flow) as string;
             if (!string.IsNullOrEmpty(m) && m != lastMono) { Log("mono", m); lastMono = m; }
-            if (Time.deltaTime > 0.1f && Time.time - t0 > 3f) count("hitch >100ms", 1);
+            // frames where this tool itself ran its path / stand-spot search are not the game's hitches
+            if (Time.deltaTime > 0.1f && Time.time - t0 > 3f && Time.frameCount - computeFrame > 1) { count("hitch >100ms", 1); lines.Add($"{Time.time - t0:000.0}	hitch	{Time.deltaTime * 1000f:0} ms, act {flow.Act}, rig {ActRig.Current}"); }
             var cam = insp != null ? insp.cam : null;
             if (cam != null && walker.enabled)
             {

@@ -93,6 +93,7 @@ public static class BuildDarkroomScene
         AddLight(a4, "TealFill", LightType.Point, B(0.6f, 2.8f, 2.2f), "#6BA8B8", 40f, null, 60f, 0.4f, 0.6f);
         AddLight(a4, "Bulb", LightType.Point, B(0f, 0f, 2.1f), "#FFF4E0", 5f);
         Fixes20261124(a0, a1, a2, a3a, a3b, a4);
+        Fixes20261124b(a0);
         foreach (Transform t in root) t.gameObject.SetActive(t.name == "Act1_Red");
     }
 
@@ -158,6 +159,16 @@ public static class BuildDarkroomScene
         }
         var tf = a4.Find("TealFill"); if (tf != null) tf.GetComponent<Light>().intensity = 70f * WattToLumen;
         var b4 = a4.Find("Bulb"); if (b4 != null) b4.GetComponent<Light>().intensity = 30f * WattToLumen;
+    }
+
+    // 2026-11-24 human playtest (직접플레이_점검 H6): aiming at the inner timer lock by the door showed a black
+    // screen with one green dot. A faint warm light over the lock and the handle side of the door, out of the haze.
+    static void Fixes20261124b(Transform a0)
+    {
+        var nook = AddLight(a0, "LockNook", LightType.Point, new Vector3(-0.85f, 1.6f, -2.65f), "#FFB27A", 6f, null, 60f, 0.4f, 0.1f);
+        nook.GetComponent<Light>().range = 1.0f; nook.GetComponent<Light>().shadows = LightShadows.None;
+        nook.GetComponent<HDAdditionalLightData>().affectsVolumetric = false;
+        var dial = a0.Find("LockDialGlow"); if (dial != null) dial.GetComponent<Light>().range = 0.7f;
     }
 
     [MenuItem("Darkroom/Rebuild Act Lights")]

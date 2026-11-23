@@ -10,6 +10,7 @@ public static class PlayInput
     static int frame = -10;
     static float mx, my, h, v;
     static bool down0, down1, esc;
+    static readonly System.Collections.Generic.HashSet<KeyCode> keys = new System.Collections.Generic.HashSet<KeyCode>();
 
     public static void Set(float mouseX, float mouseY, float horizontal, float vertical)
     {
@@ -17,11 +18,12 @@ public static class PlayInput
     }
     public static void Press(int button) { Fresh(); if (button == 0) down0 = true; else down1 = true; }
     public static void PressEscape() { Fresh(); esc = true; }
+    public static void PressKey(KeyCode k) { Fresh(); keys.Add(k); }
 
     static void Fresh()
     {
         if (frame == Time.frameCount) return;
-        frame = Time.frameCount; mx = my = h = v = 0; down0 = down1 = esc = false;
+        frame = Time.frameCount; mx = my = h = v = 0; down0 = down1 = esc = false; keys.Clear();
     }
     static bool Live => Time.frameCount == frame + 1;
 
@@ -34,5 +36,5 @@ public static class PlayInput
     }
     public static float GetAxisRaw(string name) => Scripted ? GetAxis(name) : Input.GetAxisRaw(name);
     public static bool GetMouseButtonDown(int b) => Scripted ? Live && (b == 0 ? down0 : down1) : Input.GetMouseButtonDown(b);
-    public static bool GetKeyDown(KeyCode k) => Scripted ? Live && k == KeyCode.Escape && esc : Input.GetKeyDown(k);
+    public static bool GetKeyDown(KeyCode k) => Scripted ? Live && ((k == KeyCode.Escape && esc) || keys.Contains(k)) : Input.GetKeyDown(k);
 }
