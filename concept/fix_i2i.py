@@ -40,6 +40,10 @@ if "--art" in args:   # 2026-11-24 puzzle panel art: a flat layout guide becomes
             "surface, soft warm even light from the front, no perspective tilt, no room, no hands. ")
     TAIL = (" Worn, used, 1980s-90s darkroom equipment. Absolutely no letters, words or numbers anywhere unless "
             "stated; no logos, no watermarks, no UI.")
+if "--free" in args:   # 2026-11-24 title references: the frame is the photograph's content, the prompt says what it becomes
+    LEAD = ("Image 1 is a frame from a first-person mystery game: a darkroom in a closed photo studio at night. Use it "
+            "as the content of the photograph described below, keeping its composition and objects. ")
+    TAIL = (" Real analog photography, physically plausible, no digital overlays, no logos, no watermarks.")
 if "--ui" in args:   # 2026-11-24 UI drafts: keep the scene, redesign the on-screen interface itself
     LEAD = ("Image 1 is a screenshot of a first-person narrative mystery game with its current, plain user interface. "
             "Keep the same camera, scene and lighting behind the interface. Redesign ONLY the on-screen interface as a "
