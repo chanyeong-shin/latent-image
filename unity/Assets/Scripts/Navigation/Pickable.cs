@@ -9,7 +9,8 @@ public class Pickable : MonoBehaviour
     public string id;
     public string label;
     public List<Transform> parts = new List<Transform>();
-    public bool startHidden;            // e.g. the key inside the developing tank, the filters in the desk drawer
+    public bool startHidden;
+    public string needs = "";           // flag from which it can be picked up (its act); empty = always            // e.g. the key inside the developing tank, the filters in the desk drawer
 
     public bool Held { get; private set; }
     public bool Gone { get; private set; }      // used up (inserted into the enlarger, burnt ...)

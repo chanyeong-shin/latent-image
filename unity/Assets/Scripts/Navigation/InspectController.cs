@@ -132,16 +132,24 @@ public class InspectController : MonoBehaviour
         }
         use = target != null ? target.Find(null) : null;
         // empty hand: the same word for every object, so the label does not give the puzzle away (2026-11-23 audit)
-        if (use != null) return "살펴보기";
+        // 2026-11-24 blind agent playtest: the opening's own steps (shut the door, lock, lamp, safelight) and the way
+        // out say what they do (puzzles.json "hint"); puzzles still say only "살펴보기"
+        if (use != null) return string.IsNullOrEmpty(use.hint) ? "살펴보기" : use.hint;
         pick = a.GetComponent<Pickable>();
-        if (pick != null && pick.Visible && !pick.Gone) return "집기";
+        // things are only taken up from the act they belong to (the agent carried act 3's film pieces from act 0)
+        if (pick != null && pick.Visible && !pick.Gone && GameState.Has(pick.needs)) return "집기";
         pick = null;
         return a.hasInspect ? "살펴보기" : null;
     }
 
     public void Click(Hotspot a)
     {
-        if (ActionFor(a, out var target, out var use, out var pick) == null) return;
+        if (ActionFor(a, out var target, out var use, out var pick) == null)
+        {
+            // a carried thing that does nothing here: say so (blind agent playtest: silence taught nothing)
+            if (Held != null && a != null) GameState.Raise("wrong_use");
+            return;
+        }
         if (pick != null) { TakeInHand(pick); return; }
         if (use != null)
         {

@@ -15,7 +15,7 @@ public class GameFlow : MonoBehaviour
     GameMenu menu;
 
     public int Act { get; private set; } = -1;
-    public bool OverlayUp => titleOpen || (menu != null && menu.Paused) || flashWhite > 0.01f || dateAlpha > 0.05f || fadeBlack > 0.01f || negOpen || dialOpen || endingAlpha > 0 || MiniPuzzles.Open;          // -1 title, 0 opening, 1..4, 5 ending
+    public bool OverlayUp => titleOpen || (menu != null && menu.Paused) || flashWhite > 0.01f || (dateAlpha > 0.05f && !string.IsNullOrEmpty(dateCard)) || fadeBlack > 0.01f || negOpen || dialOpen || endingAlpha > 0 || MiniPuzzles.Open;          // -1 title, 0 opening, 1..4, 5 ending
     readonly Dictionary<int, char> choices = new Dictionary<int, char>();
     public bool TitleOpen => titleOpen;
     public string LastEnding => lastEnding;
@@ -95,10 +95,36 @@ public class GameFlow : MonoBehaviour
         negTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_negative")).ToArray();
         posTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_positive")).ToArray();
         BuildStandIns();
+        AddReadFills();
         ShowTitle();
         StartCoroutine(PrewarmRigs());
         if (startOnLoad) StartGame();
     }
+
+    // 2026-11-24 blind agent playtest (E5): in act 0 and 1 the floor and the shelves under the counters were black, the
+    // agent found the paper safe only after 300 commands. A shadowless low fill in each rig (it switches with the act):
+    // act 0 a faint cold spill like the stair light under the door, act 1 a low red bounce off the floor.
+    void AddReadFills()
+    {
+        var root = GameObject.Find("Lights");
+        if (root == null) return;
+        void Fill(string rig, string name, Vector3 at, Color c, float lumen, float range)
+        {
+            var r = root.transform.Find(rig);
+            if (r == null || r.Find(name) != null) return;
+            var go = new GameObject(name);
+            go.transform.SetParent(r, false);
+            go.transform.position = at;
+            var l = go.AddComponent<Light>();
+            var hd = go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+            l.type = LightType.Point; l.color = c; l.range = range; l.shadows = LightShadows.None;
+            l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; l.intensity = lumen;
+            hd.affectsVolumetric = false;
+        }
+        Fill("Act0_Darkness", "ReadFill0", new Vector3(-0.2f, 1.9f, -0.6f), new Color(0.56f, 0.7f, 0.78f), ReadFill0Lm, 6f);
+        Fill("Act1_Red", "ReadFill1", new Vector3(0.2f, 0.45f, 0.1f), new Color(0.85f, 0.2f, 0.18f), ReadFill1Lm, 5f);
+    }
+    public static float ReadFill0Lm = 45f, ReadFill1Lm = 140f;
 
     // 2026-11-24 human playtest (H11): every act change hitched for 0.1 s+ the first time its light rig came on
     // (shadow maps, volumetrics). Each rig is switched on for a few frames behind black at load, then the title.
@@ -448,6 +474,9 @@ public class GameFlow : MonoBehaviour
                 break;
             case "door_open":
                 if (Act == 4) StartCoroutine(Ending());
+                break;
+            case "wrong_use":   // 2026-11-24 blind agent playtest
+                Caption(WrongLines[wrongN++ % WrongLines.Length], 2f);
                 break;
             case "tongs_wrong":   // a tray takes only the tongs of its colour (process chart D-11), 2026-11-24
                 Caption("[다른 약품이 묻은 집게다 · 약품이 섞이면 인화지가 얼룩진다]", 3f);
@@ -810,6 +839,8 @@ public class GameFlow : MonoBehaviour
     }
 
     int dialFails;
+    int wrongN;
+    static readonly string[] WrongLines = { "[여기엔 맞지 않는다]", "[아무 일도 일어나지 않는다]", "[이걸 쓸 곳이 아니다]" };
 
     // the pencil memo on the mirror frame used to end in the number itself (05 · 07); it points at the day now
     static void SwapMemo()

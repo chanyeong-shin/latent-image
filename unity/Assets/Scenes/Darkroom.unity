@@ -1984,6 +1984,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415277}
   startHidden: 0
+  needs: act2
 --- !u!4 &158254787
 Transform:
   m_ObjectHideFlags: 0
@@ -4151,6 +4152,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415239}
   startHidden: 0
+  needs: act3
 --- !u!4 &425467171
 Transform:
   m_ObjectHideFlags: 0
@@ -5718,6 +5720,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415233}
   startHidden: 0
+  needs: act3
 --- !u!4 &520566705
 Transform:
   m_ObjectHideFlags: 0
@@ -6119,6 +6122,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415264}
   startHidden: 1
+  needs: 
 --- !u!4 &532357533
 Transform:
   m_ObjectHideFlags: 0
@@ -6526,14 +6530,14 @@ MonoBehaviour:
     needs: intro_done
     until: door_shut
     once: 1
-    hint: 
+    hint: "\uBB38 \uB2EB\uAE30"
   - with: 
     effects:
     - flag:door_open
     needs: dawn
     until: 
     once: 1
-    hint: 
+    hint: "\uBB38 \uC5F4\uACE0 \uB098\uAC00\uAE30"
   parts:
   - {fileID: 448742908}
 --- !u!4 &542169897
@@ -10409,6 +10413,7 @@ MonoBehaviour:
   parts:
   - {fileID: 300992792}
   startHidden: 1
+  needs: 
 --- !u!4 &1017598876
 Transform:
   m_ObjectHideFlags: 0
@@ -10757,6 +10762,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415253}
   startHidden: 0
+  needs: act4
 --- !u!4 &1071689632
 Transform:
   m_ObjectHideFlags: 0
@@ -11054,6 +11060,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415260}
   startHidden: 0
+  needs: 
 --- !u!4 &1088664199
 Transform:
   m_ObjectHideFlags: 0
@@ -11658,6 +11665,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415262}
   startHidden: 1
+  needs: 
 --- !u!4 &1155345628
 Transform:
   m_ObjectHideFlags: 0
@@ -12416,6 +12424,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415244}
   startHidden: 0
+  needs: act2
 --- !u!4 &1198653131
 Transform:
   m_ObjectHideFlags: 0
@@ -12948,7 +12957,7 @@ MonoBehaviour:
     needs: door_shut
     until: 
     once: 1
-    hint: 
+    hint: "\uCF1C\uAE30"
   parts:
   - {fileID: 418156414}
 --- !u!4 &1261867184
@@ -13024,6 +13033,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415255}
   startHidden: 1
+  needs: 
 --- !u!4 &1272573053
 Transform:
   m_ObjectHideFlags: 0
@@ -13101,7 +13111,7 @@ MonoBehaviour:
     needs: door_shut
     until: 
     once: 1
-    hint: 
+    hint: "\uC7A0\uADF8\uAE30"
   parts:
   - {fileID: 921066871}
 --- !u!4 &1274907967
@@ -13232,6 +13242,7 @@ MonoBehaviour:
   parts:
   - {fileID: 333684966}
   startHidden: 0
+  needs: act3
 --- !u!4 &1301790960
 Transform:
   m_ObjectHideFlags: 0
@@ -13305,6 +13316,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415241}
   startHidden: 0
+  needs: act2
 --- !u!4 &1302296903
 Transform:
   m_ObjectHideFlags: 0
@@ -13431,6 +13443,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415266}
   startHidden: 0
+  needs: act1
 --- !u!4 &1310697733
 Transform:
   m_ObjectHideFlags: 0
@@ -13699,6 +13712,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415235}
   startHidden: 1
+  needs: 
 --- !u!4 &1347989142
 Transform:
   m_ObjectHideFlags: 0
@@ -14252,6 +14266,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415237}
   startHidden: 0
+  needs: act4
 --- !u!4 &1375188710
 Transform:
   m_ObjectHideFlags: 0
@@ -14727,6 +14742,7 @@ MonoBehaviour:
   parts:
   - {fileID: 264876825}
   startHidden: 1
+  needs: 
 --- !u!4 &1430389854
 Transform:
   m_ObjectHideFlags: 0
@@ -16412,6 +16428,7 @@ MonoBehaviour:
   parts:
   - {fileID: 586107713}
   startHidden: 1
+  needs: 
 --- !u!4 &1541684879
 Transform:
   m_ObjectHideFlags: 0
@@ -17239,6 +17256,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415246}
   startHidden: 0
+  needs: act2
 --- !u!4 &1660373919
 Transform:
   m_ObjectHideFlags: 0
@@ -18173,6 +18191,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415242}
   startHidden: 0
+  needs: act2
 --- !u!4 &1778036221
 Transform:
   m_ObjectHideFlags: 0
@@ -18834,6 +18853,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415273}
   startHidden: 1
+  needs: act1
 --- !u!4 &1850337800
 Transform:
   m_ObjectHideFlags: 0
@@ -19606,7 +19626,7 @@ MonoBehaviour:
     needs: door_shut
     until: 
     once: 1
-    hint: 
+    hint: "\uCF1C\uAE30"
   - with: P23_safelight_filters
     effects:
     - consume
@@ -20354,6 +20374,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415234}
   startHidden: 0
+  needs: act3
 --- !u!4 &1987564179
 Transform:
   m_ObjectHideFlags: 0
@@ -21678,6 +21699,7 @@ MonoBehaviour:
   parts:
   - {fileID: 287415258}
   startHidden: 0
+  needs: act1
 --- !u!4 &2059757060
 Transform:
   m_ObjectHideFlags: 0
@@ -22416,6 +22438,7 @@ MonoBehaviour:
   parts:
   - {fileID: 2056822243}
   startHidden: 0
+  needs: act1
 --- !u!4 &2100173663
 Transform:
   m_ObjectHideFlags: 0

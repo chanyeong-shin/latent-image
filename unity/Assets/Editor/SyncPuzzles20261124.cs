@@ -44,6 +44,14 @@ public static class SyncPuzzles20261124
             }
             n++;
         }
+        // items: from which act they can be taken up (2026-11-24 blind agent playtest)
+        foreach (var it in pz.items)
+        {
+            var pk = hotRoot.GetComponentsInChildren<Pickable>(true).FirstOrDefault(p => p.id == it.id);
+            if (pk == null) continue;
+            pk.needs = it.needs ?? "";
+            EditorUtility.SetDirty(pk);
+        }
         EditorSceneManager.MarkSceneDirty(room.scene);
         EditorSceneManager.SaveScene(room.scene);
         Debug.Log($"SyncPuzzles20261124: {n} use targets synced");

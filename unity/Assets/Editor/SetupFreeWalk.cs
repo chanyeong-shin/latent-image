@@ -28,7 +28,7 @@ public static class SetupFreeWalk
 
     const string PuzzlePath = "Assets/Room/puzzles.json";
 
-    [System.Serializable] public class PItem { public string id, label, move_to, copy_of, create, comment; public bool hidden; public float[] pos; }
+    [System.Serializable] public class PItem { public string id, label, move_to, copy_of, create, comment, needs; public bool hidden; public float[] pos; }
     [System.Serializable] public class PTarget { public string id, label; public UseTarget.Use[] uses; }
     [System.Serializable] public class PuzzleData { public PItem[] items; public PTarget[] targets; }
 
