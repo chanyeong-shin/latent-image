@@ -21,9 +21,9 @@
 
 ## 플레이해 보기
 
-Windows 빌드는 GitHub 릴리스에 있다: [v0.5-playtest](https://github.com/chanyeong-shin/game-dev-practice-final/releases/tag/v0.5-playtest)
+Windows 빌드는 GitHub 릴리스에 있다: [v0.6-playtest](https://github.com/chanyeong-shin/game-dev-practice-final/releases/tag/v0.6-playtest)
 
-1. `LatentImage_v0.5_Windows.zip`을 받아 압축을 푼다.
+1. `LatentImage_v0.6_Windows.zip`을 받아 압축을 푼다.
 2. `LatentImage/LatentImage.exe`를 실행한다. Windows 경고가 뜨면 '추가 정보 → 실행'.
 3. DirectX 12를 지원하는 그래픽카드가 필요하다.
 
@@ -36,13 +36,14 @@ Windows 빌드는 GitHub 릴리스에 있다: [v0.5-playtest](https://github.com
 
 물건을 들고 있을 때는 안내가 뜨지 않는다. 맞는 곳에 쓰면 풀린다.
 
-## 지금 상태 (v0.5, 2026-11-24)
+## 지금 상태 (v0.6, 2026-11-25)
 
 되는 것
 - 타이틀 메뉴, 인트로(계단 → 철문 닫기), 0~4막, 선택 이벤트 3개, 금고 다이얼, 엔딩 A·B·C, 타이틀 복귀(엔딩 A 뒤에는 '게임 시작'이 사라짐).
 - 물건 집기와 사용 퍼즐, 막마다 바뀌는 조명, 도윤의 짧은 혼잣말.
 - 자동 검사 도구로 세 갈래(A·B·C)를 실제 클릭 경로로 끝까지 돌려 모두 통과했다.
-- 2026-11-24: 미니 퍼즐 7종, 정보 없는 에이전트 플레이 4회와 그 수정. 막히는 곳과 다음 할 일은 [이어하기_2026-11-24.md](이어하기_2026-11-24.md).
+- 2026-11-24: 미니 퍼즐 7종, 정보 없는 에이전트 플레이 4회와 그 수정.
+- 2026-11-25 (v0.6): v0.5 직접 플레이 피드백 반영. 찰칵 찍힌 사진이 인화지로 나오는 타이틀, 생성 그림 퍼즐 패널, 막히면 혼잣말 힌트, 설명 글 정리, 물건 배치. 화면의 모든 글은 [대본_2026-11-25.md](대본_2026-11-25.md), 레퍼런스 비교는 [레퍼런스_비교표.md](레퍼런스_비교표.md), 다음 할 일은 [이어하기_2026-11-25.md](이어하기_2026-11-25.md).
 
 아직 없는 것
 - 소리와 음악 전체.
