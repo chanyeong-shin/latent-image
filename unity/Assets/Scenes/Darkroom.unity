@@ -2673,7 +2673,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   id: P07_dev_tray_0
-  label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
+  label: "\uD604\uC0C1 \uD2B8\uB808\uC774 \u2460"
   inspectPosition: {x: 0, y: 0, z: 0}
   inspectLookAt: {x: 0, y: 0, z: 0}
   inspectFov: 40
@@ -2696,7 +2696,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UseTarget
   id: P07_dev_tray_0
-  label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
+  label: "\uD604\uC0C1 \uD2B8\uB808\uC774 \u2460"
   uses:
   - with: P11_graduate
     effects:
@@ -6586,7 +6586,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   id: P07_dev_tray_2
-  label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
+  label: "\uC815\uCC29 \uD2B8\uB808\uC774 \u2462"
   inspectPosition: {x: 0, y: 0, z: 0}
   inspectLookAt: {x: 0, y: 0, z: 0}
   inspectFov: 40
@@ -6609,7 +6609,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UseTarget
   id: P07_dev_tray_2
-  label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
+  label: "\uC815\uCC29 \uD2B8\uB808\uC774 \u2462"
   uses:
   - with: P11_graduate
     effects:
@@ -8111,6 +8111,13 @@ MonoBehaviour:
     until: 
     once: 0
     hint: 
+  - with: 
+    effects:
+    - event:chem_hint
+    needs: act2
+    until: 
+    once: 0
+    hint: "\uC0B4\uD3B4\uBCF4\uAE30"
   parts:
   - {fileID: 287415275}
 --- !u!1 &684445528
@@ -17985,7 +17992,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   id: P07_dev_tray_3
-  label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
+  label: "\uC218\uC138 \uD2B8\uB808\uC774 \u2463"
   inspectPosition: {x: 0, y: 0, z: 0}
   inspectLookAt: {x: 0, y: 0, z: 0}
   inspectFov: 40
@@ -18008,7 +18015,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UseTarget
   id: P07_dev_tray_3
-  label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
+  label: "\uC218\uC138 \uD2B8\uB808\uC774 \u2463"
   uses:
   - with: C03_water_bottle
     effects:
@@ -20957,7 +20964,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   id: P07_dev_tray_1
-  label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
+  label: "\uC815\uC9C0 \uD2B8\uB808\uC774 \u2461"
   inspectPosition: {x: 1.482, y: 1.518, z: 0.21}
   inspectLookAt: {x: 1.87, y: 0.685, z: 0.21}
   inspectFov: 39.8
@@ -20980,7 +20987,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UseTarget
   id: P07_dev_tray_1
-  label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
+  label: "\uC815\uC9C0 \uD2B8\uB808\uC774 \u2461"
   uses:
   - with: P11_graduate
     effects:

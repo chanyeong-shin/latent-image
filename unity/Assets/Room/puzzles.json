@@ -333,7 +333,7 @@
   },
   {
    "id": "P07_dev_tray_0",
-   "label": "현상 트레이",
+   "label": "현상 트레이 ①",
    "uses": [
     {
      "with": "P11_graduate",
@@ -383,7 +383,7 @@
   },
   {
    "id": "P07_dev_tray_1",
-   "label": "현상 트레이",
+   "label": "정지 트레이 ②",
    "uses": [
     {
      "with": "P11_graduate",
@@ -433,7 +433,7 @@
   },
   {
    "id": "P07_dev_tray_2",
-   "label": "현상 트레이",
+   "label": "정착 트레이 ③",
    "uses": [
     {
      "with": "P11_graduate",
@@ -483,7 +483,7 @@
   },
   {
    "id": "P07_dev_tray_3",
-   "label": "현상 트레이",
+   "label": "수세 트레이 ④",
    "uses": [
     {
      "with": "C03_water_bottle",
@@ -802,6 +802,15 @@
      "once": false,
      "effects": [
       "event:mini_mix"
+     ]
+    },
+    {
+     "with": "",
+     "needs": "act2",
+     "once": false,
+     "hint": "살펴보기",
+     "effects": [
+      "event:chem_hint"
      ]
     }
    ]

@@ -1120,6 +1120,6 @@
             "dist": 1.200257658958435
         }
     ],
-    "flags": "intro_done,act0,door_shut,lock_on,lamp_on,safelight_on,act1,film_rewound,cassette_in_recorder,tank_opened,desk_drawer_open,choice1_open,choice1_B,choice1_done,filter_amber,act2,tray3_filled,tray0_filled,tray1_filled,tray2_filled,tray0_tongs,tray1_tongs,tray2_tongs,print_event,choice2_open,choice2_B,choice2_done,pinhole_seen,bellows_searched,flat_file_open,board1_done,act3,neg_pos_compared,film_in_enlarger,enlarger_focused,cassette4_spliced,cassette4_heard,board2_done,bulb_on,choice3_open,choice3_B,choice3_done,act4,mirror_uncovered,candle_lit,safe_open,negatives_seen,dawn,door_open",
+    "flags": "intro_done,act0,door_shut,lock_on,lamp_on,safelight_on,act1,film_rewound,cassette_in_recorder,tank_opened,desk_drawer_open,choice1_open,choice1_B,choice1_done,filter_amber,act2,tray3_filled,tray0_filled,tray1_filled,tray2_filled,trays_filled,tray0_tongs,tray1_tongs,tray2_tongs,print_event,choice2_open,choice2_B,choice2_done,pinhole_seen,bellows_searched,flat_file_open,board1_done,act3,neg_pos_compared,film_in_enlarger,enlarger_focused,cassette4_spliced,cassette4_heard,board2_done,bulb_on,choice3_open,choice3_B,choice3_done,act4,mirror_uncovered,candle_lit,safe_open,negatives_seen,dawn,door_open",
     "ending": "B"
 }

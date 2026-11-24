@@ -136,7 +136,21 @@ public class GameFlow : MonoBehaviour
         var lamp = a0.Find("InUseLamp")?.GetComponent<Light>();
         if (lamp != null) lamp.enabled = GameState.Has("lamp_on");
         var pilot = a0.Find("SafelightPilot")?.GetComponent<Light>();
-        if (pilot != null) { pilot.intensity = 3f; pilot.range = 0.6f; }
+        // i2i draft concept/opening_2026-11-24 safelight/read_s1: the housing reads as OFF. At 3 lm the pilot still
+        // painted a red halo round it (the model itself has no glow), so it is a pinpoint now
+        if (pilot != null) { pilot.intensity = 0.5f; pilot.range = 0.22f; }
+        // (lamp read_s1): the unlit 'in use' sign above the door is readable in a little cold light
+        if (a0.Find("LampRead") == null)
+        {
+            var go = new GameObject("LampRead");
+            go.transform.SetParent(a0, false);
+            go.transform.position = new Vector3(-0.6f, 1.85f, -2.55f);
+            var l = go.AddComponent<Light>();
+            var hd = go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+            l.type = LightType.Point; l.color = new Color(0.62f, 0.74f, 0.82f); l.range = 1.3f; l.shadows = LightShadows.None;
+            l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; l.intensity = 22f;
+            hd.affectsVolumetric = false;
+        }
     }
 
     // 2026-11-24 human playtest (H11): every act change hitched for 0.1 s+ the first time its light rig came on
@@ -467,11 +481,20 @@ public class GameFlow : MonoBehaviour
             case "desk_drawer_open":
                 if (Act == 1) StartCoroutine(DoorEvent());
                 break;
+            case "tank_opened":
+                Caption("[뚜껑을 돌려 연다 · 작은 황동 열쇠가 뚜껑 위에]", 3f);
+                break;
+            case "chem_hint":
+                Caption("[원액 병 · 계량 실린더를 들고 와야 한다]", 2.5f);
+                break;
             case "filter_amber":
+                Caption("[딸깍 · 호박색 필터를 끼운다]", 2.5f);
                 if (Act == 1) StartCoroutine(AfterEvent(1, () => StartCoroutine(EnterAct(2))));
                 break;
             case "tray3_filled": case "tray0_tongs": case "tray1_tongs": case "tray2_tongs":
             case "tray0_filled": case "tray1_filled": case "tray2_filled":
+                // 3rd blind agent: after the fourth tray nothing said what came next (it stopped there)
+                if (f.EndsWith("_filled") && Enumerable.Range(0, 4).All(k => GameState.Has($"tray{k}_filled"))) GameState.Set("trays_filled");
                 if (Act == 2 && !GameState.Has("print_event") && TraysReady()) StartCoroutine(PrintEvent());
                 break;
             case "board1_done":

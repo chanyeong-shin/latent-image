@@ -420,6 +420,7 @@ public class MiniPuzzles : MonoBehaviour
             if (m.Clicked("stock-") && stock > 0) stock--;
             if (m.Clicked("water+") && stock + water < 20) water++;
             if (m.Clicked("water-") && water > 0) water--;
+            if (m.Clicked("water+5")) water = Mathf.Min(water + 5, 20 - stock);   // 3rd blind agent: 19 single clicks for 1:19
             if (m.Clicked("empty")) { stock = 0; water = 0; }
             if (m.Clicked("pour"))
             {
@@ -464,6 +465,7 @@ public class MiniPuzzles : MonoBehaviour
             m.Button("water-", new Rect(bx + a.width * 0.16f, by, bw, bh), "−", H);
             GUI.Label(new Rect(bx + a.width * 0.16f + bw, by, bw * 1.2f, bh), water.ToString(), big);
             m.Button("water+", new Rect(bx + a.width * 0.16f + bw * 2.2f, by, bw, bh), "+", H);
+            m.Button("water+5", new Rect(bx + a.width * 0.16f + bw * 3.3f, by, bw * 1.1f, bh), "+5", H);
             by += bh + H * 0.04f;
             m.Button("empty", new Rect(bx, by, a.width * 0.2f, bh), "비우기", H, false, 36f);
             m.Button("pour", new Rect(bx + a.width * 0.24f, by, a.width * 0.26f, bh), "붓기", H, false, 30f);
