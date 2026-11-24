@@ -368,11 +368,24 @@ public class InspectController : MonoBehaviour
         {
             GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.35f);
             if (Current == null) GUI.DrawTexture(new Rect(c.x - 2, c.y - 2, 4, 4), Texture2D.whiteTexture);
-            if (Aimed != null && Current == null) DrawFocusFrame(Aimed, act != null);
+            Rect? frame = Aimed != null && Current == null ? DrawFocusFrame(Aimed, act != null) : null;
             if (Aimed != null)
             {
-                GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.4f);
-                GUI.Label(new Rect(c.x - lw / 2, c.y + 10, lw, lh), !string.IsNullOrEmpty(act) ? Aimed.label + "   [좌클릭] " + act : Aimed.label, style);
+                string text = !string.IsNullOrEmpty(act) ? Aimed.label + "   <color=#ffb84d>[좌클릭] " + act + "</color>" : Aimed.label;
+                // second pass against the HUD draft (hud_cmp1.jpg): plain words over a lit tray could not be read.
+                // The tag is a dark chip under the focus frame now, an amber bar at its edge.
+                var cs = new GUIStyle(style) { richText = true };
+                var size = cs.CalcSize(new GUIContent(text));
+                float pad = style.fontSize * 0.6f, ch = style.fontSize * 1.8f, cw = size.x + pad * 2;
+                float cy = c.y + style.fontSize * 0.9f;   // on the object, just under the aim point (third pass: under the frame it met the subtitle band)
+                var chip = new Rect(Mathf.Clamp(c.x - cw / 2, 8, Screen.width - cw - 8), cy, cw, ch);
+                float alpha = act != null ? 1f : 0.55f;
+                GUI.color = new Color(0f, 0f, 0f, 0.62f * alpha);
+                GUI.DrawTexture(chip, Texture2D.whiteTexture);
+                GUI.color = new Color(FocusAmber.r, FocusAmber.g, FocusAmber.b, 0.9f * alpha);
+                GUI.DrawTexture(new Rect(chip.x, chip.y, Mathf.Max(2f, Screen.height * 0.003f), chip.height), Texture2D.whiteTexture);
+                GUI.color = new Color(1f, 1f, 1f, 0.95f * alpha);
+                GUI.Label(chip, text, cs);
             }
         }
         GUI.color = new Color(1f, 1f, 1f, 0.55f);
@@ -383,18 +396,18 @@ public class InspectController : MonoBehaviour
     // 2026-11-24 UI drafts (concept/ui_2026-11-24/hud, read_s1): the aimed thing is framed by a camera's focus
     // brackets instead of nothing, so it is clear which object the label means; amber when it can be used now
     static readonly Color FocusAmber = new Color(1f, 0.72f, 0.3f);
-    void DrawFocusFrame(Hotspot h, bool usable)
+    Rect? DrawFocusFrame(Hotspot h, bool usable)
     {
         var b = h.bounds;
         var pk = h.GetComponent<Pickable>();
         if (pk != null) b = pk.WorldBounds();
-        if (b.size == Vector3.zero || cam == null) return;
+        if (b.size == Vector3.zero || cam == null) return null;
         float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
         for (int i = 0; i < 8; i++)
         {
             var w = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
             var sp = cam.WorldToScreenPoint(w);
-            if (sp.z < 0.05f) return;
+            if (sp.z < 0.05f) return null;
             x0 = Mathf.Min(x0, sp.x); x1 = Mathf.Max(x1, sp.x); y0 = Mathf.Min(y0, sp.y); y1 = Mathf.Max(y1, sp.y);
         }
         float H = Screen.height, W = Screen.width;
@@ -412,6 +425,7 @@ public class InspectController : MonoBehaviour
             GUI.DrawTexture(new Rect(sx > 0 ? x : x - t, sy > 0 ? y : y - L, t, L), Texture2D.whiteTexture);
         }
         GUI.color = Color.white;
+        return r;
     }
 
     // what is in the hand: a small chip at the bottom left, like a frame on the edge of a contact sheet

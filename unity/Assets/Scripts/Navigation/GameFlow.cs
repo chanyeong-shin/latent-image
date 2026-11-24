@@ -293,7 +293,7 @@ public class GameFlow : MonoBehaviour
                 walker.PlaceAndLook(new Vector3(0.6f, 0f, 1.6f), new Vector3(-0.96f, 1.05f, -2.92f));
                 // a faint cold night fill. (The cold light under the door spreading on the floor is gone: 2026-11-24
                 // v0.5 playtest found light under the door odd, and in the game it is gone too.)
-                TitleLight(LightType.Point, new Vector3(0f, 2.5f, 0f), new Color(0.36f, 0.45f, 0.56f), 520f, null, 0f, 8f, false);
+                TitleLight(LightType.Point, new Vector3(0f, 2.5f, 0f), new Color(0.36f, 0.45f, 0.56f), 900f, null, 0f, 8f, false);   // brighter mid-tones, as in the draft
                 break;
         }
     }
@@ -1152,7 +1152,7 @@ public class GameFlow : MonoBehaviour
             // the room is the title: no full-screen dim (it was 55 % black over every title, 2026-11-24); a soft
             // dark patch behind the words only
             if (titleShade == null) titleShade = RadialShade(128);
-            GUI.color = new Color(0, 0, 0, 0.62f);
+            GUI.color = new Color(0, 0, 0, 0.45f);
             GUI.DrawTexture(new Rect(W * 0.28f, H * 0.12f, W * 0.44f, H * 0.78f), titleShade);
             // 2026-11-24 v0.5 playtest: "타이틀도 아날로그 사진 느낌이면". The room under the title is a frame of
             // developed 35 mm film: grain, faded blacks, a light leak, the rebate with sprocket holes and frame
@@ -1191,25 +1191,42 @@ public class GameFlow : MonoBehaviour
             // long lines (the hints) wrap onto a second line inside a box tall enough for two (2026-11-24 playtest:
             // the second line of a long line was cut off under a one-line box)
             var ms = new GUIStyle(mid) { fontSize = (int)(H / 30), wordWrap = true, alignment = TextAnchor.UpperCenter };
-            if (inspecting)
-            {
-                GUI.color = new Color(0, 0, 0, monoAlpha * 0.45f);
-                GUI.DrawTexture(new Rect(0, monoY - H * 0.005f, W, H * 0.12f), Texture2D.whiteTexture);
-            }
+            // second pass against the HUD draft (hud_cmp1.jpg): a subtitle band behind the line in every view, sized
+            // to the line (the words were lost over a lit tray)
+            float th = ms.CalcHeight(new GUIContent(monoLine), W * 0.8f);
+            if (subBand == null) subBand = BandTex();
+            GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
+            GUI.DrawTexture(new Rect(W * 0.05f, monoY - H * 0.012f, W * 0.9f, th + H * 0.024f), subBand);
             GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
             GUI.Label(new Rect(W * 0.1f + 2, monoY + 2, W * 0.8f, H * 0.12f), monoLine, ms);
             GUI.color = new Color(0.96f, 0.94f, 0.9f, monoAlpha);
             GUI.Label(new Rect(W * 0.1f, monoY, W * 0.8f, H * 0.12f), monoLine, ms);
         }
-        GUI.color = new Color(1, 1, 1, 0.75f);
         float y = inspecting ? H * 0.915f : H * 0.845f;
         small.wordWrap = true;
+        small.fontSize = (int)(H / 38);
         foreach (var c in captions)
         {
-            float ch = Mathf.Max(H * 0.04f, small.CalcHeight(new GUIContent(c.text), W * 0.8f) + 4);
-            GUI.Label(new Rect(W * 0.1f, y, W * 0.8f, ch), c.text, small); y += ch;
+            // each caption on its own small dark plate, brighter words (they were faint italics over the scene)
+            var sz = small.CalcSize(new GUIContent(c.text));
+            float cw = Mathf.Min(sz.x + H * 0.03f, W * 0.8f);
+            float ch = Mathf.Max(H * 0.036f, small.CalcHeight(new GUIContent(c.text), cw) + 4);
+            GUI.color = new Color(0, 0, 0, 0.5f);
+            GUI.DrawTexture(new Rect(W / 2 - cw / 2, y, cw, ch), Texture2D.whiteTexture);
+            GUI.color = new Color(1, 0.95f, 0.88f, 0.9f);
+            GUI.Label(new Rect(W / 2 - cw / 2, y, cw, ch), c.text, small); y += ch + H * 0.006f;
         }
         GUI.color = Color.white;
+    }
+
+    // a horizontal band, solid in the middle and fading at both ends (subtitles)
+    static Texture2D subBand;
+    static Texture2D BandTex()
+    {
+        var t = new Texture2D(128, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        for (int x = 0; x < 128; x++) { float k = 1f - Mathf.Abs(x / 127f * 2f - 1f); t.SetPixel(x, 0, new Color(1, 1, 1, Mathf.SmoothStep(0, 1, Mathf.Clamp01(k * 2.2f)))); }
+        t.Apply();
+        return t;
     }
 
     static Texture2D vigTex;
@@ -1309,13 +1326,17 @@ public class GameFlow : MonoBehaviour
         if (w <= 1) GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
     }
 
-    static Texture2D grainTex, leakTex, holeTex;
+    static Texture2D grainTex, leakTex, holeTex, cornerTex;
+    // 2026-11-24 second pass against the draft concept/title_analog_2026-11-24/title_film/plan_s1 (cmp_full.jpg,
+    // cmp_crops.jpg): no grey lift (the draft keeps deep blacks), fine soft grain, dark sprocket holes with a lit rim,
+    // edge print outside the holes and a thin line between rebate and picture, a narrow hot leak at the right edge,
+    // a seven-segment red-orange date, a slight vignette.
     static void DrawFilmFrame(float W, float H)
     {
         if (grainTex == null)
         {
-            const int N = 256;
-            grainTex = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Point };
+            const int N = 512;
+            grainTex = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Bilinear };
             var rnd = new System.Random(7);
             for (int y = 0; y < N; y++)
                 for (int x = 0; x < N; x++)
@@ -1324,59 +1345,107 @@ public class GameFlow : MonoBehaviour
                     grainTex.SetPixel(x, y, new Color(g, g, g, Mathf.Abs(g - 0.5f) * 2f));
                 }
             grainTex.Apply();
-            leakTex = new Texture2D(64, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
-            for (int x = 0; x < 64; x++) { float a = Mathf.Pow(x / 63f, 2.2f); leakTex.SetPixel(x, 0, new Color(1f, 0.42f + 0.2f * a, 0.15f, a)); }
+            // the leak: white-yellow at the very edge, through orange and red into nothing
+            leakTex = new Texture2D(128, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int x = 0; x < 128; x++)
+            {
+                float k = x / 127f;                                   // 0 inner .. 1 edge
+                var c = k > 0.85f ? Color.Lerp(new Color(1f, 0.62f, 0.2f), new Color(1f, 0.93f, 0.62f), (k - 0.85f) / 0.15f)
+                      : Color.Lerp(new Color(0.75f, 0.12f, 0.05f), new Color(1f, 0.62f, 0.2f), k / 0.85f);
+                c.a = Mathf.Pow(k, 1.8f);
+                leakTex.SetPixel(x, 0, c);
+            }
             leakTex.Apply();
-            const int S = 32;   // a sprocket hole: a rectangle with rounded corners
+            // a sprocket hole: dark inside, a lit rim, rounded corners
+            const int S = 48;
             holeTex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
             for (int y = 0; y < S; y++)
                 for (int x = 0; x < S; x++)
                 {
-                    float dx = Mathf.Max(0, Mathf.Abs(x + 0.5f - S / 2f) - (S / 2f - 6)), dy = Mathf.Max(0, Mathf.Abs(y + 0.5f - S / 2f) - (S / 2f - 6));
-                    holeTex.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(6.5f - Mathf.Sqrt(dx * dx + dy * dy))));
+                    float dx = Mathf.Max(0, Mathf.Abs(x + 0.5f - S / 2f) - (S / 2f - 10)), dy = Mathf.Max(0, Mathf.Abs(y + 0.5f - S / 2f) - (S / 2f - 10));
+                    float d = Mathf.Sqrt(dx * dx + dy * dy);            // 0 inside .. 10 at the round edge
+                    float inside = Mathf.Clamp01(10.5f - d);
+                    float rim = Mathf.Clamp01(1f - Mathf.Abs(d - 8.5f) / 2.2f);
+                    float v = Mathf.Lerp(0.22f, 0.78f, rim);
+                    holeTex.SetPixel(x, y, new Color(v, v * 0.86f, v * 0.68f, inside));   // warm rim, as the scanned rebate in the draft
                 }
             holeTex.Apply();
+            cornerTex = RadialShade(128);
         }
-        // faded print: lifted blacks, a little warm
-        GUI.color = new Color(0.16f, 0.13f, 0.1f, 0.16f);
-        GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
-        // light leak from the right edge (where the camera back was opened)
-        GUI.color = new Color(1, 1, 1, 0.22f);
-        GUI.DrawTexture(new Rect(W * 0.72f, 0, W * 0.28f, H), leakTex);
-        // grain, moving every frame
-        float o = Random.value, p = Random.value, gs = H / 540f * 256f;
-        GUI.color = new Color(1, 1, 1, 0.09f);
+        // a slight vignette: the corners of the picture fall off
+        GUI.color = new Color(0, 0, 0, 0.55f);
+        float vw = W * 1.5f, vh = H * 1.5f;
+        // (RadialShade is opaque in the middle: draw its inverse by four dark corner sweeps instead)
+        foreach (var (cx, cy) in new[] { (0f, 0f), (W, 0f), (0f, H), (W, H) })
+            GUI.DrawTexture(new Rect(cx - W * 0.35f, cy - H * 0.45f, W * 0.7f, H * 0.9f), cornerTex);
+        // the leak at the right edge, over picture and rebate
+        GUI.color = new Color(1, 1, 1, 0.85f);
+        GUI.DrawTexture(new Rect(W * 0.915f, 0, W * 0.085f, H), leakTex);
+        // fine grain, moving every frame
+        float o = Random.value, p = Random.value, gs = H / 1080f * 512f * 0.75f;
+        GUI.color = new Color(1, 1, 1, 0.055f);
         GUI.DrawTextureWithTexCoords(new Rect(0, 0, W, H), grainTex, new Rect(o, p, W / gs, H / gs));
-        // the film rebate top and bottom with sprocket holes and edge print
-        float band = H * 0.07f;
-        GUI.color = new Color(0.035f, 0.03f, 0.028f, 1f);
+        // the rebate top and bottom: edge print outside, holes, a thin warm line at the picture
+        float band = H * 0.072f;
+        GUI.color = new Color(0.03f, 0.027f, 0.025f, 1f);
         GUI.DrawTexture(new Rect(0, 0, W, band), Texture2D.whiteTexture);
         GUI.DrawTexture(new Rect(0, H - band, W, band), Texture2D.whiteTexture);
-        float hw = H * 0.017f, hh = H * 0.025f, step = H * 0.042f;
-        GUI.color = new Color(0.62f, 0.58f, 0.5f, 0.75f);
-        for (float x = step * 0.35f; x < W; x += step)
+        GUI.color = new Color(0.55f, 0.32f, 0.14f, 0.55f);
+        GUI.DrawTexture(new Rect(0, band - 1, W, Mathf.Max(1f, H * 0.0012f)), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(0, H - band, W, Mathf.Max(1f, H * 0.0012f)), Texture2D.whiteTexture);
+        float hw = H * 0.026f, hh = H * 0.036f, step = H * 0.05f;
+        GUI.color = Color.white;
+        for (float x = step * 0.3f; x < W; x += step)
         {
-            GUI.DrawTexture(new Rect(x, band * 0.14f, hw, hh), holeTex);
-            GUI.DrawTexture(new Rect(x, H - band * 0.14f - hh, hw, hh), holeTex);
+            GUI.DrawTexture(new Rect(x, band * 0.36f, hw, hh), holeTex);
+            GUI.DrawTexture(new Rect(x, H - band * 0.36f - hh, hw, hh), holeTex);
         }
-        var edge = new GUIStyle(GUI.skin.label) { fontSize = (int)(H / 72), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
-        edge.normal.textColor = new Color(0.95f, 0.52f, 0.18f, 0.8f);
-        float ey = band * 0.56f;
+        var edge = new GUIStyle(GUI.skin.label) { fontSize = (int)(H / 80), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft, clipping = TextClipping.Overflow };
+        edge.normal.textColor = new Color(0.9f, 0.48f, 0.16f, 0.75f);
+        float eh = band * 0.38f;
+        GUI.Label(new Rect(W * 0.06f, 0, W * 0.2f, eh), "▸ 7", edge);
+        GUI.Label(new Rect(W * 0.26f, 0, W * 0.3f, eh), "LATENT  400", edge);
+        GUI.Label(new Rect(W * 0.56f, 0, W * 0.2f, eh), "▸ 7A", edge);
+        GUI.Label(new Rect(W * 0.76f, 0, W * 0.2f, eh), "8", edge);
+        GUI.Label(new Rect(W * 0.16f, H - eh, W * 0.2f, eh), "26", edge);
+        GUI.Label(new Rect(W * 0.46f, H - eh, W * 0.3f, eh), "LATENT  400", edge);
+        GUI.Label(new Rect(W * 0.66f, H - eh, W * 0.2f, eh), "▸ 8A", edge);
+        // the camera's date imprint: red-orange seven-segment digits with a soft glow
+        float dh = H * 0.042f;
+        float dx0 = W * 0.865f - SegWidth("'26 5 7", dh), dy0 = H - band - H * 0.035f - dh;
+        DrawSegs("'26 5 7", dx0, dy0, dh, new Color(1f, 0.3f, 0.1f, 0.16f), dh * 0.08f);
+        DrawSegs("'26 5 7", dx0, dy0, dh, new Color(1f, 0.3f, 0.1f, 0.2f), dh * 0.035f);
+        DrawSegs("'26 5 7", dx0, dy0, dh, new Color(1f, 0.42f, 0.18f, 0.95f), 0f);
         GUI.color = Color.white;
-        GUI.Label(new Rect(W * 0.08f, ey, W * 0.2f, band * 0.4f), "▸ 7", edge);
-        GUI.Label(new Rect(W * 0.40f, ey, W * 0.3f, band * 0.4f), "LATENT  400", edge);
-        GUI.Label(new Rect(W * 0.78f, ey, W * 0.2f, band * 0.4f), "▸ 7A", edge);
-        GUI.Label(new Rect(W * 0.08f, H - band, W * 0.2f, band * 0.44f), "8", edge);
-        GUI.Label(new Rect(W * 0.78f, H - band, W * 0.2f, band * 0.44f), "▸ 8A", edge);
-        // the date imprint in the corner of the picture, as an old compact camera burns it in
-        var stamp = new GUIStyle(GUI.skin.label) { fontSize = (int)(H / 30), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleRight };
-        var r = new Rect(W * 0.6f, H - band - H * 0.085f, W * 0.34f, H * 0.06f);
-        stamp.normal.textColor = new Color(1f, 0.45f, 0.1f, 0.22f);
-        foreach (var d in new[] { new Vector2(-2, 0), new Vector2(2, 0), new Vector2(0, -2), new Vector2(0, 2) })
-            GUI.Label(new Rect(r.x + d.x, r.y + d.y, r.width, r.height), "'26  5  7", stamp);
-        stamp.normal.textColor = new Color(1f, 0.62f, 0.22f, 0.92f);
-        GUI.Label(r, "'26  5  7", stamp);
-        GUI.color = Color.white;
+    }
+
+    // seven-segment digits drawn from bars (no LCD font in the build): a f b, g, e d c
+    static readonly int[] SegMask = { 0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F };
+    static float SegWidth(string s, float h)
+    {
+        float w = 0; foreach (var ch in s) w += ch == ' ' ? h * 0.35f : ch == '\'' ? h * 0.25f : h * 0.62f;
+        return w;
+    }
+    static void DrawSegs(string s, float x, float y, float h, Color c, float grow)
+    {
+        GUI.color = c;
+        float t = h * 0.09f, w = h * 0.5f;
+        foreach (var ch in s)
+        {
+            if (ch == ' ') { x += h * 0.35f; continue; }
+            if (ch == '\'') { GUI.DrawTexture(new Rect(x - grow, y - grow, t * 0.8f, h * 0.28f + grow * 2), Texture2D.whiteTexture); x += h * 0.25f; continue; }
+            int m = SegMask[ch - '0'];
+            float half = h / 2f;
+            void Bar(bool on, float bx, float by, float bw, float bh) { if (on) GUI.DrawTexture(new Rect(bx - grow, by - grow, bw + grow * 2, bh + grow * 2), Texture2D.whiteTexture); }
+            Bar((m & 1) != 0, x + t * 0.6f, y, w - t * 1.2f, t * 0.8f);                       // a
+            Bar((m & 2) != 0, x + w - t, y + t * 0.5f, t * 0.8f, half - t * 0.6f);            // b
+            Bar((m & 4) != 0, x + w - t, y + half + t * 0.2f, t * 0.8f, half - t * 0.6f);     // c
+            Bar((m & 8) != 0, x + t * 0.6f, y + h - t * 0.8f, w - t * 1.2f, t * 0.8f);        // d
+            Bar((m & 16) != 0, x, y + half + t * 0.2f, t * 0.8f, half - t * 0.6f);            // e
+            Bar((m & 32) != 0, x, y + t * 0.5f, t * 0.8f, half - t * 0.6f);                   // f
+            Bar((m & 64) != 0, x + t * 0.6f, y + half - t * 0.4f, w - t * 1.2f, t * 0.8f);    // g
+            x += h * 0.62f;
+        }
     }
 
     static void DrawViewfinder(float W, float H, bool cross = true)

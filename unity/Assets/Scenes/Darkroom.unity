@@ -3519,7 +3519,7 @@ Transform:
   m_GameObject: {fileID: 333684965}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.7536986, y: 0.9149, z: -2.7618062}
+  m_LocalPosition: {x: 2.0136986, y: 0.9149, z: -1.8818064}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -4320,7 +4320,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -8166944069720152147, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -2.77
+      value: -1.9700003
       objectReference: {fileID: 0}
     - target: {fileID: -8134547276139808185, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       propertyPath: m_Layer
@@ -4566,6 +4566,10 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 96f1a19115cc3bd4bb8025cbae60e8d7, type: 2}
+    - target: {fileID: -1270002343877658572, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -2.11
+      objectReference: {fileID: 0}
     - target: {fileID: -1270002343877658572, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       propertyPath: m_LocalPosition.z
       value: -1.73865
@@ -13038,13 +13042,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   id: FILM_cut_pieces
   label: "\uC798\uB9B0 \uD544\uB984 \uC870\uAC01"
-  inspectPosition: {x: 0, y: 0, z: 0.11}
-  inspectLookAt: {x: 0, y: 0, z: 0.11}
+  inspectPosition: {x: 0.26000002, y: 0, z: 0.9899999}
+  inspectLookAt: {x: 0.26000002, y: 0, z: 0.9899999}
   inspectFov: 40
   yawLimit: 20
   pitchLimit: 15
   bounds:
-    m_Center: {x: 1.8000001, y: 0.9167, z: -2.74}
+    m_Center: {x: 2.06, y: 0.9167, z: -1.8600001}
     m_Extent: {x: 0.06733024, y: 0.0017000437, z: 0.048317194}
   hasInspect: 0
 --- !u!114 &1301790959
@@ -13074,7 +13078,7 @@ Transform:
   m_GameObject: {fileID: 1301790957}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.8000001, y: 0.9167, z: -2.74}
+  m_LocalPosition: {x: 2.06, y: 0.9167, z: -1.8600001}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
