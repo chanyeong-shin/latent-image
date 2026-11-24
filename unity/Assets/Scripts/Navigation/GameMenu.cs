@@ -121,6 +121,8 @@ public class GameMenu : MonoBehaviour
             items.Add(("종료", Quit));
         }
         float y0 = flow.TitleOpen ? H * 0.6f : H * 0.38f, step = H * 0.065f;
+        // over the light print of the title the white words need a soft dark ground (2026-11-24)
+        if (flow.PrintAlpha > 0.01f) SoftUI.Shade(new Rect(W * 0.42f, y0 + step * 0.1f, W * 0.16f, step * (items.Count - 0.2f)), 0.55f * flow.PrintAlpha, H * 0.04f);
         for (int i = 0; i < items.Count; i++)
             if (MenuItem(new Rect(W * 0.35f, y0 + i * step, W * 0.3f, step), items[i].label, i)) items[i].act();
     }

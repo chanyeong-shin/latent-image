@@ -1410,6 +1410,7 @@ public class GameFlow : MonoBehaviour
     // top, the split-image circle with its microprism collar in the middle. Nothing the reference does not have
     // (the film strip, date imprint and light leak of the first try are gone).
     float titleSince, printAlpha, wordsAlpha;
+    public float PrintAlpha => titleOpen ? printAlpha : 0f;   // the menu shades itself over a print
     Texture2D printTex, printWords;
     RenderTexture printRT;
 
@@ -1429,8 +1430,9 @@ public class GameFlow : MonoBehaviour
         for (int i = 0; i < px.Length; i++)
         {
             float g = (0.3f * px[i].r + 0.59f * px[i].g + 0.11f * px[i].b) / 255f;
-            g = Mathf.Clamp01((g - 0.02f) * 1.9f);                 // the night room printed up a little, like a darkroom print
-            g = g * g * (3f - 2f * g) * 0.95f + 0.02f;
+            // printed up like the reference's darkroom print: the night room lifted to mid greys, highlights white
+            g = Mathf.Pow(Mathf.Clamp01(g * 3.6f), 0.85f);
+            g = g * g * (3f - 2f * g) * 0.96f + 0.03f;
             byte v = (byte)(g * 255f);
             px[i] = new Color32((byte)Mathf.Min(255, v + 4), v, (byte)Mathf.Max(0, v - 4), 255);
         }
@@ -1451,7 +1453,9 @@ public class GameFlow : MonoBehaviour
         if (printWords != null && wordsAlpha > 0.01f)
         {
             GUI.color = new Color(1, 1, 1, a * wordsAlpha);
-            GUI.DrawTexture(new Rect(side, H - bottom + bottom * 0.12f, W - side * 2, bottom * 0.8f), printWords, ScaleMode.ScaleToFit);
+            // written large across the foot of the print, as in the reference
+            float wh = bottom * 0.78f, ww = Mathf.Min(W * 0.62f, wh * printWords.width / (float)printWords.height);
+            GUI.DrawTexture(new Rect(W / 2f - ww / 2f, H - bottom + (bottom - wh) * 0.5f, ww, wh), printWords, ScaleMode.ScaleToFit);
         }
         GUI.color = Color.white;
     }
