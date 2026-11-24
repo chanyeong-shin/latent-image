@@ -1411,7 +1411,7 @@ public class GameFlow : MonoBehaviour
     // (the film strip, date imprint and light leak of the first try are gone).
     float titleSince, printAlpha, wordsAlpha;
     public float PrintAlpha => titleOpen ? printAlpha : 0f;   // the menu shades itself over a print
-    Texture2D printTex, printWords;
+    Texture2D printTex, printWords, printDate;
     RenderTexture printRT;
 
     // the frame just taken, as a black-and-white print (grey, a little contrast, the paper's warm white)
@@ -1452,10 +1452,19 @@ public class GameFlow : MonoBehaviour
         GUI.DrawTexture(new Rect(side, side, W - side * 2, H - side - bottom), printTex, ScaleMode.ScaleAndCrop);
         if (printWords != null && wordsAlpha > 0.01f)
         {
+            // the title in white china marker on the picture itself, in the middle above the menu (user: "제목은 중앙쪽")
+            // as photographers mark prints and contact sheets; the date small on the border
+            float th = H * 0.27f, tw = th * printWords.width / (float)printWords.height;
+            // burned in under the words, as a printer darkens part of a print, so the white marker reads
+            SoftUI.Shade(new Rect(W / 2f - tw * 0.45f, H * 0.23f, tw * 0.9f, th * 0.85f), 0.5f * a * wordsAlpha, H * 0.12f);
             GUI.color = new Color(1, 1, 1, a * wordsAlpha);
-            // written large across the foot of the print, as in the reference
-            float wh = bottom * 0.78f, ww = Mathf.Min(W * 0.62f, wh * printWords.width / (float)printWords.height);
-            GUI.DrawTexture(new Rect(W / 2f - ww / 2f, H - bottom + (bottom - wh) * 0.5f, ww, wh), printWords, ScaleMode.ScaleToFit);
+            GUI.DrawTexture(new Rect(W / 2f - tw / 2f, H * 0.2f, tw, th), printWords, ScaleMode.ScaleToFit);
+            if (printDate == null) printDate = Resources.Load<Texture2D>("Story/title_print_date");
+            if (printDate != null)
+            {
+                float dh = bottom * 0.45f, dw = dh * printDate.width / (float)printDate.height;
+                GUI.DrawTexture(new Rect(W - side - dw - H * 0.02f, H - bottom + (bottom - dh) * 0.5f, dw, dh), printDate, ScaleMode.ScaleToFit);
+            }
         }
         GUI.color = Color.white;
     }
