@@ -1,7 +1,7 @@
 // 2026-11-25 fix list from the 3rd/4th blind agent runs (이어하기_2026-11-24.md, 1순위), scene side.
 // Menu Darkroom > Apply 2026-11-25 Fixes. Idempotent.
 //   - the chemical stock jug (C04) stood on the floor past the sink's end, unseen: it goes up onto the sink's
-//     north wing board, at working height, its hotspot with it
+//     south wing board next to the measuring cylinder, at working height, its hotspot with it
 //   - the 'in use' lamp over the door: a larger invisible click box (it was hard to hit, high and small)
 //   - the green keypad LED by the door pulled the eye away from the lamp: dimmer
 using System.Linq;
@@ -18,28 +18,11 @@ public static class ApplyFixes20261125
         var hotRoot = GameObject.Find("Hotspots");
         if (room == null || hotRoot == null) { Debug.LogError("ApplyFixes20261125: open Darkroom.unity"); return; }
 
-        // C04 onto the north wing board (top y 0.90, x 1.60..2.22, z -1.00..-0.50), clear of the timer at x > 2.07
-        var jug = room.transform.Find("C04_chem_jug");
-        if (jug != null)
-        {
-            var b = Bounds(jug);
-            var target = new Vector3(1.82f, 0.902f, -0.84f);                 // bottom centre on the board
-            var delta = target - new Vector3(b.center.x, b.min.y, b.center.z);
-            if (delta.sqrMagnitude > 1e-6f)
-            {
-                Undo.RecordObject(jug, "jug");
-                jug.position += delta;
-                var h = hotRoot.GetComponentsInChildren<Hotspot>(true).FirstOrDefault(x => x.id == "C04_chem_jug");
-                if (h != null)
-                {
-                    Undo.RecordObject(h, "jug");
-                    var hb = h.bounds; hb.center += delta; h.bounds = hb;
-                    h.inspectPosition += delta; h.inspectLookAt += delta;
-                    if (h.transform != jug && !h.transform.IsChildOf(jug)) h.transform.position += delta;
-                    EditorUtility.SetDirty(h);
-                }
-            }
-        }
+        // C04 onto the south wing board, beside the measuring cylinder it is used with. (The first try, the north
+        // board, stood it inside the wash tray and hid that tray from clicks: audit A 2026-11-25.) The water bottle
+        // moves to the board's far corner to make room. Facing the sink this board is on the left.
+        MoveTo(room.transform, hotRoot, "C03_water_bottle", new Vector3(2.13f, 0.902f, 0.955f));
+        MoveTo(room.transform, hotRoot, "C04_chem_jug", new Vector3(2.13f, 0.902f, 0.79f));
 
         // the lamp's click box
         var lamp = room.transform.Find("F15_in_use_lamp");
@@ -69,6 +52,24 @@ public static class ApplyFixes20261125
         EditorSceneManager.MarkSceneDirty(room.scene);
         EditorSceneManager.SaveScene(room.scene);
         Debug.Log("ApplyFixes20261125: done");
+    }
+
+    static void MoveTo(Transform room, GameObject hotRoot, string id, Vector3 target)
+    {
+        var t = room.Find(id);
+        if (t == null) { Debug.LogWarning("ApplyFixes20261125: no " + id); return; }
+        var b = Bounds(t);
+        var delta = target - new Vector3(b.center.x, b.min.y, b.center.z);   // target is the bottom centre
+        if (delta.sqrMagnitude < 1e-6f) return;
+        Undo.RecordObject(t, id);
+        t.position += delta;
+        var h = hotRoot.GetComponentsInChildren<Hotspot>(true).FirstOrDefault(x => x.id == id);
+        if (h == null) return;
+        Undo.RecordObject(h, id);
+        var hb = h.bounds; hb.center += delta; h.bounds = hb;
+        h.inspectPosition += delta; h.inspectLookAt += delta;
+        if (h.transform != t && !h.transform.IsChildOf(t)) h.transform.position += delta;
+        EditorUtility.SetDirty(h);
     }
 
     static Bounds Bounds(Transform t)

@@ -1958,13 +1958,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   id: C03_water_bottle
   label: "\uC0DD\uC218\uBCD1"
-  inspectPosition: {x: 0, y: 0, z: 0}
-  inspectLookAt: {x: 0, y: 0, z: 0}
+  inspectPosition: {x: 0, y: 0.0019999146, z: 0.09499991}
+  inspectLookAt: {x: 0, y: 0.0019999146, z: 0.09499991}
   inspectFov: 40
   yawLimit: 20
   pitchLimit: 15
   bounds:
-    m_Center: {x: 2.13, y: 1.0200001, z: 0.8600001}
+    m_Center: {x: 2.13, y: 1.0220001, z: 0.955}
     m_Extent: {x: 0.0323008, y: 0.12, z: 0.03782267}
   hasInspect: 0
 --- !u!114 &158254786
@@ -1994,7 +1994,7 @@ Transform:
   m_GameObject: {fileID: 158254784}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 2.13, y: 1.0200001, z: 0.8600001}
+  m_LocalPosition: {x: 2.13, y: 1.0220001, z: 0.955}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -4712,15 +4712,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1434558344833763488, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.82
+      value: 2.13
       objectReference: {fileID: 0}
     - target: {fileID: 1434558344833763488, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.902
+      value: 0.90200007
       objectReference: {fileID: 0}
     - target: {fileID: 1434558344833763488, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -0.83999985
+      value: 0.79000014
       objectReference: {fileID: 0}
     - target: {fileID: 1651531335458179905, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       propertyPath: m_Layer
@@ -4898,6 +4898,14 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 8
       objectReference: {fileID: 0}
+    - target: {fileID: 6739279953536985133, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0.90199995
+      objectReference: {fileID: 0}
+    - target: {fileID: 6739279953536985133, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0.9549999
+      objectReference: {fileID: 0}
     - target: {fileID: 6802450071419008046, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.1393893
@@ -5041,7 +5049,7 @@ PrefabInstance:
       addedObject: {fileID: 1455049096}
     - targetCorrespondingSourceObject: {fileID: 3448966688651912185, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 1237406126}
+      addedObject: {fileID: 1317566501}
     - targetCorrespondingSourceObject: {fileID: -3662793370345197413, guid: d62d14a32d367dd44b109eb5097457b0, type: 3}
       insertIndex: -1
       addedObject: {fileID: 977902739}
@@ -8116,13 +8124,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   id: C04_chem_jug
   label: "\uC57D\uD488 \uC6D0\uC561 \uBCD1"
-  inspectPosition: {x: -0.17999995, y: 0.902, z: 0.28000015}
-  inspectLookAt: {x: -0.17999995, y: 0.902, z: 0.28000015}
+  inspectPosition: {x: 0.13000023, y: 0.90200007, z: 1.9100001}
+  inspectLookAt: {x: 0.13000023, y: 0.90200007, z: 1.9100001}
   inspectFov: 40
   yawLimit: 20
   pitchLimit: 15
   bounds:
-    m_Center: {x: 1.82, y: 1.052, z: -0.84}
+    m_Center: {x: 2.13, y: 1.052, z: 0.79}
     m_Extent: {x: 0.042706944, y: 0.14999999, z: 0.09160757}
   hasInspect: 0
 --- !u!4 &677248645
@@ -8134,7 +8142,7 @@ Transform:
   m_GameObject: {fileID: 677248642}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.82, y: 1.052, z: -0.84}
+  m_LocalPosition: {x: 2.13, y: 1.052, z: 0.79}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -12755,73 +12763,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1229390942}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &1237406125
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1237406126}
-  - component: {fileID: 1237406128}
-  - component: {fileID: 1237406127}
-  m_Layer: 8
-  m_Name: click_box
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1237406126
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237406125}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.17651233, z: 0.0031310755}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 418156414}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1237406127
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237406125}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cb18fc5c8ca0ecd45895a55e09182239, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HotspotPart
-  owner: {fileID: 1261867182}
---- !u!65 &1237406128
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1237406125}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1.503025, y: 0.9166591, z: 0.6283856}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1257594981
 GameObject:
   m_ObjectHideFlags: 0
@@ -13626,6 +13567,73 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1755081246}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1317566500
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1317566501}
+  - component: {fileID: 1317566503}
+  - component: {fileID: 1317566502}
+  m_Layer: 8
+  m_Name: click_box
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1317566501
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317566500}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0.17651233, z: 0.0031310755}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 418156414}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1317566502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317566500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb18fc5c8ca0ecd45895a55e09182239, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HotspotPart
+  owner: {fileID: 1261867182}
+--- !u!65 &1317566503
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1317566500}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 1.503025, y: 0.9166591, z: 0.6283856}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &1319893873
 MonoBehaviour:
   m_ObjectHideFlags: 0

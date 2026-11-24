@@ -1298,12 +1298,22 @@ public class GameFlow : MonoBehaviour
         float y = MiniPuzzles.Open ? H * 0.94f : inspecting ? H * 0.915f : H * 0.845f;
         small.wordWrap = true;
         small.fontSize = (int)(H / 38);
-        foreach (var c in captions)
+        // 2026-11-25 audit A: two captions close together (a cassette, then the tank) ran off the foot of the screen in
+        // an inspect view. The newest ones that fit are shown, the oldest dropped first, and never below the edge.
+        var shown = captions.Count > 2 ? captions.GetRange(captions.Count - 2, 2) : new List<(string text, float until)>(captions);
+        System.Func<string, Vector2> Measure = t =>
+        {
+            float w = Mathf.Min(small.CalcSize(new GUIContent(t)).x + H * 0.03f, W * 0.8f);
+            return new Vector2(w, Mathf.Max(H * 0.036f, small.CalcHeight(new GUIContent(t), w) + 4));
+        };
+        float total = 0; foreach (var c in shown) total += Measure(c.text).y + H * 0.006f;
+        while (shown.Count > 1 && y + total > H * 0.99f) { total -= Measure(shown[0].text).y + H * 0.006f; shown.RemoveAt(0); }
+        y = Mathf.Min(y, H * 0.99f - total);
+        foreach (var c in shown)
         {
             // each caption on its own small dark plate, brighter words (they were faint italics over the scene)
-            var sz = small.CalcSize(new GUIContent(c.text));
-            float cw = Mathf.Min(sz.x + H * 0.03f, W * 0.8f);
-            float ch = Mathf.Max(H * 0.036f, small.CalcHeight(new GUIContent(c.text), cw) + 4);
+            var m = Measure(c.text);
+            float cw = m.x, ch = m.y;
             SoftUI.Shade(new Rect(W / 2 - cw / 2 + ch * 0.3f, y + ch * 0.15f, cw - ch * 0.6f, ch * 0.7f), 0.5f, ch * 0.4f);
             GUI.color = new Color(1, 0.95f, 0.88f, 0.9f);
             GUI.Label(new Rect(W / 2 - cw / 2, y, cw, ch), c.text, small); y += ch + H * 0.006f;
