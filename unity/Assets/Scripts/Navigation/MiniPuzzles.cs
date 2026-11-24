@@ -288,7 +288,7 @@ public class MiniPuzzles : MonoBehaviour
         public override void Tick()
         {
             if (solved) return;
-            if (m.Clicked("release")) { released = !released; m.Say(released ? "[딸깍 · 되감기 버튼이 눌린다]" : "[버튼이 올라온다]", 1.5f); }
+            if (m.Clicked("release")) { released = !released; m.Say(released ? "[딸깍, 되감기 버튼이 눌린다]" : "[버튼이 올라온다]", 1.5f); }
             float d = 0f;
             var p = PlayInput.GuiPointer;
             var c = crank.center;
@@ -302,17 +302,17 @@ public class MiniPuzzles : MonoBehaviour
             if (d < 0)
             {
                 against -= d;
-                if (against > 120f) { against = 0; m.Say("[크랭크가 헛돈다 · 화살표 방향이 아니다]", 2f); }
+                if (against > 120f) { against = 0; m.Say("[크랭크가 헛돈다. 화살표 반대 방향이다]", 2f); }
                 return;
             }
             turned += d;
             if (!released && turned > 70f)
             {
                 turned = 0f;
-                m.Wrong("[필름이 팽팽하게 걸린다 · 이대로 돌리면 끊어진다]");
+                m.Wrong("[필름이 팽팽하게 걸린다. 이대로 돌리면 끊어진다]");
                 return;
             }
-            if (turned >= 1080f) m.Solved("film_rewound", "[필름이 풀려 나오다 툭 빠진다]");
+            if (turned >= 1080f) m.Solved("film_rewound", "[필름이 끝까지 감기고 툭 풀린다]");
         }
 
         public override void Draw(Rect a, float W, float H)
@@ -398,7 +398,7 @@ public class MiniPuzzles : MonoBehaviour
     class Mix : Panel
     {
         int chem = -1, stock, water;
-        static readonly string[] Names = { "현상", "정지", "정착", "세척" };
+        static readonly string[] Names = { "현상", "정지", "정착", "수세" };
         static readonly int[] Water = { 1, 19, 4 };
         static readonly string[] Flags = { "mix_dev", "mix_stop", "mix_fix" };
         Texture2D[] labels;
@@ -413,7 +413,7 @@ public class MiniPuzzles : MonoBehaviour
             for (int i = 0; i < 4; i++)
                 if (m.Clicked("bottle" + i))
                 {
-                    if (i == 3) { m.Say("[세척은 생수병 물 그대로]", 2f); continue; }
+                    if (i == 3) { m.Say("[수세는 생수병 물을 그대로 쓴다]", 2f); continue; }
                     chem = i; stock = 0; water = 0;
                 }
             if (m.Clicked("stock+") && stock + water < 20) stock++;
@@ -424,13 +424,13 @@ public class MiniPuzzles : MonoBehaviour
             if (m.Clicked("empty")) { stock = 0; water = 0; }
             if (m.Clicked("pour"))
             {
-                if (chem < 0) { m.Say("[어느 약품인지 먼저 고른다]", 2f); return; }
+                if (chem < 0) { m.Say("[먼저 약품 병을 고른다]", 2f); return; }
                 if (stock > 0 && water == stock * Water[chem])
                 {
                     foreach (var f in Flags) GameState.Unset(f);
                     m.Solved(Flags[chem], $"[실린더에 {Names[chem]}액 {stock}:{water}]", 1.2f);
                 }
-                else { m.Wrong("[비율이 라벨과 다르다 · 실린더를 비운다]"); stock = 0; water = 0; }
+                else { m.Wrong("[라벨에 적힌 비율과 다르다. 실린더를 비운다]"); stock = 0; water = 0; }
             }
         }
 
@@ -545,7 +545,7 @@ public class MiniPuzzles : MonoBehaviour
                 var e = glass.transform.eulerAngles;
                 glass.transform.rotation = Quaternion.LookRotation(glass.transform.forward) * Quaternion.Euler(0, 0, rot);
             }
-            if (upright > 0 && Time.time - upright > 0.9f) m.Solved("pinhole_seen", "[바로 세우자 벨로우즈 주름 사이에서 무언가 반짝인다]", 2.4f);
+            if (upright > 0 && Time.time - upright > 0.9f) m.Solved("pinhole_seen", "[상을 바로 세우니 벨로우즈 주름 사이에서 뭔가 반짝인다]", 2.4f);
         }
 
         public override void Draw(Rect a, float W, float H)
@@ -612,11 +612,11 @@ public class MiniPuzzles : MonoBehaviour
                 }
             if (slot.All(x => x >= 0))
             {
-                if (Enumerable.Range(0, 4).All(s => slot[s] == Answer[s])) m.Solved("board1_done", "[빨간 동그라미 · 7 — 같은 시간]", 2.6f);
+                if (Enumerable.Range(0, 4).All(s => slot[s] == Answer[s])) m.Solved("board1_done", "[빨간 동그라미. 7일, 같은 시간]", 2.6f);
                 else
                 {
                     for (int s = 0; s < 4; s++) if (slot[s] != Answer[s]) slot[s] = -1;
-                    m.Wrong("[맞지 않는 자리가 있다]");
+                    m.Wrong("[안 맞는 칸이 있다]");
                 }
             }
         }
@@ -735,10 +735,10 @@ public class MiniPuzzles : MonoBehaviour
             if (PlayInput.GetKeyDown(KeyCode.RightArrow)) focus = Mathf.Clamp01(focus + 0.04f);
             if (PlayInput.GetKeyDown(KeyCode.LeftArrow)) focus = Mathf.Clamp01(focus - 0.04f);
             bool ok = Level() == 0 && f == 4;
-            if (Level() == 0 && f == 5 && sharpSince < 0) { m.Say("[너무 어둡다 · 글씨가 묻힌다]", 2f); sharpSince = -2; }
+            if (Level() == 0 && f == 5 && sharpSince < 0) { m.Say("[너무 어둡다. 글씨가 안 보인다]", 2f); sharpSince = -2; }
             if (!ok) { if (sharpSince > 0) sharpSince = -1; return; }
             if (sharpSince < 0) sharpSince = Time.time;
-            if (Time.time - sharpSince > 1.2f) m.Solved("enlarger_focused", "[식탁 뒤편이 선명해진다 · 깨진 컵 · 병원 영수증 · 메모]", 3.2f);
+            if (Time.time - sharpSince > 1.2f) m.Solved("enlarger_focused", "[식탁 뒤쪽이 선명해진다. 깨진 컵, 병원 영수증, 메모]", 3.2f);
         }
 
         public override void Draw(Rect a, float W, float H)
@@ -825,8 +825,8 @@ public class MiniPuzzles : MonoBehaviour
             {
                 playing = Time.time; step = 0;
                 playEnd = speed == 1 ? 9.5f : 3f;
-                if (speed == 2) m.Say("[날카롭게 빨라진 고함 · 알아들을 수 없다]", 3f);
-                if (speed == 0) m.Say("[늘어진 저음 · 웅웅거릴 뿐이다]", 3f);
+                if (speed == 2) m.Say("[빨라진 고함 소리. 알아들을 수 없다]", 3f);
+                if (speed == 0) m.Say("[늘어진 저음. 웅웅거리기만 한다]", 3f);
             }
             if (meter != null) meter.intensity = playing < 0 ? 0f : 6f + 5f * Mathf.PerlinNoise(Time.time * (speed == 1 ? 3f : 9f), 0.3f) * (speed == 1 && step == 2 ? 0.15f : 1f);
             if (playing < 0) return;
@@ -834,14 +834,14 @@ public class MiniPuzzles : MonoBehaviour
             if (speed == 1)
             {
                 if (step == 0) { m.Say("[거친 목소리 몇 마디]", 2.2f); step = 1; }
-                if (step == 1 && t > 2.2f) { m.Say("[긴 침묵 · 테이프만 돌아간다]", 4.5f); step = 2; }
+                if (step == 1 && t > 2.2f) { m.Say("[긴 침묵. 테이프만 돌아간다]", 4.5f); step = 2; }
                 if (step == 2 && t > 6.8f) { m.Say("[한숨]", 2f); step = 3; }
             }
             if (t > playEnd)
             {
                 playing = -1;
-                if (speed == 1) m.Solved("cassette4_heard", "[딸깍 · 테이프가 끝난다]", 1.5f);
-                else m.Wrong("[딸깍 · 테이프를 되감는다]");
+                if (speed == 1) m.Solved("cassette4_heard", "[딸깍, 테이프가 끝난다]", 1.5f);
+                else m.Wrong("[딸깍, 테이프를 되감는다]");
             }
         }
 
@@ -920,8 +920,8 @@ public class MiniPuzzles : MonoBehaviour
                 if (m.Clicked("row" + s)) { row.RemoveRange(s, row.Count - s); break; }
             if (row.Count == Cards.Length)
             {
-                if (row.SequenceEqual(Answer)) m.Solved("board2_done", "[2020 → 2026 · 줄이 하나로 이어진다]", 2.6f);
-                else { row.Clear(); m.Wrong("[순서가 어긋난다 · 처음부터]"); }
+                if (row.SequenceEqual(Answer)) m.Solved("board2_done", "[2020년부터 2026년까지, 한 줄로 이어진다]", 2.6f);
+                else { row.Clear(); m.Wrong("[순서가 틀렸다. 처음부터 다시]"); }
             }
         }
 

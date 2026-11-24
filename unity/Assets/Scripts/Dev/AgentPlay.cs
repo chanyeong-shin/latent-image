@@ -84,6 +84,27 @@ public class AgentPlay : MonoBehaviour
         return "ok";
     }
 
+    // several commands separated by ';' one after another (for the developer's own captures, not the blind agent)
+    public static string Seq(string cmds)
+    {
+        if (inst == null) return "call AgentPlay.Begin() first";
+        if (inst.busy) return "busy";
+        inst.StartCoroutine(inst.RunSeq(cmds.Split(';')));
+        return "ok";
+    }
+
+    IEnumerator RunSeq(string[] cmds)
+    {
+        foreach (var c in cmds)
+        {
+            if (string.IsNullOrWhiteSpace(c)) continue;
+            Commands++;
+            yield return Exec(c.Trim());
+            busy = true;
+        }
+        busy = false;
+    }
+
     static Vector2 Px(string x, string y) => new Vector2(float.Parse(x) * UnityEngine.Screen.width, (1f - float.Parse(y)) * UnityEngine.Screen.height);
 
     IEnumerator Exec(string cmd)

@@ -165,14 +165,15 @@ public class GameMenu : MonoBehaviour
     static float Row(string name, float v, float lo, float hi, string shown, float x, float y, float w, GUIStyle lab)
     {
         GUI.color = new Color(1, 1, 1, 0.8f);
-        GUI.Label(new Rect(x, y, w * 0.32f, 30), name, lab);
-        GUI.Label(new Rect(x + w * 0.86f, y, w * 0.14f, 30), shown, lab);
+        float rh = lab.fontSize * 1.9f;   // was 30 px: cut the words at 1440p (2026-11-24 playtest)
+        GUI.Label(new Rect(x, y, w * 0.32f, rh), name, lab);
+        GUI.Label(new Rect(x + w * 0.86f, y, w * 0.14f, rh), shown, lab);
         // a visible track: the default slider is almost invisible on the dark title
         GUI.color = new Color(1, 1, 1, 0.35f);
-        GUI.DrawTexture(new Rect(x + w * 0.32f, y + 20, w * 0.5f, 2), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(x + w * 0.32f, y + rh / 2, w * 0.5f, 2), Texture2D.whiteTexture);
         GUI.color = new Color(1, 1, 1, 0.9f);
-        GUI.DrawTexture(new Rect(x + w * 0.32f, y + 20, w * 0.5f * Mathf.InverseLerp(lo, hi, v), 2), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(x + w * 0.32f, y + rh / 2, w * 0.5f * Mathf.InverseLerp(lo, hi, v), 2), Texture2D.whiteTexture);
         GUI.color = Color.white;
-        return GUI.HorizontalSlider(new Rect(x + w * 0.32f, y + 12, w * 0.5f, 20), v, lo, hi);
+        return GUI.HorizontalSlider(new Rect(x + w * 0.32f, y + rh / 2 - 9, w * 0.5f, 20), v, lo, hi);
     }
 }

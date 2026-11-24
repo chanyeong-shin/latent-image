@@ -107,12 +107,9 @@ public static class BuildDarkroomScene
         // under the door is a thin line along the threshold (the old narrow spot read as a flashlight on the floor).
         var kp = a0.Find("Keypad"); if (kp != null) { var l = kp.GetComponent<Light>(); l.intensity = 0.25f * WattToLumen; l.range = 0.45f; }
         var sill = a0.Find("DoorSill"); if (sill != null) Object.DestroyImmediate(sill.gameObject);
-        // one tube light along the threshold: a continuous line (points, even eight of them, read as separate dots)
-        var sillTube = AddLight(a0, "DoorSillTube", LightType.Tube, new Vector3(-0.6f, 0.01f, -2.975f), "#8FB4C8", 1.6f);
-        sillTube.transform.rotation = Quaternion.Euler(0f, 90f, 0f);           // tube length along x
-        sillTube.GetComponent<HDAdditionalLightData>().shapeWidth = 0.9f;
-        sillTube.GetComponent<Light>().range = 0.45f;
-        sillTube.GetComponent<HDAdditionalLightData>().affectsVolumetric = false;
+        // 2026-11-24 playtest: the cold spill under the door read as an odd blue blob on the floor, not as light
+        // from the stairwell. No light under the door any more.
+        var tube = a0.Find("DoorSillTube"); if (tube != null) Object.DestroyImmediate(tube.gameObject);
         // the green halo over the steel door: the small glows scattered in the room's haze. Keep them on the dial
         // and the keypad face, out of the fog.
         foreach (var n in new[] { "LockDialGlow", "Timer", "Keypad" })
@@ -280,7 +277,7 @@ public static class BuildDarkroomScene
         foreach (var c in room.GetComponentsInChildren<Camera>(true)) c.gameObject.SetActive(false);
 
         ApplySurface(room, "R02_floor", "floor_checker", new Vector2(1f / 1.2f, 1f / 1.2f), 0.45f);
-        ApplySurface(room, "R01_wall", "wall_paint", new Vector2(0.4f, 0.4f), 0.1f);
+        ApplySurface(room, "R01_wall", "wall_paint", new Vector2(1f / 2.7f, 1f / 2.7f), 0.1f);   // one tile = room height: no stain band cut off under the ceiling
         ApplySurface(room, "R03_ceiling", "ceiling_stain", new Vector2(0.25f, 0.25f), 0.05f);
         foreach (var r in room.GetComponentsInChildren<Renderer>(true))
             if (r.name.StartsWith("R08_bulb") && !r.name.StartsWith("R08_bulb_"))

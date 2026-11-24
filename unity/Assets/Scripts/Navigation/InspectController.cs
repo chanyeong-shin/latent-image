@@ -352,7 +352,11 @@ public class InspectController : MonoBehaviour
     {
         if (GameFlow.HideOverlay) return;
         var c = new Vector2(Screen.width / 2f, Screen.height / 2f);
-        var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.Max(14, Screen.height / 40) };
+        // 2026-11-24 v0.5 playtest ("잘린 글씨"): the boxes were a fixed 500 x 30 px while the font grows with the
+        // screen, so at 1440p the label was cut at the top and bottom and long ones broke out of the box. Sized to the
+        // screen now, on one line.
+        var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.Max(14, Screen.height / 40), wordWrap = false, clipping = TextClipping.Overflow };
+        float lh = style.fontSize * 1.9f, lw = Screen.width * 0.9f;
         if (Busy) return;
         var flow = GetComponent<GameFlow>();
         if (flow != null && flow.OverlayUp) return;   // no hints over act transitions, date cards and endings
@@ -367,11 +371,11 @@ public class InspectController : MonoBehaviour
             if (Aimed != null)
             {
                 GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.4f);
-                GUI.Label(new Rect(c.x - 250, c.y + 14, 500, 30), !string.IsNullOrEmpty(act) ? Aimed.label + "   [좌클릭] " + act : Aimed.label, style);
+                GUI.Label(new Rect(c.x - lw / 2, c.y + 10, lw, lh), !string.IsNullOrEmpty(act) ? Aimed.label + "   [좌클릭] " + act : Aimed.label, style);
             }
         }
         GUI.color = new Color(1f, 1f, 1f, 0.55f);
         var bottom = Current != null ? "우클릭: 돌아가기" : Held != null ? Held.label + " 들고 있음  ·  우클릭: 제자리에 두기" : "";
-        if (bottom != "") GUI.Label(new Rect(c.x - 300, Screen.height - 50, 600, 30), bottom, style);
+        if (bottom != "") GUI.Label(new Rect(c.x - lw / 2, Screen.height - lh * 1.4f, lw, lh), bottom, style);
     }
 }

@@ -43,6 +43,10 @@ public static class ActRig
         if (root == null) return;
         foreach (Transform t in root.transform) t.gameObject.SetActive(t.name == act);
         Current = act;
+        // 2026-11-24 v0.5 playtest: the intro leaves the door open for the player to shut, but this closed it again
+        // as the opening's lights came on, so "문부터 닫자" was said in front of a shut door. The door is left alone
+        // until the player has shut it.
+        if (act == "Act0_Darkness" && GameState.Has("intro_done") && !GameState.Has("door_shut")) return;
         var leaf = GameObject.Find("R04_door_leaf");     // act 4: the steel door stands ajar
         if (leaf != null) leaf.transform.localRotation = Quaternion.Euler(0f, act == "Act4_Dawn" ? 25f : 0f, 0f);
         var seal = GameObject.Find("R04_door_seal");

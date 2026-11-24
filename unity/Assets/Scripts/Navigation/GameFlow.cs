@@ -86,6 +86,57 @@ public class GameFlow : MonoBehaviour
         monoAlpha = Mathf.MoveTowards(monoAlpha, target, Time.deltaTime * 3f);
     }
 
+    // ---- what to do now (2026-11-24 v0.5 playtest: "뭘 해야 할지 안 알려줘서 뭐 어쩌라는지 모르겠음").
+    // No quest text: when nothing has moved on for a while, he says in one dry line what he was about to do next.
+    // The first step whose prerequisites are all set and whose goal is not yet set is the one he names.
+    // Each step has three lines, from what to do, to where, to how; while he stays stuck the next one comes, and any
+    // progress starts again from the first (user: "길을 못 찾으면 힌트를 혼잣말로 계속 알려주면 좋겠다").
+    static readonly (string[] after, string goal, string[] lines)[] Steps =
+    {
+        (new[] { "intro_done" }, "door_shut", new[] { "문부터 닫아야 한다.", "문이 아직 열려 있다. 손잡이를 잡아 닫자.", "문 오른쪽 손잡이. 가까이 가서 잡아당기면 닫힌다." }),
+        (new[] { "door_shut" }, "lock_on", new[] { "다음은 잠금.", "타이머 잠금. 손잡이 위 둥근 다이얼이다.", "문 손잡이 바로 위, 초록 바늘 다이얼을 돌려 잠그자." }),
+        (new[] { "lock_on" }, "lamp_on", new[] { "불을 켜야 한다. '사용 중' 등부터.", "'사용 중' 등은 문 바로 위에 있다.", "고개를 들어 문 위 '사용 중' 표지를 켜자." }),
+        (new[] { "lamp_on" }, "safelight_on", new[] { "안전등만 남았다.", "안전등. 싱크대 쪽 벽 위에 있다.", "싱크대 위 벽의 작은 사각 등. 그걸 켜면 된다." }),
+        (new[] { "act1" }, "film_rewound", new[] { "필름부터 꺼내야 한다.", "책상 위 망원 필름 카메라. 되감아야 꺼낼 수 있다.", "되감기 버튼을 먼저 누르고, 크랭크를 시계 방향으로 돌리자." }),
+        (new[] { "film_rewound" }, "tank_opened", new[] { "서랍 열쇠가 필요하다.", "열쇠는 현상 탱크 안에 넣어 뒀다. 싱크대 쪽.", "싱크대 위 둥근 현상 탱크. 뚜껑을 열면 열쇠가 있다." }),
+        (new[] { "tank_opened" }, "desk_drawer_open", new[] { "열쇠를 써야 한다.", "황동 열쇠로 책상 서랍을 열자.", "열쇠를 든 채로 책상 서랍에 대자." }),
+        (new[] { "choice1_done" }, "act2", new[] { "필터를 바꿔야 한다.", "서랍에서 나온 호박색 필터. 안전등에 끼우자.", "필터를 들고 싱크대 쪽 안전등에 대자." }),
+        (new[] { "act2" }, "trays_filled", new[] { "약부터 만들어야 한다.", "계량 실린더를 들고 약품 원액 병으로. 병은 바닥에 있다.", "원액 병 라벨에 비율이 있다. 실린더로 덜어 희석하고 맞는 트레이에 붓자. 수세 트레이엔 생수." }),
+        (new[] { "trays_filled" }, "print_event", new[] { "이제 집게.", "순서표대로. 빨간 집게부터 현상 트레이에.", "싱크대 아래 집게. 빨강은 ①, 노랑은 ②, 파랑은 ③. 이 순서로." }),
+        (new[] { "choice2_done" }, "pinhole_seen", new[] { "핀홀 카메라를 봐야 한다.", "책상 위 작은 나무 상자, 핀홀 카메라.", "핀홀 카메라 간유리를 돌려서 상을 바로 세우자." }),
+        (new[] { "pinhole_seen" }, "bellows_searched", new[] { "벨로우즈 안이다.", "대형 카메라 벨로우즈 안을 보자.", "구석의 대형 카메라를 살펴보자. 앞에 뭔가 떨어질 거다." }),
+        (new[] { "bellows_searched" }, "flat_file_open", new[] { "작은 열쇠를 써야 한다.", "작은 열쇠로 도면함을 열자.", "대형 카메라 앞에 떨어진 작은 열쇠를 들고 도면함에 대자." }),
+        (new[] { "flat_file_open" }, "board1_done", new[] { "계획 벽을 다시 맞춰야 한다.", "계획 벽. 시간표에 사진을 맞춰 보자.", "시간표의 장소를 사진에서 찾아 칸에 넣자. 대문, 정류장, 회사, 편의점." }),
+        (new[] { "act3" }, "film_in_enlarger", new[] { "확대기로 볼 게 있다.", "잘린 필름 조각을 확대기에 넣어 보자.", "필름 조각은 확대기 작업대 위에 있다. 들고 확대기에 대자." }),
+        (new[] { "film_in_enlarger" }, "enlarger_focused", new[] { "초점이 안 맞는다.", "확대기 초점을 맞춰야 한다.", "조리개는 f/11, 초점 링은 뒤쪽으로." }),
+        (new[] { "enlarger_focused" }, "cassette4_spliced", new[] { "끊어진 테이프가 있다.", "카세트 ④가 끊어져 있다. 접합 키트로 잇자.", "테이프 접합 키트를 들고 카세트 ④에 대자." }),
+        (new[] { "cassette4_spliced" }, "cassette4_heard", new[] { "들어 봐야 한다.", "녹음기로 들어 보자. 제 속도로.", "녹음기에서 4.8을 고르고 재생." }),
+        (new[] { "cassette4_heard" }, "board2_done", new[] { "벽을 다시 봐야 한다.", "계획 벽을 다시. 오래된 것부터.", "카드 아래 날짜를 보고 오래된 순서대로 놓자." }),
+        (new[] { "board2_done" }, "bulb_on", new[] { "불을 켜야겠다.", "천장 맨전구 줄을 당기자.", "방 가운데 천장에 늘어진 전구 줄이다." }),
+        (new[] { "act4" }, "mirror_uncovered", new[] { "거울.", "덮어 둔 거울 천을 벗기자.", "안락의자 쪽 벽, 천으로 덮인 거울이다." }),
+        (new[] { "mirror_uncovered" }, "candle_lit", new[] { "불이 필요하다.", "라이터로 초를 켜 보자.", "라이터를 들고 타다 남은 초에 대자." }),
+        (new[] { "candle_lit" }, "safe_open", new[] { "금고.", "금고 번호는 그날 날짜다.", "달력이 멈춘 2021년 5월, 동그라미 친 날. 0507." }),
+        (new[] { "safe_open" }, "dawn", new[] { "네거티브를 봐야 한다.", "3컷 네거티브를 라이트박스에.", "금고에서 나온 네거티브를 들고 라이트박스에 대자." }),
+    };
+    float lastProgress; string nudgeGoal; int nudgeLevel;
+    void UpdateNudge()
+    {
+        if (titleOpen || !walker.enabled && (insp == null || insp.Current == null)) { lastProgress = Time.time; return; }
+        if (openEvent > 0 || MiniPuzzles.Open || dialOpen || negOpen || monoQueue.Count > 0 || Time.time < monoUntil) return;
+        float wait = nudgeLevel == 0 ? (Act == 0 ? 20f : 45f) : (Act == 0 ? 20f : 35f);   // the opening answers sooner
+        if (Time.time - lastProgress < wait) return;
+        lastProgress = Time.time;
+        for (int i = Steps.Length - 1; i >= 0; i--)
+        {
+            var st = Steps[i];
+            if (GameState.Has(st.goal) || !st.after.All(GameState.Has)) continue;
+            if (st.goal != nudgeGoal) { nudgeGoal = st.goal; nudgeLevel = 0; }
+            monoQueue.Enqueue(st.lines[Mathf.Min(nudgeLevel, st.lines.Length - 1)]);
+            nudgeLevel++;
+            break;
+        }
+    }
+
     void OnEnable() => GameState.Changed += OnFlag;
     void OnDisable() => GameState.Changed -= OnFlag;
 
@@ -96,6 +147,10 @@ public class GameFlow : MonoBehaviour
         posTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_positive")).ToArray();
         BuildStandIns();
         AddReadFills();
+        // 2026-11-24 v0.5 playtest: the timer lock is a separate model, so it hung in the air in the doorway while the
+        // intro holds the door open. It swings with the leaf now (the room is an imported prefab: done at run time).
+        var doorLock = FindRoom("P25_inner_lock_timer"); var doorLeaf = FindRoom("R04_door_leaf");
+        if (doorLock != null && doorLeaf != null) doorLock.SetParent(doorLeaf, true);
         ShowTitle();
         StartCoroutine(PrewarmRigs());
         if (startOnLoad) StartGame();
@@ -131,8 +186,11 @@ public class GameFlow : MonoBehaviour
     // the pilot is a tiny point on the safelight, no wash on the wall.
     void Act0Switches()
     {
+        SetLamp(GameState.Has("lamp_on"));
         var a0 = GameObject.Find("Lights")?.transform.Find("Act0_Darkness");
         if (a0 == null) return;
+        var dialGlow = a0.Find("LockDialGlow")?.GetComponent<Light>();   // it glows on the lock, not in the open doorway
+        if (dialGlow != null) dialGlow.enabled = GameState.Has("door_shut");
         var lamp = a0.Find("InUseLamp")?.GetComponent<Light>();
         if (lamp != null) lamp.enabled = GameState.Has("lamp_on");
         var pilot = a0.Find("SafelightPilot")?.GetComponent<Light>();
@@ -160,6 +218,13 @@ public class GameFlow : MonoBehaviour
         var root = GameObject.Find("Lights");
         if (root == null) yield break;
         fadeBlack = 1f;
+        // 2026-11-24 v0.5 playtest ("시작할 때 화면 깜빡임"): the black cover is drawn by OnGUI, which does not cover
+        // the first frames, so the red / amber / green / white rigs flashed on screen. The camera renders into an
+        // off-screen texture while the rigs warm up; the screen stays black.
+        var cam = insp != null && insp.cam != null ? insp.cam : Camera.main;
+        var rt = new RenderTexture(Mathf.Max(64, Screen.width / 4), Mathf.Max(64, Screen.height / 4), 24);
+        var oldTarget = cam != null ? cam.targetTexture : null;
+        if (cam != null) cam.targetTexture = rt;
         var first = ActRig.Current;
         foreach (Transform t in root.transform)
         {
@@ -168,6 +233,8 @@ public class GameFlow : MonoBehaviour
         }
         ActRig.Set(first);
         yield return null;
+        if (cam != null) cam.targetTexture = oldTarget;
+        rt.Release(); Destroy(rt);
         for (float k = 0; k < 1; k += Time.deltaTime / 0.4f) { fadeBlack = 1 - k; yield return null; }
         fadeBlack = 0f;
     }
@@ -224,9 +291,9 @@ public class GameFlow : MonoBehaviour
                 break;
             default:
                 walker.PlaceAndLook(new Vector3(0.6f, 0f, 1.6f), new Vector3(-0.96f, 1.05f, -2.92f));
-                // cold stair light leaking under the steel door and spreading on the floor; a faint cold night fill
-                TitleLight(LightType.Spot, new Vector3(-0.6f, 0.15f, -3.1f), new Color(0.56f, 0.71f, 0.78f), 380f, new Vector3(-0.4f, 0f, -1.6f), 110f, 3.6f, false);
-                TitleLight(LightType.Point, new Vector3(0f, 2.5f, 0f), new Color(0.36f, 0.45f, 0.56f), 420f, null, 0f, 8f, false);
+                // a faint cold night fill. (The cold light under the door spreading on the floor is gone: 2026-11-24
+                // v0.5 playtest found light under the door odd, and in the game it is gone too.)
+                TitleLight(LightType.Point, new Vector3(0f, 2.5f, 0f), new Color(0.36f, 0.45f, 0.56f), 520f, null, 0f, 8f, false);
                 break;
         }
     }
@@ -359,7 +426,7 @@ public class GameFlow : MonoBehaviour
         };
         walker.PlaceAndLook(keys[0].Item1, keys[0].Item2);
         yield return new WaitForSeconds(0.6f);
-        Caption("[2층에서 TV 소리가 낮게 새어 나온다]", 4f);
+        Caption("[2층에서 작게 들리는 TV 소리]", 4f);
         for (float t = 0; t < 1; t += Time.deltaTime / 0.8f) { fadeBlack = 1 - t; yield return null; }
         fadeBlack = 0;
         bool skip = false;
@@ -378,14 +445,17 @@ public class GameFlow : MonoBehaviour
         }
         if (!skip)
         {
-            Caption("[철문이 무겁게 밀린다]", 2.5f);
+            Caption("[무거운 철문 여는 소리]", 2.5f);
             if (seal != null) seal.gameObject.SetActive(false);
             for (float t = 0; t < 1; t += Time.deltaTime / 1.2f)
             {
                 if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, Mathf.Lerp(0f, 80f, Mathf.SmoothStep(0, 1, t)), 0f);
                 yield return null;
             }
-            var inside = new Vector3(-0.6f, 0f, -2.35f);
+            // 2026-11-24 v0.5 playtest: he used to stop 0.65 m from the door looking down, the open leaf filled the
+            // screen and read as a closed door ("문부터 닫자" made no sense). Stop further in at eye level so the open
+            // doorway and the stair light behind it are in the frame.
+            var inside = new Vector3(-0.6f, 0f, -1.65f);
             for (float t = 0; t < 1 && !skip; t += Time.deltaTime / 1.8f)
             {
                 walker.PlaceAndLook(Vector3.Lerp(keys[2].Item1, inside, Mathf.SmoothStep(0, 1, t)), new Vector3(0f, 1.2f, 0.5f));
@@ -395,14 +465,14 @@ public class GameFlow : MonoBehaviour
             // turn back to the open door: shutting it is the player's own act (plan 7장 오프닝 조작)
             for (float t = 0; t < 1 && !skip; t += Time.deltaTime / 1.0f)
             {
-                var look = Vector3.Lerp(new Vector3(0f, 1.2f, 0.5f), new Vector3(-0.6f, 1.1f, -3f), Mathf.SmoothStep(0, 1, t));
+                var look = Vector3.Lerp(new Vector3(0f, 1.2f, 0.5f), new Vector3(-0.6f, 1.4f, -3f), Mathf.SmoothStep(0, 1, t));
                 walker.PlaceAndLook(inside, look);
                 yield return null;
             }
         }
         if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, 80f, 0f);
         if (seal != null) seal.gameObject.SetActive(false);
-        walker.PlaceAndLook(new Vector3(-0.6f, 0f, -2.35f), new Vector3(-0.6f, 1.1f, -3f));
+        walker.PlaceAndLook(new Vector3(-0.6f, 0f, -1.65f), new Vector3(-0.6f, 1.4f, -3f));
         introStairLight = sl; introStairColor = slc; introStairI = sli;
         GameState.Set("intro_done");
         StartCoroutine(EnterAct(0));
@@ -458,22 +528,25 @@ public class GameFlow : MonoBehaviour
         yield return new WaitForSeconds(2.0f);
         for (float t = 0; t < 1; t += Time.deltaTime / 1.0f) { dateAlpha = 1 - t; yield return null; }
         dateAlpha = 0;
-        if (act == 0) Caption("[환풍기가 낮게 돈다]", 4f);
+        if (act == 0) Caption("[환풍기 도는 소리]", 4f);
     }
 
     void OnFlag(string f)
     {
+        // only real progress restarts the hints (looking around or a wrong use is not progress)
+        if (!f.StartsWith("look:") && !f.StartsWith("hint_") && f != "wrong_use" && f != "board2_early") { lastProgress = Time.time; nudgeLevel = 0; }
         if (!negOpen) Say(f);
         switch (f)
         {
             case "door_shut":
                 StartCoroutine(ShutDoor());
+                Act0Switches();
                 break;
             // opening: lock the door, light the 'in use' lamp, switch on the safelight
             case "lock_on": case "lamp_on": case "safelight_on":
                 // 2026-11-24 blind agent playtest (E6): each switch answers, and the lamp's red is not there before it
-                if (f == "lock_on") Caption("[딸깍 · 타이머가 돌기 시작한다]", 3f);
-                if (f == "lamp_on") { SetLamp(true); Caption("[문 위 '사용 중'에 붉은 불이 들어온다]", 3f); }
+                if (f == "lock_on") Caption("[딸깍, 타이머 돌아가는 소리]", 3f);
+                if (f == "lamp_on") { SetLamp(true); Caption("[문 위 '사용 중' 등에 빨간 불이 켜진다]", 3f); }
                 Act0Switches();
                 if (Act == 0 && GameState.Has("lock_on") && GameState.Has("lamp_on") && GameState.Has("safelight_on"))
                     StartCoroutine(EnterAct(1));
@@ -482,13 +555,13 @@ public class GameFlow : MonoBehaviour
                 if (Act == 1) StartCoroutine(DoorEvent());
                 break;
             case "tank_opened":
-                Caption("[뚜껑을 돌려 연다 · 작은 황동 열쇠가 뚜껑 위에]", 3f);
+                Caption("[탱크 뚜껑을 돌려 여니 작은 황동 열쇠가 나온다]", 3f);
                 break;
             case "chem_hint":
-                Caption("[원액 병 · 계량 실린더를 들고 와야 한다]", 2.5f);
+                Caption("[약품 원액 병. 계량 실린더가 있어야 덜 수 있다]", 2.5f);
                 break;
             case "filter_amber":
-                Caption("[딸깍 · 호박색 필터를 끼운다]", 2.5f);
+                Caption("[딸깍, 호박색 필터를 끼운다]", 2.5f);
                 if (Act == 1) StartCoroutine(AfterEvent(1, () => StartCoroutine(EnterAct(2))));
                 break;
             case "tray3_filled": case "tray0_tongs": case "tray1_tongs": case "tray2_tongs":
@@ -519,22 +592,22 @@ public class GameFlow : MonoBehaviour
                 Caption(WrongLines[wrongN++ % WrongLines.Length], 2f);
                 break;
             case "tongs_wrong":   // a tray takes only the tongs of its colour (process chart D-11), 2026-11-24
-                Caption("[다른 약품이 묻은 집게다 · 약품이 섞이면 인화지가 얼룩진다]", 3f);
+                Caption("[다른 약품이 묻은 집게다. 약품이 섞이면 인화지에 얼룩이 생긴다]", 3f);
                 break;
             case "mirror_uncovered":
-                Caption("[천이 미끄러져 내린다]", 2f);
+                Caption("[천이 흘러내린다]", 2f);
                 SwapMemo();
                 break;
             case "candle_lit":
                 // 2026-11-24 퍼즐 보강 (Q10): the number is no longer handed over. The wax shows the word, the
                 // calendar (May 2021, the 7th ringed), the bottle labels (05 / 07) and the mirror memo hold the rest.
-                Caption("[촛농 속에 글씨가 비친다: 그날]", 5f);
+                Caption("[촛농 사이로 글씨가 비친다. '그날']", 5f);
                 break;
             case "liquid_wrong":
-                Caption("[이 트레이에 넣을 액체가 아니다 · 라벨과 순서표를 다시 본다]", 3f);
+                Caption("[이 트레이에 넣을 약품이 아니다. 라벨과 순서표를 다시 확인한다]", 3f);
                 break;
             case "tongs_order":
-                Caption("[순서가 아니다 · 현상부터, 트레이를 채운 뒤에]", 3f);
+                Caption("[순서가 틀렸다. 트레이를 다 채우고, 현상부터]", 3f);
                 break;
         }
         if (f.StartsWith("choice") && f.Length == 9) Choose(f[6] - '0', f[8]);
@@ -572,14 +645,14 @@ public class GameFlow : MonoBehaviour
         Debug.Log($"GameFlow: choice {n} = {c}");
         switch (n * 10 + (c - 'A'))
         {
-            case 10: Caption("[낮고 날카로운 현이 길게 당겨진다]", 4f); StopHandle(); break;
-            case 11: Caption("[손잡이가 멈춘다 · 계단을 올라가는 발소리]", 5f); StopHandle(); RaiseFrame(); GlowOn("P06_photo_frame_broken", new Color(1f, 0.55f, 0.48f), 40f, 8f); break;
-            case 12: Caption("[거친 숨 · 타이머 소리가 손바닥에 묻힌다]", 5f); StartCoroutine(Hide()); break;
+            case 10: Caption("[낮은 현악기 소리가 길게 이어진다]", 4f); StopHandle(); break;
+            case 11: Caption("[손잡이가 멈추고, 계단 올라가는 발소리]", 5f); StopHandle(); RaiseFrame(); GlowOn("P06_photo_frame_broken", new Color(1f, 0.55f, 0.48f), 40f, 8f); break;
+            case 12: Caption("[거친 숨소리. 손으로 타이머 소리를 막는다]", 5f); StartCoroutine(Hide()); break;
             case 20: Caption("[치익]", 2f); StartCoroutine(BurnPrint()); break;
-            case 21: Caption("[물방울이 떨어진다]", 4f); GlowOn("PRINT_surfacing", new Color(1f, 0.72f, 0.42f), 30f, 8f); break;
-            case 22: Caption("[인화지가 액체 아래로 가라앉는다]", 4f); TintPrint(new Color(0.08f, 0.07f, 0.05f)); break;
-            case 30: Caption("[백열등 아래 묵직한 저음]", 4f); break;
-            case 31: Caption("[찢긴 금 너머로 벽 가득 비친다]", 4f); Show("PROJ_family", true); break;
+            case 21: Caption("[물방울 떨어지는 소리]", 4f); GlowOn("PRINT_surfacing", new Color(1f, 0.72f, 0.42f), 30f, 8f); break;
+            case 22: Caption("[인화지가 약품 속으로 가라앉는다]", 4f); TintPrint(new Color(0.08f, 0.07f, 0.05f)); break;
+            case 30: Caption("[백열등 아래로 낮게 깔리는 음]", 4f); break;
+            case 31: Caption("[찢어진 틈 사이로 벽 가득 상이 비친다]", 4f); Show("PROJ_family", true); break;
             case 32: StartCoroutine(EmptyShutter()); break;
         }
         GameState.Set($"choice{n}_done");   // the other two actions stop working
@@ -599,6 +672,7 @@ public class GameFlow : MonoBehaviour
         if (titleOpen && PlayInput.GetKeyDown(KeyCode.F5)) lastEnding = "";   // dev: undo ending A's locked title
         UpdateDial();
         captions.RemoveAll(c => c.until < Time.time);
+        UpdateNudge();
         UpdateMonologue();
         if (shake > 0)
         {
@@ -610,9 +684,9 @@ public class GameFlow : MonoBehaviour
     IEnumerator DoorEvent()
     {
         yield return new WaitForSeconds(4f);
-        Caption("[천장 위 · 계단을 내려오는 발소리]", 4f);
+        Caption("[천장 위, 계단 내려오는 발소리]", 4f);
         yield return new WaitForSeconds(4f);
-        Caption("[철문 손잡이가 돌아간다]", 5f);
+        Caption("[철문 손잡이 돌아가는 소리]", 5f);
         OpenEvent(1, 20f);
         var handle = FindRoom("R04_door_handle");
         // the lever model turns on its own spindle; the old handle's pivot sat on the door hinge (2026-11-24)
@@ -789,7 +863,7 @@ public class GameFlow : MonoBehaviour
         // he pulls the cord: back to the green dark for the beat before act 4. Act 4 itself is lit by the bulb again
         // (EnterAct, with its own caption), so the light changes once each way (2026-11-24: the old version switched
         // to green after act 4 had started and back 4.5 s later, two identical clicks that read as nothing)
-        if (Act < 4) { Caption("[딸깍 · 전구가 꺼진다]", 1.5f); ActRig.Set("Act3a_Green"); }
+        if (Act < 4) { Caption("[딸깍, 전구가 꺼진다]", 1.5f); ActRig.Set("Act3a_Green"); }
     }
 
     // smooth head turn toward a point, used when something happens out of view (door handle)
@@ -816,7 +890,7 @@ public class GameFlow : MonoBehaviour
     IEnumerator ChoiceThree()
     {
         yield return new WaitForSeconds(1.5f);
-        Caption("[찢긴 필름 조각 · 녹음기의 긴 침묵]", 4f);
+        Caption("[찢긴 필름 조각, 녹음기 속 긴 침묵]", 4f);
         OpenEvent(3, 0f);   // no timer: the player decides
     }
 
@@ -866,7 +940,7 @@ public class GameFlow : MonoBehaviour
         {
             CloseDial();
             GameState.Set("safe_open");
-            Caption("[철컥 · 금고 문이 열린다]", 3f);
+            Caption("[철컥, 금고 문이 열린다]", 3f);
             var neg = FindPickable("NEG_three_frames");
             if (neg != null) neg.SetVisible(true);
             StartCoroutine(LeaveSoon(1.6f));                   // he sees the strip on the safe, then steps back
@@ -880,7 +954,7 @@ public class GameFlow : MonoBehaviour
 
     int dialFails;
     int wrongN;
-    static readonly string[] WrongLines = { "[여기엔 맞지 않는다]", "[아무 일도 일어나지 않는다]", "[이걸 쓸 곳이 아니다]" };
+    static readonly string[] WrongLines = { "[여기엔 안 맞는다]", "[아무 반응이 없다]", "[여기 쓰는 게 아니다]" };
 
     // the pencil memo on the mirror frame used to end in the number itself (05 · 07); it points at the day now
     static void SwapMemo()
@@ -916,7 +990,7 @@ public class GameFlow : MonoBehaviour
         SetControl(true);
         ActRig.Set("Act4_Dawn");                 // the timer lock releases, dawn through the ajar door
         GameState.Set("dawn");
-        Caption("[타이머 잠금이 풀린다]", 3f);
+        Caption("[타이머 잠금이 풀리는 소리]", 3f);
     }
 
     // ------------------------------------------------------------------ endings
@@ -942,7 +1016,7 @@ public class GameFlow : MonoBehaviour
         {
             // he leaves the plan on the wall and goes up the stairs; the door swings shut behind the viewer
             LookFrom(FindRoom("R04_door_leaf"), 1.4f);
-            Caption("[계단을 올라가는 발소리]", 4f);
+            Caption("[계단 올라가는 발소리]", 4f);
             yield return new WaitForSeconds(3.5f);
         }
         if (e == 'B')
@@ -957,7 +1031,7 @@ public class GameFlow : MonoBehaviour
                 bucket.GetComponent<UseTarget>().AddFire();
                 LookFrom(bucket.transform, 1.2f);
             }
-            Caption("[종이가 오그라들며 탄다]", 4f);
+            Caption("[종이가 오그라들며 타는 소리]", 4f);
             yield return new WaitForSeconds(4.5f);
         }
         if (e == 'C')
@@ -970,7 +1044,7 @@ public class GameFlow : MonoBehaviour
             var row = new[] { "P18_film_camera", "P26_diy_camera_kit", "D01_id_card", "P19_pill_bottle" }
                 .Select(FindPickable).Where(x => x != null).ToList();
             foreach (var x in row) x.SetVisible(false);
-            Caption("[하나씩, 각을 맞춰 내려놓는다]", 5f);
+            Caption("[하나씩 줄 맞춰 내려놓는다]", 5f);
             yield return new WaitForSeconds(1.0f);
             foreach (var x in row) { x.SetVisible(true); Caption("[탁]", 0.8f); yield return new WaitForSeconds(1.3f); }
             yield return new WaitForSeconds(2.5f);
@@ -980,7 +1054,7 @@ public class GameFlow : MonoBehaviour
         endingTex = Resources.Load<Texture2D>(e == 'A' ? "Story/ending_A_news" : e == 'B' ? "Story/ending_B_knock" : "Story/ending_C_dawn");
         for (float t = 0; t < 1; t += Time.deltaTime / 1.5f) { endingAlpha = t; yield return null; }
         endingAlpha = 1;
-        if (e == 'B') { yield return new WaitForSeconds(2f); endingText = "[똑 · 똑]"; yield return new WaitForSeconds(1.5f); endingText = ""; yield return new WaitForSeconds(2.5f); }
+        if (e == 'B') { yield return new WaitForSeconds(2f); endingText = "[똑, 똑]"; yield return new WaitForSeconds(1.5f); endingText = ""; yield return new WaitForSeconds(2.5f); }
         if (e == 'A') yield return new WaitForSeconds(5f);
         if (e == 'C')
         {
@@ -1025,8 +1099,18 @@ public class GameFlow : MonoBehaviour
             l.intensity = 4f;   // was 40: drowned the green of act 3 in red (2026-11-23 audit)
         }
         l.enabled = on;
-        var text = lamp.Find("F15_in_use_text");   // the lettering glows only while the lamp is on (2026-11-24)
-        if (text != null) text.GetComponent<Renderer>().enabled = on;
+        // the lettering glows while the lamp is on; off, it still reads as dull printed letters (2026-11-24 playtest:
+        // a blank red box over the door said nothing about what it was)
+        var text = lamp.Find("F15_in_use_text");
+        if (text != null)
+        {
+            var r = text.GetComponent<Renderer>();
+            r.enabled = true;
+            var mpb = new MaterialPropertyBlock();
+            r.GetPropertyBlock(mpb);
+            if (on) mpb.Clear(); else mpb.SetColor("_UnlitColor", new Color(0.13f, 0.11f, 0.1f, 0.9f));
+            r.SetPropertyBlock(mpb);
+        }
     }
 
     static Transform FindRoom(string name)
@@ -1070,14 +1154,15 @@ public class GameFlow : MonoBehaviour
             if (titleShade == null) titleShade = RadialShade(128);
             GUI.color = new Color(0, 0, 0, 0.62f);
             GUI.DrawTexture(new Rect(W * 0.28f, H * 0.12f, W * 0.44f, H * 0.78f), titleShade);
-            DrawViewfinder(W, H, false);
+            // 2026-11-24 v0.5 playtest: "타이틀도 아날로그 사진 느낌이면". The room under the title is a frame of
+            // developed 35 mm film: grain, faded blacks, a light leak, the rebate with sprocket holes and frame
+            // numbers, and a camera's orange date imprint (plan 0장: the viewfinder / 2026 title)
+            DrawFilmFrame(W, H);
             if (menu == null || !menu.InSettings)
             {
                 GUI.color = new Color(1, 1, 1, 0.9f);
                 GUI.Label(new Rect(0, H * 0.3f, W, H * 0.12f), "잠상", big);
                 GUI.Label(new Rect(0, H * 0.42f, W, H * 0.06f), "닫힌 방의 기억", mid);
-                GUI.color = new Color(1, 1, 1, 0.6f);
-                GUI.Label(new Rect(0, H * 0.18f, W, H * 0.05f), "2026 · 05 · 07", small);
             }
         }
         if (dateAlpha > 0)
@@ -1103,20 +1188,27 @@ public class GameFlow : MonoBehaviour
         float monoY = inspecting ? H * 0.855f : H * 0.735f;
         if (monoAlpha > 0.01f && !string.IsNullOrEmpty(monoLine) && !negOpen && endingAlpha <= 0)
         {
-            var ms = new GUIStyle(mid) { fontSize = (int)(H / 30) };
+            // long lines (the hints) wrap onto a second line inside a box tall enough for two (2026-11-24 playtest:
+            // the second line of a long line was cut off under a one-line box)
+            var ms = new GUIStyle(mid) { fontSize = (int)(H / 30), wordWrap = true, alignment = TextAnchor.UpperCenter };
             if (inspecting)
             {
                 GUI.color = new Color(0, 0, 0, monoAlpha * 0.45f);
-                GUI.DrawTexture(new Rect(0, monoY - H * 0.005f, W, H * 0.07f), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(0, monoY - H * 0.005f, W, H * 0.12f), Texture2D.whiteTexture);
             }
             GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
-            GUI.Label(new Rect(2, monoY + 2, W, H * 0.06f), monoLine, ms);
+            GUI.Label(new Rect(W * 0.1f + 2, monoY + 2, W * 0.8f, H * 0.12f), monoLine, ms);
             GUI.color = new Color(0.96f, 0.94f, 0.9f, monoAlpha);
-            GUI.Label(new Rect(0, monoY, W, H * 0.06f), monoLine, ms);
+            GUI.Label(new Rect(W * 0.1f, monoY, W * 0.8f, H * 0.12f), monoLine, ms);
         }
         GUI.color = new Color(1, 1, 1, 0.75f);
-        float y = inspecting ? H * 0.915f : H * 0.82f;
-        foreach (var c in captions) { GUI.Label(new Rect(0, y, W, H * 0.04f), c.text, small); y += H * 0.04f; }
+        float y = inspecting ? H * 0.915f : H * 0.845f;
+        small.wordWrap = true;
+        foreach (var c in captions)
+        {
+            float ch = Mathf.Max(H * 0.04f, small.CalcHeight(new GUIContent(c.text), W * 0.8f) + 4);
+            GUI.Label(new Rect(W * 0.1f, y, W * 0.8f, ch), c.text, small); y += ch;
+        }
         GUI.color = Color.white;
     }
 
@@ -1215,6 +1307,76 @@ public class GameFlow : MonoBehaviour
         GUI.DrawTexture(new Rect(0, 0, Mathf.Max(0, r.x + 1), H), Texture2D.whiteTexture);
         GUI.DrawTexture(new Rect(r.xMax - 1, 0, Mathf.Max(0, W - r.xMax + 1), H), Texture2D.whiteTexture);
         if (w <= 1) GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
+    }
+
+    static Texture2D grainTex, leakTex, holeTex;
+    static void DrawFilmFrame(float W, float H)
+    {
+        if (grainTex == null)
+        {
+            const int N = 256;
+            grainTex = new Texture2D(N, N, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Repeat, filterMode = FilterMode.Point };
+            var rnd = new System.Random(7);
+            for (int y = 0; y < N; y++)
+                for (int x = 0; x < N; x++)
+                {
+                    float g = (float)rnd.NextDouble();
+                    grainTex.SetPixel(x, y, new Color(g, g, g, Mathf.Abs(g - 0.5f) * 2f));
+                }
+            grainTex.Apply();
+            leakTex = new Texture2D(64, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int x = 0; x < 64; x++) { float a = Mathf.Pow(x / 63f, 2.2f); leakTex.SetPixel(x, 0, new Color(1f, 0.42f + 0.2f * a, 0.15f, a)); }
+            leakTex.Apply();
+            const int S = 32;   // a sprocket hole: a rectangle with rounded corners
+            holeTex = new Texture2D(S, S, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int y = 0; y < S; y++)
+                for (int x = 0; x < S; x++)
+                {
+                    float dx = Mathf.Max(0, Mathf.Abs(x + 0.5f - S / 2f) - (S / 2f - 6)), dy = Mathf.Max(0, Mathf.Abs(y + 0.5f - S / 2f) - (S / 2f - 6));
+                    holeTex.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01(6.5f - Mathf.Sqrt(dx * dx + dy * dy))));
+                }
+            holeTex.Apply();
+        }
+        // faded print: lifted blacks, a little warm
+        GUI.color = new Color(0.16f, 0.13f, 0.1f, 0.16f);
+        GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
+        // light leak from the right edge (where the camera back was opened)
+        GUI.color = new Color(1, 1, 1, 0.22f);
+        GUI.DrawTexture(new Rect(W * 0.72f, 0, W * 0.28f, H), leakTex);
+        // grain, moving every frame
+        float o = Random.value, p = Random.value, gs = H / 540f * 256f;
+        GUI.color = new Color(1, 1, 1, 0.09f);
+        GUI.DrawTextureWithTexCoords(new Rect(0, 0, W, H), grainTex, new Rect(o, p, W / gs, H / gs));
+        // the film rebate top and bottom with sprocket holes and edge print
+        float band = H * 0.07f;
+        GUI.color = new Color(0.035f, 0.03f, 0.028f, 1f);
+        GUI.DrawTexture(new Rect(0, 0, W, band), Texture2D.whiteTexture);
+        GUI.DrawTexture(new Rect(0, H - band, W, band), Texture2D.whiteTexture);
+        float hw = H * 0.017f, hh = H * 0.025f, step = H * 0.042f;
+        GUI.color = new Color(0.62f, 0.58f, 0.5f, 0.75f);
+        for (float x = step * 0.35f; x < W; x += step)
+        {
+            GUI.DrawTexture(new Rect(x, band * 0.14f, hw, hh), holeTex);
+            GUI.DrawTexture(new Rect(x, H - band * 0.14f - hh, hw, hh), holeTex);
+        }
+        var edge = new GUIStyle(GUI.skin.label) { fontSize = (int)(H / 72), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleLeft };
+        edge.normal.textColor = new Color(0.95f, 0.52f, 0.18f, 0.8f);
+        float ey = band * 0.56f;
+        GUI.color = Color.white;
+        GUI.Label(new Rect(W * 0.08f, ey, W * 0.2f, band * 0.4f), "▸ 7", edge);
+        GUI.Label(new Rect(W * 0.40f, ey, W * 0.3f, band * 0.4f), "LATENT  400", edge);
+        GUI.Label(new Rect(W * 0.78f, ey, W * 0.2f, band * 0.4f), "▸ 7A", edge);
+        GUI.Label(new Rect(W * 0.08f, H - band, W * 0.2f, band * 0.44f), "8", edge);
+        GUI.Label(new Rect(W * 0.78f, H - band, W * 0.2f, band * 0.44f), "▸ 8A", edge);
+        // the date imprint in the corner of the picture, as an old compact camera burns it in
+        var stamp = new GUIStyle(GUI.skin.label) { fontSize = (int)(H / 30), fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleRight };
+        var r = new Rect(W * 0.6f, H - band - H * 0.085f, W * 0.34f, H * 0.06f);
+        stamp.normal.textColor = new Color(1f, 0.45f, 0.1f, 0.22f);
+        foreach (var d in new[] { new Vector2(-2, 0), new Vector2(2, 0), new Vector2(0, -2), new Vector2(0, 2) })
+            GUI.Label(new Rect(r.x + d.x, r.y + d.y, r.width, r.height), "'26  5  7", stamp);
+        stamp.normal.textColor = new Color(1f, 0.62f, 0.22f, 0.92f);
+        GUI.Label(r, "'26  5  7", stamp);
+        GUI.color = Color.white;
     }
 
     static void DrawViewfinder(float W, float H, bool cross = true)
