@@ -936,6 +936,7 @@ public class GameFlow : MonoBehaviour
     {
         if (!dialOpen || dialInput.Length >= 4) return;
         dialInput += d;
+        dialTarget = -d * 36f;                                  // the dial turns that number to the top mark
         Caption("[딸깍]", 0.6f);
         if (dialInput.Length == 4) TryDial();
     }
@@ -948,7 +949,10 @@ public class GameFlow : MonoBehaviour
             if (PlayInput.GetKeyDown(KeyCode.Alpha0 + d) || PlayInput.GetKeyDown(KeyCode.Keypad0 + d)) DialDigit(d);
         if (PlayInput.GetKeyDown(KeyCode.Backspace) && dialInput.Length > 0) dialInput = dialInput.Substring(0, dialInput.Length - 1);
         if (dialShake > 0) dialShake = Mathf.Max(0, dialShake - Time.deltaTime);
+        dialAngle = Mathf.MoveTowardsAngle(dialAngle, dialTarget, Time.deltaTime * 540f);
     }
+    float dialAngle, dialTarget;
+    Texture2D dialArt, dialDisc;
 
     void TryDial()
     {
@@ -1270,47 +1274,47 @@ public class GameFlow : MonoBehaviour
     // left of the inspect view), four number wheels and a keypad; clicks or number keys, Backspace, right click leaves
     void DrawDial(float W, float H)
     {
-        if (dialBg == null)
-        {
-            dialBg = Solid(new Color(0.07f, 0.065f, 0.06f, 0.92f));
-            dialEdge = Solid(new Color(0.62f, 0.48f, 0.24f, 1f));
-            dialKey = Solid(new Color(0.16f, 0.15f, 0.14f, 1f));
-            dialKeyHot = Solid(new Color(0.30f, 0.25f, 0.17f, 1f));
-        }
-        float shake = dialShake > 0 ? Mathf.Sin(Time.time * 70f) * H * 0.006f * (dialShake / 0.4f) : 0f;
-        var panel = new Rect(W * 0.62f + shake, H * 0.16f, W * 0.26f, H * 0.62f);
+        // 2026-11-24: the dial is the safe's own front (panel_dial, a straight render of the P01 model: reference =
+        // the safe in the room, "레퍼런스 없이 하면 이상해진다"). Its brass dial has ten cells round the rim: click a
+        // cell and the dial turns that number to the top mark; four numbers and the handle is tried. Number keys too.
+        if (dialArt == null) { dialArt = Resources.Load<Texture2D>("Story/puzzle/panel_dial"); dialDisc = Resources.Load<Texture2D>("Story/puzzle/panel_dial_disc"); }
+        float shakeX = dialShake > 0 ? Mathf.Sin(Time.time * 70f) * H * 0.006f * (dialShake / 0.4f) : 0f;
+        var area = new Rect(W - H * 0.68f - W * 0.03f + shakeX, H * 0.08f, H * 0.68f, H * 0.68f);
+        SoftUI.Shade(area, 0.7f, H * 0.035f);
         GUI.color = Color.white;
-        GUI.DrawTexture(new Rect(panel.x - 2, panel.y - 2, panel.width + 4, panel.height + 4), dialEdge);
-        GUI.DrawTexture(panel, dialBg);
-        var title = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 34) };
-        title.normal.textColor = new Color(0.85f, 0.72f, 0.45f);
-        GUI.Label(new Rect(panel.x, panel.y + H * 0.01f, panel.width, H * 0.05f), "금고 다이얼", title);
-        var wheel = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 16), fontStyle = FontStyle.Bold };
-        wheel.normal.textColor = new Color(0.95f, 0.9f, 0.8f);
-        float ww = panel.width * 0.19f, gap = panel.width * 0.04f, x0 = panel.x + (panel.width - 4 * ww - 3 * gap) / 2f;
+        if (dialArt != null) GUI.DrawTexture(area, dialArt, ScaleMode.StretchToFill);
+        Rect N(float x0, float y0, float x1, float y1) => new Rect(area.x + x0 * area.width, area.y + y0 * area.height, (x1 - x0) * area.width, (y1 - y0) * area.height);
+        var disc = N(0.302f, 0.307f, 0.702f, 0.707f);
+        var c = disc.center;
+        var m0 = GUI.matrix;
+        GUIUtility.RotateAroundPivot(dialAngle, c);
+        if (dialDisc != null) GUI.DrawTexture(disc, dialDisc, ScaleMode.StretchToFill);
+        GUI.matrix = m0;
+        // the numbers on the cells, turning with the dial; the cells are the buttons
+        var num = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 34), fontStyle = FontStyle.Bold };
+        float rr = disc.width * 0.405f, cell = disc.width * 0.17f;
+        for (int d = 0; d < 10; d++)
+        {
+            float an = (-90f + d * 36f + dialAngle) * Mathf.Deg2Rad;
+            var p = c + new Vector2(Mathf.Cos(an), Mathf.Sin(an)) * rr;
+            var r = new Rect(p.x - cell / 2, p.y - cell / 2, cell, cell);
+            if (r.Contains(Event.current.mousePosition)) SoftUI.Light(r, 0.25f);
+            num.normal.textColor = new Color(0.2f, 0.14f, 0.05f, 0.95f);   // dark, as if engraved in the brass
+            GUI.Label(r, d.ToString(), num);
+            if (GUI.Button(r, GUIContent.none, GUIStyle.none)) DialDigit(d);
+        }
+        // the fixed mark above the dial that a number is turned to
+        var mark = new GUIStyle(num) { fontSize = (int)(H / 40) };
+        mark.normal.textColor = new Color(0.85f, 0.8f, 0.7f, 0.9f);
+        GUI.Label(new Rect(c.x - H * 0.02f, disc.y - H * 0.034f, H * 0.04f, H * 0.03f), "\u25BC", mark);
+        // how many numbers are set: small marks under the dial
         for (int i = 0; i < 4; i++)
         {
-            var r = new Rect(x0 + i * (ww + gap), panel.y + H * 0.07f, ww, H * 0.11f);
-            GUI.DrawTexture(new Rect(r.x - 1, r.y - 1, r.width + 2, r.height + 2), dialEdge);
-            GUI.DrawTexture(r, dialKey);
-            GUI.Label(r, i < dialInput.Length ? dialInput[i].ToString() : "", wheel);
+            float x = c.x + (i - 1.5f) * H * 0.022f, y = disc.yMax + H * 0.022f, sz = H * 0.01f;
+            GUI.color = i < dialInput.Length ? new Color(0.95f, 0.88f, 0.7f, 0.95f) : new Color(0.95f, 0.88f, 0.7f, 0.25f);
+            GUI.DrawTexture(new Rect(x - sz / 2, y - sz / 2, sz, sz), Texture2D.whiteTexture);
         }
-        var key = new GUIStyle(GUI.skin.button) { fontSize = (int)(H / 26), fontStyle = FontStyle.Bold };
-        key.normal.background = dialKey; key.hover.background = dialKeyHot; key.active.background = dialEdge;
-        key.normal.textColor = key.hover.textColor = new Color(0.92f, 0.86f, 0.74f);
-        key.active.textColor = Color.black;
-        float kw = panel.width * 0.24f, kh = H * 0.075f, kg = panel.width * 0.04f;
-        float kx0 = panel.x + (panel.width - 3 * kw - 2 * kg) / 2f, ky0 = panel.y + H * 0.21f;
-        for (int n = 0; n < 12; n++)
-        {
-            var r = new Rect(kx0 + (n % 3) * (kw + kg), ky0 + (n / 3) * (kh + H * 0.012f), kw, kh);
-            if (n < 9) { if (GUI.Button(r, (n + 1).ToString(), key)) DialDigit(n + 1); }
-            else if (n == 9) { if (GUI.Button(r, "\u2190", key) && dialInput.Length > 0) dialInput = dialInput.Substring(0, dialInput.Length - 1); }
-            else if (n == 10) { if (GUI.Button(r, "0", key)) DialDigit(0); }
-        }
-        var hint = new GUIStyle(title) { fontSize = (int)(H / 48) };
-        hint.normal.textColor = new Color(0.7f, 0.66f, 0.6f);
-        GUI.Label(new Rect(panel.x, panel.yMax - H * 0.055f, panel.width, H * 0.04f), "숫자 키 · 클릭    우클릭: 그만두기", hint);
+        GUI.color = Color.white;
     }
 
     static void DrawVignette(float W, float H, float k)
@@ -1395,9 +1399,7 @@ public class GameFlow : MonoBehaviour
         // (RadialShade is opaque in the middle: draw its inverse by four dark corner sweeps instead)
         foreach (var (cx, cy) in new[] { (0f, 0f), (W, 0f), (0f, H), (W, H) })
             GUI.DrawTexture(new Rect(cx - W * 0.35f, cy - H * 0.45f, W * 0.7f, H * 0.9f), cornerTex);
-        // the leak at the right edge, over picture and rebate
-        GUI.color = new Color(1, 1, 1, 0.85f);
-        GUI.DrawTexture(new Rect(W * 0.915f, 0, W * 0.085f, H), leakTex);
+        // (2026-11-24: the light leak at the right edge is gone: it came from the draft prompt, not from a reference)
         // fine grain, moving every frame
         float o = Random.value, p = Random.value, gs = H / 1080f * 512f * 0.75f;
         GUI.color = new Color(1, 1, 1, 0.055f);
