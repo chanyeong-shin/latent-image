@@ -303,7 +303,8 @@ public class PlaythroughAudit : MonoBehaviour
 
     IEnumerator Use(string item, string target, string expect)
     {
-        yield return Pick(item);
+        // already in the hand (the brass key comes straight into it when the tank opens, 2026-11-25)
+        if (insp.Held == null || insp.Held.id != item) yield return Pick(item);
         if (insp.Held == null) { report.steps.Add(new Step { n = ++n, what = "use", target = target, item = item, expect = expect, result = "SKIPPED (pick failed)" }); yield break; }
         yield return UseHeld(target, expect);
     }

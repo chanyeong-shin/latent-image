@@ -101,7 +101,7 @@ public class GameFlow : MonoBehaviour
         (new[] { "film_rewound" }, "tank_opened", new[] { "서랍 열쇠가 필요하다.", "열쇠는 현상 탱크 안에 넣어 뒀다. 싱크대 쪽.", "싱크대 위 둥근 현상 탱크. 뚜껑을 열면 열쇠가 있다." }),
         (new[] { "tank_opened" }, "desk_drawer_open", new[] { "열쇠를 써야 한다.", "황동 열쇠로 책상 서랍을 열자.", "열쇠를 든 채로 책상 서랍에 대자." }),
         (new[] { "choice1_done" }, "act2", new[] { "필터를 바꿔야 한다.", "서랍에서 나온 호박색 필터. 안전등에 끼우자.", "필터를 들고 싱크대 쪽 안전등에 대자." }),
-        (new[] { "act2" }, "trays_filled", new[] { "약부터 만들어야 한다.", "계량 실린더를 들고 약품 원액 병으로. 병은 바닥에 있다.", "원액 병 라벨에 비율이 있다. 실린더로 덜어 희석하고 맞는 트레이에 붓자. 수세 트레이엔 생수." }),
+        (new[] { "act2" }, "trays_filled", new[] { "약부터 만들어야 한다.", "계량 실린더를 들고 약품 원액 병으로. 싱크대 왼쪽 판 위에 있다.", "원액 병 라벨에 비율이 있다. 실린더로 덜어 희석하고 맞는 트레이에 붓자. 수세 트레이엔 생수." }),
         (new[] { "trays_filled" }, "print_event", new[] { "이제 집게.", "순서표대로. 빨간 집게부터 현상 트레이에.", "싱크대 아래 집게. 빨강은 ①, 노랑은 ②, 파랑은 ③. 이 순서로." }),
         (new[] { "choice2_done" }, "pinhole_seen", new[] { "핀홀 카메라를 봐야 한다.", "책상 위 작은 나무 상자, 핀홀 카메라.", "핀홀 카메라 간유리를 돌려서 상을 바로 세우자." }),
         (new[] { "pinhole_seen" }, "bellows_searched", new[] { "벨로우즈 안이다.", "대형 카메라 벨로우즈 안을 보자.", "구석의 대형 카메라를 살펴보자. 앞에 뭔가 떨어질 거다." }),
@@ -269,9 +269,11 @@ public class GameFlow : MonoBehaviour
         switch (lastEnding)
         {
             case "A":
-                walker.PlaceAndLook(new Vector3(-0.6f, 0f, -2.4f), new Vector3(0f, 0.43f, -0.05f));
-                TitleLight(LightType.Spot, new Vector3(-0.6f, 2.2f, -2.9f), new Color(0.73f, 0.79f, 0.85f), 2600f, new Vector3(0.1f, 0f, 0.6f), 70f, 9f, true);
-                TitleLight(LightType.Point, new Vector3(0f, 2.4f, 0.5f), new Color(0.62f, 0.69f, 0.77f), 380f, null, 0f, 9f, false);
+                // 2026-11-25 re-compare with after_A/read_s2: the chair sat behind the title words and the room was
+                // darker than the draft. The chair in the left third, the cold light from the door brighter
+                walker.PlaceAndLook(new Vector3(-0.6f, 0f, -2.4f), new Vector3(0.87f, 0.4f, -0.28f));
+                TitleLight(LightType.Spot, new Vector3(-0.6f, 2.2f, -2.9f), new Color(0.73f, 0.79f, 0.85f), 4200f, new Vector3(0.1f, 0f, 0.6f), 70f, 9f, true);
+                TitleLight(LightType.Point, new Vector3(0f, 2.4f, 0.5f), new Color(0.62f, 0.69f, 0.77f), 650f, null, 0f, 9f, false);
                 break;
             case "B":
                 // aimed a little right of the bucket: it sits in the left third, clear of the title words
@@ -620,8 +622,17 @@ public class GameFlow : MonoBehaviour
                 if (Act == 1) StartCoroutine(DoorEvent());
                 break;
             case "tank_opened":
-                Caption("[탱크 뚜껑을 돌려 여니 작은 황동 열쇠가 나온다]", 3f);
+                // 2026-11-25 (fix list 2): the key sat on the lid behind the tank and could hardly be aimed at; he
+                // takes it as the lid comes off
+                Caption("[탱크 뚜껑을 돌려 연다. 황동 열쇠를 집는다]", 3f);
+                StartCoroutine(Later(0.4f, () => { var key = FindPickable("P04_key"); if (key != null && insp.Held == null) insp.TakeInHand(key); }));
                 break;
+            // 5. what each cassette says in the recorder (it used to go in without a sound)
+            case "tape_1": Caption("[쾅. 유리 깨지는 소리. 거친 고함, 발소리가 계단을 오른다]", 5f); break;
+            case "tape_2": Caption("[2층의 발소리, TV 소리, 문 닫히는 소리]", 4.5f); break;
+            case "tape_3": Caption("[긴 침묵. 가끔 의자 끄는 소리와 한숨]", 4.5f); break;
+            case "tape_4_broken": Caption("[테이프가 끊겨 감기지 않는다]", 3f); break;
+            case "tape_5": Caption("[\"셔터는 숨 내쉴 때.\" 웃음소리. 셔터 소리]", 5f); break;
             case "chem_hint":
                 Caption("[약품 원액 병. 계량 실린더가 있어야 덜 수 있다]", 2.5f);
                 break;
@@ -753,6 +764,10 @@ public class GameFlow : MonoBehaviour
         yield return new WaitForSeconds(4f);
         Caption("[철문 손잡이 돌아가는 소리]", 5f);
         OpenEvent(1, 20f);
+        // 2026-11-25 (fix list 1): in both agent runs the event passed as a cut scene. The three things that can be
+        // done now take a soft light while it lasts (the knife and today's plan, the broken frame, the curtain)
+        foreach (var id in new[] { "TOOL_knife", "R10_plan_today", "P06_photo_frame_broken", "R07_curtain_fold_3" })
+            GlowOn(id, new Color(1f, 0.6f, 0.45f), 22f, 18f);
         var handle = FindRoom("R04_door_handle");
         // the lever model turns on its own spindle; the old handle's pivot sat on the door hinge (2026-11-24)
         var lever = FindRoom("R04_handle_lever");

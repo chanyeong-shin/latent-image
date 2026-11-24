@@ -668,6 +668,55 @@
    "label": "카세트 녹음기",
    "uses": [
     {
+     "with": "P02_cassette_0",
+     "needs": "act1",
+     "once": false,
+     "effects": [
+      "place",
+      "flag:cassette_in_recorder",
+      "event:tape_1"
+     ]
+    },
+    {
+     "with": "P02_cassette_1",
+     "needs": "act1",
+     "once": false,
+     "effects": [
+      "place",
+      "flag:cassette_in_recorder",
+      "event:tape_2"
+     ]
+    },
+    {
+     "with": "P02_cassette_2",
+     "needs": "act1",
+     "once": false,
+     "effects": [
+      "place",
+      "flag:cassette_in_recorder",
+      "event:tape_3"
+     ]
+    },
+    {
+     "with": "P02_cassette_4",
+     "needs": "act1",
+     "once": false,
+     "effects": [
+      "place",
+      "flag:cassette_in_recorder",
+      "event:tape_5"
+     ]
+    },
+    {
+     "with": "P02_cassette_3",
+     "needs": "act1",
+     "until": "cassette4_spliced",
+     "once": false,
+     "effects": [
+      "event:tape_4_broken"
+     ]
+    },
+    {
      "with": "P02_cassette_*",
      "needs": "act1",
      "once": false,
