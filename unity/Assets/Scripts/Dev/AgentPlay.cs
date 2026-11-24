@@ -27,15 +27,17 @@ public class AgentPlay : MonoBehaviour
     bool busy;
     float gameTime, wall0;
     int shotN;
-    const string Dir = "Assets/Screenshots/agent";
+    static string Dir = "Assets/Screenshots/agent";   // a new folder per run (run_1, run_2 ...): an earlier run is never wiped
     readonly List<string> dev = new List<string>();
     InspectController insp; PlayerWalker walker; GameFlow flow;
 
     public static string Begin()
     {
         if (inst != null) Destroy(inst.gameObject);
+        int k = 1;
+        while (Directory.Exists($"Assets/Screenshots/agent/run_{k}")) k++;
+        Dir = $"Assets/Screenshots/agent/run_{k}";
         Directory.CreateDirectory(Dir);
-        foreach (var f in Directory.GetFiles(Dir)) File.Delete(f);
         Application.runInBackground = true;
         inst = new GameObject("AgentPlay").AddComponent<AgentPlay>();
         DontDestroyOnLoad(inst.gameObject);

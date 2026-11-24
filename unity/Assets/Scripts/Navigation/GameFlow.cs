@@ -126,6 +126,19 @@ public class GameFlow : MonoBehaviour
     }
     public static float ReadFill0Lm = 45f, ReadFill1Lm = 140f;
 
+    // the opening's lamps before they are switched on (E6): the agent took the red glow of the 'in use' lamp and the
+    // safelight's pilot for lights already on and never looked for their switches. The lamp's red only after lamp_on;
+    // the pilot is a tiny point on the safelight, no wash on the wall.
+    void Act0Switches()
+    {
+        var a0 = GameObject.Find("Lights")?.transform.Find("Act0_Darkness");
+        if (a0 == null) return;
+        var lamp = a0.Find("InUseLamp")?.GetComponent<Light>();
+        if (lamp != null) lamp.enabled = GameState.Has("lamp_on");
+        var pilot = a0.Find("SafelightPilot")?.GetComponent<Light>();
+        if (pilot != null) { pilot.intensity = 3f; pilot.range = 0.6f; }
+    }
+
     // 2026-11-24 human playtest (H11): every act change hitched for 0.1 s+ the first time its light rig came on
     // (shadow maps, volumetrics). Each rig is switched on for a few frames behind black at load, then the title.
     IEnumerator PrewarmRigs()
@@ -285,6 +298,7 @@ public class GameFlow : MonoBehaviour
         titleOpen = false;
         if (titleRig != null) Destroy(titleRig);
         foreach (var n in TitleOff) SetRigLight(n, true);
+        Act0Switches();
         StartCoroutine(Intro());
     }
 
@@ -443,7 +457,10 @@ public class GameFlow : MonoBehaviour
                 break;
             // opening: lock the door, light the 'in use' lamp, switch on the safelight
             case "lock_on": case "lamp_on": case "safelight_on":
-                if (f == "lamp_on") SetLamp(true);
+                // 2026-11-24 blind agent playtest (E6): each switch answers, and the lamp's red is not there before it
+                if (f == "lock_on") Caption("[딸깍 · 타이머가 돌기 시작한다]", 3f);
+                if (f == "lamp_on") { SetLamp(true); Caption("[문 위 '사용 중'에 붉은 불이 들어온다]", 3f); }
+                Act0Switches();
                 if (Act == 0 && GameState.Has("lock_on") && GameState.Has("lamp_on") && GameState.Has("safelight_on"))
                     StartCoroutine(EnterAct(1));
                 break;
