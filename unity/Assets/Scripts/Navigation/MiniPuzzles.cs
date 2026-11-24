@@ -798,6 +798,23 @@ public class MiniPuzzles : MonoBehaviour
         public override string Help => "속도 고르기 · 재생";
         public override bool Ready() => GameState.Has("cassette4_spliced");
 
+        // the level meter's small warm glow on the recorder while the tape runs (i2i draft tape/film_s1)
+        Light meter;
+        public override void Begin()
+        {
+            var hot = GameObject.Find("HOT_P03_cassette_recorder");
+            if (hot == null) return;
+            var hs = hot.GetComponent<Hotspot>();
+            var toEye = hs.inspectPosition - hs.bounds.center; toEye.y = 0; toEye.Normalize();
+            var go = new GameObject("RecorderMeter");
+            go.transform.position = hs.bounds.center + toEye * (hs.bounds.extents.magnitude * 0.6f);
+            meter = go.AddComponent<Light>();
+            go.AddComponent<HDAdditionalLightData>();
+            meter.type = LightType.Point; meter.color = new Color(1f, 0.62f, 0.3f); meter.range = 0.5f;
+            meter.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; meter.intensity = 0f; meter.shadows = LightShadows.None;
+        }
+        public override void End() { if (meter != null) Object.Destroy(meter.gameObject); }
+
         public override void Tick()
         {
             if (solved) return;
@@ -809,6 +826,7 @@ public class MiniPuzzles : MonoBehaviour
                 if (speed == 2) m.Say("[날카롭게 빨라진 고함 · 알아들을 수 없다]", 3f);
                 if (speed == 0) m.Say("[늘어진 저음 · 웅웅거릴 뿐이다]", 3f);
             }
+            if (meter != null) meter.intensity = playing < 0 ? 0f : 6f + 5f * Mathf.PerlinNoise(Time.time * (speed == 1 ? 3f : 9f), 0.3f) * (speed == 1 && step == 2 ? 0.15f : 1f);
             if (playing < 0) return;
             float t = Time.time - playing;
             if (speed == 1)
