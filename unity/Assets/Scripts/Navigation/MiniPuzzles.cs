@@ -27,6 +27,37 @@ public class MiniPuzzles : MonoBehaviour
 
     static Texture2D bg, edge, key, keyHot, keyOn, ink;
 
+    // 2026-11-24 generated panel art (user: "생성 이미지로 패널"): each panel is a close-up picture of the real thing
+    // (concept/panel_art_2026-11-24, drawn from a layout guide so its parts sit where the controls are), and the
+    // controls are spots on that picture. N() maps the guide's fractions to the picture on screen.
+    public Rect art;
+    readonly Dictionary<string, Texture2D> arts = new Dictionary<string, Texture2D>();
+    Rect N(float x0, float y0, float x1, float y1) => new Rect(art.x + x0 * art.width, art.y + y0 * art.height, (x1 - x0) * art.width, (y1 - y0) * art.height);
+    static Rect SquareArea(float W, float H) => new Rect(W - H * 0.68f - W * 0.03f, H * 0.08f, H * 0.68f, H * 0.68f);
+    static Rect WideArea(float W, float H) => new Rect(W / 2f - H * 0.53f, H * 0.08f, H * 1.06f, H * 0.707f);
+    float lastTouch, opened; bool hinted;
+
+    // a spot on the picture: hit-tested, a soft amber edge when the pointer is on it, a firm one when it is set
+    void Hot(string id, Rect r, bool on = false)
+    {
+        hits[id] = r;
+        bool over = Over(id);
+        if (!over && !on) return;
+        SoftUI.Light(r, on ? 0.32f : 0.2f);   // light falling on it, not a frame (2026-11-24: "테두리 짜치잖아")
+    }
+
+    // words written on the picture: dark ink on paper, or light letters with a shadow on dark parts
+    void Ink(Rect r, string text, float H, float size, bool onPaper, TextAnchor anchor = TextAnchor.MiddleCenter, bool bold = false)
+    {
+        var st = Text(H, size, anchor, onPaper ? new Color(0.16f, 0.13f, 0.11f) : new Color(0.95f, 0.9f, 0.82f), bold);
+        if (!onPaper)
+        {
+            var sh = Text(H, size, anchor, new Color(0, 0, 0, 0.85f), bold);
+            GUI.Label(new Rect(r.x + 1.5f, r.y + 1.5f, r.width, r.height), text, sh);
+        }
+        GUI.Label(r, text, st);
+    }
+
     void Awake()
     {
         Instance = this;
@@ -74,7 +105,7 @@ public class MiniPuzzles : MonoBehaviour
         Cursor.lockState = CursorLockMode.None; Cursor.visible = true;
         shake = 0f;
         p.Begin();
-        p.live = true;                                           // only now: Update must not see a half-open panel
+        p.live = true; opened = lastTouch = Time.time; hinted = false;                                           // only now: Update must not see a half-open panel
     }
 
     public void Close()
@@ -94,6 +125,8 @@ public class MiniPuzzles : MonoBehaviour
         if (!walkFrozen && insp.Current == null && !insp.Busy) { Close(); return; }   // right click left the view
         if (walkFrozen && (PlayInput.GetMouseButtonDown(1) || PlayInput.GetKeyDown(KeyCode.Escape))) { Close(); return; }
         if (shake > 0) shake = Mathf.Max(0, shake - Time.deltaTime);
+        if (PlayInput.GetMouseButtonDown(0) || PlayInput.GetMouseButton(0)) lastTouch = Time.time;
+        if (!hinted && !panel.solved && Time.time - opened > 25f && Time.time - lastTouch > 8f) { hinted = true; GameState.Raise("hint_" + panel.name); }
         panel.Tick();
     }
 
@@ -191,13 +224,19 @@ public class MiniPuzzles : MonoBehaviour
         var area = panel.Area(W, H);
         area.x += shake > 0 ? Mathf.Sin(Time.time * 70f) * H * 0.006f * (shake / 0.4f) : 0f;
         GUI.color = Color.white;
-        GUI.DrawTexture(new Rect(area.x - 2, area.y - 2, area.width + 4, area.height + 4), edge);
-        GUI.DrawTexture(area, bg);
-        GUI.Label(new Rect(area.x, area.y + H * 0.008f, area.width, H * 0.05f), panel.Title, Text(H, 34f, TextAnchor.MiddleCenter, new Color(0.85f, 0.72f, 0.45f)));
+        // 2026-11-24 ("잡스러운 설명이 너무 많아", "사용법은 대놓고 알려주는 게 아니라 직관적이거나 힌트"): the panel is the
+        // picture alone on a soft shadow. No title, no steps, no how-to; the glow on the part to touch comes only after
+        // a while without progress, and later a line of his (hint_<panel>)
+        SoftUI.Shade(area, 0.7f, H * 0.035f);
+        if (panel.Art != null)
+        {
+            if (!arts.TryGetValue(panel.Art, out var tex)) arts[panel.Art] = tex = Resources.Load<Texture2D>("Story/puzzle/panel_" + panel.Art);
+            art = area;
+            if (tex != null) GUI.DrawTexture(art, tex, ScaleMode.StretchToFill);
+        }
         panel.Draw(area, W, H);
         GUI.color = Color.white;
-        DrawCue(panel.Cue, H);
-        DrawSteps(area, H);
+        if (Time.time - lastTouch > 8f) DrawCue(panel.Cue, H);
     }
 
     static readonly Color Amber = new Color(1f, 0.72f, 0.3f);
@@ -208,9 +247,6 @@ public class MiniPuzzles : MonoBehaviour
         var steps = panel.Steps;
         int now = panel.solved ? steps.Length : Mathf.Clamp(panel.Now, 0, steps.Length - 1);
         float y = area.yMax - H * 0.058f, h = H * 0.045f;
-        GUI.color = new Color(0, 0, 0, 0.35f);
-        GUI.DrawTexture(new Rect(area.x + 2, y - H * 0.004f, area.width - 4, h + H * 0.008f), Texture2D.whiteTexture);
-        GUI.color = Color.white;
         var parts = new List<string>();
         for (int i = 0; i < steps.Length; i++)
         {
@@ -219,10 +255,15 @@ public class MiniPuzzles : MonoBehaviour
             string txt = i < now ? num + " " + steps[i] + " \u2713" : num + " " + steps[i];
             parts.Add(i == now ? "<color=" + col + "><b>" + txt + "</b></color>" : "<color=" + col + ">" + txt + "</color>");
         }
-        var st = Text(H, steps.Length > 2 ? 50f : 46f, TextAnchor.MiddleLeft);
-        st.richText = true;
-        GUI.Label(new Rect(area.x + area.width * 0.03f, y, area.width * 0.8f, h), string.Join("   \u2192   ", parts), st);
-        GUI.Label(new Rect(area.x, y, area.width * 0.97f, h), "우클릭: 그만두기", Text(H, 62f, TextAnchor.MiddleRight, new Color(0.6f, 0.57f, 0.52f)));
+        var st = Text(H, 44f, TextAnchor.MiddleCenter);
+        st.richText = true; st.wordWrap = false;
+        string line = string.Join("  →  ", parts);
+        // one line across the panel: the words shrink to fit a narrow panel instead of wrapping over each other
+        float avail = area.width * 0.96f;
+        while (st.fontSize > H / 80f && st.CalcSize(new GUIContent(line)).x > avail) st.fontSize--;
+        GUI.Label(new Rect(area.x + area.width * 0.02f, y, avail, h), line, st);
+        // leaving goes to the title bar's right end
+        GUI.Label(new Rect(area.x, area.y + H * 0.008f, area.width * 0.97f, H * 0.05f), "우클릭: 그만두기", Text(H, 64f, TextAnchor.MiddleRight, new Color(0.6f, 0.57f, 0.52f)));
     }
 
     // a softly pulsing amber outline round each control to touch now, and a small arrow pointing at the first
@@ -234,12 +275,8 @@ public class MiniPuzzles : MonoBehaviour
         foreach (var id in ids)
         {
             if (!hits.TryGetValue(id, out var r)) continue;
-            float t = Mathf.Max(2f, H * 0.003f), o = H * 0.006f;
-            GUI.color = new Color(Amber.r, Amber.g, Amber.b, a);
-            GUI.DrawTexture(new Rect(r.x - o, r.y - o, r.width + 2 * o, t), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(r.x - o, r.yMax + o - t, r.width + 2 * o, t), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(r.x - o, r.y - o, t, r.height + 2 * o), Texture2D.whiteTexture);
-            GUI.DrawTexture(new Rect(r.xMax + o - t, r.y - o, t, r.height + 2 * o), Texture2D.whiteTexture);
+            float o = H * 0.006f;
+            SoftUI.Light(r, 0.12f + 0.2f * (a - 0.1f));
             if (first)
             {
                 float nudge = Mathf.Sin(Time.unscaledTime * 4f) * H * 0.004f;
@@ -297,6 +334,7 @@ public class MiniPuzzles : MonoBehaviour
         // 2026-11-24 UI drafts (concept/ui_2026-11-24, read_s1; user: "퍼즐의 직관성과 사용법을 모르겠다"): the numbered
         // steps of the panel at its foot, the current one lit, and the control(s) to touch now outlined
         public virtual string[] Steps => new[] { Help };
+        public virtual string Art => null;
         public virtual int Now => 0;
         public virtual string[] Cue => null;
     }
@@ -343,6 +381,8 @@ public class MiniPuzzles : MonoBehaviour
         public override int Now => released ? 1 : 0;
         public override string[] Cue => released ? new[] { "crank" } : new[] { "release" };
         public override string Help => "버튼 클릭 · 크랭크를 잡고 돌리기 (← →)";
+        public override string Art => "rewind";
+        public override Rect Area(float W, float H) => SquareArea(W, H);
         Rect crank;
 
         public override void Tick()
@@ -377,31 +417,28 @@ public class MiniPuzzles : MonoBehaviour
 
         public override void Draw(Rect a, float W, float H)
         {
-            // the camera's base plate: frame counter window, the small release button, the crank
+            // the camera's top plate (panel_rewind): counter window, release button, the rewind knob with its crank
             int left = Mathf.Max(0, 24 - Mathf.FloorToInt(turned / 45f));
-            var counter = new Rect(a.x + a.width * 0.1f, a.y + H * 0.08f, a.width * 0.3f, H * 0.07f);
-            m.Frame(counter, key);
-            GUI.Label(counter, left.ToString("00"), m.Text(H, 20f, TextAnchor.MiddleCenter, new Color(0.95f, 0.9f, 0.8f), true));
-            GUI.Label(new Rect(counter.x, counter.yMax, counter.width, H * 0.03f), "남은 컷", m.Text(H, 55f));
-            var rel = new Rect(a.x + a.width * 0.58f, a.y + H * 0.08f, a.width * 0.3f, H * 0.07f);
-            m.Button("release", rel, released ? "R  눌림" : "R  되감기", H, released, 34f);
-            float s = Mathf.Min(a.width * 0.62f, H * 0.36f);
-            crank = new Rect(a.center.x - s / 2, a.y + H * 0.2f, s, s);
+            var counter = m.N(0.12f, 0.10f, 0.40f, 0.26f);
+            m.Ink(counter, left.ToString("00"), H, 16f, false, TextAnchor.MiddleCenter, true);
+            var rel = m.N(0.62f, 0.10f, 0.82f, 0.30f);
+            m.Hot("release", rel, released);
+            if (released) { GUI.color = new Color(0, 0, 0, 0.35f); GUI.DrawTexture(new Rect(rel.x + rel.width * 0.2f, rel.y + rel.height * 0.2f, rel.width * 0.6f, rel.height * 0.6f), Ring()); GUI.color = Color.white; }
+            m.Ink(rel, "R", H, 22f, false, TextAnchor.MiddleCenter, true);
+            crank = m.N(0.22f, 0.38f, 0.78f, 0.94f);
             m.hits["crank"] = crank;
-            GUI.color = new Color(0.62f, 0.48f, 0.24f, 0.9f);
-            GUI.DrawTexture(crank, Ring(), ScaleMode.StretchToFill);
-            // the folding crank arm at its angle, and the arrow it must turn in
-            float ang = turned + 90f;
+            // the folded-out crank arm at its angle, a knob at its end
+            float s = crank.width, ang = turned + 90f;
             var c = crank.center;
-            var tip = c + new Vector2(Mathf.Cos(ang * Mathf.Deg2Rad), Mathf.Sin(ang * Mathf.Deg2Rad)) * s * 0.38f;
-            DrawLine(c, tip, H * 0.012f, new Color(0.85f, 0.8f, 0.7f));
-            GUI.color = new Color(0.95f, 0.9f, 0.8f);
-            GUI.DrawTexture(new Rect(tip.x - H * 0.018f, tip.y - H * 0.018f, H * 0.036f, H * 0.036f), Texture2D.whiteTexture);
+            var tip = c + new Vector2(Mathf.Cos(ang * Mathf.Deg2Rad), Mathf.Sin(ang * Mathf.Deg2Rad)) * s * 0.36f;
+            DrawLine(c + new Vector2(2, 3), tip + new Vector2(2, 3), H * 0.016f, new Color(0, 0, 0, 0.5f));
+            DrawLine(c, tip, H * 0.014f, new Color(0.82f, 0.82f, 0.8f));
+            GUI.color = new Color(0.12f, 0.12f, 0.13f);
+            GUI.DrawTexture(new Rect(tip.x - H * 0.02f, tip.y - H * 0.02f, H * 0.04f, H * 0.04f), Ring());
+            GUI.color = new Color(0.85f, 0.85f, 0.82f);
+            GUI.DrawTexture(new Rect(tip.x - H * 0.012f, tip.y - H * 0.012f, H * 0.024f, H * 0.024f), Texture2D.whiteTexture);
             GUI.color = Color.white;
-            GUI.Label(new Rect(crank.xMax - s * 0.1f, crank.y - H * 0.01f, s * 0.6f, H * 0.05f), "시계 방향 ▶", m.Text(H, 46f));
-            GUI.Label(new Rect(a.x, crank.yMax + H * 0.005f, a.width, H * 0.035f), "필름은 감겨 있던 방향대로", m.Text(H, 52f, TextAnchor.MiddleCenter, new Color(0.7f, 0.66f, 0.6f)));
         }
-
         public override IEnumerator Script()
         {
             yield return m.ClickControl("release");
@@ -467,7 +504,8 @@ public class MiniPuzzles : MonoBehaviour
         public override int Now => chem < 0 ? 0 : stock > 0 && water == stock * Water[chem] ? 2 : 1;
         public override string[] Cue => Now == 0 ? new[] { "bottle0", "bottle1", "bottle2" } : Now == 1 ? new[] { stock == 0 ? "stock+" : "water+" } : new[] { "pour" };
         public override string Help => "병 고르기 · 원액/물 눈금 · 붓기";
-        public override Rect Area(float W, float H) => new Rect(W * 0.18f, H * 0.08f, W * 0.64f, H * 0.74f);
+        public override Rect Area(float W, float H) => WideArea(W, H);
+        public override string Art => "mix";
         public override void Begin() => labels = Enumerable.Range(1, 4).Select(i => Load("bottle_" + i)).ToArray();
 
         public override void Tick()
@@ -499,44 +537,59 @@ public class MiniPuzzles : MonoBehaviour
 
         public override void Draw(Rect a, float W, float H)
         {
-            float lw = a.width * 0.13f, lh = lw * 1.45f, gap = a.width * 0.02f;
+            // the bench (panel_mix): three stock bottles and the water, the cylinder, a work card for the measures
+            float[] bx0 = { 0.04f, 0.18f, 0.32f, 0.46f }, bx1 = { 0.16f, 0.30f, 0.44f, 0.56f };
+            string[] tag = { "현상  1 : 1", "정지  1 : 19", "정착  1 : 4", "수세  물" };
             for (int i = 0; i < 4; i++)
             {
-                var r = new Rect(a.x + gap * 2 + i * (lw + gap), a.y + H * 0.08f, lw, lh);
-                m.Picture("bottle" + i, r, labels != null ? labels[i] : null, chem == i, null, H);
+                var r = m.N(bx0[i], i == 3 ? 0.22f : 0.12f, bx1[i], 0.62f);
+                m.Hot("bottle" + i, r, chem == i);
+                // written on the bottle's own blank paper label in the picture (the water bottle: under it)
+                var lab = i < 3 ? new Rect(r.x + r.width * 0.12f, r.y + r.height * 0.34f, r.width * 0.76f, r.height * 0.36f)
+                                : new Rect(r.x - r.width * 0.2f, r.yMax + H * 0.004f, r.width * 1.4f, H * 0.032f);
+                string[] nm = { "현상", "정지", "정착", "수세" }, ratio = { "1 : 1", "1 : 19", "1 : 4", "물" };
+                if (i < 3)
+                {
+                    m.Ink(new Rect(lab.x, lab.y, lab.width, lab.height * 0.55f), nm[i], H, 40f, true, TextAnchor.LowerCenter, true);
+                    m.Ink(new Rect(lab.x, lab.y + lab.height * 0.5f, lab.width, lab.height * 0.5f), ratio[i], H, 46f, true, TextAnchor.UpperCenter, false);
+                }
+                else m.Ink(lab, nm[i] + " · " + ratio[i], H, 50f, false);
             }
-            // the cylinder: 20 marks, stock darker at the bottom, water above
-            var cyl = new Rect(a.x + a.width * 0.72f, a.y + H * 0.08f, a.width * 0.1f, a.height * 0.66f);
-            m.Frame(cyl, key);
+            // the cylinder's glass: stock darker at the bottom, water above, 20 marks
+            var cyl = m.N(0.715f, 0.10f, 0.805f, 0.88f);
             float unit = cyl.height / 20f;
-            GUI.color = new Color(0.45f, 0.3f, 0.12f, 0.95f);
-            GUI.DrawTexture(new Rect(cyl.x + 2, cyl.yMax - stock * unit, cyl.width - 4, stock * unit), Texture2D.whiteTexture);
-            GUI.color = new Color(0.55f, 0.62f, 0.66f, 0.8f);
-            GUI.DrawTexture(new Rect(cyl.x + 2, cyl.yMax - (stock + water) * unit, cyl.width - 4, water * unit), Texture2D.whiteTexture);
-            GUI.color = new Color(0.85f, 0.8f, 0.7f, 0.7f);
-            for (int i = 1; i < 20; i++)
-                GUI.DrawTexture(new Rect(cyl.x, cyl.yMax - i * unit, cyl.width * (i % 5 == 0 ? 0.45f : 0.25f), 1), Texture2D.whiteTexture);
+            GUI.color = new Color(0.45f, 0.28f, 0.1f, 0.85f);
+            GUI.DrawTexture(new Rect(cyl.x, cyl.yMax - stock * unit, cyl.width, stock * unit), Texture2D.whiteTexture);
+            GUI.color = new Color(0.6f, 0.72f, 0.78f, 0.55f);
+            GUI.DrawTexture(new Rect(cyl.x, cyl.yMax - (stock + water) * unit, cyl.width, water * unit), Texture2D.whiteTexture);
             GUI.color = Color.white;
-            var big = m.Text(H, 22f, TextAnchor.MiddleCenter, new Color(0.95f, 0.9f, 0.8f), true);
-            float bx = a.x + gap * 2, by = a.y + H * 0.08f + lh + H * 0.05f, bw = a.width * 0.09f, bh = H * 0.065f;
-            GUI.Label(new Rect(bx, by, a.width * 0.16f, bh), "원액", big);
-            m.Button("stock-", new Rect(bx + a.width * 0.16f, by, bw, bh), "−", H);
-            GUI.Label(new Rect(bx + a.width * 0.16f + bw, by, bw * 1.2f, bh), stock.ToString(), big);
-            m.Button("stock+", new Rect(bx + a.width * 0.16f + bw * 2.2f, by, bw, bh), "+", H);
-            by += bh + H * 0.02f;
-            GUI.Label(new Rect(bx, by, a.width * 0.16f, bh), "물", big);
-            m.Button("water-", new Rect(bx + a.width * 0.16f, by, bw, bh), "−", H);
-            GUI.Label(new Rect(bx + a.width * 0.16f + bw, by, bw * 1.2f, bh), water.ToString(), big);
-            m.Button("water+", new Rect(bx + a.width * 0.16f + bw * 2.2f, by, bw, bh), "+", H);
-            m.Button("water+5", new Rect(bx + a.width * 0.16f + bw * 3.3f, by, bw * 1.1f, bh), "+5", H);
-            by += bh + H * 0.04f;
-            m.Button("empty", new Rect(bx, by, a.width * 0.2f, bh), "비우기", H, false, 36f);
-            m.Button("pour", new Rect(bx + a.width * 0.24f, by, a.width * 0.26f, bh), "붓기", H, false, 30f);
-            GUI.Label(new Rect(cyl.x - a.width * 0.05f, cyl.yMax + H * 0.005f, cyl.width + a.width * 0.1f, H * 0.035f),
-                      chem >= 0 ? Names[chem] + "  " + stock + " : " + water : "—", m.Text(H, 46f));
+            // (no words under the cylinder: the two layers in the glass show it)
+            // the work card: stock and water with − / +, empty and pour (stamps on paper)
+            var card = m.N(0.04f, 0.70f, 0.62f, 0.95f);
+            float rowH = card.height * 0.42f, cx = card.x + card.width * 0.03f, bw = card.width * 0.085f;
+            for (int k = 0; k < 2; k++)
+            {
+                float y = card.y + card.height * 0.06f + k * rowH;
+                string id = k == 0 ? "stock" : "water";
+                m.Ink(new Rect(cx, y, card.width * 0.14f, rowH), k == 0 ? "원액" : "물", H, 34f, true, TextAnchor.MiddleLeft, true);
+                var minus = new Rect(cx + card.width * 0.14f, y + rowH * 0.12f, bw, rowH * 0.76f);
+                var plus = new Rect(minus.xMax + bw * 1.1f, minus.y, bw, minus.height);
+                m.Hot(id + "-", minus); m.Hot(id + "+", plus);
+                m.Ink(minus, "\u2212", H, 26f, true, TextAnchor.MiddleCenter, true);
+                m.Ink(new Rect(minus.xMax, minus.y, bw * 1.1f, minus.height), (k == 0 ? stock : water).ToString(), H, 28f, true, TextAnchor.MiddleCenter, true);
+                m.Ink(plus, "+", H, 26f, true, TextAnchor.MiddleCenter, true);
+                if (k == 1) { var p5 = new Rect(plus.xMax + bw * 0.3f, minus.y, bw * 1.2f, minus.height); m.Hot("water+5", p5); m.Ink(p5, "+5", H, 32f, true, TextAnchor.MiddleCenter, true); }
+            }
+            var empty = new Rect(card.x + card.width * 0.62f, card.y + card.height * 0.1f, card.width * 0.34f, card.height * 0.36f);
+            var pour = new Rect(empty.x, empty.yMax + card.height * 0.08f, empty.width, empty.height);
+            m.Hot("empty", empty); m.Hot("pour", pour);
+            m.Ink(empty, "비우기", H, 34f, true, TextAnchor.MiddleCenter, false);
+            GUI.color = new Color(0.55f, 0.12f, 0.08f, 0.85f);
+            GUI.DrawTexture(new Rect(pour.x, pour.y, pour.width, Mathf.Max(2f, H * 0.003f)), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(pour.x, pour.yMax - Mathf.Max(2f, H * 0.003f), pour.width, Mathf.Max(2f, H * 0.003f)), Texture2D.whiteTexture);
+            GUI.color = Color.white;
+            m.Ink(pour, "붓기", H, 30f, true, TextAnchor.MiddleCenter, true);
         }
-
-        // which bath the scripted player mixes next: the first tray still empty that needs the cylinder
         public override IEnumerator Script()
         {
             int c = !GameState.Has("tray0_filled") ? 0 : !GameState.Has("tray1_filled") ? 1 : 2;
@@ -561,7 +614,8 @@ public class MiniPuzzles : MonoBehaviour
         public override string[] Steps => new[] { "◀ ▶ 로 간유리 돌리기", "상이 바로 서면 끝" };
         public override string[] Cue => new[] { "right", "left" };
         public override string Help => "간유리를 돌려 보기";
-        public override Rect Area(float W, float H) => new Rect(W * 0.62f, H * 0.1f, W * 0.33f, H * 0.62f);
+        public override Rect Area(float W, float H) => SquareArea(W, H);
+        public override string Art => "pinhole";
 
         public override void Begin()
         {
@@ -615,16 +669,16 @@ public class MiniPuzzles : MonoBehaviour
 
         public override void Draw(Rect a, float W, float H)
         {
-            float h = Mathf.Min(a.width * 0.86f * 0.75f, a.height * 0.58f), w = h / 0.75f;
-            var r = new Rect(a.center.x - w / 2, a.y + H * 0.07f, w, h);
-            GUI.DrawTexture(new Rect(r.x - 3, r.y - 3, r.width + 6, r.height + 6), edge);
+            // the box's back (panel_pinhole): the ground glass in its frame, a brass knob each side below
+            var glassR = m.N(0.19f, 0.13f, 0.81f, 0.67f);
+            float h = Mathf.Min(glassR.height, glassR.width * 0.75f), w = h / 0.75f;
+            var r = new Rect(glassR.center.x - w / 2, glassR.center.y - h / 2, w, h);
             var m0 = GUI.matrix;
             GUIUtility.RotateAroundPivot(rot, r.center);
-            // ground glass: dim, a little warm and grainy
-            GUI.color = new Color(0.78f, 0.74f, 0.66f, 1f);
+            GUI.color = new Color(0.82f, 0.78f, 0.68f, 0.92f);                  // ground glass: dim, warm, a little flat
             if (rt != null) GUI.DrawTexture(r, rt, ScaleMode.StretchToFill);
             GUI.matrix = m0;
-            GUI.color = new Color(1f, 1f, 1f, 0.25f);
+            GUI.color = new Color(1f, 1f, 1f, 0.2f);
             GUI.DrawTexture(new Rect(r.center.x - 0.5f, r.y, 1, r.height), Texture2D.whiteTexture);
             GUI.DrawTexture(new Rect(r.x, r.center.y - 0.5f, r.width, 1), Texture2D.whiteTexture);
             if (rot == 0 && upright > 0)
@@ -635,11 +689,9 @@ public class MiniPuzzles : MonoBehaviour
                 GUI.DrawTexture(new Rect(g.x - H * 0.02f, g.y - H * 0.02f, H * 0.04f, H * 0.04f), Ring());
             }
             GUI.color = Color.white;
-            float bw = a.width * 0.36f, bh = H * 0.065f, by = r.yMax + H * 0.025f;
-            m.Button("left", new Rect(a.center.x - bw - a.width * 0.02f, by, bw, bh), "◀ 돌리기", H, false, 40f);
-            m.Button("right", new Rect(a.center.x + a.width * 0.02f, by, bw, bh), "돌리기 ▶", H, false, 40f);
+            var l = m.N(0.12f, 0.76f, 0.34f, 0.96f); var rr = m.N(0.66f, 0.76f, 0.88f, 0.96f);
+            m.Hot("left", l); m.Hot("right", rr);
         }
-
         public override IEnumerator Script()
         {
             yield return new WaitForSeconds(0.8f);                   // stares at the upside-down room
@@ -673,7 +725,8 @@ public class MiniPuzzles : MonoBehaviour
             }
         }
         public override string Help => "사진 고르기 → 시간표 칸 클릭";
-        public override Rect Area(float W, float H) => new Rect(W * 0.06f, H * 0.06f, W * 0.88f, H * 0.76f);
+        public override Rect Area(float W, float H) => WideArea(W, H);
+        public override string Art => "board1";
         public override void Begin() => photos = Enumerable.Range(1, 6).Select(i => Load("surv_" + i)).ToArray();
 
         public override void Tick()
@@ -699,29 +752,28 @@ public class MiniPuzzles : MonoBehaviour
 
         public override void Draw(Rect a, float W, float H)
         {
-            float pw = a.width * 0.14f, ph = pw * 0.68f, gx = a.width * 0.015f;
+            // the cork board (panel_board1): six prints pinned on the left, the timetable card with four empty boxes
             for (int i = 0; i < 6; i++)
             {
-                var r = new Rect(a.x + a.width * 0.04f + (i % 3) * (pw + gx), a.y + H * 0.08f + (i / 3) * (ph + H * 0.05f), pw, ph);
+                float x0 = 0.05f + (i % 3) * 0.155f, y0 = 0.10f + (i / 3) * 0.38f;
+                var r = m.N(x0 + 0.006f, y0 + 0.01f, x0 + 0.134f, y0 + 0.29f);
                 bool used = slot.Contains(i);
-                GUI.color = used ? new Color(1, 1, 1, 0.35f) : Color.white;
-                m.Picture("photo" + i, r, photos?[i], pick == i, null, H);
+                GUI.color = used ? new Color(1, 1, 1, 0.3f) : Color.white;
+                if (photos != null && photos[i] != null) GUI.DrawTexture(r, photos[i], ScaleMode.ScaleAndCrop);
+                GUI.color = Color.white;
+                m.Hot("photo" + i, r, pick == i);
             }
-            GUI.color = Color.white;
-            float sx = a.x + a.width * 0.52f;
-            float sh = Mathf.Min(a.width * 0.2f * 0.62f, (a.height - H * 0.16f - 3 * H * 0.015f) / 4f), sw = sh / 0.62f;
-            var lab = m.Text(H, 34f, TextAnchor.MiddleLeft, new Color(0.92f, 0.86f, 0.74f));
+            m.Ink(m.N(0.62f, 0.035f, 0.94f, 0.095f), "출퇴근 — 평일", H, 40f, true, TextAnchor.MiddleLeft, true);
             for (int s = 0; s < 4; s++)
             {
-                float y = a.y + H * 0.08f + s * (sh + H * 0.015f);
-                GUI.Label(new Rect(sx, y, a.width * 0.2f, sh), Lines[s], lab);
-                var r = new Rect(sx + a.width * 0.21f, y, sw, sh);
-                m.Picture("slot" + s, r, slot[s] >= 0 ? photos?[slot[s]] : null, false, null, H);
+                float y0 = 0.10f + s * 0.215f;
+                // written just above the card's pencil line (on it, it read as crossed out)
+                m.Ink(m.N(0.585f, y0, 0.80f, y0 + 0.08f), Lines[s], H, 46f, true, TextAnchor.LowerLeft, true);
+                var r = m.N(0.80f, y0, 0.94f, y0 + 0.17f);
+                if (slot[s] >= 0 && photos != null) GUI.DrawTexture(r, photos[slot[s]], ScaleMode.ScaleAndCrop);
+                m.Hot("slot" + s, r);
             }
-            GUI.Label(new Rect(a.x + a.width * 0.04f, a.y + H * 0.08f + 2 * (ph + H * 0.05f), a.width * 0.45f, H * 0.12f),
-                      "출퇴근 — 평일 (아버지)", m.Text(H, 40f, TextAnchor.UpperLeft, new Color(0.7f, 0.66f, 0.6f)));
         }
-
         public override IEnumerator Script()
         {
             for (int s = 0; s < 4; s++)
@@ -749,9 +801,10 @@ public class MiniPuzzles : MonoBehaviour
         public override string Title => "확대기 — 조리개와 초점";
         public override string[] Steps => new[] { "조리개 조이기 (숫자가 클수록 조임)", "초점 링을 끌어 선명하게" };
         public override int Now => f >= 4 ? 1 : 0;
-        public override string[] Cue => f >= 4 ? new[] { "focus" } : new[] { "f5", "f4", "f3" };
+        public override string[] Cue => f >= 4 ? new[] { "focus" } : new[] { "fring" };
         public override string Help => "조리개 클릭 · 초점 링 끌기 (← →)";
-        public override Rect Area(float W, float H) => new Rect(W * 0.6f, H * 0.06f, W * 0.36f, H * 0.76f);
+        public override Rect Area(float W, float H) => SquareArea(W, H);
+        public override string Art => "enlarger";
         GameObject easel, beam;
 
         public override void Begin()
@@ -822,31 +875,30 @@ public class MiniPuzzles : MonoBehaviour
 
         public override void Draw(Rect a, float W, float H)
         {
-            // a close look at the easel (the proof on the baseboard in the room is the same picture)
-            float ih = Mathf.Min(a.width * 0.9f / 1.5f, a.height * 0.4f), iw = ih * 1.5f;
-            var img = new Rect(a.center.x - iw / 2f, a.y + H * 0.065f, iw, ih);
-            GUI.DrawTexture(new Rect(img.x - 3, img.y - 3, img.width + 6, img.height + 6), edge);
+            // the easel with the projected print, the lens' aperture ring, the focus knob (panel_enlarger)
+            var paper = m.N(0.14f, 0.09f, 0.86f, 0.43f);
+            float ih = Mathf.Min(paper.height, paper.width / 1.5f), iw = ih * 1.5f;
+            var img = new Rect(paper.center.x - iw / 2, paper.center.y - ih / 2, iw, ih);
             float k = Light[f];
             GUI.color = new Color(k, k, k, 1f);
             var t = levels != null ? levels[Level()] : null;
             if (t != null) GUI.DrawTexture(img, t, ScaleMode.ScaleAndCrop);
             GUI.color = Color.white;
-            float cx = a.x + a.width * 0.05f, cw = a.width * 0.9f, bh = H * 0.05f;
-            float fy = img.yMax + H * 0.015f;
-            GUI.Label(new Rect(cx, fy, cw, H * 0.035f), "조리개", m.Text(H, 42f));
+            var ring = m.N(0.06f, 0.54f, 0.94f, 0.70f);
+            m.hits["fring"] = ring;
             for (int i = 0; i < 6; i++)
-                m.Button("f" + i, new Rect(cx + (i % 3) * (cw / 3 + 1), fy + H * 0.04f + (i / 3) * (bh + 4), cw / 3 - 2, bh), "f/" + F[i], H, f == i, 40f);
-            float by = fy + H * 0.04f + 2 * (bh + 4) + H * 0.01f;
-            GUI.Label(new Rect(cx, by, cw, H * 0.035f), "초점 링", m.Text(H, 42f));
-            bar = new Rect(cx, by + H * 0.05f, cw, H * 0.018f);
-            m.hits["focus"] = new Rect(bar.x, bar.y - bar.height * 2, bar.width, bar.height * 5);
-            m.Frame(bar, key);
-            GUI.color = new Color(0.62f, 0.48f, 0.24f);
-            GUI.DrawTexture(new Rect(bar.x + focus * bar.width - H * 0.012f, bar.y - H * 0.015f, H * 0.024f, bar.height + H * 0.03f), Texture2D.whiteTexture);
+            {
+                var r = new Rect(ring.x + i * ring.width / 6f, ring.y, ring.width / 6f, ring.height);
+                m.Hot("f" + i, r, f == i);
+                m.Ink(r, F[i], H, 30f, false, TextAnchor.MiddleCenter, f == i);
+            }
+            var knob = m.N(0.06f, 0.78f, 0.94f, 0.92f);
+            bar = new Rect(knob.x + knob.width * 0.04f, knob.center.y - H * 0.006f, knob.width * 0.92f, H * 0.012f);
+            m.hits["focus"] = knob;
+            float px = bar.x + focus * bar.width;
+            // (no marker: the print getting sharp is the only feedback)
             GUI.color = Color.white;
-            GUI.Label(new Rect(cx, bar.yMax + H * 0.012f, cw, H * 0.03f), "앞                    뒤", m.Text(H, 52f));
         }
-
         public override IEnumerator Script()
         {
             yield return m.ClickControl("f4", 0.8f);
@@ -878,10 +930,13 @@ public class MiniPuzzles : MonoBehaviour
         public override string Title => "카세트 녹음기 — 속도";
         public override string[] Steps => new[] { "재생 속도 고르기", "▶ 재생으로 들어 보기", "말이 들리는 속도 찾기" };
         public override int Now => playing > 0 ? 2 : picked ? 1 : 0;
-        public override string[] Cue => playing > 0 ? null : picked ? new[] { "play" } : new[] { "s0", "s1", "s2" };
+        public override string[] Cue => playing > 0 ? null : picked ? new[] { "play" } : new[] { "speed" };
         bool picked;
         public override string Help => "속도 고르기 · 재생";
         public override bool Ready() => GameState.Has("cassette4_spliced");
+        public override Rect Area(float W, float H) => SquareArea(W, H);
+        public override string Art => "tape";
+        Texture2D[] hubs; float reelAng;
 
         // the level meter's small warm glow on the recorder while the tape runs (i2i draft tape/film_s1)
         Light meter;
@@ -930,25 +985,35 @@ public class MiniPuzzles : MonoBehaviour
 
         public override void Draw(Rect a, float W, float H)
         {
-            // the two reels turning, speed with the playback rate
-            float rs = a.width * 0.28f;
-            float spin = playing > 0 ? (Time.time - playing) * (speed == 0 ? 90f : speed == 1 ? 180f : 360f) : 0f;
+            // the recorder's front (panel_tape): the cassette window with its two hubs, the speed switch, PLAY
+            var win = m.N(0.12f, 0.08f, 0.88f, 0.46f);
+            // the reels keep the angle they stopped at (they used to snap back when the tape ended)
+            if (playing > 0 && Event.current.type == EventType.Repaint) reelAng += Time.deltaTime * (speed == 0 ? 90f : speed == 1 ? 180f : 360f);
+            float spin = reelAng;
+            // the picture's own two reel hubs, cut out (panel_tape_hubL/R) and turned in place: the old drawn spokes
+            // sat off the hubs and looked pasted on (2026-11-24: "카세트 돌아가는 것도 이상함")
+            if (hubs == null) hubs = new[] { Load("panel_tape_hubL"), Load("panel_tape_hubR") };
+            float[] hx = { 0.322f, 0.674f };
             for (int i = 0; i < 2; i++)
             {
-                var c = new Vector2(a.x + a.width * (0.3f + 0.4f * i), a.y + H * 0.2f);
-                GUI.color = new Color(0.62f, 0.48f, 0.24f, 0.9f);
-                GUI.DrawTexture(new Rect(c.x - rs / 2, c.y - rs / 2, rs, rs), Ring());
-                var tip = c + new Vector2(Mathf.Cos(spin * Mathf.Deg2Rad), Mathf.Sin(spin * Mathf.Deg2Rad)) * rs * 0.4f;
-                DrawLine(c, tip, H * 0.008f, new Color(0.85f, 0.8f, 0.7f));
+                var hr = m.N(hx[i] - 0.078f, 0.285f - 0.078f, hx[i] + 0.078f, 0.285f + 0.078f);
+                var m0 = GUI.matrix;
+                GUIUtility.RotateAroundPivot(spin, hr.center);
+                if (hubs[i] != null) GUI.DrawTexture(hr, hubs[i], ScaleMode.StretchToFill);
+                GUI.matrix = m0;
             }
-            GUI.color = Color.white;
-            GUI.Label(new Rect(a.x, a.y + H * 0.31f, a.width, H * 0.04f), "카세트 ④ 상담실 (이어 붙임)", m.Text(H, 44f));
-            float bw = a.width * 0.26f, bh = H * 0.07f, y = a.y + H * 0.38f;
+            var sw = m.N(0.10f, 0.54f, 0.90f, 0.68f);
+            m.hits["speed"] = sw;
             for (int i = 0; i < 3; i++)
-                m.Button("s" + i, new Rect(a.x + a.width * 0.06f + i * (bw + a.width * 0.04f), y, bw, bh), S[i] + " cm/s", H, speed == i, 40f);
-            m.Button("play", new Rect(a.center.x - bw * 0.7f, y + bh + H * 0.04f, bw * 1.4f, bh), playing > 0 ? "■  재생 중" : "▶  재생", H, playing > 0, 32f);
+            {
+                var r = new Rect(sw.x + i * sw.width / 3f, sw.y, sw.width / 3f, sw.height);
+                m.Hot("s" + i, r, speed == i);
+                m.Ink(new Rect(r.x, sw.y - H * 0.034f, r.width, H * 0.032f), S[i], H, 34f, false, TextAnchor.MiddleCenter, speed == i);
+            }
+            var play = m.N(0.32f, 0.76f, 0.68f, 0.92f);
+            m.Hot("play", play, playing > 0);
+            m.Ink(play, playing > 0 ? "\u25A0" : "\u25B6", H, 30f, true, TextAnchor.MiddleCenter, true);
         }
-
         public override IEnumerator Script()
         {
             // a person tries the speed it is set to first, hears it is wrong, then goes down a step
@@ -985,7 +1050,8 @@ public class MiniPuzzles : MonoBehaviour
         public override string[] Steps => new[] { "카드 아래 날짜 보기", "가장 오래된 것부터 차례로 클릭" };
         public override int Now => row.Count > 0 ? 1 : 0;
         public override string Help => "오래된 것부터 차례로 클릭 · 놓인 칸 클릭: 거기부터 되돌리기";
-        public override Rect Area(float W, float H) => new Rect(W * 0.04f, H * 0.06f, W * 0.92f, H * 0.76f);
+        public override Rect Area(float W, float H) => WideArea(W, H);
+        public override string Art => "board2";
 
         public override bool Ready()
         {
@@ -1012,28 +1078,28 @@ public class MiniPuzzles : MonoBehaviour
 
         public override void Draw(Rect a, float W, float H)
         {
-            float cw = a.width * 0.12f, ch = cw * 0.75f, g = a.width * 0.012f;
-            float x0 = a.x + (a.width - 7 * cw - 6 * g) / 2f;
-            var small = m.Text(H, 54f);
+            // the cork board (panel_board2): seven cards pinned in a row, the red string with seven empty boxes
             for (int k = 0; k < 7; k++)
             {
                 int i = Shown[k];
-                var r = new Rect(x0 + k * (cw + g), a.y + H * 0.09f, cw, ch);
+                float x0 = 0.035f + k * 0.135f;
+                var r = m.N(x0 + 0.005f, 0.09f, x0 + 0.115f, 0.33f);
                 GUI.color = row.Contains(i) ? new Color(1, 1, 1, 0.3f) : Color.white;
-                m.Picture("card" + i, r, tex?[i], false, Cards[i].date, H);
-                GUI.Label(new Rect(r.x - g / 2, r.yMax + 2, cw + g, H * 0.04f), Cards[i].title, small);
+                if (tex != null && tex[i] != null) GUI.DrawTexture(r, tex[i], ScaleMode.ScaleAndCrop);
+                GUI.color = Color.white;
+                m.Hot("card" + i, m.N(x0, 0.08f, x0 + 0.12f, 0.40f));
+                m.Ink(m.N(x0, 0.33f, x0 + 0.12f, 0.365f), Cards[i].date, H, 44f, true, TextAnchor.MiddleCenter, true);
+                m.Ink(m.N(x0 - 0.006f, 0.362f, x0 + 0.126f, 0.40f), Cards[i].title.Replace(" · ", "·"), H, 70f, true);
             }
-            GUI.color = Color.white;
-            float ry = a.y + H * 0.09f + ch + H * 0.12f;
-            GUI.Label(new Rect(a.x, ry - H * 0.05f, a.width, H * 0.04f), "오래된 것  →  최근", m.Text(H, 40f));
             for (int s = 0; s < 7; s++)
             {
-                var r = new Rect(x0 + s * (cw + g), ry, cw, ch);
-                if (s < row.Count) m.Picture("row" + s, r, tex?[row[s]], false, Cards[row[s]].date, H);
-                else m.Frame(r, key);
+                float x0 = 0.035f + s * 0.135f;
+                var r = m.N(x0 + 0.005f, 0.71f, x0 + 0.115f, 0.91f);
+                if (s < row.Count && tex != null) GUI.DrawTexture(r, tex[row[s]], ScaleMode.ScaleAndCrop);
+                if (s < row.Count) m.Ink(new Rect(r.x, r.yMax - H * 0.03f, r.width, H * 0.03f), Cards[row[s]].date, H, 50f, false);
+                if (s < row.Count) m.Hot("row" + s, r);
             }
         }
-
         public override IEnumerator Script()
         {
             yield return new WaitForSeconds(1.5f);                    // reads the dates

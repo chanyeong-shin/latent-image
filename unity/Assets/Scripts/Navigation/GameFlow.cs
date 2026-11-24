@@ -379,8 +379,25 @@ public class GameFlow : MonoBehaviour
         titleOpen = false;
         if (titleRig != null) Destroy(titleRig);
         foreach (var n in TitleOff) SetRigLight(n, true);
+        CalmStairs();
         Act0Switches();
         StartCoroutine(Intro());
+    }
+
+    // 2026-11-24 v0.5 playtest ("처음 복도에서 그림자가 깜빡거려"): the stair bulb came back at 450 lm when the game
+    // started, the whole stairwell went white, and both stair lights lit the low-resolution volumetric fog, which
+    // shimmers as the head moves. A night stair: a dim bulb, no fog lighting from the stairs.
+    static void CalmStairs()
+    {
+        foreach (var n in new[] { "stair_bulb", "dawn_window_light" })
+        {
+            var t = FindRoom(n);
+            var l = t != null ? t.GetComponent<Light>() : null;
+            if (l == null) continue;
+            if (n == "stair_bulb") l.intensity = Mathf.Min(l.intensity, 120f);
+            var hd = l.GetComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+            if (hd != null) hd.affectsVolumetric = false;
+        }
     }
 
     // ------------------------------------------------------------------ intro (기획_마스터 0장)
@@ -1185,7 +1202,8 @@ public class GameFlow : MonoBehaviour
         // 2026-11-24 audit: in an inspect view the object fills the middle of the screen and the lines sat on top of
         // the text being read (timer dial, plan sheet, light box): move them to the bottom band then, over a soft bar.
         bool inspecting = insp != null && insp.Current != null;
-        float monoY = inspecting ? H * 0.855f : H * 0.735f;
+        // with a puzzle panel up the line goes under the panel (2026-11-24: it ran over the foot of the wide panels)
+        float monoY = MiniPuzzles.Open ? H * 0.875f : inspecting ? H * 0.855f : H * 0.735f;
         if (monoAlpha > 0.01f && !string.IsNullOrEmpty(monoLine) && !negOpen && endingAlpha <= 0)
         {
             // long lines (the hints) wrap onto a second line inside a box tall enough for two (2026-11-24 playtest:
@@ -1202,7 +1220,7 @@ public class GameFlow : MonoBehaviour
             GUI.color = new Color(0.96f, 0.94f, 0.9f, monoAlpha);
             GUI.Label(new Rect(W * 0.1f, monoY, W * 0.8f, H * 0.12f), monoLine, ms);
         }
-        float y = inspecting ? H * 0.915f : H * 0.845f;
+        float y = MiniPuzzles.Open ? H * 0.94f : inspecting ? H * 0.915f : H * 0.845f;
         small.wordWrap = true;
         small.fontSize = (int)(H / 38);
         foreach (var c in captions)
@@ -1211,8 +1229,7 @@ public class GameFlow : MonoBehaviour
             var sz = small.CalcSize(new GUIContent(c.text));
             float cw = Mathf.Min(sz.x + H * 0.03f, W * 0.8f);
             float ch = Mathf.Max(H * 0.036f, small.CalcHeight(new GUIContent(c.text), cw) + 4);
-            GUI.color = new Color(0, 0, 0, 0.5f);
-            GUI.DrawTexture(new Rect(W / 2 - cw / 2, y, cw, ch), Texture2D.whiteTexture);
+            SoftUI.Shade(new Rect(W / 2 - cw / 2 + ch * 0.3f, y + ch * 0.15f, cw - ch * 0.6f, ch * 0.7f), 0.5f, ch * 0.4f);
             GUI.color = new Color(1, 0.95f, 0.88f, 0.9f);
             GUI.Label(new Rect(W / 2 - cw / 2, y, cw, ch), c.text, small); y += ch + H * 0.006f;
         }

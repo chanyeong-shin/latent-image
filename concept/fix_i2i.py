@@ -33,6 +33,13 @@ LEAD = ("Image 1 is a flat, unlit layout render (albedo only) of a frame from a 
         "finished, lit, photoreal cinematic game frame. Remove all on-screen text, labels, dots and UI. ")
 TAIL = (" Setting: a darkroom in the late mother's closed photo studio on the ground floor, lived in, not a ruin. "
         "Never show a face; no people unless stated. No text or watermarks.")
+if "--art" in args:   # 2026-11-24 puzzle panel art: a flat layout guide becomes a close-up of the physical object
+    LEAD = ("Image 1 is a flat colour layout guide. Keep EXACTLY the position, size and outline of every shape in it; "
+            "each shape becomes the physical part described below, in the same place. Render a photoreal, straight-on, "
+            "flat-lit close-up of a real object filling the whole frame, like a product photo shot square to the "
+            "surface, soft warm even light from the front, no perspective tilt, no room, no hands. ")
+    TAIL = (" Worn, used, 1980s-90s darkroom equipment. Absolutely no letters, words or numbers anywhere unless "
+            "stated; no logos, no watermarks, no UI.")
 if "--ui" in args:   # 2026-11-24 UI drafts: keep the scene, redesign the on-screen interface itself
     LEAD = ("Image 1 is a screenshot of a first-person narrative mystery game with its current, plain user interface. "
             "Keep the same camera, scene and lighting behind the interface. Redesign ONLY the on-screen interface as a "

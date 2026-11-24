@@ -272,9 +272,11 @@ public class InspectController : MonoBehaviour
         return best != null ? best : primary;
     }
 
+    int inspectCount;
     public void Inspect(Hotspot h)
     {
         if (Busy || h == null) return;
+        inspectCount++;
         backPos = cam.transform.position;
         backRot = cam.transform.rotation;
         walker.enabled = false;
@@ -371,7 +373,8 @@ public class InspectController : MonoBehaviour
             Rect? frame = Aimed != null && Current == null ? DrawFocusFrame(Aimed, act != null) : null;
             if (Aimed != null)
             {
-                string text = !string.IsNullOrEmpty(act) ? Aimed.label + "   <color=#ffb84d>[좌클릭] " + act + "</color>" : Aimed.label;
+                // the name, and the verb only when it is not just looking (2026-11-24: no "[좌클릭]", fewer words)
+                string text = !string.IsNullOrEmpty(act) && act != "살펴보기" ? Aimed.label + "  <color=#ffb84d>" + act + "</color>" : Aimed.label;
                 // second pass against the HUD draft (hud_cmp1.jpg): plain words over a lit tray could not be read.
                 // The tag is a dark chip under the focus frame now, an amber bar at its edge.
                 var cs = new GUIStyle(style) { richText = true };
@@ -380,16 +383,13 @@ public class InspectController : MonoBehaviour
                 float cy = c.y + style.fontSize * 0.9f;   // on the object, just under the aim point (third pass: under the frame it met the subtitle band)
                 var chip = new Rect(Mathf.Clamp(c.x - cw / 2, 8, Screen.width - cw - 8), cy, cw, ch);
                 float alpha = act != null ? 1f : 0.55f;
-                GUI.color = new Color(0f, 0f, 0f, 0.62f * alpha);
-                GUI.DrawTexture(chip, Texture2D.whiteTexture);
-                GUI.color = new Color(FocusAmber.r, FocusAmber.g, FocusAmber.b, 0.9f * alpha);
-                GUI.DrawTexture(new Rect(chip.x, chip.y, Mathf.Max(2f, Screen.height * 0.003f), chip.height), Texture2D.whiteTexture);
+                SoftUI.Shade(new Rect(chip.x + chip.height * 0.3f, chip.y + chip.height * 0.15f, chip.width - chip.height * 0.6f, chip.height * 0.7f), 0.6f * alpha, chip.height * 0.45f);
                 GUI.color = new Color(1f, 1f, 1f, 0.95f * alpha);
                 GUI.Label(chip, text, cs);
             }
         }
         GUI.color = new Color(1f, 1f, 1f, 0.55f);
-        if (Current != null) GUI.Label(new Rect(c.x - lw / 2, Screen.height - lh * 1.4f, lw, lh), "우클릭: 돌아가기", style);
+        if (Current != null && inspectCount <= 3) GUI.Label(new Rect(c.x - lw / 2, Screen.height - lh * 1.4f, lw, lh), "우클릭: 돌아가기", style);   // the first few times only
         else if (Held != null) DrawHeldChip(style);
     }
 
@@ -433,13 +433,10 @@ public class InspectController : MonoBehaviour
     {
         float H = Screen.height;
         var st = new GUIStyle(baseStyle) { alignment = TextAnchor.MiddleLeft, richText = true };
-        string text = "<b>" + Held.label + "</b>   <color=#a89f92>들고 있음 · 우클릭: 제자리에 두기</color>";
+        string text = Held.label;   // what is in the hand; putting it back is the same right click as everywhere
         float w = st.CalcSize(new GUIContent(text)).x + H * 0.04f, h = st.fontSize * 2.1f;
         var r = new Rect(H * 0.04f, H - h - H * 0.04f, w, h);
-        GUI.color = new Color(0f, 0f, 0f, 0.55f);
-        GUI.DrawTexture(r, Texture2D.whiteTexture);
-        GUI.color = new Color(FocusAmber.r, FocusAmber.g, FocusAmber.b, 0.9f);
-        GUI.DrawTexture(new Rect(r.x, r.y, Mathf.Max(3f, H * 0.004f), r.height), Texture2D.whiteTexture);
+        SoftUI.Shade(new Rect(r.x + r.height * 0.3f, r.y + r.height * 0.15f, r.width - r.height * 0.3f, r.height * 0.7f), 0.55f, r.height * 0.45f);
         GUI.color = new Color(1f, 1f, 1f, 0.9f);
         GUI.Label(new Rect(r.x + H * 0.02f, r.y, r.width, r.height), text, st);
         GUI.color = Color.white;

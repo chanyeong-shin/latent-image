@@ -208,6 +208,9 @@ public static class BuildDarkroomScene
         fog.color.Override(Color.black);
         fog.tint.Override(Color.black);
         fog.maximumHeight.Override(3f);
+        // 2026-11-24: 12.5 % fog resolution shimmered as the head moved (stairs, intro); a finer grid, reprojection on
+        fog.screenResolutionPercentage.Override(25f);
+        fog.denoisingMode.Override(FogDenoisingMode.Both);
         fog.baseHeight.Override(0f);
         var exp = profile.Add<Exposure>(true);
         exp.mode.Override(ExposureMode.Fixed);
@@ -221,7 +224,7 @@ public static class BuildDarkroomScene
         var sky = profile.Add<VisualEnvironment>(true);
         sky.skyType.Override(0);                                 // closed room, no sky
         var gi = profile.Add<GlobalIllumination>(true);           // screen-space bounce, close to Cycles' indirect light
-        gi.enable.Override(true);
+        gi.enable.Override(false);   // 2026-11-24: it added nothing (indirect diffuse x0 below) but screen-space noise
         var amb = profile.Add<IndirectLightingController>(true);
         amb.indirectDiffuseLightingMultiplier.Override(0f);   // closed room: no sky light
         amb.reflectionLightingMultiplier.Override(0.2f);
