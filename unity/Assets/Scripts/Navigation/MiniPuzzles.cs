@@ -246,6 +246,34 @@ public class MiniPuzzles : MonoBehaviour
 
     static Texture2D Load(string res) => Resources.Load<Texture2D>("Story/puzzle/" + res);
 
+    // a self-lit picture in the room for the duration of a panel (2026-11-24 i2i drafts concept/puzzle_2026-11-24: the
+    // pinhole's image glows on its own ground glass, the enlarger's on the easel; not only inside the panel)
+    static GameObject Glowing(string name, Vector3 pos, Quaternion rot, Vector2 size, Texture tex, float nits)
+    {
+        var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        Object.Destroy(q.GetComponent<Collider>());
+        q.name = name;
+        q.transform.SetPositionAndRotation(pos, rot);
+        q.transform.localScale = new Vector3(size.x, size.y, 1f);
+        var m = new Material(Shader.Find("HDRP/Lit"));
+        m.SetColor("_BaseColor", Color.black);
+        m.SetFloat("_Smoothness", 0.2f);
+        m.EnableKeyword("_EMISSIVE_COLOR_MAP");
+        m.SetTexture("_EmissiveColorMap", tex);
+        m.SetColor("_EmissiveColor", Color.white * nits);
+        q.GetComponent<Renderer>().material = m;
+        q.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        return q;
+    }
+
+    static void SetGlow(GameObject q, Texture tex, float nits)
+    {
+        if (q == null) return;
+        var m = q.GetComponent<Renderer>().material;
+        m.SetTexture("_EmissiveColorMap", tex);
+        m.SetColor("_EmissiveColor", Color.white * nits);
+    }
+
     // ------------------------------------------------------------------ Q1 film rewind (P18, act 1)
     // The rewind release under the camera has to be pressed before the crank turns; cranking a locked spool pulls
     // the film taut ("it would tear") and the turn is lost. Three turns clockwise bring the roll back into the can.
@@ -466,7 +494,7 @@ public class MiniPuzzles : MonoBehaviour
         Vector2 glint;
         public override string Title => "핀홀 카메라 — 간유리";
         public override string Help => "간유리를 돌려 보기";
-        public override Rect Area(float W, float H) => new Rect(W * 0.2f, H * 0.06f, W * 0.6f, H * 0.76f);
+        public override Rect Area(float W, float H) => new Rect(W * 0.62f, H * 0.1f, W * 0.33f, H * 0.62f);
 
         public override void Begin()
         {
@@ -483,13 +511,23 @@ public class MiniPuzzles : MonoBehaviour
             cam.nearClipPlane = 0.05f;
             rt = new RenderTexture(640, 480, 24);
             cam.targetTexture = rt;
+            // the ground glass on the face of the box that looks at the player
+            var hs = kit.GetComponent<Hotspot>();
+            var kb = hs.bounds;
+            var toEye = hs.inspectPosition - kb.center; toEye.y = 0; toEye.Normalize();
+            float depth = Mathf.Abs(toEye.x) > Mathf.Abs(toEye.z) ? kb.extents.x : kb.extents.z;
+            float side = Mathf.Min(kb.size.y, Mathf.Abs(toEye.x) > Mathf.Abs(toEye.z) ? kb.size.z : kb.size.x) * 0.5f;
+            glass = Glowing("PinholeGlass", kb.center + toEye * (depth + 0.004f), Quaternion.LookRotation(-toEye), new Vector2(side * 4f / 3f, side), rt, 4f);
             var v = cam.WorldToViewportPoint(tb.center + Vector3.up * tb.extents.y * 0.1f);
             glint = new Vector2(v.x, 1f - v.y);
         }
 
+        GameObject glass;
+
         public override void End()
         {
             if (cam != null) Object.Destroy(cam.gameObject);
+            if (glass != null) Object.Destroy(glass);
             if (rt != null) rt.Release();
         }
 
@@ -500,12 +538,17 @@ public class MiniPuzzles : MonoBehaviour
             if (m.Clicked("right")) rot = (rot + 90) % 360;
             if (rot == 0 && upright < 0) upright = Time.time;
             if (rot != 0) upright = -1;
+            if (glass != null)
+            {
+                var e = glass.transform.eulerAngles;
+                glass.transform.rotation = Quaternion.LookRotation(glass.transform.forward) * Quaternion.Euler(0, 0, rot);
+            }
             if (upright > 0 && Time.time - upright > 0.9f) m.Solved("pinhole_seen", "[바로 세우자 벨로우즈 주름 사이에서 무언가 반짝인다]", 2.4f);
         }
 
         public override void Draw(Rect a, float W, float H)
         {
-            float h = a.height * 0.64f, w = h * 4f / 3f;
+            float h = Mathf.Min(a.width * 0.86f * 0.75f, a.height * 0.58f), w = h / 0.75f;
             var r = new Rect(a.center.x - w / 2, a.y + H * 0.07f, w, h);
             GUI.DrawTexture(new Rect(r.x - 3, r.y - 3, r.width + 6, r.height + 6), edge);
             var m0 = GUI.matrix;
@@ -525,7 +568,7 @@ public class MiniPuzzles : MonoBehaviour
                 GUI.DrawTexture(new Rect(g.x - H * 0.02f, g.y - H * 0.02f, H * 0.04f, H * 0.04f), Ring());
             }
             GUI.color = Color.white;
-            float bw = a.width * 0.16f, bh = H * 0.06f, by = r.yMax + H * 0.015f;
+            float bw = a.width * 0.36f, bh = H * 0.065f, by = r.yMax + H * 0.025f;
             m.Button("left", new Rect(a.center.x - bw - a.width * 0.02f, by, bw, bh), "◀ 돌리기", H, false, 40f);
             m.Button("right", new Rect(a.center.x + a.width * 0.02f, by, bw, bh), "돌리기 ▶", H, false, 40f);
         }
@@ -627,8 +670,41 @@ public class MiniPuzzles : MonoBehaviour
         const float Target = 0.64f;
         public override string Title => "확대기 — 조리개와 초점";
         public override string Help => "조리개 클릭 · 초점 링 끌기 (← →)";
-        public override Rect Area(float W, float H) => new Rect(W * 0.08f, H * 0.06f, W * 0.84f, H * 0.76f);
-        public override void Begin() => levels = Enumerable.Range(0, 6).Select(i => Load("table_" + i)).ToArray();
+        public override Rect Area(float W, float H) => new Rect(W * 0.6f, H * 0.06f, W * 0.36f, H * 0.76f);
+        GameObject easel, beam;
+
+        public override void Begin()
+        {
+            levels = Enumerable.Range(0, 6).Select(i => Load("table_" + i)).ToArray();
+            var hot = GameObject.Find("HOT_F05_enlarger");
+            if (hot == null) return;
+            var b = hot.GetComponent<Hotspot>().bounds;
+            var toEye = hot.GetComponent<Hotspot>().inspectPosition - b.center; toEye.y = 0; toEye.Normalize();
+            // the baseboard: the bottom of the enlarger, a little toward the viewer from the column
+            var at = new Vector3(b.center.x, b.min.y + 0.03f, b.center.z) + toEye * Mathf.Min(b.extents.x, b.extents.z) * 0.15f;
+            // lie on the baseboard's real top (a ray down from under the head)
+            foreach (var h in Physics.RaycastAll(new Vector3(at.x, b.min.y + 0.12f, at.z), Vector3.down, 0.3f, ~0, QueryTriggerInteraction.Ignore)
+                                     .OrderBy(h => h.distance))
+            {
+                var part = h.collider.GetComponent<HotspotPart>();
+                if (part != null && part.owner == hot.GetComponent<Hotspot>()) { at.y = h.point.y + 0.004f; break; }
+            }
+            easel = Glowing("EnlargerEasel", at, Quaternion.LookRotation(Vector3.down, toEye), new Vector2(0.27f, 0.18f), levels[Level()], 2.5f);
+            beam = new GameObject("EnlargerBeam");
+            beam.transform.SetPositionAndRotation(new Vector3(at.x, b.max.y - 0.25f, at.z), Quaternion.LookRotation(Vector3.down));
+            var l = beam.AddComponent<Light>();
+            beam.AddComponent<HDAdditionalLightData>();
+            l.type = LightType.Spot; l.color = new Color(1f, 0.98f, 0.94f); l.spotAngle = 38f; l.innerSpotAngle = 20f; l.range = 1.6f;
+            l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; l.intensity = 260f; l.shadows = LightShadows.None;
+        }
+
+        public override void End()
+        {
+            if (easel != null) Object.Destroy(easel);
+            if (beam != null) Object.Destroy(beam);
+        }
+
+        int shownLevel = -1, shownF = -1;
 
         int Level()
         {
@@ -642,6 +718,12 @@ public class MiniPuzzles : MonoBehaviour
         {
             if (solved) return;
             for (int i = 0; i < 6; i++) if (m.Clicked("f" + i)) f = i;
+            if (Level() != shownLevel || f != shownF)
+            {
+                shownLevel = Level(); shownF = f;
+                if (levels != null) SetGlow(easel, levels[shownLevel], 2.5f * Light[f]);
+                if (beam != null) beam.GetComponent<Light>().intensity = 260f * Light[f];
+            }
             if (PlayInput.GetMouseButton(0) && bar.width > 0)
             {
                 var p = PlayInput.GuiPointer;
@@ -659,27 +741,29 @@ public class MiniPuzzles : MonoBehaviour
 
         public override void Draw(Rect a, float W, float H)
         {
-            float ih = a.height * 0.66f, iw = ih * 1.5f;
-            var img = new Rect(a.x + a.width * 0.03f, a.y + H * 0.07f, Mathf.Min(iw, a.width * 0.66f), ih);
+            // a close look at the easel (the proof on the baseboard in the room is the same picture)
+            float ih = Mathf.Min(a.width * 0.9f / 1.5f, a.height * 0.4f), iw = ih * 1.5f;
+            var img = new Rect(a.center.x - iw / 2f, a.y + H * 0.065f, iw, ih);
             GUI.DrawTexture(new Rect(img.x - 3, img.y - 3, img.width + 6, img.height + 6), edge);
             float k = Light[f];
             GUI.color = new Color(k, k, k, 1f);
             var t = levels != null ? levels[Level()] : null;
             if (t != null) GUI.DrawTexture(img, t, ScaleMode.ScaleAndCrop);
             GUI.color = Color.white;
-            float cx = img.xMax + a.width * 0.03f, cw = a.xMax - cx - a.width * 0.03f, bh = H * 0.06f;
-            GUI.Label(new Rect(cx, a.y + H * 0.07f, cw, H * 0.04f), "조리개", m.Text(H, 40f));
+            float cx = a.x + a.width * 0.05f, cw = a.width * 0.9f, bh = H * 0.05f;
+            float fy = img.yMax + H * 0.015f;
+            GUI.Label(new Rect(cx, fy, cw, H * 0.035f), "조리개", m.Text(H, 42f));
             for (int i = 0; i < 6; i++)
-                m.Button("f" + i, new Rect(cx + (i % 2) * (cw / 2 + 2), a.y + H * 0.12f + (i / 2) * (bh + 6), cw / 2 - 2, bh), "f/" + F[i], H, f == i, 36f);
-            float by = a.y + H * 0.12f + 3 * (bh + 6) + H * 0.05f;
-            GUI.Label(new Rect(cx, by, cw, H * 0.04f), "초점 링", m.Text(H, 40f));
-            bar = new Rect(cx, by + H * 0.06f, cw, H * 0.018f);
+                m.Button("f" + i, new Rect(cx + (i % 3) * (cw / 3 + 1), fy + H * 0.04f + (i / 3) * (bh + 4), cw / 3 - 2, bh), "f/" + F[i], H, f == i, 40f);
+            float by = fy + H * 0.04f + 2 * (bh + 4) + H * 0.01f;
+            GUI.Label(new Rect(cx, by, cw, H * 0.035f), "초점 링", m.Text(H, 42f));
+            bar = new Rect(cx, by + H * 0.05f, cw, H * 0.018f);
             m.hits["focus"] = new Rect(bar.x, bar.y - bar.height * 2, bar.width, bar.height * 5);
             m.Frame(bar, key);
             GUI.color = new Color(0.62f, 0.48f, 0.24f);
             GUI.DrawTexture(new Rect(bar.x + focus * bar.width - H * 0.012f, bar.y - H * 0.015f, H * 0.024f, bar.height + H * 0.03f), Texture2D.whiteTexture);
             GUI.color = Color.white;
-            GUI.Label(new Rect(cx, bar.yMax + H * 0.02f, cw, H * 0.03f), "앞                    뒤", m.Text(H, 52f));
+            GUI.Label(new Rect(cx, bar.yMax + H * 0.012f, cw, H * 0.03f), "앞                    뒤", m.Text(H, 52f));
         }
 
         public override IEnumerator Script()

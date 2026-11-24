@@ -342,6 +342,7 @@ public class InspectController : MonoBehaviour
     // minimal HUD: a dot, and the object name when one can be clicked
     void OnGUI()
     {
+        if (GameFlow.HideOverlay) return;
         var c = new Vector2(Screen.width / 2f, Screen.height / 2f);
         var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.Max(14, Screen.height / 40) };
         if (Busy) return;

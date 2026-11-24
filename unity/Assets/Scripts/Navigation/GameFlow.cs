@@ -432,7 +432,8 @@ public class GameFlow : MonoBehaviour
                 if (Act == 2 && !GameState.Has("print_event") && TraysReady()) StartCoroutine(PrintEvent());
                 break;
             case "board1_done":
-                if (Act == 2) StartCoroutine(AfterEvent(2, () => StartCoroutine(EnterAct(3))));
+                // 2026-11-24 퍼즐 보강: the board's answer (red rings, "7 — 같은 시간") is read before act 3 comes
+                if (Act == 2) StartCoroutine(AfterEvent(2, () => StartCoroutine(Later(3.5f, () => StartCoroutine(EnterAct(3))))));
                 break;
             case "bulb_on":
                 ActRig.Set("Act3b_Bulb");

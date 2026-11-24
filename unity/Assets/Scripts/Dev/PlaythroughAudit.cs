@@ -378,10 +378,12 @@ public class PlaythroughAudit : MonoBehaviour
         if (!Guides) yield break;
         Directory.CreateDirectory(Path.Combine(dir, "guide"));
         SetAlbedo(true);
+        GameFlow.HideOverlay = true;        // composition guides for i2i drafts: the room only, no panel or captions
         yield return null; yield return null;
         yield return new WaitForEndOfFrame();
         ScreenCapture.CaptureScreenshot(Path.Combine(dir, "guide", file));
         yield return null;
+        GameFlow.HideOverlay = false;
         SetAlbedo(false);
         yield return null;
     }

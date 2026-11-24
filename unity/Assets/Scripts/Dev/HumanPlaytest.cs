@@ -80,7 +80,7 @@ public class HumanPlaytest : MonoBehaviour
         yield return Click("D07_cropped", null);
         yield return Click("R10_plan_today", null);
         yield return Click("D13_timetable", null);
-        yield return Click("P18_film_camera", "film_rewound");
+        yield return Mini("P18_film_camera", "rewind", "film_rewound");   // 2026-11-24 퍼즐 보강
         yield return Use("P02_cassette_0", "P03_cassette_recorder", "cassette_in_recorder");
         yield return Click("P12_dev_tank", "tank_opened");
         yield return Use("P04_key", "F02_desk", "desk_drawer_open");
@@ -100,9 +100,9 @@ public class HumanPlaytest : MonoBehaviour
         yield return Use("P23_safelight_filters", "F14_safelight", "filter_amber");
         yield return Idle(4.5f);
         yield return Shot("act2_start");
-        yield return Use("C04_chem_jug", "P07_dev_tray_0", "tray0_filled");
-        yield return Use("P11_graduate", "P07_dev_tray_1", "tray1_filled");
-        yield return Use("C04_chem_jug", "P07_dev_tray_2", "tray2_filled");
+        yield return MixInto("P07_dev_tray_0", "tray0_filled");
+        yield return MixInto("P07_dev_tray_1", "tray1_filled");
+        yield return MixInto("P07_dev_tray_2", "tray2_filled");
         yield return Use("C03_water_bottle", "P07_dev_tray_3", "tray3_filled");
         yield return Use("P10_tongs_0", "P07_dev_tray_0", "tray0_tongs");
         yield return Use("P10_tongs_1", "P07_dev_tray_1", "tray1_tongs");
@@ -115,15 +115,18 @@ public class HumanPlaytest : MonoBehaviour
         if (r == 'C') yield return Idle(13f);
         else { Log("timing", $"choice 2 reached in {Time.time - openAt:0.0} s"); yield return Idle(3f); }
         yield return Shot("after_choice2");
-        yield return Click("P26_diy_camera_kit", "pinhole_seen");
+        yield return Mini("P26_diy_camera_kit", "pinhole", "pinhole_seen");
         yield return Click("F11_large_format_camera", "bellows_searched");
         yield return Use("P04_key_2", "F10_flat_file", "flat_file_open");
-        yield return Click("R10_planning_board", "board1_done");
+        yield return Mini("R10_planning_board", "board1", "board1_done");
         yield return Idle(4.5f);
         yield return Shot("act3_start");
         yield return Click("P14_light_box", "neg_pos_compared");
         yield return Use("FILM_cut_pieces", "F05_enlarger", "film_in_enlarger");
+        yield return Mini("F05_enlarger", "enlarger", "enlarger_focused");
         yield return Use("P24_cassette_splicer", "P02_cassette_3", "cassette4_spliced");
+        yield return Mini("P03_cassette_recorder", "tape", "cassette4_heard");
+        yield return Mini("R10_planning_board", "board2", "board2_done");
         yield return Click("R08_bulb", "bulb_on");
         yield return Idle(2f);
         yield return Shot("bulb_on");
@@ -220,6 +223,38 @@ public class HumanPlaytest : MonoBehaviour
         yield return Pick(item);
         if (insp.Held == null) { Log("SKIP", $"use {item} on {target}: pick failed"); yield break; }
         yield return UseHeld(target, expect);
+    }
+
+    // a hands-on panel: click the thing, then work the panel's buttons with the pointer (MiniPuzzles.Script)
+    IEnumerator Mini(string id, string panel, string expect)
+    {
+        yield return Click(id, null, leave: false);
+        yield return Panel(panel, expect);
+        if (insp.Current != null) yield return LeaveInspect();
+    }
+
+    IEnumerator Panel(string panel, string expect)
+    {
+        float s = Time.time;
+        for (float t = 0; t < 3f && MiniPuzzles.Instance.Current != panel; t += Time.deltaTime) yield return null;
+        if (MiniPuzzles.Instance.Current != panel) { Log("NO PANEL", panel + " did not open"); yield break; }
+        yield return Shot("panel_" + panel);
+        yield return MiniPuzzles.Instance.Script(panel);
+        if (!string.IsNullOrEmpty(expect) && !GameState.Has(expect)) Log("FLAG MISSING", $"{expect} after panel {panel}");
+        for (float t = 0; t < 4f && MiniPuzzles.Open; t += Time.deltaTime) yield return null;
+        Log("panel", $"{panel} solved in {Time.time - s:0.0} s");
+    }
+
+    IEnumerator MixInto(string tray, string expect)
+    {
+        yield return Pick("P11_graduate");
+        if (insp.Held == null) yield break;
+        yield return Approach("C04_chem_jug");
+        if (!aimOk) { PlayInput.Press(1); yield return null; yield break; }
+        PlayInput.Press(0);
+        yield return null; yield return null;
+        yield return Panel("mix", null);
+        yield return UseHeld(tray, expect);
     }
 
     bool aimOk;

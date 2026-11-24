@@ -1,0 +1,58 @@
+{
+ "rewind": {
+  "guide": "concept/puzzle_2026-11-24/_src/15_panel_rewind_guide.png",
+  "capture": "concept/puzzle_2026-11-24/_src/15_panel_rewind.png",
+  "plan": "Act 1, 2026, red safelight #D92B2B. Close view of a telephoto 35mm film camera on the desk, turned so its base plate shows: the small rewind release button and the folding rewind crank. He is about to press the release and crank the last surveillance roll back into its can so the film does not tear.",
+  "read": "The camera body fills the left two thirds, clearly readable in deep red light: the chrome rewind crank lifted, the tiny release button on the base plate catching a highlight, the frame counter window. Background desk items fall off into red-black. The right third is a calm dark area where a tool panel will sit.",
+  "film": "Single red safelight from high left as key, soft rim on chrome edges, macro 60mm, shallow focus on crank and button, background two stops under, faint haze, fine grain.",
+  "mood": "Tense, private, methodical: a ritual done many times before a crime, quiet red darkness, held breath."
+ },
+ "mix": {
+  "guide": "concept/puzzle_2026-11-24/_src/33_panel_mix_guide.png",
+  "capture": "concept/puzzle_2026-11-24/_src/33_panel_mix.png",
+  "plan": "Act 2, 2025, amber safelight #E88A24. At the sink: a graduated measuring cylinder in hand above the row of brown chemical bottles with hand-written labels (developer 1:1, stop 1:19, fixer 1:4, wash water), the four developing trays beyond. He dilutes each bath by the labels his mother wrote.",
+  "read": "The measuring cylinder and the bottle labels are the brightest readable things in warm amber light; the trays and sink behind are visible but softer. Clear left-right separation: bottles on the left half, cylinder in the middle, calm darker space at the edges.",
+  "film": "Amber safelight practical overhead as key, warm bounce from the sink, specular sheen on glass and liquid, 35mm, gentle falloff, slight steam-like haze, fine grain.",
+  "mood": "Patient, careful, the stillness of chemistry; an inherited routine in the dead mother's handwriting."
+ },
+ "pinhole": {
+  "guide": "concept/puzzle_2026-11-24/_src/50_panel_pinhole_guide.png",
+  "capture": "concept/puzzle_2026-11-24/_src/50_panel_pinhole.png",
+  "plan": "Act 2, amber light. A small home-made wooden pinhole camera box on the desk with its ground glass back; on the ground glass the room is projected upside down and dim, the large-format bellows camera inverted in it. The sketch beside it shows crossing light arrows.",
+  "read": "The ground glass is the focal point: a soft, warm, upside-down image of the room on frosted glass, clearly inverted, the bellows camera recognisable. The wooden box frame around it readable, desk dark.",
+  "film": "Amber key from above, the ground glass self-luminous with the projected image, 50mm close, shallow depth, faint dust, fine grain.",
+  "mood": "Curious and uncanny: the world turned upside down in a little box, a clue hiding in plain sight."
+ },
+ "board1": {
+  "guide": "concept/puzzle_2026-11-24/_src/55_panel_board1_guide.png",
+  "capture": "concept/puzzle_2026-11-24/_src/55_panel_board1.png",
+  "plan": "End of act 2, amber light. The planning wall: surveillance photos of the father pinned next to his weekday timetable (07:40 home, 07:52 bus stop, 08:30 office, 19:30 convenience store), a contact sheet with red pen circles that only read under amber light.",
+  "read": "The wall reads as an evidence board: four black-and-white photos aligned next to timetable lines, red ink circles visible on the contact sheet, pins and string; everything legible in warm light, edges darker.",
+  "film": "Grazing amber light across the wall from the left, paper texture and pin shadows, 35mm straight on, mild vignette, fine grain.",
+  "mood": "Cold obsession made orderly: every day the same time, the same place."
+ },
+ "enlarger": {
+  "guide": "concept/puzzle_2026-11-24/_src/61_panel_enlarger_guide.png",
+  "capture": "concept/puzzle_2026-11-24/_src/61_panel_enlarger.png",
+  "plan": "Act 3, 2024-2021, deep green #1E5B3A then white enlarger light. The photo enlarger projects the pieced film onto the easel: a black-and-white kitchen table, a broken cup, a hospital receipt and a memo. He turns the aperture ring from f/2.8 to f/11 and the focus knob until the back of the table becomes sharp.",
+  "read": "The bright white rectangle of projected image on the easel is the focal point, the enlarger head and column above it in green darkness; aperture ring and focus knob catch light. The projected receipt is the sharpest detail.",
+  "film": "The enlarger lamp as the only key, a hard white cone onto the easel, green ambient spill, 35mm from slightly above, high contrast, fine grain.",
+  "mood": "A slow reveal, focus pulled from blur to clarity, an ambiguous truth surfacing in white light."
+ },
+ "tape": {
+  "guide": "concept/puzzle_2026-11-24/_src/65_panel_tape_guide.png",
+  "capture": "concept/puzzle_2026-11-24/_src/65_panel_tape.png",
+  "plan": "Act 3, green light. An old portable cassette recorder with the spliced cassette number 4 inside, the speed selector set, reels turning. What sounded like shouting at the wrong speed becomes a few rough words, then a long silence and a sigh.",
+  "read": "The recorder's cassette window and turning reels are clear and central, the speed switch readable; the cameras beside it soft. Calm dark space on one side.",
+  "film": "Dim green ambient, a small warm practical glow from the recorder's level meter, 50mm, shallow focus on the reels, fine grain.",
+  "mood": "Listening in the dark; silence that says more than words; restraint."
+ },
+ "board2": {
+  "guide": "concept/puzzle_2026-11-24/_src/67_panel_board2_guide.png",
+  "capture": "concept/puzzle_2026-11-24/_src/67_panel_board2.png",
+  "plan": "Act 3, green light. On the planning wall he lays out five labelled cassettes, a graduation photo and a test strip of his mother's portrait in a row from the oldest to the newest: 2020 to 2026, the years the room took him back through.",
+  "read": "A horizontal row of objects pinned on the wall reads left to right as a timeline; dates written on tape under each are legible; the rest of the wall softer.",
+  "film": "Green ambient with a soft white key on the row, 35mm straight on, gentle vignette, fine grain.",
+  "mood": "Piecing a life back together in order; quiet, grave, a line drawn through time."
+ }
+}
