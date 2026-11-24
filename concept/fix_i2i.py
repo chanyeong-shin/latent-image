@@ -33,6 +33,13 @@ LEAD = ("Image 1 is a flat, unlit layout render (albedo only) of a frame from a 
         "finished, lit, photoreal cinematic game frame. Remove all on-screen text, labels, dots and UI. ")
 TAIL = (" Setting: a darkroom in the late mother's closed photo studio on the ground floor, lived in, not a ruin. "
         "Never show a face; no people unless stated. No text or watermarks.")
+if "--ui" in args:   # 2026-11-24 UI drafts: keep the scene, redesign the on-screen interface itself
+    LEAD = ("Image 1 is a screenshot of a first-person narrative mystery game with its current, plain user interface. "
+            "Keep the same camera, scene and lighting behind the interface. Redesign ONLY the on-screen interface as a "
+            "polished, professional game UI mockup, at the same place on screen and for the same purpose. ")
+    TAIL = (" Visual language of the whole game: analog photography and a darkroom (film strips, contact sheets, "
+            "photo paper, grease-pencil marks, stamped metal plates, orange date imprint), muted and restrained, "
+            "high legibility, generous spacing. Any text is short Korean or simple numerals; no logos, no watermarks.")
 
 
 def sheet(scene, d, files):

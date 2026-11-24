@@ -368,6 +368,7 @@ public class InspectController : MonoBehaviour
         {
             GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.35f);
             if (Current == null) GUI.DrawTexture(new Rect(c.x - 2, c.y - 2, 4, 4), Texture2D.whiteTexture);
+            if (Aimed != null && Current == null) DrawFocusFrame(Aimed, act != null);
             if (Aimed != null)
             {
                 GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.4f);
@@ -375,7 +376,58 @@ public class InspectController : MonoBehaviour
             }
         }
         GUI.color = new Color(1f, 1f, 1f, 0.55f);
-        var bottom = Current != null ? "우클릭: 돌아가기" : Held != null ? Held.label + " 들고 있음  ·  우클릭: 제자리에 두기" : "";
-        if (bottom != "") GUI.Label(new Rect(c.x - lw / 2, Screen.height - lh * 1.4f, lw, lh), bottom, style);
+        if (Current != null) GUI.Label(new Rect(c.x - lw / 2, Screen.height - lh * 1.4f, lw, lh), "우클릭: 돌아가기", style);
+        else if (Held != null) DrawHeldChip(style);
+    }
+
+    // 2026-11-24 UI drafts (concept/ui_2026-11-24/hud, read_s1): the aimed thing is framed by a camera's focus
+    // brackets instead of nothing, so it is clear which object the label means; amber when it can be used now
+    static readonly Color FocusAmber = new Color(1f, 0.72f, 0.3f);
+    void DrawFocusFrame(Hotspot h, bool usable)
+    {
+        var b = h.bounds;
+        var pk = h.GetComponent<Pickable>();
+        if (pk != null) b = pk.WorldBounds();
+        if (b.size == Vector3.zero || cam == null) return;
+        float x0 = float.MaxValue, y0 = float.MaxValue, x1 = float.MinValue, y1 = float.MinValue;
+        for (int i = 0; i < 8; i++)
+        {
+            var w = b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1));
+            var sp = cam.WorldToScreenPoint(w);
+            if (sp.z < 0.05f) return;
+            x0 = Mathf.Min(x0, sp.x); x1 = Mathf.Max(x1, sp.x); y0 = Mathf.Min(y0, sp.y); y1 = Mathf.Max(y1, sp.y);
+        }
+        float H = Screen.height, W = Screen.width;
+        var r = Rect.MinMaxRect(x0, H - y1, x1, H - y0);
+        // keep it readable: not smaller than a thumb, not larger than most of the screen, centred on what it frames
+        float minS = H * 0.07f, maxW = W * 0.6f, maxH = H * 0.6f;
+        var cen = r.center;
+        r.width = Mathf.Clamp(r.width, minS, maxW); r.height = Mathf.Clamp(r.height, minS, maxH); r.center = cen;
+        float L = Mathf.Min(r.width, r.height) * 0.22f, t = Mathf.Max(2f, H * 0.0022f);
+        var col = usable ? FocusAmber : Color.white;
+        GUI.color = new Color(col.r, col.g, col.b, usable ? 0.85f : 0.45f);
+        foreach (var (x, y, sx, sy) in new[] { (r.xMin, r.yMin, 1, 1), (r.xMax, r.yMin, -1, 1), (r.xMin, r.yMax, 1, -1), (r.xMax, r.yMax, -1, -1) })
+        {
+            GUI.DrawTexture(new Rect(sx > 0 ? x : x - L, sy > 0 ? y : y - t, L, t), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(sx > 0 ? x : x - t, sy > 0 ? y : y - L, t, L), Texture2D.whiteTexture);
+        }
+        GUI.color = Color.white;
+    }
+
+    // what is in the hand: a small chip at the bottom left, like a frame on the edge of a contact sheet
+    void DrawHeldChip(GUIStyle baseStyle)
+    {
+        float H = Screen.height;
+        var st = new GUIStyle(baseStyle) { alignment = TextAnchor.MiddleLeft, richText = true };
+        string text = "<b>" + Held.label + "</b>   <color=#a89f92>들고 있음 · 우클릭: 제자리에 두기</color>";
+        float w = st.CalcSize(new GUIContent(text)).x + H * 0.04f, h = st.fontSize * 2.1f;
+        var r = new Rect(H * 0.04f, H - h - H * 0.04f, w, h);
+        GUI.color = new Color(0f, 0f, 0f, 0.55f);
+        GUI.DrawTexture(r, Texture2D.whiteTexture);
+        GUI.color = new Color(FocusAmber.r, FocusAmber.g, FocusAmber.b, 0.9f);
+        GUI.DrawTexture(new Rect(r.x, r.y, Mathf.Max(3f, H * 0.004f), r.height), Texture2D.whiteTexture);
+        GUI.color = new Color(1f, 1f, 1f, 0.9f);
+        GUI.Label(new Rect(r.x + H * 0.02f, r.y, r.width, r.height), text, st);
+        GUI.color = Color.white;
     }
 }

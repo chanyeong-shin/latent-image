@@ -196,8 +196,60 @@ public class MiniPuzzles : MonoBehaviour
         GUI.Label(new Rect(area.x, area.y + H * 0.008f, area.width, H * 0.05f), panel.Title, Text(H, 34f, TextAnchor.MiddleCenter, new Color(0.85f, 0.72f, 0.45f)));
         panel.Draw(area, W, H);
         GUI.color = Color.white;
-        GUI.Label(new Rect(area.x, area.yMax - H * 0.05f, area.width, H * 0.04f), panel.Help + "    우클릭: 그만두기",
-                  Text(H, 50f, TextAnchor.MiddleCenter, new Color(0.7f, 0.66f, 0.6f)));
+        DrawCue(panel.Cue, H);
+        DrawSteps(area, H);
+    }
+
+    static readonly Color Amber = new Color(1f, 0.72f, 0.3f);
+
+    // the steps along the foot of the panel: done ones dimmed with a tick, the current one amber, the rest grey
+    void DrawSteps(Rect area, float H)
+    {
+        var steps = panel.Steps;
+        int now = panel.solved ? steps.Length : Mathf.Clamp(panel.Now, 0, steps.Length - 1);
+        float y = area.yMax - H * 0.058f, h = H * 0.045f;
+        GUI.color = new Color(0, 0, 0, 0.35f);
+        GUI.DrawTexture(new Rect(area.x + 2, y - H * 0.004f, area.width - 4, h + H * 0.008f), Texture2D.whiteTexture);
+        GUI.color = Color.white;
+        var parts = new List<string>();
+        for (int i = 0; i < steps.Length; i++)
+        {
+            string num = ((char)(0x2460 + i)).ToString();   // circled 1, 2, 3
+            string col = i < now ? "#8a8278" : i == now ? "#ffb84d" : "#b8b0a4";
+            string txt = i < now ? num + " " + steps[i] + " \u2713" : num + " " + steps[i];
+            parts.Add(i == now ? "<color=" + col + "><b>" + txt + "</b></color>" : "<color=" + col + ">" + txt + "</color>");
+        }
+        var st = Text(H, steps.Length > 2 ? 50f : 46f, TextAnchor.MiddleLeft);
+        st.richText = true;
+        GUI.Label(new Rect(area.x + area.width * 0.03f, y, area.width * 0.8f, h), string.Join("   \u2192   ", parts), st);
+        GUI.Label(new Rect(area.x, y, area.width * 0.97f, h), "우클릭: 그만두기", Text(H, 62f, TextAnchor.MiddleRight, new Color(0.6f, 0.57f, 0.52f)));
+    }
+
+    // a softly pulsing amber outline round each control to touch now, and a small arrow pointing at the first
+    void DrawCue(string[] ids, float H)
+    {
+        if (ids == null || panel.solved) return;
+        float a = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 4f);
+        bool first = true;
+        foreach (var id in ids)
+        {
+            if (!hits.TryGetValue(id, out var r)) continue;
+            float t = Mathf.Max(2f, H * 0.003f), o = H * 0.006f;
+            GUI.color = new Color(Amber.r, Amber.g, Amber.b, a);
+            GUI.DrawTexture(new Rect(r.x - o, r.y - o, r.width + 2 * o, t), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(r.x - o, r.yMax + o - t, r.width + 2 * o, t), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(r.x - o, r.y - o, t, r.height + 2 * o), Texture2D.whiteTexture);
+            GUI.DrawTexture(new Rect(r.xMax + o - t, r.y - o, t, r.height + 2 * o), Texture2D.whiteTexture);
+            if (first)
+            {
+                float nudge = Mathf.Sin(Time.unscaledTime * 4f) * H * 0.004f;
+                GUI.color = Color.white;
+                GUI.Label(new Rect(r.x - o - H * 0.045f + nudge, r.center.y - H * 0.02f, H * 0.04f, H * 0.04f), "\u25B6",
+                          Text(H, 30f, TextAnchor.MiddleRight, new Color(Amber.r, Amber.g, Amber.b, a), true));
+                first = false;
+            }
+        }
+        GUI.color = Color.white;
     }
 
     // ---- the scripted player's hands (HumanPlaytest / PlaythroughAudit): real pointer moves and clicks on the panel
@@ -242,6 +294,11 @@ public class MiniPuzzles : MonoBehaviour
         public abstract IEnumerator Script();
         // default: a tall plate to the right of the object, like the safe dial
         public virtual Rect Area(float W, float H) => new Rect(W * 0.58f, H * 0.1f, W * 0.36f, H * 0.72f);
+        // 2026-11-24 UI drafts (concept/ui_2026-11-24, read_s1; user: "퍼즐의 직관성과 사용법을 모르겠다"): the numbered
+        // steps of the panel at its foot, the current one lit, and the control(s) to touch now outlined
+        public virtual string[] Steps => new[] { Help };
+        public virtual int Now => 0;
+        public virtual string[] Cue => null;
     }
 
     static Texture2D Load(string res) => Resources.Load<Texture2D>("Story/puzzle/" + res);
@@ -282,6 +339,9 @@ public class MiniPuzzles : MonoBehaviour
         bool released, dragging;
         float turned, lastAngle, against;
         public override string Title => "필름 되감기";
+        public override string[] Steps => new[] { "R 버튼 누르기", "크랭크를 시계 방향으로 세 바퀴" };
+        public override int Now => released ? 1 : 0;
+        public override string[] Cue => released ? new[] { "crank" } : new[] { "release" };
         public override string Help => "버튼 클릭 · 크랭크를 잡고 돌리기 (← →)";
         Rect crank;
 
@@ -403,6 +463,9 @@ public class MiniPuzzles : MonoBehaviour
         static readonly string[] Flags = { "mix_dev", "mix_stop", "mix_fix" };
         Texture2D[] labels;
         public override string Title => "계량 실린더 — 희석";
+        public override string[] Steps => new[] { "약품 병 고르기", "라벨 비율대로 원액·물 맞추기", "붓기" };
+        public override int Now => chem < 0 ? 0 : stock > 0 && water == stock * Water[chem] ? 2 : 1;
+        public override string[] Cue => Now == 0 ? new[] { "bottle0", "bottle1", "bottle2" } : Now == 1 ? new[] { stock == 0 ? "stock+" : "water+" } : new[] { "pour" };
         public override string Help => "병 고르기 · 원액/물 눈금 · 붓기";
         public override Rect Area(float W, float H) => new Rect(W * 0.18f, H * 0.08f, W * 0.64f, H * 0.74f);
         public override void Begin() => labels = Enumerable.Range(1, 4).Select(i => Load("bottle_" + i)).ToArray();
@@ -495,6 +558,8 @@ public class MiniPuzzles : MonoBehaviour
         float upright = -1;
         Vector2 glint;
         public override string Title => "핀홀 카메라 — 간유리";
+        public override string[] Steps => new[] { "◀ ▶ 로 간유리 돌리기", "상이 바로 서면 끝" };
+        public override string[] Cue => new[] { "right", "left" };
         public override string Help => "간유리를 돌려 보기";
         public override Rect Area(float W, float H) => new Rect(W * 0.62f, H * 0.1f, W * 0.33f, H * 0.62f);
 
@@ -596,6 +661,17 @@ public class MiniPuzzles : MonoBehaviour
         static readonly string[] Lines = { "07:40  집 출발", "07:52  정류장 버스", "08:30  회사 도착", "19:30  편의점 — 술" };
         static readonly int[] Answer = { 2, 0, 4, 3 };            // surv_3 gate, surv_1 bus stop, surv_5 office, surv_4 store
         public override string Title => "계획 벽 — 시간표와 사진";
+        public override string[] Steps => new[] { "왼쪽 사진 하나 고르기", "그 장소의 시간 칸에 놓기" };
+        public override int Now => pick < 0 ? 0 : 1;
+        public override string[] Cue
+        {
+            get
+            {
+                if (pick >= 0) { for (int k = 0; k < 4; k++) if (slot[k] < 0) return new[] { "slot" + k }; return null; }
+                for (int k = 0; k < 6; k++) if (!slot.Contains(k)) return new[] { "photo" + k };
+                return null;
+            }
+        }
         public override string Help => "사진 고르기 → 시간표 칸 클릭";
         public override Rect Area(float W, float H) => new Rect(W * 0.06f, H * 0.06f, W * 0.88f, H * 0.76f);
         public override void Begin() => photos = Enumerable.Range(1, 6).Select(i => Load("surv_" + i)).ToArray();
@@ -671,6 +747,9 @@ public class MiniPuzzles : MonoBehaviour
         static readonly float[] Light = { 1f, 1f, 0.97f, 0.92f, 0.85f, 0.38f };
         const float Target = 0.64f;
         public override string Title => "확대기 — 조리개와 초점";
+        public override string[] Steps => new[] { "조리개 조이기 (숫자가 클수록 조임)", "초점 링을 끌어 선명하게" };
+        public override int Now => f >= 4 ? 1 : 0;
+        public override string[] Cue => f >= 4 ? new[] { "focus" } : new[] { "f5", "f4", "f3" };
         public override string Help => "조리개 클릭 · 초점 링 끌기 (← →)";
         public override Rect Area(float W, float H) => new Rect(W * 0.6f, H * 0.06f, W * 0.36f, H * 0.76f);
         GameObject easel, beam;
@@ -797,6 +876,10 @@ public class MiniPuzzles : MonoBehaviour
         int step;
         static readonly string[] S = { "2.4", "4.8", "9.5" };
         public override string Title => "카세트 녹음기 — 속도";
+        public override string[] Steps => new[] { "재생 속도 고르기", "▶ 재생으로 들어 보기", "말이 들리는 속도 찾기" };
+        public override int Now => playing > 0 ? 2 : picked ? 1 : 0;
+        public override string[] Cue => playing > 0 ? null : picked ? new[] { "play" } : new[] { "s0", "s1", "s2" };
+        bool picked;
         public override string Help => "속도 고르기 · 재생";
         public override bool Ready() => GameState.Has("cassette4_spliced");
 
@@ -820,7 +903,7 @@ public class MiniPuzzles : MonoBehaviour
         public override void Tick()
         {
             if (solved) return;
-            for (int i = 0; i < 3; i++) if (m.Clicked("s" + i) && playing < 0) speed = i;
+            for (int i = 0; i < 3; i++) if (m.Clicked("s" + i) && playing < 0) { speed = i; picked = true; }
             if (m.Clicked("play") && playing < 0)
             {
                 playing = Time.time; step = 0;
@@ -899,6 +982,8 @@ public class MiniPuzzles : MonoBehaviour
         readonly List<int> row = new List<int>();
         Texture2D[] tex;
         public override string Title => "계획 벽 — 시간 순서";
+        public override string[] Steps => new[] { "카드 아래 날짜 보기", "가장 오래된 것부터 차례로 클릭" };
+        public override int Now => row.Count > 0 ? 1 : 0;
         public override string Help => "오래된 것부터 차례로 클릭 · 놓인 칸 클릭: 거기부터 되돌리기";
         public override Rect Area(float W, float H) => new Rect(W * 0.04f, H * 0.06f, W * 0.92f, H * 0.76f);
 
