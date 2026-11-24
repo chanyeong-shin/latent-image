@@ -68,7 +68,7 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Click("D07_cropped", null);
         yield return Click("R10_plan_today", null);
         yield return Click("D13_timetable", null);
-        yield return Click("P18_film_camera", "film_rewound");
+        yield return Mini("P18_film_camera", "rewind", "film_rewound");   // 2026-11-24 퍼즐 보강 Q1
         yield return Use("P02_cassette_0", "P03_cassette_recorder", "cassette_in_recorder");
         yield return Click("P12_dev_tank", "tank_opened");
         yield return Use("P04_key", "F02_desk", "desk_drawer_open");
@@ -84,9 +84,10 @@ public class PlaythroughAudit : MonoBehaviour
         yield return new WaitForSeconds(4.5f);
         yield return Shot("act2_start");
         // ---- 2
-        yield return Use("C04_chem_jug", "P07_dev_tray_0", "tray0_filled");
-        yield return Use("P11_graduate", "P07_dev_tray_1", "tray1_filled");
-        yield return Use("C04_chem_jug", "P07_dev_tray_2", "tray2_filled");
+        // Q3: the cylinder is filled at the chemical bottles by dilution, one bath at a time
+        yield return MixInto("P07_dev_tray_0", "tray0_filled");
+        yield return MixInto("P07_dev_tray_1", "tray1_filled");
+        yield return MixInto("P07_dev_tray_2", "tray2_filled");
         yield return Use("C03_water_bottle", "P07_dev_tray_3", "tray3_filled");
         yield return Use("P10_tongs_0", "P07_dev_tray_0", "tray0_tongs");
         yield return Use("P10_tongs_1", "P07_dev_tray_1", "tray1_tongs");
@@ -100,16 +101,19 @@ public class PlaythroughAudit : MonoBehaviour
         if (r == 'C') yield return new WaitForSeconds(13f);
         else yield return new WaitForSeconds(3f);   // the burn (A) darkens over 2.5 s
         yield return Shot("after_choice2");
-        yield return Click("P26_diy_camera_kit", "pinhole_seen");
+        yield return Mini("P26_diy_camera_kit", "pinhole", "pinhole_seen");
         yield return Click("F11_large_format_camera", "bellows_searched");
         yield return Use("P04_key_2", "F10_flat_file", "flat_file_open");
-        yield return Click("R10_planning_board", "board1_done");
+        yield return Mini("R10_planning_board", "board1", "board1_done");
         yield return new WaitForSeconds(4.5f);
         yield return Shot("act3_start");
         // ---- 3
         yield return Click("P14_light_box", "neg_pos_compared");
         yield return Use("FILM_cut_pieces", "F05_enlarger", "film_in_enlarger");
+        yield return Mini("F05_enlarger", "enlarger", "enlarger_focused");
         yield return Use("P24_cassette_splicer", "P02_cassette_3", "cassette4_spliced");
+        yield return Mini("P03_cassette_recorder", "tape", "cassette4_heard");
+        yield return Mini("R10_planning_board", "board2", "board2_done");
         yield return Click("R08_bulb", "bulb_on");
         yield return new WaitForSeconds(2f);
         yield return Shot("bulb_on");
@@ -302,6 +306,46 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Pick(item);
         if (insp.Held == null) { report.steps.Add(new Step { n = ++n, what = "use", target = target, item = item, expect = expect, result = "SKIPPED (pick failed)" }); yield break; }
         yield return UseHeld(target, expect);
+    }
+
+    // a hands-on panel (MiniPuzzles): click the object, then the scripted hands press the panel's real buttons
+    IEnumerator Mini(string id, string panel, string expect)
+    {
+        yield return Click(id, null, leave: false);
+        yield return SolvePanel(panel, expect);
+        if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
+    }
+
+    IEnumerator SolvePanel(string panel, string expect)
+    {
+        var s = new Step { n = ++n, what = "panel", target = panel, expect = expect };
+        report.steps.Add(s);
+        for (float t = 0; t < 3f && MiniPuzzles.Instance.Current != panel; t += Time.deltaTime) yield return null;
+        if (MiniPuzzles.Instance.Current != panel) { s.result = "PANEL NOT OPEN"; yield break; }
+        yield return new WaitForSeconds(0.6f);
+        yield return Capture($"{n:00}_panel_{panel}.png");
+        PlayInput.Scripted = true;
+        yield return MiniPuzzles.Instance.Script(panel);
+        PlayInput.Scripted = false;
+        yield return new WaitForSeconds(0.3f);
+        s.shot = $"{n:00}_panel_{panel}_done.png";
+        yield return Capture(s.shot);
+        s.result = GameState.Has(expect) ? "ok" : "FLAG MISSING";
+        for (float t = 0; t < 4f && MiniPuzzles.Open; t += Time.deltaTime) yield return null;
+    }
+
+    // pick the cylinder, mix at the bottles, carry it to the tray
+    IEnumerator MixInto(string tray, string expect)
+    {
+        yield return Pick("P11_graduate");
+        var s = new Step { n = ++n, what = "use", target = "C04_chem_jug", item = "P11_graduate", expect = "mini_mix" };
+        report.steps.Add(s);
+        yield return Aim("C04_chem_jug", s);
+        if (s.result != null) { yield return ShotFor(s); if (insp.Held != null) insp.PutBack(); yield break; }
+        insp.Click(insp.Aimed);
+        s.result = "ok";
+        yield return SolvePanel("mix", null);
+        yield return UseHeld(tray, expect);
     }
 
     IEnumerator Look(string id)

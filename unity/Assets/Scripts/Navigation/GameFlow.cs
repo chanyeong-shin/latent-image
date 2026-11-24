@@ -15,7 +15,7 @@ public class GameFlow : MonoBehaviour
     GameMenu menu;
 
     public int Act { get; private set; } = -1;
-    public bool OverlayUp => titleOpen || (menu != null && menu.Paused) || flashWhite > 0.01f || dateAlpha > 0.05f || fadeBlack > 0.01f || negOpen || dialOpen || endingAlpha > 0;          // -1 title, 0 opening, 1..4, 5 ending
+    public bool OverlayUp => titleOpen || (menu != null && menu.Paused) || flashWhite > 0.01f || dateAlpha > 0.05f || fadeBlack > 0.01f || negOpen || dialOpen || endingAlpha > 0 || MiniPuzzles.Open;          // -1 title, 0 opening, 1..4, 5 ending
     readonly Dictionary<int, char> choices = new Dictionary<int, char>();
     public bool TitleOpen => titleOpen;
     public string LastEnding => lastEnding;
@@ -42,6 +42,8 @@ public class GameFlow : MonoBehaviour
         if (insp == null) insp = GetComponent<InspectController>();
         if (walker == null) walker = GetComponent<PlayerWalker>();
         menu = GetComponent<GameMenu>();
+        // the hands-on puzzle panels (2026-11-24 퍼즐 보강) live on the player next to the flow
+        if (GetComponent<MiniPuzzles>() == null) gameObject.AddComponent<MiniPuzzles>();
     }
 
     // ---- monologue (Resources/Story/monologue.json): short dry lines that keep the player oriented
@@ -451,9 +453,18 @@ public class GameFlow : MonoBehaviour
                 break;
             case "mirror_uncovered":
                 Caption("[천이 미끄러져 내린다]", 2f);
+                SwapMemo();
                 break;
             case "candle_lit":
-                Caption("[촛농 속에 숫자가 비친다: 0 5 0 7]", 5f);
+                // 2026-11-24 퍼즐 보강 (Q10): the number is no longer handed over. The wax shows the word, the
+                // calendar (May 2021, the 7th ringed), the bottle labels (05 / 07) and the mirror memo hold the rest.
+                Caption("[촛농 속에 글씨가 비친다: 그날]", 5f);
+                break;
+            case "liquid_wrong":
+                Caption("[이 트레이에 넣을 액체가 아니다 · 라벨과 순서표를 다시 본다]", 3f);
+                break;
+            case "tongs_order":
+                Caption("[순서가 아니다 · 현상부터, 트레이를 채운 뒤에]", 3f);
                 break;
         }
         if (f.StartsWith("choice") && f.Length == 9) Choose(f[6] - '0', f[8]);
@@ -790,7 +801,26 @@ public class GameFlow : MonoBehaviour
             if (neg != null) neg.SetVisible(true);
             StartCoroutine(LeaveSoon(1.6f));                   // he sees the strip on the safe, then steps back
         }
-        else { Caption("[다이얼이 헛돈다]", 1.5f); dialInput = ""; dialShake = 0.4f; }
+        else
+        {
+            Caption("[다이얼이 헛돈다]", 1.5f); dialInput = ""; dialShake = 0.4f;
+            if (++dialFails == 2) GameState.Raise("hint_safe");
+        }
+    }
+
+    int dialFails;
+
+    // the pencil memo on the mirror frame used to end in the number itself (05 · 07); it points at the day now
+    static void SwapMemo()
+    {
+        var t = Resources.Load<Texture2D>("Story/puzzle/mirror_memo");
+        var memo = FindRoom("D05_mirror_memo");
+        if (t == null || memo == null) return;
+        foreach (var r in memo.GetComponentsInChildren<Renderer>(true))
+        {
+            r.material.SetTexture("_BaseColorMap", t);
+            if (r.material.HasProperty("_MainTex")) r.material.SetTexture("_MainTex", t);
+        }
     }
 
     IEnumerator LeaveSoon(float s)
@@ -944,7 +974,7 @@ public class GameFlow : MonoBehaviour
         if (t != null) foreach (var r in t.GetComponentsInChildren<Renderer>(true)) r.enabled = on;
     }
 
-    void Caption(string text, float seconds) => captions.Add((text, Time.time + seconds));
+    public void Caption(string text, float seconds) => captions.Add((text, Time.time + seconds));
 
     // ------------------------------------------------------------------ overlay
     public static bool HideOverlay;   // dev captures: the frame without any UI (composition guides for image drafts)

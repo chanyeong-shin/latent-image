@@ -18,6 +18,9 @@ public static class GameState
         Changed?.Invoke(flag);
     }
 
+    // a state that can end again (what the measuring cylinder holds right now)
+    public static void Unset(string flag) => flags.Remove(flag);
+
     public static IEnumerable<string> All => flags;
 
     public static void Clear() => flags.Clear();

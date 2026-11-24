@@ -2697,22 +2697,44 @@ MonoBehaviour:
   id: P07_dev_tray_0
   label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
   uses:
-  - with: P11_graduate|C04_chem_jug|C03_water_bottle
+  - with: P11_graduate
     effects:
     - fill
     - return
     - flag:tray0_filled
-    needs: act2
+    - event:mix_used
+    needs: mix_dev
     until: 
     once: 1
     hint: 
-  - with: P10_tongs_*
+  - with: P11_graduate|C03_water_bottle
+    effects:
+    - event:liquid_wrong
+    needs: act2
+    until: tray0_filled
+    once: 0
+    hint: 
+  - with: P10_tongs_0
     effects:
     - place
     - flag:tray0_tongs
-    needs: act2
+    needs: tray0_filled
     until: 
     once: 1
+    hint: 
+  - with: P10_tongs_0
+    effects:
+    - event:tongs_order
+    needs: act2
+    until: tray0_tongs
+    once: 0
+    hint: 
+  - with: P10_tongs_*
+    effects:
+    - event:tongs_wrong
+    needs: act2
+    until: 
+    once: 0
     hint: 
   parts:
   - {fileID: 287415251}
@@ -4105,10 +4127,10 @@ MonoBehaviour:
   uses:
   - with: 
     effects:
-    - flag:film_rewound
+    - event:mini_rewind
     needs: act1
-    until: 
-    once: 1
+    until: film_rewound
+    once: 0
     hint: 
   parts:
   - {fileID: 287415239}
@@ -5672,10 +5694,10 @@ MonoBehaviour:
   uses:
   - with: 
     effects:
-    - flag:pinhole_seen
+    - event:mini_pinhole
     needs: act2
-    until: 
-    once: 1
+    until: pinhole_seen
+    once: 0
     hint: 
   parts:
   - {fileID: 287415233}
@@ -5769,10 +5791,17 @@ MonoBehaviour:
   uses:
   - with: 
     effects:
-    - flag:board1_done
+    - event:mini_board1
     needs: flat_file_open
-    until: 
-    once: 1
+    until: board1_done
+    once: 0
+    hint: 
+  - with: 
+    effects:
+    - event:mini_board2
+    needs: film_in_enlarger
+    until: board2_done
+    once: 0
     hint: 
   parts:
   - {fileID: 1434851508}
@@ -6578,22 +6607,44 @@ MonoBehaviour:
   id: P07_dev_tray_2
   label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
   uses:
-  - with: P11_graduate|C04_chem_jug|C03_water_bottle
+  - with: P11_graduate
     effects:
     - fill
     - return
     - flag:tray2_filled
-    needs: act2
+    - event:mix_used
+    needs: mix_fix
     until: 
     once: 1
     hint: 
-  - with: P10_tongs_*
+  - with: P11_graduate|C03_water_bottle
+    effects:
+    - event:liquid_wrong
+    needs: act2
+    until: tray2_filled
+    once: 0
+    hint: 
+  - with: P10_tongs_2
     effects:
     - place
     - flag:tray2_tongs
-    needs: act2
+    needs: tray1_tongs
     until: 
     once: 1
+    hint: 
+  - with: P10_tongs_2
+    effects:
+    - event:tongs_order
+    needs: act2
+    until: tray2_tongs
+    once: 0
+    hint: 
+  - with: P10_tongs_*
+    effects:
+    - event:tongs_wrong
+    needs: act2
+    until: 
+    once: 0
     hint: 
   parts:
   - {fileID: 287415248}
@@ -7988,7 +8039,7 @@ GameObject:
   m_Component:
   - component: {fileID: 677248645}
   - component: {fileID: 677248643}
-  - component: {fileID: 677248644}
+  - component: {fileID: 677248646}
   m_Layer: 0
   m_Name: HOT_C04_chem_jug
   m_TagString: Untagged
@@ -8009,7 +8060,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Hotspot
   id: C04_chem_jug
-  label: "\uC57D\uD488 \uC6A9\uAE30"
+  label: "\uC57D\uD488 \uC6D0\uC561 \uBCD1"
   inspectPosition: {x: 0, y: 0, z: 0}
   inspectLookAt: {x: 0, y: 0, z: 0}
   inspectFov: 40
@@ -8019,23 +8070,6 @@ MonoBehaviour:
     m_Center: {x: 2, y: 0.14999999, z: -1.1200001}
     m_Extent: {x: 0.042706944, y: 0.14999999, z: 0.09160757}
   hasInspect: 0
---- !u!114 &677248644
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 677248642}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 88fc9a75dd3fb6949ba6db4ce79f9c25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Pickable
-  id: C04_chem_jug
-  label: "\uC57D\uD488 \uC6A9\uAE30"
-  parts:
-  - {fileID: 287415275}
-  startHidden: 0
 --- !u!4 &677248645
 Transform:
   m_ObjectHideFlags: 0
@@ -8051,6 +8085,30 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1755081246}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &677248646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 677248642}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d511e1180d8a16449b17a0fda4479aa9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::UseTarget
+  id: C04_chem_jug
+  label: "\uC57D\uD488 \uC6D0\uC561 \uBCD1"
+  uses:
+  - with: P11_graduate
+    effects:
+    - event:mini_mix
+    needs: act2
+    until: 
+    once: 0
+    hint: 
+  parts:
+  - {fileID: 287415275}
 --- !u!1 &684445528
 GameObject:
   m_ObjectHideFlags: 0
@@ -8633,6 +8691,13 @@ MonoBehaviour:
     - flag:cassette_in_recorder
     needs: act1
     until: 
+    once: 0
+    hint: 
+  - with: 
+    effects:
+    - event:mini_tape
+    needs: cassette4_spliced
+    until: cassette4_heard
     once: 0
     hint: 
   parts:
@@ -17927,7 +17992,7 @@ MonoBehaviour:
   id: P07_dev_tray_3
   label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
   uses:
-  - with: C03_water_bottle|P11_graduate
+  - with: C03_water_bottle
     effects:
     - fill
     - return
@@ -17935,6 +18000,13 @@ MonoBehaviour:
     needs: act2
     until: 
     once: 1
+    hint: 
+  - with: P11_graduate
+    effects:
+    - event:liquid_wrong
+    needs: act2
+    until: tray3_filled
+    once: 0
     hint: 
   parts:
   - {fileID: 287415230}
@@ -19952,6 +20024,13 @@ MonoBehaviour:
     until: 
     once: 1
     hint: 
+  - with: 
+    effects:
+    - event:mini_enlarger
+    needs: film_in_enlarger
+    until: enlarger_focused
+    once: 0
+    hint: 
   - with: P24_cassette_splicer
     effects:
     - return
@@ -20882,22 +20961,44 @@ MonoBehaviour:
   id: P07_dev_tray_1
   label: "\uD604\uC0C1 \uD2B8\uB808\uC774"
   uses:
-  - with: P11_graduate|C04_chem_jug|C03_water_bottle
+  - with: P11_graduate
     effects:
     - fill
     - return
     - flag:tray1_filled
-    needs: act2
+    - event:mix_used
+    needs: mix_stop
     until: 
     once: 1
     hint: 
-  - with: P10_tongs_*
+  - with: P11_graduate|C03_water_bottle
+    effects:
+    - event:liquid_wrong
+    needs: act2
+    until: tray1_filled
+    once: 0
+    hint: 
+  - with: P10_tongs_1
     effects:
     - place
     - flag:tray1_tongs
-    needs: act2
+    needs: tray0_tongs
     until: 
     once: 1
+    hint: 
+  - with: P10_tongs_1
+    effects:
+    - event:tongs_order
+    needs: act2
+    until: tray1_tongs
+    once: 0
+    hint: 
+  - with: P10_tongs_*
+    effects:
+    - event:tongs_wrong
+    needs: act2
+    until: 
+    once: 0
     hint: 
   parts:
   - {fileID: 287415250}
@@ -22389,7 +22490,7 @@ MonoBehaviour:
   - with: 
     effects:
     - flag:bulb_on
-    needs: film_in_enlarger
+    needs: board2_done
     until: 
     once: 1
     hint: 

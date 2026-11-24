@@ -1,5 +1,5 @@
 {
- "note": "기획_마스터.md 3장 전체 흐름의 물건·사용 데이터 (2026-11-22 v2). needs=그 막(이상)에서만, until=그 플래그가 서면 더 이상 안 됨. 들고 있을 때 안내 문구는 없다: 맞는 곳을 눌러야만 일어난다. 막 전환·선택 이벤트·금고 다이얼·엔딩은 GameFlow.cs.",
+ "note": "기획_마스터.md 3장 전체 흐름의 물건·사용 데이터 (2026-11-22 v2). needs=그 막(이상)에서만, until=그 플래그가 서면 더 이상 안 됨. 들고 있을 때 안내 문구는 없다: 맞는 곳을 눌러야만 일어난다. 막 전환·선택 이벤트·금고 다이얼·엔딩은 GameFlow.cs. / 2026-11-24 퍼즐 보강: event:mini_<이름>은 MiniPuzzles 패널(되감기·희석·핀홀·보드1·확대기·테이프 속도·보드2). 패널은 닫았다 다시 열 수 있게 once=false, 풀면 until 플래그.",
  "items": [
   {
    "id": "P04_key",
@@ -65,10 +65,6 @@
   {
    "id": "P11_graduate",
    "label": "계량 실린더"
-  },
-  {
-   "id": "C04_chem_jug",
-   "label": "약품 용기"
   },
   {
    "id": "C03_water_bottle",
@@ -257,8 +253,10 @@
     {
      "with": "",
      "needs": "act1",
+     "until": "film_rewound",
+     "once": false,
      "effects": [
-      "flag:film_rewound"
+      "event:mini_rewind"
      ]
     }
    ]
@@ -320,25 +318,45 @@
    "label": "현상 트레이",
    "uses": [
     {
-     "with": "P11_graduate|C04_chem_jug|C03_water_bottle",
-     "needs": "act2",
+     "with": "P11_graduate",
+     "needs": "mix_dev",
      "effects": [
       "fill",
       "return",
-      "flag:tray0_filled"
+      "flag:tray0_filled",
+      "event:mix_used"
+     ]
+    },
+    {
+     "with": "P11_graduate|C03_water_bottle",
+     "needs": "act2",
+     "until": "tray0_filled",
+     "once": false,
+     "effects": [
+      "event:liquid_wrong"
      ]
     },
     {
      "with": "P10_tongs_0",
-     "needs": "act2",
+     "needs": "tray0_filled",
      "effects": [
       "place",
       "flag:tray0_tongs"
      ]
     },
     {
+     "with": "P10_tongs_0",
+     "needs": "act2",
+     "until": "tray0_tongs",
+     "once": false,
+     "effects": [
+      "event:tongs_order"
+     ]
+    },
+    {
      "with": "P10_tongs_*",
      "needs": "act2",
+     "once": false,
      "effects": [
       "event:tongs_wrong"
      ]
@@ -350,25 +368,45 @@
    "label": "현상 트레이",
    "uses": [
     {
-     "with": "P11_graduate|C04_chem_jug|C03_water_bottle",
-     "needs": "act2",
+     "with": "P11_graduate",
+     "needs": "mix_stop",
      "effects": [
       "fill",
       "return",
-      "flag:tray1_filled"
+      "flag:tray1_filled",
+      "event:mix_used"
+     ]
+    },
+    {
+     "with": "P11_graduate|C03_water_bottle",
+     "needs": "act2",
+     "until": "tray1_filled",
+     "once": false,
+     "effects": [
+      "event:liquid_wrong"
      ]
     },
     {
      "with": "P10_tongs_1",
-     "needs": "act2",
+     "needs": "tray0_tongs",
      "effects": [
       "place",
       "flag:tray1_tongs"
      ]
     },
     {
+     "with": "P10_tongs_1",
+     "needs": "act2",
+     "until": "tray1_tongs",
+     "once": false,
+     "effects": [
+      "event:tongs_order"
+     ]
+    },
+    {
      "with": "P10_tongs_*",
      "needs": "act2",
+     "once": false,
      "effects": [
       "event:tongs_wrong"
      ]
@@ -380,25 +418,45 @@
    "label": "현상 트레이",
    "uses": [
     {
-     "with": "P11_graduate|C04_chem_jug|C03_water_bottle",
-     "needs": "act2",
+     "with": "P11_graduate",
+     "needs": "mix_fix",
      "effects": [
       "fill",
       "return",
-      "flag:tray2_filled"
+      "flag:tray2_filled",
+      "event:mix_used"
+     ]
+    },
+    {
+     "with": "P11_graduate|C03_water_bottle",
+     "needs": "act2",
+     "until": "tray2_filled",
+     "once": false,
+     "effects": [
+      "event:liquid_wrong"
      ]
     },
     {
      "with": "P10_tongs_2",
-     "needs": "act2",
+     "needs": "tray1_tongs",
      "effects": [
       "place",
       "flag:tray2_tongs"
      ]
     },
     {
+     "with": "P10_tongs_2",
+     "needs": "act2",
+     "until": "tray2_tongs",
+     "once": false,
+     "effects": [
+      "event:tongs_order"
+     ]
+    },
+    {
      "with": "P10_tongs_*",
      "needs": "act2",
+     "once": false,
      "effects": [
       "event:tongs_wrong"
      ]
@@ -410,12 +468,21 @@
    "label": "현상 트레이",
    "uses": [
     {
-     "with": "C03_water_bottle|P11_graduate",
+     "with": "C03_water_bottle",
      "needs": "act2",
      "effects": [
       "fill",
       "return",
       "flag:tray3_filled"
+     ]
+    },
+    {
+     "with": "P11_graduate",
+     "needs": "act2",
+     "until": "tray3_filled",
+     "once": false,
+     "effects": [
+      "event:liquid_wrong"
      ]
     }
    ]
@@ -471,8 +538,10 @@
     {
      "with": "",
      "needs": "act2",
+     "until": "pinhole_seen",
+     "once": false,
      "effects": [
-      "flag:pinhole_seen"
+      "event:mini_pinhole"
      ]
     }
    ]
@@ -513,8 +582,19 @@
     {
      "with": "",
      "needs": "flat_file_open",
+     "until": "board1_done",
+     "once": false,
      "effects": [
-      "flag:board1_done"
+      "event:mini_board1"
+     ]
+    },
+    {
+     "with": "",
+     "needs": "film_in_enlarger",
+     "until": "board2_done",
+     "once": false,
+     "effects": [
+      "event:mini_board2"
      ]
     }
    ]
@@ -529,6 +609,15 @@
      "effects": [
       "return",
       "flag:film_in_enlarger"
+     ]
+    },
+    {
+     "with": "",
+     "needs": "film_in_enlarger",
+     "until": "enlarger_focused",
+     "once": false,
+     "effects": [
+      "event:mini_enlarger"
      ]
     },
     {
@@ -568,6 +657,15 @@
       "place",
       "flag:cassette_in_recorder"
      ]
+    },
+    {
+     "with": "",
+     "needs": "cassette4_spliced",
+     "until": "cassette4_heard",
+     "once": false,
+     "effects": [
+      "event:mini_tape"
+     ]
     }
    ]
   },
@@ -577,7 +675,7 @@
    "uses": [
     {
      "with": "",
-     "needs": "film_in_enlarger",
+     "needs": "board2_done",
      "effects": [
       "flag:bulb_on"
      ]
@@ -670,6 +768,20 @@
      "effects": [
       "place",
       "flag:memo_in_bucket"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C04_chem_jug",
+   "label": "약품 원액 병",
+   "uses": [
+    {
+     "with": "P11_graduate",
+     "needs": "act2",
+     "once": false,
+     "effects": [
+      "event:mini_mix"
      ]
     }
    ]
