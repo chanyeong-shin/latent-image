@@ -142,6 +142,8 @@ public class InspectController : MonoBehaviour
         return a.hasInspect ? "살펴보기" : null;
     }
 
+    static readonly string[] NoCloseUp = { "R04_door_handle", "P25_inner_lock_timer", "F15_in_use_lamp", "F14_safelight", "R08_bulb" };
+
     public void Click(Hotspot a)
     {
         if (ActionFor(a, out var target, out var use, out var pick) == null)
@@ -158,7 +160,10 @@ public class InspectController : MonoBehaviour
             if (item != null || !a.hasInspect) return;   // used an item: stay walking
             // a choice (hide behind the curtain, raise the frame...) is staged by GameFlow: no inspect view on top
             if (System.Array.Exists(use.effects, e => e.StartsWith("choice"))) return;
+            // a switch or the door (shut the door, lock, lamp, safelight, the bulb cord): nothing to read up close, the
+            // view stays where it is (user 2026-11-26: "불 키거나 문 닫거나 이런 게 확대 안 되게")
         }
+        if (System.Array.IndexOf(NoCloseUp, a.id) >= 0) { GameState.Raise("look:" + a.id); return; }   // its line, no glide
         // the use may have started a staged moment that took control (the steel door starts the ending):
         // then no inspect view on top of it (this was why ending B showed the door instead of the burning bucket)
         if (!enabled) return;

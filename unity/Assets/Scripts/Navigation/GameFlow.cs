@@ -91,33 +91,48 @@ public class GameFlow : MonoBehaviour
     // The first step whose prerequisites are all set and whose goal is not yet set is the one he names.
     // Each step has three lines, from what to do, to where, to how; while he stays stuck the next one comes, and any
     // progress starts again from the first (user: "길을 못 찾으면 힌트를 혼잣말로 계속 알려주면 좋겠다").
-    static readonly (string[] after, string goal, string[] lines)[] Steps =
+    // 2026-11-26 (user: "게임을 어떻게 진행해야 하는지 모른다 ... 왼쪽 위에 목표를 표기하자"): each step also has a
+    // short objective, shown at the top left (reference concept/objective_2026-11-26/ref_*.png). The objective says
+    // what; the lines he says while stuck start from where (lines[1]).
+    static readonly (string[] after, string goal, string objective, string[] lines)[] Steps =
     {
-        (new[] { "intro_done" }, "door_shut", new[] { "문부터 닫아야 한다.", "손잡이를 잡아 닫자.", "문 오른쪽 손잡이를 당겨 닫자." }),
-        (new[] { "door_shut" }, "lock_on", new[] { "다음은 잠금.", "손잡이 위 둥근 다이얼이다.", "초록 바늘 타이머를 돌려 잠그자." }),
-        (new[] { "lock_on" }, "lamp_on", new[] { "불을 켜야 한다.", "문 바로 위에 있다.", "고개를 들어 문 위 '사용 중' 표지를 켜자." }),
-        (new[] { "lamp_on" }, "safelight_on", new[] { "안전등만 남았다.", "싱크대 쪽 벽 위에 있다.", "싱크대 위 작은 사각 등을 켜면 된다." }),
-        (new[] { "act1" }, "film_rewound", new[] { "필름부터 꺼내야 한다.", "책상 위 망원 필름 카메라를 확인하자.", "되감기 해제 버튼을 먼저 누르고 크랭크를 돌리자." }),
-        (new[] { "film_rewound" }, "tank_opened", new[] { "서랍 열쇠가 필요하다.", "싱크대 쪽 암실 도구를 살펴보자.", "둥근 필름 현상 탱크 뚜껑을 열어 보자." }),
-        (new[] { "tank_opened" }, "desk_drawer_open", new[] { "열쇠를 써야 한다.", "황동 열쇠로 책상 서랍을 열자.", "열쇠를 든 채로 책상 서랍에 대자." }),
-        (new[] { "choice1_done" }, "act2", new[] { "불빛을 바꿔야 한다.", "서랍에서 나온 호박색 필터를 보자.", "필터를 들고 싱크대 위 안전등에 대자." }),
-        (new[] { "act2" }, "trays_filled", new[] { "약부터 만들어야 한다.", "계량 실린더로 약품 원액을 희석하자.", "원액 병 라벨 비율에 맞춰 섞은 뒤 맞는 트레이에 붓자. 수세엔 생수." }),
-        (new[] { "trays_filled" }, "print_event", new[] { "이제 집게를 쓸 차례다.", "벽의 작업 순서표를 확인하자.", "색에 맞춰 현상(빨강), 정지(노랑), 정착(파랑) 순으로 옮기자." }),
-        (new[] { "choice2_done" }, "pinhole_seen", new[] { "수제 카메라를 살펴보자.", "책상 위 작은 나무 상자다.", "간유리를 돌려 거꾸로 맺힌 상을 바로 세우자." }),
-        (new[] { "pinhole_seen" }, "bellows_searched", new[] { "구석의 대형 카메라를 보자.", "주름상자(벨로우즈) 틈을 살펴보자.", "주름 사이를 건드리면 열쇠가 떨어진다." }),
-        (new[] { "bellows_searched" }, "flat_file_open", new[] { "작은 열쇠를 써야 한다.", "남쪽 구석의 도면함이다.", "작은 열쇠를 들고 도면함에 대자." }),
-        (new[] { "flat_file_open" }, "board1_done", new[] { "계획 벽을 다시 보자.", "감시 사진과 시간표를 대조하자.", "시간표의 장소를 사진에서 찾아 빈칸에 넣자." }),
-        (new[] { "act3" }, "film_in_enlarger", new[] { "확대기로 볼 게 있다.", "잘린 필름 조각을 확대기에 올려 보자.", "작업대 위 필름 조각을 들고 확대기에 대자." }),
-        (new[] { "film_in_enlarger" }, "enlarger_focused", new[] { "초점이 맞지 않는다.", "노출 노트의 F값 비교 컷을 참고하자.", "조리개를 높여 심도를 깊게 하고 뒤쪽에 초점을 맞추자." }),
-        (new[] { "enlarger_focused" }, "cassette4_spliced", new[] { "끊어진 테이프가 있다.", "카세트 ④가 끊어져 있다.", "테이프 접합 키트를 들고 카세트 ④에 대자." }),
-        (new[] { "cassette4_spliced" }, "cassette4_heard", new[] { "녹음기로 들어 봐야 한다.", "재생 속도가 맞지 않는다.", "녹음기 속도를 가운데 표준 눈금으로 맞추고 재생하자." }),
-        (new[] { "cassette4_heard" }, "board2_done", new[] { "계획 벽을 다시 보자.", "카드 아래 적힌 연도를 확인하자.", "2020년부터 가장 오래된 날짜 순으로 놓자." }),
-        (new[] { "board2_done" }, "bulb_on", new[] { "불을 켜야겠다.", "방 가운데 천장을 올려다보자.", "천장에 매달린 맨전구 줄을 당겨 켜자." }),
-        (new[] { "act4" }, "mirror_uncovered", new[] { "거울을 살펴보자.", "덮어 둔 거울 천을 벗겨 보자.", "안락의자 쪽 벽의 덮인 거울이다." }),
-        (new[] { "mirror_uncovered" }, "candle_lit", new[] { "불이 필요하다.", "라이터로 초를 녹여 보자.", "라이터를 들고 타다 남은 초에 대자." }),
-        (new[] { "candle_lit" }, "safe_open", new[] { "금고를 열어야 한다.", "번호는 그날 날짜다.", "달력이 멈춘 달과 동그라미 친 날의 네 자리 숫자다." }),
-        (new[] { "safe_open" }, "dawn", new[] { "필름을 확인해야 한다.", "3컷 네거티브를 라이트박스에 올리자.", "금고에서 나온 필름을 들고 라이트박스에 대자." }),
+        (new[] { "intro_done" }, "door_shut", "철문 닫기", new[] { "문부터 닫아야 한다.", "손잡이를 잡아 닫자.", "문 오른쪽 손잡이를 당겨 닫자." }),
+        (new[] { "door_shut" }, "lock_on", "타이머로 문 잠그기", new[] { "다음은 잠금.", "손잡이 위 둥근 다이얼이다.", "초록 바늘 타이머를 돌려 잠그자." }),
+        (new[] { "lock_on" }, "lamp_on", "문 위 '사용 중' 등 켜기", new[] { "불을 켜야 한다.", "문 바로 위에 있다.", "고개를 들어 문 위 '사용 중' 표지를 켜자." }),
+        (new[] { "lamp_on" }, "safelight_on", "안전등 켜기", new[] { "안전등만 남았다.", "싱크대 쪽 벽 위에 있다.", "싱크대 위 작은 사각 등을 켜면 된다." }),
+        (new[] { "act1" }, "film_rewound", "카메라 속 필름 되감기", new[] { "필름부터 꺼내야 한다.", "책상 위 망원 필름 카메라를 확인하자.", "되감기 해제 버튼을 먼저 누르고 크랭크를 돌리자." }),
+        (new[] { "film_rewound" }, "tank_opened", "서랍 열쇠 찾기", new[] { "서랍 열쇠가 필요하다.", "싱크대 쪽 암실 도구를 살펴보자.", "둥근 필름 현상 탱크 뚜껑을 열어 보자." }),
+        (new[] { "tank_opened" }, "desk_drawer_open", "책상 서랍 열기", new[] { "열쇠를 써야 한다.", "황동 열쇠로 책상 서랍을 열자.", "열쇠를 든 채로 책상 서랍에 대자." }),
+        (new[] { "choice1_done" }, "act2", "안전등에 호박색 필터 끼우기", new[] { "불빛을 바꿔야 한다.", "서랍에서 나온 호박색 필터를 보자.", "필터를 들고 싱크대 위 안전등에 대자." }),
+        (new[] { "act2" }, "trays_filled", "약품을 희석해 트레이 채우기", new[] { "약부터 만들어야 한다.", "계량 실린더로 약품 원액을 희석하자.", "원액 병 라벨 비율에 맞춰 섞은 뒤 맞는 트레이에 붓자. 수세엔 생수." }),
+        (new[] { "trays_filled" }, "print_event", "작업 순서대로 집게 옮기기", new[] { "이제 집게를 쓸 차례다.", "벽의 작업 순서표를 확인하자.", "색에 맞춰 현상(빨강), 정지(노랑), 정착(파랑) 순으로 옮기자." }),
+        (new[] { "choice2_done" }, "pinhole_seen", "수제 핀홀 카메라 살펴보기", new[] { "수제 카메라를 살펴보자.", "책상 위 작은 나무 상자다.", "간유리를 돌려 거꾸로 맺힌 상을 바로 세우자." }),
+        (new[] { "pinhole_seen" }, "bellows_searched", "대형 카메라 살펴보기", new[] { "구석의 대형 카메라를 보자.", "주름상자(벨로우즈) 틈을 살펴보자.", "주름 사이를 건드리면 열쇠가 떨어진다." }),
+        (new[] { "bellows_searched" }, "flat_file_open", "작은 열쇠로 도면함 열기", new[] { "작은 열쇠를 써야 한다.", "남쪽 구석의 도면함이다.", "작은 열쇠를 들고 도면함에 대자." }),
+        (new[] { "flat_file_open" }, "board1_done", "계획 벽의 사진과 시간표 맞추기", new[] { "계획 벽을 다시 보자.", "감시 사진과 시간표를 대조하자.", "시간표의 장소를 사진에서 찾아 빈칸에 넣자." }),
+        (new[] { "act3" }, "film_in_enlarger", "필름 조각을 확대기에 올리기", new[] { "확대기로 볼 게 있다.", "잘린 필름 조각을 확대기에 올려 보자.", "작업대 위 필름 조각을 들고 확대기에 대자." }),
+        (new[] { "film_in_enlarger" }, "enlarger_focused", "확대기 초점 맞추기", new[] { "초점이 맞지 않는다.", "노출 노트의 F값 비교 컷을 참고하자.", "조리개를 높여 심도를 깊게 하고 뒤쪽에 초점을 맞추자." }),
+        (new[] { "enlarger_focused" }, "cassette4_spliced", "끊어진 카세트 ④ 잇기", new[] { "끊어진 테이프가 있다.", "카세트 ④가 끊어져 있다.", "테이프 접합 키트를 들고 카세트 ④에 대자." }),
+        (new[] { "cassette4_spliced" }, "cassette4_heard", "카세트 ④ 들어 보기", new[] { "녹음기로 들어 봐야 한다.", "재생 속도가 맞지 않는다.", "녹음기 속도를 가운데 표준 눈금으로 맞추고 재생하자." }),
+        (new[] { "cassette4_heard" }, "board2_done", "계획 벽 카드를 시간순으로 놓기", new[] { "계획 벽을 다시 보자.", "카드 아래 적힌 연도를 확인하자.", "2020년부터 가장 오래된 날짜 순으로 놓자." }),
+        (new[] { "board2_done" }, "bulb_on", "천장 맨전구 켜기", new[] { "불을 켜야겠다.", "방 가운데 천장을 올려다보자.", "천장에 매달린 맨전구 줄을 당겨 켜자." }),
+        (new[] { "act4" }, "mirror_uncovered", "덮인 거울 살펴보기", new[] { "거울을 살펴보자.", "덮어 둔 거울 천을 벗겨 보자.", "안락의자 쪽 벽의 덮인 거울이다." }),
+        (new[] { "mirror_uncovered" }, "candle_lit", "초에 불 붙이기", new[] { "불이 필요하다.", "라이터로 초를 녹여 보자.", "라이터를 들고 타다 남은 초에 대자." }),
+        (new[] { "candle_lit" }, "safe_open", "금고 열기", new[] { "금고를 열어야 한다.", "번호는 그날 날짜다.", "달력이 멈춘 달과 동그라미 친 날의 네 자리 숫자다." }),
+        (new[] { "safe_open" }, "dawn", "금고 속 필름 확인하기", new[] { "필름을 확인해야 한다.", "3컷 네거티브를 라이트박스에 올리자.", "금고에서 나온 필름을 들고 라이트박스에 대자." }),
+        (new[] { "dawn" }, "door_open", "철문 열고 나가기", new[] { "이제 나가자.", "들어온 철문이다.", "철문 손잡이를 잡아 문을 열자." }),
+        // the three choices (the things that can be done glow); placed after the steps they interrupt so they win
+        (new[] { "choice1_open" }, "choice1_done", "문밖의 기척에 대처하기", new[] { "뭐라도 해야 한다.", "빛이 닿은 것 중 하나다.", "빛이 닿은 것 중 하나를 고르자." }),
+        (new[] { "choice2_open" }, "choice2_done", "떠오르는 사진을 어떻게 할지 정하기", new[] { "정해야 한다.", "빛이 닿은 것 중 하나다.", "빛이 닿은 것 중 하나를 고르자." }),
+        (new[] { "choice3_open" }, "choice3_done", "필름과 테이프 앞에서 마음 정하기", new[] { "정해야 한다.", "책상 위의 것들이다.", "책상 위의 것 중 하나를 고르자." }),
     };
+    // the objective now: the last step whose prerequisites are set and whose goal is not
+    static string CurrentObjective()
+    {
+        for (int i = Steps.Length - 1; i >= 0; i--)
+            if (!GameState.Has(Steps[i].goal) && Steps[i].after.All(GameState.Has)) return Steps[i].objective;
+        return null;
+    }
     float lastProgress; string nudgeGoal; int nudgeLevel;
     void UpdateNudge()
     {
@@ -131,7 +146,7 @@ public class GameFlow : MonoBehaviour
             var st = Steps[i];
             if (GameState.Has(st.goal) || !st.after.All(GameState.Has)) continue;
             if (st.goal != nudgeGoal) { nudgeGoal = st.goal; nudgeLevel = 0; }
-            monoQueue.Enqueue(st.lines[Mathf.Min(nudgeLevel, st.lines.Length - 1)]);
+            monoQueue.Enqueue(st.lines[Mathf.Min(nudgeLevel + 1, st.lines.Length - 1)]);   // lines[0] is the objective's
             nudgeLevel++;
             break;
         }
@@ -782,6 +797,7 @@ public class GameFlow : MonoBehaviour
         captions.RemoveAll(c => c.until < Time.time);
         UpdateNudge();
         UpdateMonologue();
+        UpdateObjective();
         if (shake > 0)
         {
             shake = Mathf.Max(0, shake - Time.deltaTime);
@@ -1388,6 +1404,7 @@ public class GameFlow : MonoBehaviour
         // 2026-11-24 audit: in an inspect view the object fills the middle of the screen and the lines sat on top of
         // the text being read (timer dial, plan sheet, light box): move them to the bottom band then, over a soft bar.
         bool inspecting = insp != null && insp.Current != null;
+        DrawObjective(W, H);
         // with a puzzle panel up the line goes under the panel (2026-11-24: it ran over the foot of the wide panels)
         float monoY = MiniPuzzles.Open ? H * 0.875f : inspecting ? H * 0.855f : H * 0.735f;
         if (monoAlpha > 0.01f && !string.IsNullOrEmpty(monoLine) && !negOpen && endingAlpha <= 0)
@@ -1429,6 +1446,42 @@ public class GameFlow : MonoBehaviour
             GUI.color = new Color(1, 0.95f, 0.88f, 0.9f);
             GUI.Label(new Rect(W / 2 - cw / 2, y, cw, ch), c.text, small); y += ch + H * 0.006f;
         }
+        GUI.color = Color.white;
+    }
+
+    // ---- the objective at the top left (2026-11-26, reference concept/objective_2026-11-26/ref_*.png): a short line
+    // on a soft dark plate with the focus frame's amber mark. A new objective fades the old one out, then comes in
+    // with the mark bright for a moment so the change is noticed.
+    string objShown; float objAlpha, objFlash;
+    void UpdateObjective()
+    {
+        var want = titleOpen || !GameState.Has("intro_done") ? null : CurrentObjective();
+        float dt = Time.unscaledDeltaTime;
+        if (want != objShown)
+        {
+            objAlpha = Mathf.MoveTowards(objAlpha, 0f, dt * 4f);
+            if (objAlpha <= 0f) { objShown = want; objFlash = want != null ? 1f : 0f; }
+        }
+        else if (objShown != null) objAlpha = Mathf.MoveTowards(objAlpha, 1f, dt * 2.5f);
+        objFlash = Mathf.MoveTowards(objFlash, 0f, dt * 0.5f);
+    }
+
+    void DrawObjective(float W, float H)
+    {
+        if (objShown == null || objAlpha <= 0.01f || OverlayUp) return;
+        var st = new GUIStyle(GUI.skin.label) { fontSize = (int)(H / 36), alignment = TextAnchor.UpperLeft, wordWrap = false, clipping = TextClipping.Overflow };
+        st.normal.textColor = Color.white;   // the skin's grey made it dimmer than the reference (cmp_ref_vs_game.png)
+        float fs = st.fontSize, x0 = H * 0.04f, y0 = H * 0.045f;
+        float tw = st.CalcSize(new GUIContent(objShown)).x;
+        SoftUI.Shade(new Rect(x0 - fs * 0.2f, y0 - fs * 0.15f, tw + fs * 1.6f, fs * 1.6f), 0.7f * objAlpha, fs * 0.6f);
+        // the amber mark, brighter and a little longer just after a change
+        GUI.color = new Color(1f, 0.72f, 0.3f, objAlpha * (0.85f + 0.15f * objFlash));
+        float mh = fs * (1.0f + 0.25f * objFlash);
+        GUI.DrawTexture(new Rect(x0, y0 + fs * 0.65f - mh / 2f, Mathf.Max(3f, H * 0.005f), mh), Texture2D.whiteTexture);
+        GUI.color = new Color(0, 0, 0, 0.6f * objAlpha);
+        GUI.Label(new Rect(x0 + fs * 0.65f + 1, y0 + 1, tw + 4, fs * 1.5f), objShown, st);
+        GUI.color = new Color(0.96f, 0.94f, 0.9f, objAlpha);
+        GUI.Label(new Rect(x0 + fs * 0.65f, y0, tw + 4, fs * 1.5f), objShown, st);
         GUI.color = Color.white;
     }
 
