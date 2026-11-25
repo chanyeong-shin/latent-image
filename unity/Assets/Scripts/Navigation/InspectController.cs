@@ -139,10 +139,18 @@ public class InspectController : MonoBehaviour
         // things are only taken up from the act they belong to (the agent carried act 3's film pieces from act 0)
         if (pick != null && pick.Visible && !pick.Gone && GameState.Has(pick.needs)) return "집기";
         pick = null;
-        return a.hasInspect ? "살펴보기" : null;
+        return CloseUp(a) ? "살펴보기" : null;
     }
 
-    static readonly string[] NoCloseUp = { "R04_door_handle", "P25_inner_lock_timer", "F15_in_use_lamp", "F14_safelight", "R08_bulb" };
+    // 2026-11-26 (user: "확대는 꼭 필요할 때만"; list and reasons in 확대_목록_2026-11-26.md): no close-up for switches and
+    // the door, nor for things with nothing to read or find up close. They still do what they do (open the tank, take
+    // the key); with nothing to do they are only named, not clickable.
+    static readonly string[] NoCloseUp = {
+        "R04_door_handle", "P25_inner_lock_timer", "F15_in_use_lamp", "F14_safelight", "R08_bulb",
+        "F01_chair", "F02_desk", "F10_flat_file", "F13_backdrop_roll", "F17_bucket", "P07_dev_tray_1", "P09_timer",
+        "P11_graduate", "P12_dev_tank", "P13_paper_safe", "P24_cassette_splicer", "R07_curtain_fold_3",
+        "C08_broken_bottle", "C09_apron" };
+    public static bool CloseUp(Hotspot h) => h != null && h.hasInspect && System.Array.IndexOf(NoCloseUp, h.id) < 0;
 
     public void Click(Hotspot a)
     {
@@ -163,7 +171,7 @@ public class InspectController : MonoBehaviour
             // a switch or the door (shut the door, lock, lamp, safelight, the bulb cord): nothing to read up close, the
             // view stays where it is (user 2026-11-26: "불 키거나 문 닫거나 이런 게 확대 안 되게")
         }
-        if (System.Array.IndexOf(NoCloseUp, a.id) >= 0) { GameState.Raise("look:" + a.id); return; }   // its line, no glide
+        if (!CloseUp(a)) return;   // a switch, the door, or nothing to see up close: the view stays
         // the use may have started a staged moment that took control (the steel door starts the ending):
         // then no inspect view on top of it (this was why ending B showed the door instead of the burning bucket)
         if (!enabled) return;

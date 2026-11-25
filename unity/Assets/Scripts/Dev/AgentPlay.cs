@@ -194,6 +194,9 @@ public class AgentPlay : MonoBehaviour
         var monoF = typeof(GameFlow).GetField("monoLine", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         var monoA = typeof(GameFlow).GetField("monoAlpha", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         if (monoF != null && (float)monoA.GetValue(inst.flow) > 0.05f) lines.Add("his line: " + monoF.GetValue(inst.flow));
+        var objF = typeof(GameFlow).GetField("objShown", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        var objA = typeof(GameFlow).GetField("objAlpha", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
+        if (objF != null && objF.GetValue(inst.flow) is string obj && (float)objA.GetValue(inst.flow) > 0.05f && !inst.flow.OverlayUp) lines.Add("top left: " + obj);
         if (MiniPuzzles.Open) lines.Add("panel open: " + MiniPuzzles.Instance.Current + " (see the screenshot)");
         if (inst.flow.OverlayUp && !MiniPuzzles.Open) lines.Add("(an overlay is on screen: title / date card / fade / ending)");
         return string.Join("\n", lines);

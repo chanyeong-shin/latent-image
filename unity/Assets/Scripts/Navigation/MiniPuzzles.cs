@@ -133,7 +133,12 @@ public class MiniPuzzles : MonoBehaviour
     // ---- what panels call
     bool Clicked(string id) => PlayInput.GetMouseButtonDown(0) && hits.TryGetValue(id, out var r) && r.Contains(PlayInput.GuiPointer);
     bool Over(string id) => hits.TryGetValue(id, out var r) && r.Contains(PlayInput.GuiPointer);
-    void Say(string caption, float s = 2.5f) { if (flow != null) flow.Caption(caption, s); }
+    // a [bracketed] text is a sound or action caption; anything else is his own line (2026-11-26)
+    void Say(string caption, float s = 2.5f)
+    {
+        if (flow == null) return;
+        if (caption.StartsWith("[")) flow.Caption(caption, s); else flow.Mutter(caption);
+    }
     void Shake() => shake = 0.4f;
 
     // a wrong try: the panel shakes; the second time a short line of his points at where the answer is
@@ -409,7 +414,7 @@ public class MiniPuzzles : MonoBehaviour
             if (!released && turned > 70f)
             {
                 turned = 0f;
-                m.Wrong("[필름이 팽팽하게 걸린다. 이대로 돌리면 끊어진다]");
+                m.Wrong("이대로 돌리면 끊어져..");
                 return;
             }
             if (turned >= 1080f) m.Solved("film_rewound", "[필름이 끝까지 감기고 툭 풀린다]");
@@ -514,7 +519,7 @@ public class MiniPuzzles : MonoBehaviour
             for (int i = 0; i < 4; i++)
                 if (m.Clicked("bottle" + i))
                 {
-                    if (i == 3) { m.Say("[수세는 생수병 물을 그대로 쓴다]", 2f); continue; }
+                    if (i == 3) { m.Say("수세는 생수를 그대로 쓰면 돼.", 2f); continue; }
                     chem = i; stock = 0; water = 0;
                 }
             if (m.Clicked("stock+") && stock + water < 20) stock++;
@@ -525,13 +530,13 @@ public class MiniPuzzles : MonoBehaviour
             if (m.Clicked("empty")) { stock = 0; water = 0; }
             if (m.Clicked("pour"))
             {
-                if (chem < 0) { m.Say("[먼저 약품 병을 고른다]", 2f); return; }
+                if (chem < 0) { m.Say("약품 병부터 골라야지.", 2f); return; }
                 if (stock > 0 && water == stock * Water[chem])
                 {
                     foreach (var f in Flags) GameState.Unset(f);
                     m.Solved(Flags[chem], $"[실린더에 {Names[chem]}액 {stock}:{water}]", 1.2f);
                 }
-                else { m.Wrong("[라벨에 적힌 비율과 다르다. 실린더를 비운다]"); stock = 0; water = 0; }
+                else { m.Wrong("라벨 비율이랑 달라.. 다시 하자."); stock = 0; water = 0; }
             }
         }
 
@@ -664,7 +669,7 @@ public class MiniPuzzles : MonoBehaviour
                 var e = glass.transform.eulerAngles;
                 glass.transform.rotation = Quaternion.LookRotation(glass.transform.forward) * Quaternion.Euler(0, 0, rot);
             }
-            if (upright > 0 && Time.time - upright > 0.9f) m.Solved("pinhole_seen", "[상을 바로 세우자, 화면 속 대형 카메라 주름 사이에 열쇠가 비친다]", 3.2f);
+            if (upright > 0 && Time.time - upright > 0.9f) m.Solved("pinhole_seen", "[상을 바로 세우자, 대형 카메라 주름 사이에 열쇠가 비친다]", 3.2f);
         }
 
         public override void Draw(Rect a, float W, float H)
@@ -745,7 +750,7 @@ public class MiniPuzzles : MonoBehaviour
                 else
                 {
                     for (int s = 0; s < 4; s++) if (slot[s] != Answer[s]) slot[s] = -1;
-                    m.Wrong("[맞지 않는 칸이 있다]");
+                    m.Wrong("어딘가 안 맞아..");
                 }
             }
         }
@@ -867,7 +872,7 @@ public class MiniPuzzles : MonoBehaviour
             if (PlayInput.GetKeyDown(KeyCode.RightArrow)) focus = Mathf.Clamp01(focus + 0.04f);
             if (PlayInput.GetKeyDown(KeyCode.LeftArrow)) focus = Mathf.Clamp01(focus - 0.04f);
             bool ok = Level() == 0 && f == 4;
-            if (Level() == 0 && f == 5 && sharpSince < 0) { m.Say("[심도가 얕아 뒤쪽 글씨가 뭉개진다]", 2f); sharpSince = -2; }
+            if (Level() == 0 && f == 5 && sharpSince < 0) { m.Say("심도가 얕아.. 뒤쪽 글씨가 뭉개지잖아.", 2f); sharpSince = -2; }
             if (!ok) { if (sharpSince > 0) sharpSince = -1; return; }
             if (sharpSince < 0) sharpSince = Time.time;
             if (Time.time - sharpSince > 1.2f) m.Solved("enlarger_focused", "[식탁 뒤쪽이 선명해진다. 깨진 컵, 병원 영수증 — 환자 서도윤]", 3.2f);
@@ -1072,7 +1077,7 @@ public class MiniPuzzles : MonoBehaviour
             if (row.Count == Cards.Length)
             {
                 if (row.SequenceEqual(Answer)) m.Solved("board2_done", "[2020년부터 2026년까지, 하나의 선으로 이어진다]", 2.6f);
-                else { row.Clear(); m.Wrong("[시간 순서가 맞지 않는다]"); }
+                else { row.Clear(); m.Wrong("순서가 안 맞아.."); }
             }
         }
 
