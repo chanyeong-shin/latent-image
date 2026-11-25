@@ -11,6 +11,7 @@ public static class BuildWindows
 
     [MenuItem("Darkroom/Build Windows")]
     public static void Start() => EditorApplication.delayCall += Run;
+    public static void BatchBuild() => Run();   // -batchmode -executeMethod BuildWindows.BatchBuild -quit
 
     static void Run()
     {
