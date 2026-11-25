@@ -16,6 +16,26 @@ public class RecompareShots : MonoBehaviour
     public static void TitleAfter(string e) => Begin().StartCoroutine(Begin().DoTitle(e));
     public static void Bulb() { var r = Begin(); r.StartCoroutine(r.DoBulb()); }
     public static void Tongs() { var r = Begin(); r.StartCoroutine(r.DoTongs()); }
+    // any view: "name|x|z|tx|ty|tz" (feet on the floor at x,z looking at the point) -> name.png, under the bare bulb
+    public static void Looks(string[] lines) { var r = Begin(); r.StartCoroutine(r.DoLooks(lines)); }
+
+    IEnumerator DoLooks(string[] lines)
+    {
+        // the door stays open as after the intro (its jambs and the stairwell show only then); bare bulb light to see
+        Into(0, new[] { "intro_done" });
+        ActRig.Set("Act3b_Bulb");
+        foreach (var l in lines)
+        {
+            var f = l.Split('|'); float F(int i) => float.Parse(f[i], System.Globalization.CultureInfo.InvariantCulture);
+            Walker.PlaceAndLook(new Vector3(F(1), 0f, F(2)), new Vector3(F(3), F(4), F(5)));
+            yield return new WaitForSeconds(1.2f);
+            ActRig.Set("Act3b_Bulb");   // the opening's dark rig comes back on with act 0
+            Walker.PlaceAndLook(Walker.transform.position, new Vector3(F(3), F(4), F(5)));
+            yield return new WaitForSeconds(0.3f);
+            yield return Shot(f[0]);
+        }
+        Done = true;
+    }
 
     static RecompareShots inst;
     static RecompareShots Begin()
