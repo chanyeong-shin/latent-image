@@ -381,6 +381,10 @@ public class InspectController : MonoBehaviour
                 var size = cs.CalcSize(new GUIContent(text));
                 float pad = style.fontSize * 0.6f, ch = style.fontSize * 1.8f, cw = size.x + pad * 2;
                 float cy = c.y + style.fontSize * 0.9f;   // on the object, just under the aim point (third pass: under the frame it met the subtitle band)
+                // 2026-11-25 recompare (act2_tongs): on a small object the tag sat over the very part to read (the
+                // tongs' coloured grips). Under the focus frame when that still clears the line band, else as before
+                if (frame.HasValue && frame.Value.yMax + style.fontSize * 0.3f + ch < Screen.height * 0.70f)
+                    cy = Mathf.Max(cy, frame.Value.yMax + style.fontSize * 0.3f);
                 var chip = new Rect(Mathf.Clamp(c.x - cw / 2, 8, Screen.width - cw - 8), cy, cw, ch);
                 float alpha = act != null ? 1f : 0.55f;
                 SoftUI.Shade(new Rect(chip.x + chip.height * 0.3f, chip.y + chip.height * 0.15f, chip.width - chip.height * 0.6f, chip.height * 0.7f), 0.6f * alpha, chip.height * 0.45f);

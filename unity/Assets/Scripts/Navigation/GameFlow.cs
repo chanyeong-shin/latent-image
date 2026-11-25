@@ -274,12 +274,18 @@ public class GameFlow : MonoBehaviour
                 walker.PlaceAndLook(new Vector3(-0.6f, 0f, -2.4f), new Vector3(0.87f, 0.4f, -0.28f));
                 TitleLight(LightType.Spot, new Vector3(-0.6f, 2.2f, -2.9f), new Color(0.73f, 0.79f, 0.85f), 4200f, new Vector3(0.1f, 0f, 0.6f), 70f, 9f, true);
                 TitleLight(LightType.Point, new Vector3(0f, 2.4f, 0.5f), new Color(0.62f, 0.69f, 0.77f), 650f, null, 0f, 9f, false);
+                // 2026-11-25 recompare: the draft's chair throws a long hard shadow toward the viewer. A cold top light
+                // just beyond the chair (F01 at 0, -0.05), seen from the camera
+                TitleLight(LightType.Spot, new Vector3(0.4f, 2.0f, 1.9f), new Color(0.78f, 0.83f, 0.9f), 3600f, new Vector3(-0.1f, 0f, -0.6f), 50f, 7f, true);   // low and behind: a long shadow (above it was lost)
                 break;
             case "B":
                 // aimed a little right of the bucket: it sits in the left third, clear of the title words
                 walker.PlaceAndLook(new Vector3(0.1f, 0f, 0.8f), new Vector3(-0.52f, 0.25f, 2.36f));
                 DressBucket();
-                TitleLight(LightType.Spot, new Vector3(-2.15f, 1.95f, 0.45f), new Color(1f, 0.82f, 0.6f), 2400f, new Vector3(-0.9f, 0f, 1.9f), 42f, 6f, true);
+                // 2026-11-25 recompare (after_B/read_s1): the shafts of morning light were faint since the fog was turned
+                // down for the stairs (2026-11-24). This one light scatters more in what fog there is
+                var sun = TitleLight(LightType.Spot, new Vector3(-2.15f, 1.95f, 0.45f), new Color(1f, 0.82f, 0.6f), 3400f, new Vector3(-0.9f, 0f, 1.9f), 42f, 6f, true);
+                sun.GetComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>().volumetricDimmer = 8f;
                 TitleLight(LightType.Point, new Vector3(-1.0f, 0.6f, 1.6f), new Color(1f, 0.72f, 0.5f), 25f, null, 0f, 1.5f, false);
                 TitleLight(LightType.Point, new Vector3(0f, 2.4f, 1.0f), new Color(0.49f, 0.56f, 0.65f), 220f, null, 0f, 8f, false);
                 Show("R06_window_leak", true);
@@ -585,6 +591,13 @@ public class GameFlow : MonoBehaviour
         ActRig.Set(Rig[act]);
         GameState.Set("act" + act);
         dateCard = Date[act];
+        // 2026-11-25 recompare (opening_2026-11-24/act1): the red came up on a close, flat wall by the safelight. Under
+        // the white the head turns to the room and the planning wall his first line speaks of
+        if (act == 1) { var board = Centre("R10_planning_board"); if (board.HasValue) walker.PlaceAndLook(walker.transform.position, board.Value); }
+        // the tongs' colours are the answer of act 2 and were lost in the amber under the sink: a small, plain light
+        // there for the act (reference fix_2026-11-24/act2_tongs)
+        if (act == 2) TongsLight(true);
+        if (act == 3) TongsLight(false);
         if (act > 0)
         {
             yield return new WaitForSeconds(0.3f);
@@ -653,6 +666,15 @@ public class GameFlow : MonoBehaviour
             case "bulb_on":
                 ActRig.Set("Act3b_Bulb");
                 Caption("[딸깍]", 1.5f);
+                // 2026-11-25 recompare (fix_2026-11-24/act3_bulb_room): he looked up at the cord and the first sight of
+                // the lit room was a white ceiling. The eyes come down to the room, level, the way he was facing
+                {
+                    var cam = insp.cam.transform;
+                    var flat = Vector3.ProjectOnPlane(cam.forward, Vector3.up);
+                    if (flat.sqrMagnitude < 0.01f) flat = walker.transform.forward;
+                    var eye = cam.position;
+                    StartCoroutine(Later(0.4f, () => StartCoroutine(TurnHeadTo(new Vector3(eye.x, 1.05f, eye.z) + flat.normalized * 3f, 1.3f))));
+                }
                 if (Act == 3) StartCoroutine(ChoiceThree());
                 break;
             case "safe_dial":
@@ -790,18 +812,32 @@ public class GameFlow : MonoBehaviour
         var dpos = hr != null ? hr.bounds.center : new Vector3(-0.9f, 1f, -2.95f);
         slit.transform.position = new Vector3(dpos.x + 0.35f, 0.02f, -2.97f);
         slit.transform.rotation = Quaternion.LookRotation(new Vector3(0f, -0.05f, 1f));
+        // 2026-11-25 recompare (fix_2026-11-24/act1_door_event): from the desk the door was a dark shape; the moving
+        // lever takes a little of the room's red
+        GameObject glint = null;
+        if (hr != null)
+        {
+            glint = new GameObject("DoorEventGlint");
+            var gl = glint.AddComponent<Light>();
+            var ghd = glint.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+            gl.type = LightType.Point; gl.color = new Color(1f, 0.25f, 0.2f); gl.range = 0.7f; gl.shadows = LightShadows.None;
+            gl.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; gl.intensity = 30f; ghd.affectsVolumetric = false;
+            var inward = new Vector3(-hr.bounds.center.x, 0, -hr.bounds.center.z).normalized;
+            glint.transform.position = hr.bounds.center + inward * 0.3f + Vector3.up * 0.1f;
+        }
         while (openEvent == 1)
         {
             if (handle != null)
                 handle.localRotation = lever != null
                     ? rest * Quaternion.Euler(0, 0, -32f * Mathf.Pow(Mathf.Abs(Mathf.Sin(Time.time * 2.2f)), 0.6f))   // pressed down, let up
                     : rest * Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 9f) * 18f);
-            sl.intensity = 30f * (0.55f + 0.45f * Mathf.PerlinNoise(Time.time * 2.3f, 0.7f));   // feet moving outside
+            sl.intensity = 70f * (0.55f + 0.45f * Mathf.PerlinNoise(Time.time * 2.3f, 0.7f));   // feet moving outside (2026-11-25: 30 was lost at a distance)
             shake = 0.1f;
             vignette = Mathf.MoveTowards(vignette, 0.35f, Time.deltaTime);
             yield return null;
         }
         Destroy(slit);
+        if (glint != null) Destroy(glint);
         if (handle != null) handle.localRotation = rest;
         if (!choices.TryGetValue(1, out var c) || c != 'C') vignette = 0;
     }
@@ -944,6 +980,31 @@ public class GameFlow : MonoBehaviour
         // (EnterAct, with its own caption), so the light changes once each way (2026-11-24: the old version switched
         // to green after act 4 had started and back 4.5 s later, two identical clicks that read as nothing)
         if (Act < 4) { Caption("[딸깍, 전구가 꺼진다]", 1.5f); ActRig.Set("Act3a_Green"); }
+    }
+
+    Vector3? Centre(string id)
+    {
+        var t = FindRoom(id);
+        var rs = t != null ? t.GetComponentsInChildren<Renderer>() : null;
+        if (rs == null || rs.Length == 0) return null;
+        var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+        return b.center;
+    }
+
+    GameObject tongsLight;
+    void TongsLight(bool on)
+    {
+        if (!on) { if (tongsLight != null) Destroy(tongsLight); tongsLight = null; return; }
+        if (tongsLight != null) return;
+        var c = Centre("P10_tongs_1") ?? Centre("P10_tongs_0");
+        if (!c.HasValue) return;
+        tongsLight = new GameObject("TongsLight");
+        var l = tongsLight.AddComponent<Light>();
+        var hd = tongsLight.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+        l.type = LightType.Point; l.color = new Color(1f, 0.97f, 0.94f); l.range = 1.2f; l.shadows = LightShadows.None;
+        l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; l.intensity = 20f; hd.affectsVolumetric = false;   // more light only washed the grips to pastel; the grips themselves are deeper now (P10_tongs_tip_*.mat, recompare 2-5)
+        var inward = new Vector3(-c.Value.x, 0, -c.Value.z).normalized;
+        tongsLight.transform.position = c.Value + inward * 0.55f + Vector3.up * 0.3f;
     }
 
     // smooth head turn toward a point, used when something happens out of view (door handle)

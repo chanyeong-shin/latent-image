@@ -1076,6 +1076,14 @@ public class MiniPuzzles : MonoBehaviour
             }
         }
 
+        // a photo fills its card; a cassette label (wide) sits whole across the middle of the card instead of being
+        // cropped to its blank centre (2026-11-25 recompare: the five cassette cards read as empty paper)
+        static void DrawCard(Rect r, Texture t)
+        {
+            if (t.width > t.height * 1.5f) GUI.DrawTexture(new Rect(r.x + r.width * 0.04f, r.y, r.width * 0.92f, r.height), t, ScaleMode.ScaleToFit);
+            else GUI.DrawTexture(r, t, ScaleMode.ScaleAndCrop);
+        }
+
         public override void Draw(Rect a, float W, float H)
         {
             // the cork board (panel_board2): seven cards pinned in a row, the red string with seven empty boxes
@@ -1085,17 +1093,20 @@ public class MiniPuzzles : MonoBehaviour
                 float x0 = 0.035f + k * 0.135f;
                 var r = m.N(x0 + 0.005f, 0.09f, x0 + 0.115f, 0.33f);
                 GUI.color = row.Contains(i) ? new Color(1, 1, 1, 0.3f) : Color.white;
-                if (tex != null && tex[i] != null) GUI.DrawTexture(r, tex[i], ScaleMode.ScaleAndCrop);
+                if (tex != null && tex[i] != null) DrawCard(r, tex[i]);
                 GUI.color = Color.white;
                 m.Hot("card" + i, m.N(x0, 0.08f, x0 + 0.12f, 0.40f));
                 m.Ink(m.N(x0, 0.33f, x0 + 0.12f, 0.365f), Cards[i].date, H, 44f, true, TextAnchor.MiddleCenter, true);
-                m.Ink(m.N(x0 - 0.006f, 0.362f, x0 + 0.126f, 0.40f), Cards[i].title.Replace(" · ", "·"), H, 70f, true);
+                // the cassette label already says "기록 N"; under it only what it is (2026-11-25 recompare: "기록 2·2층
+                // 생활음" ran past the card's edge)
+                var t = Cards[i].title; int dot = t.IndexOf(" · ");
+                m.Ink(m.N(x0 - 0.006f, 0.362f, x0 + 0.126f, 0.40f), dot >= 0 ? t.Substring(dot + 3) : t, H, 70f, true);
             }
             for (int s = 0; s < 7; s++)
             {
                 float x0 = 0.035f + s * 0.135f;
                 var r = m.N(x0 + 0.005f, 0.71f, x0 + 0.115f, 0.91f);
-                if (s < row.Count && tex != null) GUI.DrawTexture(r, tex[row[s]], ScaleMode.ScaleAndCrop);
+                if (s < row.Count && tex != null) DrawCard(r, tex[row[s]]);
                 if (s < row.Count) m.Ink(new Rect(r.x, r.yMax - H * 0.03f, r.width, H * 0.03f), Cards[row[s]].date, H, 50f, false);
                 if (s < row.Count) m.Hot("row" + s, r);
             }
