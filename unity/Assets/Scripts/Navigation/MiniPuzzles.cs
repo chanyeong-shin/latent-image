@@ -402,7 +402,7 @@ public class MiniPuzzles : MonoBehaviour
             if (d < 0)
             {
                 against -= d;
-                if (against > 120f) { against = 0; m.Say("[크랭크가 헛돈다. 화살표 반대 방향이다]", 2f); }
+                if (against > 120f) { against = 0; m.Say("[크랭크가 헛돈다]", 2f); }
                 return;
             }
             turned += d;
@@ -664,7 +664,7 @@ public class MiniPuzzles : MonoBehaviour
                 var e = glass.transform.eulerAngles;
                 glass.transform.rotation = Quaternion.LookRotation(glass.transform.forward) * Quaternion.Euler(0, 0, rot);
             }
-            if (upright > 0 && Time.time - upright > 0.9f) m.Solved("pinhole_seen", "[상을 바로 세우니 벨로우즈 주름 사이에서 뭔가 반짝인다]", 2.4f);
+            if (upright > 0 && Time.time - upright > 0.9f) m.Solved("pinhole_seen", "[상을 바로 세우자, 화면 속 대형 카메라 주름 사이에 열쇠가 비친다]", 3.2f);
         }
 
         public override void Draw(Rect a, float W, float H)
@@ -741,11 +741,11 @@ public class MiniPuzzles : MonoBehaviour
                 }
             if (slot.All(x => x >= 0))
             {
-                if (Enumerable.Range(0, 4).All(s => slot[s] == Answer[s])) m.Solved("board1_done", "[빨간 동그라미. 7일, 같은 시간]", 2.6f);
+                if (Enumerable.Range(0, 4).All(s => slot[s] == Answer[s])) m.Solved("board1_done", "[빨간 동그라미. 매일 같은 시간, 같은 자리]", 2.6f);
                 else
                 {
                     for (int s = 0; s < 4; s++) if (slot[s] != Answer[s]) slot[s] = -1;
-                    m.Wrong("[안 맞는 칸이 있다]");
+                    m.Wrong("[맞지 않는 칸이 있다]");
                 }
             }
         }
@@ -867,10 +867,10 @@ public class MiniPuzzles : MonoBehaviour
             if (PlayInput.GetKeyDown(KeyCode.RightArrow)) focus = Mathf.Clamp01(focus + 0.04f);
             if (PlayInput.GetKeyDown(KeyCode.LeftArrow)) focus = Mathf.Clamp01(focus - 0.04f);
             bool ok = Level() == 0 && f == 4;
-            if (Level() == 0 && f == 5 && sharpSince < 0) { m.Say("[너무 어둡다. 글씨가 안 보인다]", 2f); sharpSince = -2; }
+            if (Level() == 0 && f == 5 && sharpSince < 0) { m.Say("[심도가 얕아 뒤쪽 글씨가 뭉개진다]", 2f); sharpSince = -2; }
             if (!ok) { if (sharpSince > 0) sharpSince = -1; return; }
             if (sharpSince < 0) sharpSince = Time.time;
-            if (Time.time - sharpSince > 1.2f) m.Solved("enlarger_focused", "[식탁 뒤쪽이 선명해진다. 깨진 컵, 병원 영수증, 메모]", 3.2f);
+            if (Time.time - sharpSince > 1.2f) m.Solved("enlarger_focused", "[식탁 뒤쪽이 선명해진다. 깨진 컵, 병원 영수증 — 환자 서도윤]", 3.2f);
         }
 
         public override void Draw(Rect a, float W, float H)
@@ -963,7 +963,7 @@ public class MiniPuzzles : MonoBehaviour
             {
                 playing = Time.time; step = 0;
                 playEnd = speed == 1 ? 9.5f : 3f;
-                if (speed == 2) m.Say("[빨라진 고함 소리. 알아들을 수 없다]", 3f);
+                if (speed == 2) m.Say("[빠르게 감기는 기계음. 알아들을 수 없다]", 3f);
                 if (speed == 0) m.Say("[늘어진 저음. 웅웅거리기만 한다]", 3f);
             }
             if (meter != null) meter.intensity = playing < 0 ? 0f : 6f + 5f * Mathf.PerlinNoise(Time.time * (speed == 1 ? 3f : 9f), 0.3f) * (speed == 1 && step == 2 ? 0.15f : 1f);
@@ -971,9 +971,9 @@ public class MiniPuzzles : MonoBehaviour
             float t = Time.time - playing;
             if (speed == 1)
             {
-                if (step == 0) { m.Say("[거친 목소리 몇 마디]", 2.2f); step = 1; }
-                if (step == 1 && t > 2.2f) { m.Say("[긴 침묵. 테이프만 돌아간다]", 4.5f); step = 2; }
-                if (step == 2 && t > 6.8f) { m.Say("[한숨]", 2f); step = 3; }
+                if (step == 0) { m.Say("[상담사: \"그날 사진 이야기를 조금만 더 해볼까요?\"]", 3.2f); step = 1; }
+                if (step == 1 && t > 3.2f) { m.Say("[긴 침묵. 테이프만 돌아간다]", 4.5f); step = 2; }
+                if (step == 2 && t > 7.7f) { m.Say("[얕은 한숨 소리]", 1.8f); step = 3; }
             }
             if (t > playEnd)
             {
@@ -1039,10 +1039,10 @@ public class MiniPuzzles : MonoBehaviour
             new Card { tex = "cassette_3", title = "기록 3 · 침묵", date = "24. 08" },
             new Card { tex = "cassette_4", title = "기록 4 · 상담실", date = "21. 05. 14" },
             new Card { tex = "cassette_5", title = "기록 5 · 어머니", date = "20. 10" },
-            new Card { tex = "graduation", title = "졸업사진", date = "24. 02" },
+            new Card { tex = "graduation", title = "졸업사진", date = "21. 02" },
             new Card { tex = "test_strips", title = "테스트 스트립", date = "21. 04" },
         };
-        static readonly int[] Answer = { 4, 6, 3, 5, 2, 1, 0 };   // oldest first
+        static readonly int[] Answer = { 4, 5, 6, 3, 2, 1, 0 };   // oldest first (graduation 21. 02, script v2 2026-11-25)
         static readonly int[] Shown = { 2, 5, 0, 6, 3, 1, 4 };    // laid out mixed up
         readonly List<int> row = new List<int>();
         Texture2D[] tex;
@@ -1071,8 +1071,8 @@ public class MiniPuzzles : MonoBehaviour
                 if (m.Clicked("row" + s)) { row.RemoveRange(s, row.Count - s); break; }
             if (row.Count == Cards.Length)
             {
-                if (row.SequenceEqual(Answer)) m.Solved("board2_done", "[2020년부터 2026년까지, 한 줄로 이어진다]", 2.6f);
-                else { row.Clear(); m.Wrong("[순서가 틀렸다. 처음부터 다시]"); }
+                if (row.SequenceEqual(Answer)) m.Solved("board2_done", "[2020년부터 2026년까지, 하나의 선으로 이어진다]", 2.6f);
+                else { row.Clear(); m.Wrong("[시간 순서가 맞지 않는다]"); }
             }
         }
 

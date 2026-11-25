@@ -93,30 +93,30 @@ public class GameFlow : MonoBehaviour
     // progress starts again from the first (user: "길을 못 찾으면 힌트를 혼잣말로 계속 알려주면 좋겠다").
     static readonly (string[] after, string goal, string[] lines)[] Steps =
     {
-        (new[] { "intro_done" }, "door_shut", new[] { "문부터 닫아야 한다.", "문이 아직 열려 있다. 손잡이를 잡아 닫자.", "문 오른쪽 손잡이. 가까이 가서 잡아당기면 닫힌다." }),
-        (new[] { "door_shut" }, "lock_on", new[] { "다음은 잠금.", "타이머 잠금. 손잡이 위 둥근 다이얼이다.", "문 손잡이 바로 위, 초록 바늘 다이얼을 돌려 잠그자." }),
-        (new[] { "lock_on" }, "lamp_on", new[] { "불을 켜야 한다. '사용 중' 등부터.", "'사용 중' 등은 문 바로 위에 있다.", "고개를 들어 문 위 '사용 중' 표지를 켜자." }),
-        (new[] { "lamp_on" }, "safelight_on", new[] { "안전등만 남았다.", "안전등. 싱크대 쪽 벽 위에 있다.", "싱크대 위 벽의 작은 사각 등. 그걸 켜면 된다." }),
-        (new[] { "act1" }, "film_rewound", new[] { "필름부터 꺼내야 한다.", "책상 위 망원 필름 카메라. 되감아야 꺼낼 수 있다.", "되감기 버튼을 먼저 누르고, 크랭크를 시계 방향으로 돌리자." }),
-        (new[] { "film_rewound" }, "tank_opened", new[] { "서랍 열쇠가 필요하다.", "열쇠는 현상 탱크 안에 넣어 뒀다. 싱크대 쪽.", "싱크대 위 둥근 현상 탱크. 뚜껑을 열면 열쇠가 있다." }),
+        (new[] { "intro_done" }, "door_shut", new[] { "문부터 닫아야 한다.", "손잡이를 잡아 닫자.", "문 오른쪽 손잡이를 당겨 닫자." }),
+        (new[] { "door_shut" }, "lock_on", new[] { "다음은 잠금.", "손잡이 위 둥근 다이얼이다.", "초록 바늘 타이머를 돌려 잠그자." }),
+        (new[] { "lock_on" }, "lamp_on", new[] { "불을 켜야 한다.", "문 바로 위에 있다.", "고개를 들어 문 위 '사용 중' 표지를 켜자." }),
+        (new[] { "lamp_on" }, "safelight_on", new[] { "안전등만 남았다.", "싱크대 쪽 벽 위에 있다.", "싱크대 위 작은 사각 등을 켜면 된다." }),
+        (new[] { "act1" }, "film_rewound", new[] { "필름부터 꺼내야 한다.", "책상 위 망원 필름 카메라를 확인하자.", "되감기 해제 버튼을 먼저 누르고 크랭크를 돌리자." }),
+        (new[] { "film_rewound" }, "tank_opened", new[] { "서랍 열쇠가 필요하다.", "싱크대 쪽 암실 도구를 살펴보자.", "둥근 필름 현상 탱크 뚜껑을 열어 보자." }),
         (new[] { "tank_opened" }, "desk_drawer_open", new[] { "열쇠를 써야 한다.", "황동 열쇠로 책상 서랍을 열자.", "열쇠를 든 채로 책상 서랍에 대자." }),
-        (new[] { "choice1_done" }, "act2", new[] { "필터를 바꿔야 한다.", "서랍에서 나온 호박색 필터. 안전등에 끼우자.", "필터를 들고 싱크대 쪽 안전등에 대자." }),
-        (new[] { "act2" }, "trays_filled", new[] { "약부터 만들어야 한다.", "계량 실린더를 들고 약품 원액 병으로. 싱크대 왼쪽 판 위에 있다.", "원액 병 라벨에 비율이 있다. 실린더로 덜어 희석하고 맞는 트레이에 붓자. 수세 트레이엔 생수." }),
-        (new[] { "trays_filled" }, "print_event", new[] { "이제 집게.", "순서표대로. 빨간 집게부터 현상 트레이에.", "싱크대 아래 집게. 빨강은 ①, 노랑은 ②, 파랑은 ③. 이 순서로." }),
-        (new[] { "choice2_done" }, "pinhole_seen", new[] { "핀홀 카메라를 봐야 한다.", "책상 위 작은 나무 상자, 핀홀 카메라.", "핀홀 카메라 간유리를 돌려서 상을 바로 세우자." }),
-        (new[] { "pinhole_seen" }, "bellows_searched", new[] { "벨로우즈 안이다.", "대형 카메라 벨로우즈 안을 보자.", "구석의 대형 카메라를 살펴보자. 앞에 뭔가 떨어질 거다." }),
-        (new[] { "bellows_searched" }, "flat_file_open", new[] { "작은 열쇠를 써야 한다.", "작은 열쇠로 도면함을 열자.", "대형 카메라 앞에 떨어진 작은 열쇠를 들고 도면함에 대자." }),
-        (new[] { "flat_file_open" }, "board1_done", new[] { "계획 벽을 다시 맞춰야 한다.", "계획 벽. 시간표에 사진을 맞춰 보자.", "시간표의 장소를 사진에서 찾아 칸에 넣자. 대문, 정류장, 회사, 편의점." }),
-        (new[] { "act3" }, "film_in_enlarger", new[] { "확대기로 볼 게 있다.", "잘린 필름 조각을 확대기에 넣어 보자.", "필름 조각은 확대기 작업대 위에 있다. 들고 확대기에 대자." }),
-        (new[] { "film_in_enlarger" }, "enlarger_focused", new[] { "초점이 안 맞는다.", "확대기 초점을 맞춰야 한다.", "조리개는 f/11, 초점 링은 뒤쪽으로." }),
-        (new[] { "enlarger_focused" }, "cassette4_spliced", new[] { "끊어진 테이프가 있다.", "카세트 ④가 끊어져 있다. 접합 키트로 잇자.", "테이프 접합 키트를 들고 카세트 ④에 대자." }),
-        (new[] { "cassette4_spliced" }, "cassette4_heard", new[] { "들어 봐야 한다.", "녹음기로 들어 보자. 제 속도로.", "녹음기에서 4.8을 고르고 재생." }),
-        (new[] { "cassette4_heard" }, "board2_done", new[] { "벽을 다시 봐야 한다.", "계획 벽을 다시. 오래된 것부터.", "카드 아래 날짜를 보고 오래된 순서대로 놓자." }),
-        (new[] { "board2_done" }, "bulb_on", new[] { "불을 켜야겠다.", "천장 맨전구 줄을 당기자.", "방 가운데 천장에 늘어진 전구 줄이다." }),
-        (new[] { "act4" }, "mirror_uncovered", new[] { "거울.", "덮어 둔 거울 천을 벗기자.", "안락의자 쪽 벽, 천으로 덮인 거울이다." }),
-        (new[] { "mirror_uncovered" }, "candle_lit", new[] { "불이 필요하다.", "라이터로 초를 켜 보자.", "라이터를 들고 타다 남은 초에 대자." }),
-        (new[] { "candle_lit" }, "safe_open", new[] { "금고.", "금고 번호는 그날 날짜다.", "달력이 멈춘 2021년 5월, 동그라미 친 날. 0507." }),
-        (new[] { "safe_open" }, "dawn", new[] { "네거티브를 봐야 한다.", "3컷 네거티브를 라이트박스에.", "금고에서 나온 네거티브를 들고 라이트박스에 대자." }),
+        (new[] { "choice1_done" }, "act2", new[] { "불빛을 바꿔야 한다.", "서랍에서 나온 호박색 필터를 보자.", "필터를 들고 싱크대 위 안전등에 대자." }),
+        (new[] { "act2" }, "trays_filled", new[] { "약부터 만들어야 한다.", "계량 실린더로 약품 원액을 희석하자.", "원액 병 라벨 비율에 맞춰 섞은 뒤 맞는 트레이에 붓자. 수세엔 생수." }),
+        (new[] { "trays_filled" }, "print_event", new[] { "이제 집게를 쓸 차례다.", "벽의 작업 순서표를 확인하자.", "색에 맞춰 현상(빨강), 정지(노랑), 정착(파랑) 순으로 옮기자." }),
+        (new[] { "choice2_done" }, "pinhole_seen", new[] { "수제 카메라를 살펴보자.", "책상 위 작은 나무 상자다.", "간유리를 돌려 거꾸로 맺힌 상을 바로 세우자." }),
+        (new[] { "pinhole_seen" }, "bellows_searched", new[] { "구석의 대형 카메라를 보자.", "주름상자(벨로우즈) 틈을 살펴보자.", "주름 사이를 건드리면 열쇠가 떨어진다." }),
+        (new[] { "bellows_searched" }, "flat_file_open", new[] { "작은 열쇠를 써야 한다.", "남쪽 구석의 도면함이다.", "작은 열쇠를 들고 도면함에 대자." }),
+        (new[] { "flat_file_open" }, "board1_done", new[] { "계획 벽을 다시 보자.", "감시 사진과 시간표를 대조하자.", "시간표의 장소를 사진에서 찾아 빈칸에 넣자." }),
+        (new[] { "act3" }, "film_in_enlarger", new[] { "확대기로 볼 게 있다.", "잘린 필름 조각을 확대기에 올려 보자.", "작업대 위 필름 조각을 들고 확대기에 대자." }),
+        (new[] { "film_in_enlarger" }, "enlarger_focused", new[] { "초점이 맞지 않는다.", "노출 노트의 F값 비교 컷을 참고하자.", "조리개를 높여 심도를 깊게 하고 뒤쪽에 초점을 맞추자." }),
+        (new[] { "enlarger_focused" }, "cassette4_spliced", new[] { "끊어진 테이프가 있다.", "카세트 ④가 끊어져 있다.", "테이프 접합 키트를 들고 카세트 ④에 대자." }),
+        (new[] { "cassette4_spliced" }, "cassette4_heard", new[] { "녹음기로 들어 봐야 한다.", "재생 속도가 맞지 않는다.", "녹음기 속도를 가운데 표준 눈금으로 맞추고 재생하자." }),
+        (new[] { "cassette4_heard" }, "board2_done", new[] { "계획 벽을 다시 보자.", "카드 아래 적힌 연도를 확인하자.", "2020년부터 가장 오래된 날짜 순으로 놓자." }),
+        (new[] { "board2_done" }, "bulb_on", new[] { "불을 켜야겠다.", "방 가운데 천장을 올려다보자.", "천장에 매달린 맨전구 줄을 당겨 켜자." }),
+        (new[] { "act4" }, "mirror_uncovered", new[] { "거울을 살펴보자.", "덮어 둔 거울 천을 벗겨 보자.", "안락의자 쪽 벽의 덮인 거울이다." }),
+        (new[] { "mirror_uncovered" }, "candle_lit", new[] { "불이 필요하다.", "라이터로 초를 녹여 보자.", "라이터를 들고 타다 남은 초에 대자." }),
+        (new[] { "candle_lit" }, "safe_open", new[] { "금고를 열어야 한다.", "번호는 그날 날짜다.", "달력이 멈춘 달과 동그라미 친 날의 네 자리 숫자다." }),
+        (new[] { "safe_open" }, "dawn", new[] { "필름을 확인해야 한다.", "3컷 네거티브를 라이트박스에 올리자.", "금고에서 나온 필름을 들고 라이트박스에 대자." }),
     };
     float lastProgress; string nudgeGoal; int nudgeLevel;
     void UpdateNudge()
@@ -147,6 +147,8 @@ public class GameFlow : MonoBehaviour
         posTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_positive")).ToArray();
         BuildStandIns();
         AddReadFills();
+        SwapDocs();
+        AddFloorLooks();
         // 2026-11-24 v0.5 playtest: the timer lock is a separate model, so it hung in the air in the doorway while the
         // intro holds the door open. It swings with the leaf now (the room is an imported prefab: done at run time).
         var doorLock = FindRoom("P25_inner_lock_timer"); var doorLeaf = FindRoom("R04_door_leaf");
@@ -625,27 +627,28 @@ public class GameFlow : MonoBehaviour
             // opening: lock the door, light the 'in use' lamp, switch on the safelight
             case "lock_on": case "lamp_on": case "safelight_on":
                 // 2026-11-24 blind agent playtest (E6): each switch answers, and the lamp's red is not there before it
-                if (f == "lock_on") Caption("[딸깍, 타이머 돌아가는 소리]", 3f);
+                if (f == "lock_on") Caption("[딸깍, 120분 타이머가 돌아간다]", 3f);
                 if (f == "lamp_on") { SetLamp(true); Caption("[문 위 '사용 중' 등에 빨간 불이 켜진다]", 3f); }
                 Act0Switches();
                 if (Act == 0 && GameState.Has("lock_on") && GameState.Has("lamp_on") && GameState.Has("safelight_on"))
                     StartCoroutine(EnterAct(1));
                 break;
             case "desk_drawer_open":
+                Caption("[철컥, 서랍이 열린다]", 2.5f);
                 if (Act == 1) StartCoroutine(DoorEvent());
                 break;
             case "tank_opened":
                 // 2026-11-25 (fix list 2): the key sat on the lid behind the tank and could hardly be aimed at; he
                 // takes it as the lid comes off
-                Caption("[탱크 뚜껑을 돌려 연다. 황동 열쇠를 집는다]", 3f);
+                Caption("[탱크 뚜껑을 돌려 연다. 황동 열쇠가 들어 있다]", 3f);
                 StartCoroutine(Later(0.4f, () => { var key = FindPickable("P04_key"); if (key != null && insp.Held == null) insp.TakeInHand(key); }));
                 break;
             // 5. what each cassette says in the recorder (it used to go in without a sound)
-            case "tape_1": Caption("[쾅. 유리 깨지는 소리. 거친 고함, 발소리가 계단을 오른다]", 5f); break;
+            case "tape_1": Caption("[쾅. 유리 깨지는 소리. 거친 숨소리, 발소리가 계단을 오른다]", 5f); break;
             case "tape_2": Caption("[2층의 발소리, TV 소리, 문 닫히는 소리]", 4.5f); break;
-            case "tape_3": Caption("[긴 침묵. 가끔 의자 끄는 소리와 한숨]", 4.5f); break;
+            case "tape_3": Caption("[긴 침묵. 이따금 의자 끄는 소리와 한숨]", 4.5f); break;
             case "tape_4_broken": Caption("[테이프가 끊겨 감기지 않는다]", 3f); break;
-            case "tape_5": Caption("[\"셔터는 숨 내쉴 때.\" 웃음소리. 셔터 소리]", 5f); break;
+            case "tape_5": Caption("[\"셔터는 숨 내쉴 때.\" 웃음소리, 셔터 소리]", 5f); break;
             case "chem_hint":
                 Caption("[약품 원액 병. 계량 실린더가 있어야 덜 수 있다]", 2.5f);
                 break;
@@ -659,13 +662,20 @@ public class GameFlow : MonoBehaviour
                 if (f.EndsWith("_filled") && Enumerable.Range(0, 4).All(k => GameState.Has($"tray{k}_filled"))) GameState.Set("trays_filled");
                 if (Act == 2 && !GameState.Has("print_event") && TraysReady()) StartCoroutine(PrintEvent());
                 break;
+            case "trays_filled": Caption("[트레이가 모두 채워졌다]", 2.5f); break;
+            case "bellows_searched": Caption("[주름 사이에서 작은 열쇠가 떨어진다]", 3f); break;
+            case "flat_file_open": Caption("[철컥, 도면함이 열린다]", 2.5f); break;
+            case "neg_pos_compared": Caption("[반전된 그림자 너머, 문고리를 잡은 채 멈춰 선 뒷모습이 보인다]", 5f); break;
+            case "film_in_enlarger": Caption("[확대기 이젤에 필름 조각을 올린다. 초점이 맞지 않는다]", 3.5f); break;
+            case "cassette4_spliced": Caption("[끊어진 테이프를 이어 붙인다]", 2.5f); break;
+            case "board2_early": Caption("[아직 확인하지 않은 기록이 남아 있다]", 3f); break;
             case "board1_done":
                 // 2026-11-24 퍼즐 보강: the board's answer (red rings, "7 — 같은 시간") is read before act 3 comes
                 if (Act == 2) StartCoroutine(AfterEvent(2, () => StartCoroutine(Later(3.5f, () => StartCoroutine(EnterAct(3))))));
                 break;
             case "bulb_on":
                 ActRig.Set("Act3b_Bulb");
-                Caption("[딸깍]", 1.5f);
+                Caption("[딸깍, 방 전체에 환한 백열등이 켜진다]", 3f);
                 // 2026-11-25 recompare (fix_2026-11-24/act3_bulb_room): he looked up at the cord and the first sight of
                 // the lit room was a white ceiling. The eyes come down to the room, level, the way he was facing
                 {
@@ -690,22 +700,22 @@ public class GameFlow : MonoBehaviour
                 Caption(WrongLines[wrongN++ % WrongLines.Length], 2f);
                 break;
             case "tongs_wrong":   // a tray takes only the tongs of its colour (process chart D-11), 2026-11-24
-                Caption("[다른 약품이 묻은 집게다. 약품이 섞이면 인화지에 얼룩이 생긴다]", 3f);
+                Caption("[다른 약품이 묻은 집게다. 약품이 섞이면 얼룩이 생긴다]", 3f);
                 break;
             case "mirror_uncovered":
-                Caption("[천이 흘러내린다]", 2f);
+                Caption("[검은 천이 흘러내린다. 유리 중앙은 거칠게 긁혀 있다]", 4f);
                 SwapMemo();
                 break;
             case "candle_lit":
                 // 2026-11-24 퍼즐 보강 (Q10): the number is no longer handed over. The wax shows the word, the
                 // calendar (May 2021, the 7th ringed), the bottle labels (05 / 07) and the mirror memo hold the rest.
-                Caption("[촛농 사이로 글씨가 비친다. '그날']", 5f);
+                Caption("[촛농이 녹으며 아래 글씨가 비친다. '그날']", 5f);
                 break;
             case "liquid_wrong":
-                Caption("[이 트레이에 넣을 약품이 아니다. 라벨과 순서표를 다시 확인한다]", 3f);
+                Caption("[이 트레이에 넣을 약품이 아니다]", 2.5f);
                 break;
             case "tongs_order":
-                Caption("[순서가 틀렸다. 트레이를 다 채우고, 현상부터]", 3f);
+                Caption("[순서가 틀렸다. 작업 순서표를 다시 확인한다]", 3f);
                 break;
         }
         if (f.StartsWith("choice") && f.Length == 9) Choose(f[6] - '0', f[8]);
@@ -743,14 +753,14 @@ public class GameFlow : MonoBehaviour
         Debug.Log($"GameFlow: choice {n} = {c}");
         switch (n * 10 + (c - 'A'))
         {
-            case 10: Caption("[낮은 현악기 소리가 길게 이어진다]", 4f); StopHandle(); break;
-            case 11: Caption("[손잡이가 멈추고, 계단 올라가는 발소리]", 5f); StopHandle(); RaiseFrame(); GlowOn("P06_photo_frame_broken", new Color(1f, 0.55f, 0.48f), 40f, 8f); break;
+            case 10: Caption("[칼끝으로 계획표의 오늘 날짜를 깊이 긋는다]", 3f); Caption("[낮은 현악기 소리가 길게 이어진다]", 4f); StopHandle(); break;
+            case 11: Caption("[깨진 액자를 바닥에 조용히 바로 세운다]", 3f); Caption("[손잡이가 멈추고, 계단 올라가는 발소리]", 5f); StopHandle(); RaiseFrame(); GlowOn("P06_photo_frame_broken", new Color(1f, 0.55f, 0.48f), 40f, 8f); break;
             case 12: Caption("[거친 숨소리. 손으로 타이머 소리를 막는다]", 5f); StartCoroutine(Hide()); break;
-            case 20: Caption("[치익]", 2f); StartCoroutine(BurnPrint()); break;
-            case 21: Caption("[물방울 떨어지는 소리]", 4f); GlowOn("PRINT_surfacing", new Color(1f, 0.72f, 0.42f), 30f, 8f); break;
-            case 22: Caption("[인화지가 약품 속으로 가라앉는다]", 4f); TintPrint(new Color(0.08f, 0.07f, 0.05f)); break;
-            case 30: Caption("[백열등 아래로 낮게 깔리는 음]", 4f); break;
-            case 31: Caption("[찢어진 틈 사이로 벽 가득 상이 비친다]", 4f); Show("PROJ_family", true); break;
+            case 20: Caption("[치익, 백색광에 인화지가 검게 타 버린다]", 3f); StartCoroutine(BurnPrint()); break;
+            case 21: Caption("[젖은 인화지에서 물방울 떨어지는 소리]", 4f); GlowOn("PRINT_surfacing", new Color(1f, 0.72f, 0.42f), 30f, 8f); break;
+            case 22: Caption("[인화지가 어두운 약품 속으로 가라앉는다]", 4f); TintPrint(new Color(0.08f, 0.07f, 0.05f)); break;
+            case 30: Caption("[백열등 아래로 낮고 묵직한 저음이 깔린다]", 4f); break;
+            case 31: Caption("[찢어진 금 너머로 옛 가족의 모습이 벽 가득 비친다]", 4.5f); Show("PROJ_family", true); break;
             case 32: StartCoroutine(EmptyShutter()); break;
         }
         GameState.Set($"choice{n}_done");   // the other two actions stop working
@@ -938,7 +948,7 @@ public class GameFlow : MonoBehaviour
         var pr = FindPickable("PRINT_surfacing");
         if (liquid != null && pr != null)
             foreach (var part in pr.parts) part.position = new Vector3(part.position.x, liquid.position.y + 0.003f, part.position.z);
-        Caption("[트레이 속에서 상이 떠오른다]", 4f);
+        Caption("[트레이 속에서 잘려 나간 프레임 바깥의 상이 떠오른다]", 4.5f);
         // 2026-11-24 audit: the key moment of act 2 happened wherever the player happened to look (the shot showed
         // the whole sink from afar). Lean over the developer tray, close, while the image comes up.
         LookFrom(trayHot != null ? trayHot.transform : null, 0.7f);
@@ -972,7 +982,7 @@ public class GameFlow : MonoBehaviour
     // 3막 C: the empty shutter at the scratched mirror, then the bulb goes off again
     IEnumerator EmptyShutter()
     {
-        Caption("[철컥]", 2f);
+        Caption("[철컥, 빈 셔터 소리]", 2f);
         for (float t = 0; t < 1; t += Time.deltaTime / 0.08f) { fadeBlack = 1; yield return null; }   // the shutter blinks shut
         fadeBlack = 0;
         yield return new WaitForSeconds(1.2f);
@@ -1031,7 +1041,7 @@ public class GameFlow : MonoBehaviour
     IEnumerator ChoiceThree()
     {
         yield return new WaitForSeconds(1.5f);
-        Caption("[찢긴 필름 조각, 녹음기 속 긴 침묵]", 4f);
+        Caption("[찢긴 필름 조각과 녹음기 속 긴 침묵이 책상 위에 놓여 있다]", 4.5f);
         OpenEvent(3, 0f);   // no timer: the player decides
     }
 
@@ -1099,9 +1109,50 @@ public class GameFlow : MonoBehaviour
 
     int dialFails;
     int wrongN;
-    static readonly string[] WrongLines = { "[여기엔 안 맞는다]", "[아무 반응이 없다]", "[여기 쓰는 게 아니다]" };
+    static readonly string[] WrongLines = { "[여기에 쓰는 게 아니다]", "[아무 반응이 없다]", "[맞지 않는다]" };
 
     // the pencil memo on the mirror frame used to end in the number itself (05 · 07); it points at the day now
+    // script v2 (2026-11-25): the process chart (④ 수세: 물만 붓고 집게 사용 금지) and the third-person note
+    // (new wording) are baked into room_layout.glb, so the new prints replace them at run time
+    static void SwapDocs()
+    {
+        foreach (var (id, res) in new[] { ("D11_process_chart", "Story/puzzle/process_chart"), ("D15_third_person_note", "Story/puzzle/third_person_note") })
+        {
+            var t = Resources.Load<Texture2D>(res); var o = FindRoom(id);
+            if (t == null || o == null) continue;
+            foreach (var r in o.GetComponentsInChildren<Renderer>(true))
+                foreach (var n in new[] { "_BaseColorMap", "baseColorTexture", "_MainTex" })
+                    if (r.material.HasProperty(n)) r.material.SetTexture(n, t);
+        }
+    }
+
+    // script v2 (2026-11-25): the broken bottle and the apron on the floor by the door get name tags and can be
+    // looked at. Added at run time like the other v2 changes (the scene's hotspots come from nav_data via SetupFreeWalk)
+    static void AddFloorLooks()
+    {
+        foreach (var (id, label) in new[] { ("C08_broken_bottle", "깨진 술병"), ("C09_apron", "구겨진 앞치마") })
+        {
+            var o = FindRoom(id);
+            if (o == null || o.GetComponentInChildren<HotspotPart>(true) != null) continue;
+            var rs = o.GetComponentsInChildren<Renderer>(true);
+            if (rs.Length == 0) continue;
+            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+            var go = new GameObject("HOT_" + id);
+            go.transform.position = b.center;
+            var hs = go.AddComponent<Hotspot>();
+            hs.id = id; hs.label = label; hs.bounds = b; hs.hasInspect = true;
+            hs.inspectLookAt = b.center;
+            hs.inspectPosition = b.center + new Vector3(0f, 0.75f, 0.38f);
+            hs.inspectFov = Mathf.Max(b.size.x, b.size.z) > 0.4f ? 50f : 39.8f;
+            foreach (var mf in o.GetComponentsInChildren<MeshFilter>(true))
+            {
+                if (mf.GetComponent<Collider>() == null) mf.gameObject.AddComponent<MeshCollider>().sharedMesh = mf.sharedMesh;
+                mf.gameObject.layer = 8;
+                mf.gameObject.AddComponent<HotspotPart>().owner = hs;
+            }
+        }
+    }
+
     static void SwapMemo()
     {
         var t = Resources.Load<Texture2D>("Story/puzzle/mirror_memo");
@@ -1130,12 +1181,12 @@ public class GameFlow : MonoBehaviour
         yield return new WaitForSeconds(2.2f);   // the uncut strip as a negative on the light box
         for (float t = 0; t < 1; t += Time.deltaTime / 2.0f) { negPhase = t; yield return null; }   // reads as positive
         negPhase = 1;
-        yield return new WaitForSeconds(2.5f);   // the scratch between frame 1 and 2, and silence
+        yield return new WaitForSeconds(3.0f);   // the scratch between frame 1 and 2, three seconds of silence (script v2 2026-11-25)
         negOpen = false;
         SetControl(true);
         ActRig.Set("Act4_Dawn");                 // the timer lock releases, dawn through the ajar door
         GameState.Set("dawn");
-        Caption("[타이머 잠금이 풀리는 소리]", 3f);
+        Caption("[딸깍, 맞춰 두었던 120분 타이머 잠금이 만료되어 풀린다]", 4f);
     }
 
     // ------------------------------------------------------------------ endings
@@ -1189,7 +1240,6 @@ public class GameFlow : MonoBehaviour
             var row = new[] { "P18_film_camera", "P26_diy_camera_kit", "D01_id_card", "P19_pill_bottle" }
                 .Select(FindPickable).Where(x => x != null).ToList();
             foreach (var x in row) x.SetVisible(false);
-            Caption("[하나씩 줄 맞춰 내려놓는다]", 5f);
             yield return new WaitForSeconds(1.0f);
             foreach (var x in row) { x.SetVisible(true); Caption("[탁]", 0.8f); yield return new WaitForSeconds(1.3f); }
             yield return new WaitForSeconds(2.5f);
