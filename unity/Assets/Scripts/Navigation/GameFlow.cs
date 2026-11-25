@@ -112,7 +112,7 @@ public class GameFlow : MonoBehaviour
         (new[] { "flat_file_open" }, "board1_done", "계획 벽의 사진과 시간표 맞추기", new[] { "계획 벽을 다시 봐야겠어.", "감시 사진이랑 시간표.. 맞춰 봐야 해.", "시간표에 적힌 장소를 사진에서 찾아서 빈칸에 넣자." }),
         (new[] { "act3" }, "film_in_enlarger", "필름 조각을 확대기에 올리기", new[] { "확대기로 봐야 할 게 있었어.", "잘린 필름 조각.. 확대기에 올려야지.", "작업대 위 필름 조각을 들고 확대기에 대자." }),
         (new[] { "film_in_enlarger" }, "enlarger_focused", "확대기 초점 맞추기", new[] { "초점이 안 맞아..", "조리개였지. 심도를 깊게 해야 해.", "조리개를 조이고.. 초점은 뒤쪽으로." }),
-        (new[] { "enlarger_focused" }, "cassette4_spliced", "끊어진 카세트 ④ 잇기", new[] { "끊어진 테이프가 있었지.", "카세트 ④가 끊겨 있었어.", "접합 키트를 들고 카세트 ④에 대 보자." }),
+        (new[] { "enlarger_focused" }, "cassette4_spliced", "끊어진 카세트 ④ 잇기", new[] { "끊어진 테이프가 있었지.", "카세트 ④.. 안락의자 위에 뒀었지.", "접합 키트는 확대기 옆이야.. 들고 카세트 ④에 대 보자." }),
         (new[] { "cassette4_spliced" }, "cassette4_heard", "카세트 ④ 들어 보기", new[] { "녹음기로 들어 봐야겠어.", "재생 속도가 이상했지..", "속도는 가운데, 표준 눈금이었어." }),
         (new[] { "cassette4_heard" }, "board2_done", "계획 벽 카드를 시간순으로 놓기", new[] { "계획 벽을 다시 보자..", "카드 아래 연도가 적혀 있었지.", "2020년부터.. 오래된 날짜 순으로 놓자." }),
         (new[] { "board2_done" }, "bulb_on", "천장 맨전구 켜기", new[] { "불을 켜야겠어.", "방 가운데 천장이었지.", "천장에 매달린 전구 줄.. 당기면 켜져." }),
@@ -122,9 +122,9 @@ public class GameFlow : MonoBehaviour
         (new[] { "safe_open" }, "dawn", "금고 속 필름 확인하기", new[] { "그 필름.. 확인해야 해.", "3컷 네거티브, 라이트박스에 올려야지.", "금고에서 꺼낸 필름을 들고 라이트박스에 대자." }),
         (new[] { "dawn" }, "door_open", "철문 열고 나가기", new[] { "이제 나가자.", "들어왔던 철문이야.", "철문 손잡이.. 잡고 열자." }),
         // the three choices (the things that can be done glow); placed after the steps they interrupt so they win
-        (new[] { "choice1_open" }, "choice1_done", "문밖의 기척에 대처하기", new[] { "뭐라도 해야 해..", "빛이 닿은 것들.. 그중 하나야.", "빛이 닿은 것 중에 하나를 골라야 해." }),
-        (new[] { "choice2_open" }, "choice2_done", "떠오르는 사진을 어떻게 할지 정하기", new[] { "정해야 해..", "빛이 닿은 것들.. 그중 하나야.", "빛이 닿은 것 중에 하나를 골라야 해." }),
-        (new[] { "choice3_open" }, "choice3_done", "필름과 테이프 앞에서 마음 정하기", new[] { "정해야 해..", "책상 위에 있는 것들이야.", "책상 위 것 중에 하나를 골라야 해." }),
+        (new[] { "choice1_open" }, "choice1_done", "문밖의 기척에 대처하기", new[] { "누구지.. 문 앞에 누가 있어.", "커튼 뒤에 숨을까.. 아니면 뭐라도 해 둘까.", "액자.. 계획표.. 빛이 닿은 것들이야." }),
+        (new[] { "choice2_open" }, "choice2_done", "떠오르는 사진을 어떻게 할지 정하기", new[] { "이 사진.. 어떡하지.", "건조줄에 걸어 둘까.. 라이트박스 불에 태워 버릴까.", "아니면.. 그냥 가라앉게 둘까." }),
+        (new[] { "choice3_open" }, "choice3_done", "필름과 테이프 앞에서 마음 정하기", new[] { "정해야 해..", "필름 조각.. 접합 키트.. 카메라. 빛이 닿은 것들이야.", "하나를 들고.. 어디에 댈지 정하자." }),
     };
     // the objective now: the last step whose prerequisites are set and whose goal is not
     static string CurrentObjective()
@@ -622,7 +622,11 @@ public class GameFlow : MonoBehaviour
     void OnFlag(string f)
     {
         // only real progress restarts the hints (looking around or a wrong use is not progress)
-        if (!f.StartsWith("look:") && !f.StartsWith("hint_") && f != "wrong_use" && f != "board2_early") { lastProgress = Time.time; nudgeLevel = 0; }
+        if (!f.StartsWith("look:") && !f.StartsWith("hint_") && f != "wrong_use" && f != "board2_early")
+        {
+            lastProgress = Time.time; nudgeLevel = 0;
+            monoQueue.Clear();   // a line still waiting is about what was just done (round 2: a hint came after the solve)
+        }
         if (!negOpen) Say(f);
         switch (f)
         {
@@ -749,6 +753,18 @@ public class GameFlow : MonoBehaviour
         openEvent = n;
         eventEnds = seconds > 0 ? Time.time + seconds : float.MaxValue;
         GameState.Set("choice" + n + "_open");
+        StartCoroutine(EventLines(n));
+    }
+
+    // 2026-11-26 blind agent round 2: a choice ran out (15-20 s) before the 30 s hint, so he never said a word and
+    // the moment passed as if nothing had been asked. While it is open he thinks aloud: the options, in his words.
+    IEnumerator EventLines(int n)
+    {
+        var st = Steps.First(s => s.goal == $"choice{n}_done");
+        yield return new WaitForSeconds(4f);
+        if (openEvent == n) Mutter(st.lines[1]);
+        yield return new WaitForSeconds(6f);
+        if (openEvent == n) Mutter(st.lines[2]);
     }
 
     void Choose(int n, char c)
@@ -1151,8 +1167,12 @@ public class GameFlow : MonoBehaviour
                 var note = FindRoom("D15_third_person_note");
                 if (note != null)
                 {
-                    var c = note.GetComponentInChildren<Renderer>().bounds.center;
-                    h.inspectLookAt = c; h.inspectPosition = c + new Vector3(0.2f, 0.42f, 0f); h.inspectFov = 38f;
+                    // 2026-11-26 blind agent round 2: the note read mirrored (its x scale was -0.1) and sideways.
+                    // Un-mirror it and look from the side its lines run along, with cassette ④ in the same frame.
+                    var ls = note.transform.localScale;
+                    note.transform.localScale = new Vector3(Mathf.Abs(ls.x), ls.y, ls.z);
+                    var c = note.GetComponentInChildren<Renderer>().bounds.center + new Vector3(-0.015f, 0f, -0.07f);
+                    h.inspectLookAt = c; h.inspectPosition = c + new Vector3(0f, 0.42f, 0.2f); h.inspectFov = 40f;
                 }
             }
         }

@@ -73,6 +73,28 @@ public class AgentPlay : MonoBehaviour
         Time.timeScale = 0f;
     }
 
+    // 2026-11-26 round 2: a line he said during a "wait" faded before the next look, so the agent reported no hints.
+    // Every line and caption shown since the last Screen() is kept and listed there (and in the developer log).
+    readonly List<string> heard = new List<string>();
+    string lastMono = "";
+    readonly HashSet<string> capsSeen = new HashSet<string>();
+    static readonly System.Reflection.BindingFlags NP = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+    void Update()
+    {
+        if (flow == null) return;
+        var monoF = typeof(GameFlow).GetField("monoLine", NP); var monoA = typeof(GameFlow).GetField("monoAlpha", NP);
+        if (monoF != null && monoF.GetValue(flow) is string ml && !string.IsNullOrEmpty(ml) && (float)monoA.GetValue(flow) > 0.05f && ml != lastMono)
+        { lastMono = ml; heard.Add("his line: " + ml); dev.Add($"{gameTime:0.0}	say	{ml}"); }
+        var capF = typeof(GameFlow).GetField("captions", NP);
+        if (capF != null && capF.GetValue(flow) is System.Collections.IEnumerable caps)
+            foreach (var c in caps)
+            {
+                var tf = c.GetType().GetField("Item1"); if (tf == null) continue;
+                var t = tf.GetValue(c) as string;
+                if (!string.IsNullOrEmpty(t) && capsSeen.Add(t + "@" + c.GetHashCode())) { heard.Add("caption: " + t); dev.Add($"{gameTime:0.0}	caption	{t}"); }
+            }
+    }
+
     public static string Do(string cmd)
     {
         if (inst == null) return "call AgentPlay.Begin() first";
@@ -197,6 +219,7 @@ public class AgentPlay : MonoBehaviour
         var objF = typeof(GameFlow).GetField("objShown", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         var objA = typeof(GameFlow).GetField("objAlpha", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance);
         if (objF != null && objF.GetValue(inst.flow) is string obj && (float)objA.GetValue(inst.flow) > 0.05f && !inst.flow.OverlayUp) lines.Add("top left: " + obj);
+        if (inst.heard.Count > 0) { lines.Add("shown since your last look: " + string.Join(" / ", inst.heard)); inst.heard.Clear(); }
         if (MiniPuzzles.Open) lines.Add("panel open: " + MiniPuzzles.Instance.Current + " (see the screenshot)");
         if (inst.flow.OverlayUp && !MiniPuzzles.Open) lines.Add("(an overlay is on screen: title / date card / fade / ending)");
         return string.Join("\n", lines);

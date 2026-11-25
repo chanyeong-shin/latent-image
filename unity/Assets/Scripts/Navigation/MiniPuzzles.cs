@@ -145,10 +145,12 @@ public class MiniPuzzles : MonoBehaviour
     void Wrong(string caption)
     {
         Shake();
-        Say(caption, 2.5f);
         fails.TryGetValue(panel.name, out var n);
         fails[panel.name] = ++n;
+        // 2026-11-26 blind agent round 2: the hint waited behind the wrong line and came after the solve.
+        // From the second miss the hint is the line (it says where the answer is)
         if (n >= 2) GameState.Raise("hint_" + panel.name);
+        else Say(caption, 2.5f);
     }
 
     void Solved(string flag, string caption, float leaveAfter = 1.8f)
@@ -568,6 +570,8 @@ public class MiniPuzzles : MonoBehaviour
             GUI.color = new Color(0.6f, 0.72f, 0.78f, 0.55f);
             GUI.DrawTexture(new Rect(cyl.x, cyl.yMax - (stock + water) * unit, cyl.width, water * unit), Texture2D.whiteTexture);
             GUI.color = Color.white;
+            // 2026-11-26 blind agent round 2: which bottle was picked did not show. The cylinder carries its name
+            if (chem >= 0) m.Ink(new Rect(cyl.x - cyl.width * 0.4f, cyl.y + H * 0.03f, cyl.width * 1.8f, H * 0.045f), Names[chem] + "액", H, 40f, false);
             // (no words under the cylinder: the two layers in the glass show it)
             // the work card: stock and water with − / +, empty and pour (stamps on paper)
             var card = m.N(0.04f, 0.70f, 0.62f, 0.95f);
