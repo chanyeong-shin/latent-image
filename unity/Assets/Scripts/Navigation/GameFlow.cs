@@ -96,7 +96,7 @@ public class GameFlow : MonoBehaviour
     // what; the lines he says while stuck start from where (lines[1]).
     static readonly (string[] after, string goal, string objective, string[] lines)[] Steps =
     {
-        (new[] { "intro_done" }, "door_shut", "철문 닫기", new[] { "문부터 닫아야겠어.", "손잡이를 잡고 닫으면 돼.", "문 오른쪽 손잡이였지.. 당겨서 닫자." }),
+        (new[] { "intro_done" }, "door_shut", "철문 닫기", new[] { "문부터 닫아야겠어.", "문 오른쪽.. 손잡이였지.", "문 오른쪽 손잡이였지.. 당겨서 닫자." }),
         (new[] { "door_shut" }, "lock_on", "타이머로 문 잠그기", new[] { "다음은 잠금이었지.", "손잡이 위에 둥근 다이얼이 있었어.", "초록 바늘 타이머.. 돌려서 잠가야 해." }),
         (new[] { "lock_on" }, "lamp_on", "문 위 '사용 중' 등 켜기", new[] { "불을 켜야지.", "문 바로 위에 있었는데..", "고개를 들면 '사용 중' 표지가 있어. 저걸 켜야 해." }),
         (new[] { "lamp_on" }, "safelight_on", "안전등 켜기", new[] { "이제 안전등만 남았어.", "싱크대 쪽 벽 위였지.", "싱크대 위 작은 사각 등.. 저걸 켜면 돼." }),
@@ -136,9 +136,13 @@ public class GameFlow : MonoBehaviour
     float lastProgress; string nudgeGoal; int nudgeLevel;
     void UpdateNudge()
     {
-        if (titleOpen || !walker.enabled && (insp == null || insp.Current == null)) { lastProgress = Time.time; return; }
+        // 2026-11-26 blind agent (no hint in 4 minutes stuck): this reset the wait on every glide back from a close look.
+        // A staged moment (or a glide) now only pauses the wait
+        if (titleOpen) { lastProgress = Time.time; return; }
+        if (!walker.enabled && (insp == null || insp.Current == null)) { lastProgress += Time.deltaTime; return; }
         if (openEvent > 0 || MiniPuzzles.Open || dialOpen || negOpen || monoQueue.Count > 0 || Time.time < monoUntil) return;
-        float wait = nudgeLevel == 0 ? (Act == 0 ? 20f : 45f) : (Act == 0 ? 20f : 35f);   // the opening answers sooner
+        // the objective says what; the line says where, so it can come sooner than before (45 s)
+        float wait = nudgeLevel == 0 ? (Act == 0 ? 20f : 30f) : (Act == 0 ? 20f : 30f);   // the opening answers sooner
         if (Time.time - lastProgress < wait) return;
         lastProgress = Time.time;
         for (int i = Steps.Length - 1; i >= 0; i--)
@@ -163,6 +167,7 @@ public class GameFlow : MonoBehaviour
         BuildStandIns();
         AddReadFills();
         SwapDocs();
+        TidyLabels();
         AddFloorLooks();
         // 2026-11-24 v0.5 playtest: the timer lock is a separate model, so it hung in the air in the doorway while the
         // intro holds the door open. It swings with the leaf now (the room is an imported prefab: done at run time).
@@ -1130,6 +1135,29 @@ public class GameFlow : MonoBehaviour
 
     // script v2 (2026-11-25): the broken bottle and the apron on the floor by the door get name tags and can be
     // looked at. Added at run time like the other v2 changes (the scene's hotspots come from nav_data via SetupFreeWalk)
+    // 2026-11-26 blind agent: labels with notes in brackets read like developer memos ("안락의자(담요 아래 쪽지)"), and
+    // that note could not be read in the armchair's wide close-up
+    static void TidyLabels()
+    {
+        var names = new System.Collections.Generic.Dictionary<string, string> {
+            { "F07_armchair", "안락의자" }, { "F14_safelight", "안전등" }, { "F11_large_format_camera", "대형 카메라" },
+            { "P02_cassette_3", "카세트 ④ 상담실" }, { "P23_safelight_filters", "호박색 필터" } };
+        foreach (var h in FindObjectsByType<Hotspot>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (names.TryGetValue(h.id, out var n)) h.label = n;
+            var pk = h.GetComponent<Pickable>(); if (pk != null && names.TryGetValue(h.id, out n)) pk.label = n;
+            if (h.id == "F07_armchair")
+            {
+                var note = FindRoom("D15_third_person_note");
+                if (note != null)
+                {
+                    var c = note.GetComponentInChildren<Renderer>().bounds.center;
+                    h.inspectLookAt = c; h.inspectPosition = c + new Vector3(0.2f, 0.42f, 0f); h.inspectFov = 38f;
+                }
+            }
+        }
+    }
+
     static void AddFloorLooks()
     {
         foreach (var (id, label) in new[] { ("C08_broken_bottle", "깨진 술병"), ("C09_apron", "구겨진 앞치마") })

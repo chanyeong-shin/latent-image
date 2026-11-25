@@ -150,7 +150,26 @@ public class InspectController : MonoBehaviour
         "F01_chair", "F02_desk", "F10_flat_file", "F13_backdrop_roll", "F17_bucket", "P07_dev_tray_1", "P09_timer",
         "P11_graduate", "P12_dev_tank", "P13_paper_safe", "P24_cassette_splicer", "R07_curtain_fold_3",
         "C08_broken_bottle", "C09_apron" };
-    public static bool CloseUp(Hotspot h) => h != null && h.hasInspect && System.Array.IndexOf(NoCloseUp, h.id) < 0;
+    // 2026-11-26 blind agent: puzzle things looked at before their act ("확대해도 할 수 있는 것이 없었다": pinhole kit,
+    // light box, large camera, safe, board) promised a clue that was not there. They come close only while something
+    // can be done with an empty hand; before that they are only named.
+    static readonly string[] PuzzleOnly = {
+        "P26_diy_camera_kit", "P14_light_box", "F11_large_format_camera", "P01_safe", "R10_planning_board",
+        "F05_enlarger", "P18_film_camera", "F16_covered_mirror" };
+    public static bool CloseUp(Hotspot h)
+    {
+        if (h == null || !h.hasInspect || System.Array.IndexOf(NoCloseUp, h.id) >= 0) return false;
+        if (System.Array.IndexOf(PuzzleOnly, h.id) < 0) return true;
+        var t = h.GetComponent<UseTarget>();
+        return t != null && t.Find(null) != null;
+    }
+    // locked things say so when clicked (the agent clicked the desk drawer and flat file and nothing happened)
+    static readonly (string id, string until, string line)[] Locked =
+    {
+        ("F02_desk", "desk_drawer_open", "잠겨 있어.. 열쇠가 있어야 해."),
+        ("F10_flat_file", "flat_file_open", "사슬에 자물쇠까지.. 열쇠가 필요해."),
+        ("P01_safe", "safe_open", "번호를 모르겠어.. 아직은."),
+    };
 
     public void Click(Hotspot a)
     {
@@ -158,8 +177,12 @@ public class InspectController : MonoBehaviour
         {
             // a carried thing that does nothing here: say so (blind agent playtest: silence taught nothing)
             if (Held != null && a != null) GameState.Raise("wrong_use");
+            else if (a != null)
+                foreach (var l in Locked)
+                    if (l.id == a.id && !GameState.Has(l.until)) GetComponent<GameFlow>()?.Mutter(l.line);
             return;
         }
+        bool zoom = CloseUp(a);   // decided before the use: a once-use is done after it (the camera's rewind panel)
         if (pick != null) { TakeInHand(pick); return; }
         if (use != null)
         {
@@ -171,7 +194,7 @@ public class InspectController : MonoBehaviour
             // a switch or the door (shut the door, lock, lamp, safelight, the bulb cord): nothing to read up close, the
             // view stays where it is (user 2026-11-26: "불 키거나 문 닫거나 이런 게 확대 안 되게")
         }
-        if (!CloseUp(a)) return;   // a switch, the door, or nothing to see up close: the view stays
+        if (!zoom) return;   // a switch, the door, or nothing to see up close: the view stays
         // the use may have started a staged moment that took control (the steel door starts the ending):
         // then no inspect view on top of it (this was why ending B showed the door instead of the burning bucket)
         if (!enabled) return;
