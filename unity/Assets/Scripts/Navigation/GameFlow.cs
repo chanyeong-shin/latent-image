@@ -1500,7 +1500,7 @@ public class GameFlow : MonoBehaviour
     Texture2D printTex, printWords, printDate;
     RenderTexture printRT;
 
-    // the frame just taken, as a black-and-white print (grey, a little contrast, the paper's warm white)
+    // the frame just taken, as a faded colour print (was black-and-white until 2026-11-25)
     void TakePrint()
     {
         var cam = insp != null && insp.cam != null ? insp.cam : Camera.main;
@@ -1513,14 +1513,30 @@ public class GameFlow : MonoBehaviour
         printTex.ReadPixels(new Rect(0, 0, 960, 540), 0, 0);
         RenderTexture.active = null;
         var px = printTex.GetPixels32();
+        // the night room is lit blue-green; the print is balanced back toward neutral first (as a printer filters a
+        // colour print), so the fade below turns it warm instead of leaving a cold cyan picture
+        double sr = 0, sg = 0, sb = 0;
+        for (int i = 0; i < px.Length; i += 7) { sr += px[i].r; sg += px[i].g; sb += px[i].b; }
+        double sm = (sr + sg + sb) / 3.0 + 1e-3;
+        float wr = Mathf.Lerp(1f, (float)(sm / (sr + 1e-3)), 0.8f), wg = Mathf.Lerp(1f, (float)(sm / (sg + 1e-3)), 0.8f),
+              wb = Mathf.Lerp(1f, (float)(sm / (sb + 1e-3)), 0.8f);
         for (int i = 0; i < px.Length; i++)
         {
-            float g = (0.3f * px[i].r + 0.59f * px[i].g + 0.11f * px[i].b) / 255f;
-            // printed up like the reference's darkroom print: the night room lifted to mid greys, highlights white
-            g = Mathf.Pow(Mathf.Clamp01(g * 3.6f), 0.85f);
+            px[i] = new Color32((byte)Mathf.Min(255f, px[i].r * wr), (byte)Mathf.Min(255f, px[i].g * wg), (byte)Mathf.Min(255f, px[i].b * wb), 255);
+            float r0 = px[i].r / 255f, g0 = px[i].g / 255f, b0 = px[i].b / 255f;
+            float y0 = 0.3f * r0 + 0.59f * g0 + 0.11f * b0;
+            // printed up like the reference's darkroom print: the night room lifted to mid tones, highlights white
+            float g = Mathf.Pow(Mathf.Clamp01(y0 * 3.6f), 0.85f);
             g = g * g * (3f - 2f * g) * 0.96f + 0.03f;
-            byte v = (byte)(g * 255f);
-            px[i] = new Color32((byte)Mathf.Min(255, v + 4), v, (byte)Mathf.Max(0, v - 4), 255);
+            // a faded colour print (user 2026-11-25 "컬러인화 해보자"): the frame's own colours at that lifted
+            // brightness, softened, the paper gone warm and the blacks lifted as an old print's are
+            float k = y0 > 0.0005f ? g / y0 : 0f;
+            float r = r0 * k, gg = g0 * k, b = b0 * k;
+            const float sat = 0.6f;
+            r = g + (r - g) * sat; gg = g + (gg - g) * sat; b = g + (b - g) * sat;
+            // the cyan dye of an old print fades first: warm, a little magenta, blacks lifted to brown
+            r = Mathf.Clamp01(r * 1.08f + 0.05f); gg = Mathf.Clamp01(gg * 0.97f + 0.035f); b = Mathf.Clamp01(b * 0.8f + 0.03f);
+            px[i] = new Color32((byte)(r * 255f), (byte)(gg * 255f), (byte)(b * 255f), 255);
         }
         printTex.SetPixels32(px); printTex.Apply();
     }
