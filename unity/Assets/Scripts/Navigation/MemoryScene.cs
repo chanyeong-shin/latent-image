@@ -15,7 +15,14 @@ public class MemoryScene : MonoBehaviour
     public static int Cut { get; private set; } = -1;          // the cut on screen now (-1 none), for the audit's captures
     public static bool SharpPending => Instance != null && Instance.sharpQueued != null;
 
-    class CutDef { public string tex; public float sec; public string line; public string sfx; }
+    class CutDef
+    {
+        public string tex; public float sec; public string line; public string sfx;
+        public string who;                                       // null: the scene's speaker
+        public string sfxText;                                   // a sound line, shown when no one speaks in the cut
+        public float black;                                      // the cut breaks off: this long in black, ears ringing
+        public string endSfx, endSfxText;                        // a sound that swallows the end of the line (B-1)
+    }
     class Def
     {
         public string id;
@@ -25,7 +32,12 @@ public class MemoryScene : MonoBehaviour
         public Vector3 backFrom, backTo; public float backLumen;
         public CutDef[] cuts;
         public string glowId, mutter;                            // after the blurred memory
-        public int sharpCut; public string sharpLine, sharpGlowId;
+        public int sharpCut = -1; public string sharpLine, sharpGlowId;
+        public string texDir = "B3", who = "엄마";
+        public float doorAngle = float.NaN;                      // the steel door stands open in the memory
+        public Color backColor = new Color(1f, 0.62f, 0.3f);
+        public float saturation, exposure = 0.3f;
+        public Color tint = new Color(1f, 0.88f, 0.68f);
     }
 
     // B-3 「엄마와 트레이」: the mother and 12-year-old Doyun at the developing trays (2-1, 2-2 of the spec)
@@ -47,6 +59,31 @@ public class MemoryScene : MonoBehaviour
         sharpCut = 3, sharpLine = "..섞이면 사진 다 죽어. 잘했네, 다음엔 네가 해 봐.", sharpGlowId = "P10_tongs_1",
     };
 
+    // B-1 「그 밤」: the father on the night of last year's anniversary (2025.5.7), 흐름_재설계 5장 1막. The steel door
+    // stands open, the stairwell's light behind him. The blow is never shown: the cut breaks off at the raised hand
+    // into black and the ringing (the ringing of every memory is from that night). His words are never heard whole.
+    static readonly Def B1 = new Def
+    {
+        id = "b1", texDir = "B1", who = "아빠",
+        camPos = new Vector3(-0.6f, 1.55f, -0.3f), camLook = new Vector3(-0.6f, 1.05f, -3.0f), fov = 58f,
+        foot = new Vector3(-0.6f, 0f, -2.75f),
+        plateH = 1.78f * 1024f / 940f,
+        doorAngle = -100f,
+        // the stairwell's light falling in through the door onto the floor where the frame and the calendar end up
+        backFrom = new Vector3(-0.6f, 2.0f, -3.7f), backTo = new Vector3(-0.6f, 0.2f, -1.9f), backLumen = 1400f,
+        backColor = new Color(1f, 0.86f, 0.7f),
+        saturation = -30f, exposure = 0f, tint = new Color(0.94f, 0.93f, 0.95f),
+        cuts = new[]
+        {
+            new CutDef { tex = "cut1", sec = 1.8f, line = "..오늘이 무슨 날인지 알기는 해?", sfx = "bottle" },
+            new CutDef { tex = "cut2", sec = 0.6f, black = 1.3f },
+            new CutDef { tex = "cut3", sec = 1.4f, sfx = "glass_break", sfxText = "[쨍그랑]" },
+            new CutDef { tex = "cut4", sec = 1.3f, sfx = "paper_tear", sfxText = "[찌이익—]" },
+            new CutDef { tex = "cut5", sec = 2.4f, line = "네가.. 그날..", endSfx = "glass_break", endSfxText = "[병이 깨진다]" },
+        },
+        glowId = "D17_calendar", mutter = "..작년 오늘. 5월 7일.",
+    };
+
     GameFlow flow;
     InspectController insp;
     PlayerWalker walker;
@@ -54,7 +91,7 @@ public class MemoryScene : MonoBehaviour
     Material matBlur, matSharp, matShadow;
     Light back;
     Volume vol;
-    string subWho, subLine, sfxLine; float subAlpha;
+    string subWho, subLine, sfxLine; float subAlpha; bool blackout;
     string sharpQueued; float sharpAt;
     float nearSince = -1f, freeSince = -1f;
 
@@ -81,6 +118,14 @@ public class MemoryScene : MonoBehaviour
     void Update()
     {
         if (Playing || flow == null) return;
+        // B-1: act 1, once the room is his again and he has had the planning wall in front of him for a while
+        // (EnterAct turns his head to it). Before the film (B-2) so the two memories have play between them.
+        if (flow.Act == 1 && !GameState.Has("mem_b1") && !GameState.Has("film_rewound"))
+        {
+            bool free = ControlFree;
+            freeSince = free ? (freeSince < 0 ? Time.time : freeSince) : -1f;
+            if (freeSince > 0 && Time.time - freeSince > 6f) { freeSince = -1f; StartCoroutine(Play("b1", false)); }
+        }
         // the first time the player comes up to the sink in act 2 (within 1.2 m of its front, a moment there)
         if (flow.Act == 2 && !GameState.Has("mem_b3"))
         {
@@ -101,7 +146,7 @@ public class MemoryScene : MonoBehaviour
         }
     }
 
-    static Def Find(string id) => B3;
+    static Def Find(string id) => id == "b1" ? B1 : B3;
 
     // ------------------------------------------------------------------ the scene
     public IEnumerator Play(string id, bool sharp)
@@ -126,6 +171,12 @@ public class MemoryScene : MonoBehaviour
         StartCoroutine(Flicker());
         Sfx.Play("tick", 0.8f);
         StartCoroutine(Glide(cam, p0, r0, f0, d.camPos, toRot, d.fov, 0.5f));
+        var leaf = !float.IsNaN(d.doorAngle) ? GameObject.Find("R04_door_leaf") : null;
+        var seal = leaf != null ? GameObject.Find("R04_door_seal") : null;
+        var leafRot = leaf != null ? leaf.transform.localRotation : Quaternion.identity;
+        bool sealOn = seal != null && seal.activeSelf;
+        if (leaf != null) StartCoroutine(Fade(0f, 1f, 1.2f, k => leaf.transform.localRotation = Quaternion.Slerp(leafRot, Quaternion.Euler(0f, d.doorAngle, 0f), Mathf.SmoothStep(0, 1, k))));
+        if (seal != null) seal.SetActive(false);
         if (!sharp)
         {
             yield return new WaitForSeconds(0.4f);
@@ -136,18 +187,36 @@ public class MemoryScene : MonoBehaviour
             yield return new WaitForSeconds(0.8f);
             // 1.2: the voice first, the room still empty (the ringing's line goes as the words come: never both)
             sfxLine = null;
-            Say("엄마", d.cuts[0].line);
+            Say(d.cuts[0].who ?? d.who, d.cuts[0].line);
             yield return new WaitForSeconds(0.8f);
             for (int i = 0; i < d.cuts.Length; i++)
             {
                 var c = d.cuts[i];
-                ShowCut(c.tex, false);
+                ShowCut(d.texDir, c.tex, false);
                 Cut = i;
                 Sfx.Play("shutter", 0.9f, true);
                 if (c.sfx != null) Sfx.Play(c.sfx, 0.7f, true);
-                if (i > 0) Say("엄마", c.line);
-                yield return new WaitForSeconds(c.sec);
+                if (i > 0) Say(c.who ?? d.who, c.line);
+                // one line at the foot at a time: a sound line only when no one speaks
+                sfxLine = string.IsNullOrEmpty(c.line) ? c.sfxText : null;
+                if (c.endSfx != null)
+                {
+                    yield return new WaitForSeconds(c.sec - 0.7f);
+                    Sfx.Play(c.endSfx, 0.85f, true);
+                    subLine = null; sfxLine = c.endSfxText;          // the rest of his words lost under it
+                    yield return new WaitForSeconds(0.7f);
+                }
+                else yield return new WaitForSeconds(c.sec);
+                if (c.black > 0f)
+                {
+                    // the cut breaks off: black, and the ringing (this is where it comes from)
+                    blackout = true; subLine = null; sfxLine = "[삐————]";
+                    Sfx.Play("tinnitus", 1f);
+                    yield return new WaitForSeconds(c.black);
+                    blackout = false; sfxLine = null;
+                }
             }
+            sfxLine = null;
         }
         else
         {
@@ -156,10 +225,10 @@ public class MemoryScene : MonoBehaviour
             StartCoroutine(Fade(0f, 1f, 0.5f, k => { SetMood(k, d); Sfx.Muffle = k * 0.5f; }));
             yield return new WaitForSeconds(0.4f);
             var c = d.cuts[d.sharpCut];
-            ShowCut(c.tex, false);
+            ShowCut(d.texDir, c.tex, false);
             Cut = d.sharpCut;
             Sfx.Play("shutter", 1f, false);
-            Say("엄마", d.sharpLine);
+            Say(c.who ?? d.who, d.sharpLine);
             yield return new WaitForSeconds(0.4f);
             yield return Fade(0f, 1f, 0.3f, k => SetSharp(k));
             yield return new WaitForSeconds(2.4f);
@@ -171,6 +240,7 @@ public class MemoryScene : MonoBehaviour
         Cut = -1;
         // back to the present
         StartCoroutine(Fade(1f, 0f, 0.8f, k => { SetMood(k, d); Sfx.Muffle = sharp ? k * 0.5f : k; }));
+        if (leaf != null) { var open = leaf.transform.localRotation; StartCoroutine(Fade(0f, 1f, 0.6f, k => leaf.transform.localRotation = Quaternion.Slerp(open, leafRot, k))); }
         yield return new WaitForSeconds(0.3f);
         // walking: come back facing the thing the memory points at, so its glow is seen (1st test run came back
         // facing the safelight and the cylinder's glow was behind the player)
@@ -188,6 +258,8 @@ public class MemoryScene : MonoBehaviour
         if (backRot != r0) walker.PlaceAndLook(walker.transform.position, lookAt);
         else cam.transform.localRotation = lr0;
         Clear();
+        if (leaf != null) leaf.transform.localRotation = leafRot;
+        if (seal != null) seal.SetActive(sealOn);
         // the thing the memory points at glows (not when it is already in the hand)
         if (!held) flow.GlowOn(glow, new Color(1f, 0.86f, 0.62f), 60f, 3.5f);
         Sfx.Play("glass_ting", 0.6f);
@@ -222,7 +294,7 @@ public class MemoryScene : MonoBehaviour
         back = go.AddComponent<Light>();
         var hd = go.AddComponent<HDAdditionalLightData>();
         back.type = LightType.Spot; back.spotAngle = 80f; back.innerSpotAngle = 5f; back.range = 6f;
-        back.color = new Color(1f, 0.62f, 0.3f); back.shadows = LightShadows.None;
+        back.color = d.backColor; back.shadows = LightShadows.None;
         back.lightUnit = LightUnit.Lumen; back.intensity = 0f; hd.affectsVolumetric = false;
         backLumen = d.backLumen;
         // the memory's look: the edges close in, a little colour drains (no full-screen blur: it reads as a fault)
@@ -235,9 +307,9 @@ public class MemoryScene : MonoBehaviour
         var ca = prof.Add<ColorAdjustments>(true);
         // 2nd compare with the storyboard: -35 saturation drained the amber and the room read cool and pink. The memory
         // is now warmer than the present (a warm colour filter), with the saturation kept
-        ca.saturation.Override(0f);
-        ca.colorFilter.Override(new Color(1f, 0.88f, 0.68f));   // 3rd compare: 0.82/0.58 went too red
-        ca.postExposure.Override(0.3f);
+        ca.saturation.Override(d.saturation);
+        ca.colorFilter.Override(d.tint);   // B-3 3rd compare: 0.82/0.58 went too red, now (1, 0.88, 0.68)
+        ca.postExposure.Override(d.exposure);
         vol.profile = prof;
     }
 
@@ -257,10 +329,10 @@ public class MemoryScene : MonoBehaviour
         return q;
     }
 
-    void ShowCut(string tex, bool sharpToo)
+    void ShowCut(string dir, string tex, bool sharpToo)
     {
-        var tb = Resources.Load<Texture2D>("Memory/B3/" + tex + "_blur");
-        var ts = Resources.Load<Texture2D>("Memory/B3/" + tex + "_sharp");
+        var tb = Resources.Load<Texture2D>("Memory/" + dir + "/" + tex + "_blur");
+        var ts = Resources.Load<Texture2D>("Memory/" + dir + "/" + tex + "_sharp");
         matBlur.SetTexture("_UnlitColorMap", tb);
         matSharp.SetTexture("_UnlitColorMap", ts);
         matBlur.SetColor("_UnlitColor", Color.white);
@@ -353,12 +425,14 @@ public class MemoryScene : MonoBehaviour
 
     // ------------------------------------------------------------------ words
     static Texture2D band;
+    string lastWho, lastLine;
     void OnGUI()
     {
         if (!Playing || GameFlow.HideOverlay) return;
         subAlpha = Mathf.MoveTowards(subAlpha, string.IsNullOrEmpty(subLine) ? 0f : 1f, Time.unscaledDeltaTime * 4f);
         float W = Screen.width, H = Screen.height;
-        if (!string.IsNullOrEmpty(sfxLine))
+        if (blackout) { GUI.color = Color.black; GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); GUI.color = Color.white; }
+        if (!string.IsNullOrEmpty(sfxLine) && string.IsNullOrEmpty(subLine))
         {
             // a sound line in the same place as the words would be (they never show together)
             var ss = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 34) };
@@ -370,7 +444,9 @@ public class MemoryScene : MonoBehaviour
         }
         if (subAlpha <= 0.01f) return;
         var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 26), wordWrap = true, richText = true };
-        string text = string.IsNullOrEmpty(subLine) ? "" : $"<color=#c9a77a>{subWho}</color>    {subLine}";
+        if (!string.IsNullOrEmpty(subLine)) { lastWho = subWho; lastLine = subLine; }
+        if (!string.IsNullOrEmpty(sfxLine) && string.IsNullOrEmpty(subLine)) return;   // the sound line has the place
+        string text = $"<color=#c9a77a>{lastWho}</color>    {lastLine}";
         var r = new Rect(W * 0.08f, H * 0.84f, W * 0.84f, H * 0.08f);
         if (band == null)
         {

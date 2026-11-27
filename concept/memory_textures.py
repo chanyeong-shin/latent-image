@@ -3,15 +3,19 @@ quad shows, with the same treatment as the approved storyboard (memory_b3_storyb
 pale cut edge brighter at the top, and for the blurred memory a soft (about 4 px at 1080p screen size) pre-blurred copy
 that stays solid inside (the 1st storyboard pass at 9 px + translucent vanished).
 Each canvas: 1024 px tall, the figure group 940 px tall, feet 16 px above the bottom edge (MemoryScene uses these).
-Out: unity/Assets/Resources/Memory/B3/cut<n>_sharp.png, cut<n>_blur.png, floor_shadow.png"""
+Out: unity/Assets/Resources/Memory/B3/cut<n>_sharp.png, cut<n>_blur.png, floor_shadow.png
+2026-11-28: also for the other memories: python concept/memory_b3_textures.py B1 b1_cutouts 1:s1,2:s1,3:s2,4:s1,5:s2"""
+import sys
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from scipy import ndimage
 
 H = os.path.dirname(os.path.abspath(__file__))
-SRC = os.path.join(H, "memory_ref_2026-11-26", "b3_cutouts")
-OUT = os.path.join(H, "..", "unity", "Assets", "Resources", "Memory", "B3")
+SCENE = sys.argv[1] if len(sys.argv) > 1 else "B3"
+SRC = os.path.join(H, "memory_ref_2026-11-26", sys.argv[2] if len(sys.argv) > 2 else "b3_cutouts")
+PICK = dict(p.split(":") for p in sys.argv[3].split(",")) if len(sys.argv) > 3 else {str(n): "s1" for n in range(1, 5)}
+OUT = os.path.join(H, "..", "unity", "Assets", "Resources", "Memory", SCENE)
 os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(3)
 CANVAS_H, FIG_H, FOOT, SIDE = 1024, 940, 16, 40
@@ -19,7 +23,7 @@ BLUR = 5.5          # storyboard: 4 px on a 700 px figure; here the figure is 94
 
 
 def mask(n):
-    g = np.asarray(Image.open(os.path.join(SRC, f"cut{n}_s1.png")).convert("L")).astype(np.float32)
+    g = np.asarray(Image.open(os.path.join(SRC, f"cut{n}_{PICK[str(n)]}.png")).convert("L")).astype(np.float32)
     m = g < 110
     lab, k = ndimage.label(~m)
     sizes = ndimage.sum(np.ones_like(g), lab, range(1, k + 1))
@@ -41,7 +45,7 @@ def paper(m):
     return rgb.clip(0, 255).astype(np.uint8)
 
 
-for n in range(1, 5):
+for n in sorted(int(k) for k in PICK):
     m = mask(n)
     s = FIG_H / m.shape[0]
     mi = Image.fromarray((m * 255).astype(np.uint8)).resize((int(m.shape[1] * s), FIG_H), Image.LANCZOS)
@@ -50,11 +54,11 @@ for n in range(1, 5):
     w = m2.shape[1] + SIDE * 2
     canvas = Image.new("RGBA", (w, CANVAS_H), (14, 13, 12, 0))      # transparent pixels keep the paper colour (no dark fringe)
     top = CANVAS_H - FOOT - FIG_H
-    canvas.paste(Image.fromarray(np.dstack([rgb, (m2 * 255).astype(np.uint8)]), "RGBA"), (SIDE, top))
+    canvas.paste(Image.fromarray(np.dstack([rgb, (m2 * 255).astype(np.uint8)])), (SIDE, top))
     # fill transparent RGB with the paper colour so bilinear filtering does not bleed white
     arr = np.asarray(canvas).copy()
     arr[arr[..., 3] == 0, :3] = (14, 13, 12)
-    sharp = Image.fromarray(arr, "RGBA")
+    sharp = Image.fromarray(arr)
     sharp.save(os.path.join(OUT, f"cut{n}_sharp.png"))
     # blurred: colour and alpha blurred together, the inside stays solid paper
     r, g, b, a = sharp.split()

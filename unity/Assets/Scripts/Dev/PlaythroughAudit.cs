@@ -63,6 +63,7 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Click("F14_safelight", "safelight_on");
         yield return new WaitForSeconds(4.5f);
         yield return Shot("act1_start");
+        yield return Memory("b1", false);   // 2026-11-28 B-1: the father's night, a few seconds into act 1
         // ---- 1
         yield return Click("R10_planning_board", null);
         yield return Click("D07_cropped", null);
@@ -346,12 +347,12 @@ public class PlaythroughAudit : MonoBehaviour
         report.steps.Add(s);
         if (insp.Current != null) { insp.Leave(); }
         float t0 = Time.time;
-        while (!MemoryScene.Playing && Time.time - t0 < 8f)
+        while (!MemoryScene.Playing && !GameState.Has(s.expect) && Time.time - t0 < 10f)
         {
-            if (!sharp && Time.time - t0 > 3f && walker.enabled) walker.PlaceAndLook(new Vector3(0.9f, walker.transform.position.y, 0.2f), new Vector3(1.9f, 1.0f, 0.3f));
+            if (id == "b3" && !sharp && Time.time - t0 > 3f && walker.enabled) walker.PlaceAndLook(new Vector3(0.9f, walker.transform.position.y, 0.2f), new Vector3(1.9f, 1.0f, 0.3f));
             yield return null;
         }
-        if (!MemoryScene.Playing) { s.result = "DID NOT START"; yield break; }
+        if (!MemoryScene.Playing) { s.result = GameState.Has(s.expect) ? "ok (played before this step)" : "DID NOT START"; yield break; }
         int last = -2; float tStart = Time.time;
         while (MemoryScene.Playing && Time.time - tStart < 20f)
         {

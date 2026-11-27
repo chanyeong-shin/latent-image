@@ -102,3 +102,26 @@ thump = np.sin(2 * np.pi * (70 * np.exp(-tt * 3) + 38) * tt) * np.exp(-tt / 0.18
 ringm = sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt / d) for f, a, d in [(212, 0.3, 0.6), (437, 0.2, 0.45), (911, 0.12, 0.3), (1630, 0.06, 0.2)])
 hit = bandpass(rng.normal(0, 1, len(tt)), 200, 3000) * np.exp(-tt / 0.02)
 save("door_slam", thump + ringm + 0.5 * hit, -3)
+
+# 2026-11-28 B-1 (the father's night): a picture frame's glass breaking, a calendar page torn, a bottle knocking
+tt = t(1.3)
+shards = np.zeros(len(tt))
+hitn = bandpass(rng.normal(0, 1, len(tt)), 1800, 9000) * np.exp(-tt / 0.05)
+shards += hitn
+for k in range(26):                                   # small pieces falling and tinkling
+    o = int(SR * (0.03 + rng.uniform(0, 0.9) ** 1.6))
+    f = rng.uniform(2500, 7500); d = rng.uniform(0.02, 0.09); a = rng.uniform(0.15, 0.5) * np.exp(-o / SR * 2)
+    n = int(SR * d * 5)
+    seg = a * np.sin(2 * np.pi * f * np.arange(n) / SR) * np.exp(-np.arange(n) / SR / d)
+    shards[o:o + n] += seg[:len(shards) - o]
+shards += 0.6 * np.sin(2 * np.pi * 90 * tt) * np.exp(-tt / 0.04)   # the frame's wood hitting the floor
+save("glass_break", shards, -4)
+
+tt = t(0.55)
+tear = bandpass(rng.normal(0, 1, len(tt)), 700, 6000)
+crackle = (rng.uniform(0, 1, len(tt)) > 0.985) * rng.normal(0, 3, len(tt))
+save("paper_tear", (tear * 0.6 + bandpass(crackle, 900, 5000)) * env(len(tt), 0.02, 0.15), -9)
+
+tt = t(0.9)
+save("bottle", sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt / d) for f, a, d in [(1180, 1, 0.25), (2930, 0.4, 0.12), (520, 0.5, 0.15)])
+     + 0.4 * bandpass(rng.normal(0, 1, len(tt)), 400, 3000) * np.exp(-tt / 0.01), -10)
