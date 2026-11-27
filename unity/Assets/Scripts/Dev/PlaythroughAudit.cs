@@ -71,6 +71,7 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Click("D13_timetable", null);
         yield return Mini("P18_film_camera", "rewind", "film_rewound");   // 2026-11-24 퍼즐 보강 Q1
         yield return Memory("b2", true);   // 2026-11-28 B-2 played before the panel; after the rewind its cut 3 comes back sharp
+        yield return Memory("a1", false);  // A-1, the voice in the dark: where the drawer key is
         yield return Use("P02_cassette_0", "P03_cassette_recorder", "cassette_in_recorder");
         yield return Click("P12_dev_tank", "tank_opened");
         yield return Use("P04_key", "F02_desk", "desk_drawer_open");

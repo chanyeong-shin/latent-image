@@ -35,6 +35,7 @@ public class MemoryScene : MonoBehaviour
         public string glowId, mutter;                            // after the blurred memory
         public int sharpCut = -1; public string sharpLine, sharpGlowId;
         public string texDir = "B3", who = "엄마";
+        public bool black;                                       // form A (흐름 4장): the screen goes black, voice only
         public float doorAngle = float.NaN;                      // the steel door stands open in the memory
         public Color backColor = new Color(1f, 0.62f, 0.3f);
         public float saturation, exposure = 0.3f;
@@ -107,6 +108,20 @@ public class MemoryScene : MonoBehaviour
         sharpCut = 2, sharpLine = "..그렇지. 손이 기억하네.", sharpGlowId = "P18_film_camera",
     };
 
+    // A-1 (form A, a blackout): the mother's voice in the dark, where the key went (시나리오_새흐름 1-3). Plays a few
+    // seconds after B-2's sharp replay, when the film is out and the drawer is next.
+    static readonly Def A1 = new Def
+    {
+        id = "a1", black = true,
+        cuts = new[]
+        {
+            new CutDef { sec = 1.4f, sfxText = "[탱크 뚜껑을 돌려 닫는 소리]", sfx = "tick" },
+            new CutDef { sec = 2.2f, line = "중요한 건.. 현상 탱크에 넣어." },
+            new CutDef { sec = 2.2f, line = "빛도 손도.. 못 들어가." },
+        },
+        glowId = "P12_dev_tank", mutter = "서랍 열쇠도.. 거기 넣어 뒀었지.",
+    };
+
     GameFlow flow;
     InspectController insp;
     PlayerWalker walker;
@@ -144,6 +159,13 @@ public class MemoryScene : MonoBehaviour
         if (Playing || flow == null) return;
         // B-1: act 1, once the room is his again and he has had the planning wall in front of him for a while
         // (EnterAct turns his head to it). Before the film (B-2) so the two memories have play between them.
+        // A-1: a few seconds after B-2's sharp replay (the film is out; the drawer is next)
+        if (flow.Act == 1 && GameState.Has("mem_b2_sharp") && !GameState.Has("mem_a1") && GameState.Has("mem_b1"))
+        {
+            bool free = ControlFree;
+            freeSince = free ? (freeSince < 0 ? Time.time : freeSince) : -1f;
+            if (freeSince > 0 && Time.time - freeSince > 4f) { freeSince = -1f; StartCoroutine(Play("a1", false)); }
+        }
         if (flow.Act == 1 && !GameState.Has("mem_b1"))
         {
             bool free = ControlFree;
@@ -171,13 +193,14 @@ public class MemoryScene : MonoBehaviour
         }
     }
 
-    static Def Find(string id) => id == "b1" ? B1 : id == "b2" ? B2 : B3;
+    static Def Find(string id) => id == "b1" ? B1 : id == "b2" ? B2 : id == "a1" ? A1 : B3;
 
     // ------------------------------------------------------------------ the scene
     public IEnumerator Play(string id, bool sharp)
     {
         if (Playing) yield break;
         var d = Find(id);
+        if (d.black) { yield return PlayBlack(d); yield break; }
         Playing = true;
         GameState.Set(sharp ? "mem_" + d.id + "_sharp" : "mem_" + d.id);
         // take control; remember the view and what was on (a memory can start from a close look, holding something)
@@ -296,6 +319,50 @@ public class MemoryScene : MonoBehaviour
         Playing = false;
         if (!sharp) flow.Mutter(d.mutter);                       // after the memory has let go of the screen's foot
     }
+
+    // form A: the room stays where it is and goes black; the ringing, then the voice; the light comes back and the thing
+    // the voice spoke of glows. No camera move (the player keeps the view he had).
+    IEnumerator PlayBlack(Def d)
+    {
+        Playing = true;
+        GameState.Set("mem_" + d.id);
+        bool wOn = walker.enabled, iOn = insp.enabled;
+        var lockWas = Cursor.lockState; bool visWas = Cursor.visible;
+        walker.enabled = false; insp.enabled = false;
+        StartCoroutine(Flicker());
+        Sfx.Play("tick", 0.8f);
+        yield return new WaitForSeconds(0.3f);
+        Sfx.Play("tinnitus", 0.8f);
+        sfxLine = "[삐— 귀가 울린다]";
+        yield return Fade(0f, 1f, 0.6f, k => { blackAlpha = k; Sfx.Muffle = k; });
+        sfxLine = null;
+        yield return new WaitForSeconds(0.3f);
+        for (int i = 0; i < d.cuts.Length; i++)
+        {
+            var c = d.cuts[i];
+            Cut = i;
+            if (c.sfx != null) Sfx.Play(c.sfx, 0.7f, true);
+            Say(c.who ?? d.who, c.line);
+            sfxLine = string.IsNullOrEmpty(c.line) ? c.sfxText : null;
+            yield return new WaitForSeconds(c.sec);
+        }
+        subLine = null; sfxLine = null; Cut = -1;
+        // while it is black, the head turns to what the voice spoke of (1st run came back facing the desk and the
+        // tank's glow by the sink was out of sight)
+        var g = d.glowId != null ? GameObject.Find(d.glowId) : null;
+        var gr = g != null ? g.GetComponentInChildren<Renderer>() : null;
+        if (wOn && gr != null) walker.PlaceAndLook(walker.transform.position, gr.bounds.center - Vector3.up * 0.12f);
+        yield return Fade(1f, 0f, 0.7f, k => { blackAlpha = k; Sfx.Muffle = k; });
+        if (d.glowId != null) flow.GlowOn(d.glowId, new Color(1f, 0.86f, 0.62f), 60f, 3.5f);
+        Sfx.Play("glass_ting", 0.6f);
+        walker.enabled = wOn; insp.enabled = iOn;
+        if (wOn) walker.SyncLookFromHead();
+        Cursor.lockState = lockWas; Cursor.visible = visWas;
+        Playing = false;
+        flow.Mutter(d.mutter);
+    }
+
+    float blackAlpha;
 
     // ------------------------------------------------------------------ pieces
     void Build(Def d)
@@ -460,7 +527,8 @@ public class MemoryScene : MonoBehaviour
         if (!Playing || GameFlow.HideOverlay) return;
         subAlpha = Mathf.MoveTowards(subAlpha, string.IsNullOrEmpty(subLine) ? 0f : 1f, Time.unscaledDeltaTime * 4f);
         float W = Screen.width, H = Screen.height;
-        if (blackout) { GUI.color = Color.black; GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); GUI.color = Color.white; }
+        float ba = blackout ? 1f : blackAlpha;
+        if (ba > 0f) { GUI.color = new Color(0, 0, 0, ba); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); GUI.color = Color.white; }
         if (!string.IsNullOrEmpty(sfxLine) && string.IsNullOrEmpty(subLine))
         {
             // a sound line in the same place as the words would be (they never show together)

@@ -69,6 +69,10 @@ public class MemoryCapture : MonoBehaviour
             for (float t = 0; t < 8f && !MemoryScene.Playing; t += Time.deltaTime) yield return null;
             while (MemoryScene.Playing) yield return null;
             yield return new WaitForSeconds(2.5f);
+            // a memory that follows on its own (A-1 after B-2's sharp replay)
+            for (float t = 0; t < 7f && !MemoryScene.Playing; t += Time.deltaTime) yield return null;
+            while (MemoryScene.Playing) yield return null;
+            yield return new WaitForSeconds(2.5f);
         }
         recording = false;
         Time.captureFramerate = 0;

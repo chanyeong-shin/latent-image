@@ -104,7 +104,8 @@ public class GameFlow : MonoBehaviour
         (new[] { "lamp_on" }, "safelight_on", "안전등 켜기", new[] { "이제 안전등만 남았어.", "싱크대 쪽 벽 위였지.", "싱크대 위 작은 사각 등.. 저걸 켜면 돼." }),
         // 2026-11-28 B-2: the reason first (흐름_재설계 5장 1막); how is in the mother's memory at the camera
         (new[] { "act1" }, "film_rewound", "오늘 찍은 아빠 사진.. 필름 꺼내기", new[] { "필름부터 꺼내야겠어.", "책상 위 망원 카메라에 들어 있었지.", "엄마가 그랬지.. 밑에 단추 누르고 감으라고." }),
-        (new[] { "film_rewound" }, "tank_opened", "서랍 열쇠 찾기", new[] { "서랍 열쇠가 필요해.", "싱크대 쪽 암실 도구 어딘가였는데..", "둥근 현상 탱크였나.. 뚜껑을 열어 보자." }),
+        // 2026-11-28 A-1: the objective comes out of the mother's voice in the dark (MemoryScene)
+        (new[] { "film_rewound", "mem_a1" }, "tank_opened", "서랍 열쇠.. 탱크에 넣어 뒀었지", new[] { "서랍 열쇠가 필요해.", "엄마가 그랬지.. 중요한 건 현상 탱크에.", "싱크대 옆 둥근 현상 탱크.. 뚜껑을 돌려 열자." }),
         (new[] { "tank_opened" }, "desk_drawer_open", "책상 서랍 열기", new[] { "이 열쇠, 어디 쓰는 거였지..", "책상 서랍 열쇠였어.", "열쇠를 든 채로 책상 서랍에 대 보자." }),
         (new[] { "choice1_done" }, "act2", "안전등에 호박색 필터 끼우기", new[] { "불빛을 바꿔야 해.", "서랍에서 호박색 필터가 나왔었지.", "필터를 들고 싱크대 위 안전등에 끼우자." }),
         // 2026-11-28 B-3: the objective comes out of the memory at the sink (MemoryScene), in his words
