@@ -14,6 +14,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 base = sys.argv[1]
 args = sys.argv[2:]
 seeds = int(args[args.index("--seeds") + 1]) if "--seeds" in args else 3
+only = args[args.index("--only") + 1].split(",") if "--only" in args else None   # e.g. --only cut5b
 sys.path.insert(0, os.path.join(base, "runtime", "tools"))
 import comfy_api as c  # noqa: E402
 
@@ -43,10 +44,17 @@ CUTS = {
             "small hanging wall calendar, the torn sheet in one hand, the rest of the calendar in the other.",
     "cut5": FATHER + "One figure. He is turning away, seen three-quarter from behind, head bowed, looking down at a small "
             "photograph held in one hand at his side; a glass bottle hangs from his other hand.",
+    # 2026-11-28 user ("마지막 컷: 돌아서는 뒷모습"): the first cut5 drafts all came out in side view
+    "cut5b": FATHER + "One figure, seen from directly behind: his back is to the viewer and his face cannot be seen. He is "
+             "walking away from the viewer, mid-stride, shoulders slumped, head bowed. One arm hangs at his side with a "
+             "small rectangular photograph pinched between his fingers, sticking out from his hand; the other hand hangs "
+             "with a glass bottle held by the neck. Rear view, back of the head, back of the shirt.",
 }
 
 made = []
 for cut, pose in CUTS.items():
+    if only and cut not in only:
+        continue
     for sd in range(1, seeds + 1):
         g = c.h3_graph(STYLE + pose, seed=1300 + sd, width=1536, height=1024, prefix=f"memory_ref/b1_{cut}")
         files, sec = c.run(g, OUT, f"{cut}_s{sd}")
@@ -63,4 +71,4 @@ for i, f in enumerate(made):
     x, y = 10 + (i % cols) * (W + 10), 10 + (i // cols) * (H + 36)
     im.paste(Image.open(f).convert("RGB").resize((W, H)), (x, y + 30))
     dr.text((x, y + 2), os.path.basename(f), fill=(255, 210, 120), font=font)
-im.save(os.path.join(OUT, "_sheet.jpg"), quality=85)
+im.save(os.path.join(OUT, "_sheet.jpg" if not only else f"_sheet_{'_'.join(only)}.jpg"), quality=85)

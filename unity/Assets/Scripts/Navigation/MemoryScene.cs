@@ -22,6 +22,7 @@ public class MemoryScene : MonoBehaviour
         public string sfxText;                                   // a sound line, shown when no one speaks in the cut
         public float black;                                      // the cut breaks off: this long in black, ears ringing
         public string endSfx, endSfxText;                        // a sound that swallows the end of the line (B-1)
+        public float push;                                       // the plate stands this much further from the camera
     }
     class Def
     {
@@ -79,7 +80,9 @@ public class MemoryScene : MonoBehaviour
             new CutDef { tex = "cut2", sec = 0.6f, black = 1.3f },
             new CutDef { tex = "cut3", sec = 1.4f, sfx = "glass_break", sfxText = "[쨍그랑]" },
             new CutDef { tex = "cut4", sec = 1.3f, sfx = "paper_tear", sfxText = "[찌이익—]" },
-            new CutDef { tex = "cut5", sec = 2.4f, line = "네가.. 그날..", endSfx = "glass_break", endSfxText = "[병이 깨진다]" },
+            // user ("마지막 컷: 돌아서는 뒷모습"): his back, walking out; past the threshold into the stairwell's light so
+            // the smaller figure reads as leaving (a silhouette's back and front look alike)
+            new CutDef { tex = "cut5", sec = 2.4f, line = "네가.. 그날..", endSfx = "glass_break", endSfxText = "[병이 깨진다]", push = 0.55f },
         },
         glowId = "D17_calendar", mutter = "..작년 오늘. 5월 7일.",
     };
@@ -192,7 +195,7 @@ public class MemoryScene : MonoBehaviour
             for (int i = 0; i < d.cuts.Length; i++)
             {
                 var c = d.cuts[i];
-                ShowCut(d.texDir, c.tex, false);
+                ShowCut(d.texDir, c.tex, false, c.push);
                 Cut = i;
                 Sfx.Play("shutter", 0.9f, true);
                 if (c.sfx != null) Sfx.Play(c.sfx, 0.7f, true);
@@ -287,6 +290,7 @@ public class MemoryScene : MonoBehaviour
         matShadow.SetColor("_UnlitColor", new Color(1, 1, 1, 0.85f));
         shadow = MakeQuad("MemoryShadow", matShadow, d.foot + Vector3.up * 0.004f, rot * Quaternion.Euler(90f, 0f, 0f), Vector3.zero);
         plateH = d.plateH;
+        plateFoot = d.foot; faceDir = face.normalized;
         // the backlight: a warm spot on the wall and counter behind the people (a black cutout reads only against light)
         var go = new GameObject("MemoryBacklight");
         go.transform.position = d.backFrom;
@@ -314,6 +318,7 @@ public class MemoryScene : MonoBehaviour
     }
 
     float plateH, backLumen;
+    Vector3 plateFoot, faceDir;
 
     GameObject MakeQuad(string name, Material m, Vector3 at, Quaternion rot, Vector3 scale)
     {
@@ -329,7 +334,7 @@ public class MemoryScene : MonoBehaviour
         return q;
     }
 
-    void ShowCut(string dir, string tex, bool sharpToo)
+    void ShowCut(string dir, string tex, bool sharpToo, float push = 0f)
     {
         var tb = Resources.Load<Texture2D>("Memory/" + dir + "/" + tex + "_blur");
         var ts = Resources.Load<Texture2D>("Memory/" + dir + "/" + tex + "_sharp");
@@ -338,11 +343,13 @@ public class MemoryScene : MonoBehaviour
         matBlur.SetColor("_UnlitColor", Color.white);
         float w = plateH * tb.width / tb.height;
         const float foot = 16f / 1024f;                          // the feet stand 16 px above the canvas edge
+        int k = 0;
         foreach (var p in new[] { plateBlur, plateSharp })
         {
             p.transform.localScale = new Vector3(w, plateH, 1f);
-            var pos = p.transform.position; pos.y = plateH * (0.5f - foot); p.transform.position = pos;
+            var pos = plateFoot + faceDir * (push - 0.002f * k++); pos.y = plateH * (0.5f - foot); p.transform.position = pos;
         }
+        shadow.transform.position = plateFoot + faceDir * push + Vector3.up * 0.004f;
         shadow.transform.localScale = new Vector3(w * 0.75f, 0.42f, 1f);
         SetSharp(sharpToo ? 1f : 0f);
     }

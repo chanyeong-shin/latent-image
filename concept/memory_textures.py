@@ -23,7 +23,7 @@ BLUR = 5.5          # storyboard: 4 px on a 700 px figure; here the figure is 94
 
 
 def mask(n):
-    g = np.asarray(Image.open(os.path.join(SRC, f"cut{n}_{PICK[str(n)]}.png")).convert("L")).astype(np.float32)
+    g = np.asarray(Image.open(os.path.join(SRC, (PICK[str(n)] if PICK[str(n)].startswith("cut") else f"cut{n}_{PICK[str(n)]}") + ".png")).convert("L")).astype(np.float32)
     m = g < 110
     lab, k = ndimage.label(~m)
     sizes = ndimage.sum(np.ones_like(g), lab, range(1, k + 1))
