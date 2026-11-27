@@ -78,12 +78,13 @@ public class GameFlow : MonoBehaviour
 
     void UpdateMonologue()
     {
-        if (Time.time > monoUntil && monoQueue.Count > 0)
+        // 2026-11-28 (user: "자막 겹치는거 조심"): a memory scene has the bottom of the screen to itself; lines wait
+        if (Time.time > monoUntil && monoQueue.Count > 0 && !MemoryScene.Playing)
         {
             monoLine = monoQueue.Dequeue();
             monoUntil = Time.time + Mathf.Clamp(1.4f + monoLine.Length * 0.09f, 2.2f, 5f);
         }
-        float target = Time.time < monoUntil ? 1f : 0f;
+        float target = Time.time < monoUntil && !MemoryScene.Playing ? 1f : 0f;
         monoAlpha = Mathf.MoveTowards(monoAlpha, target, Time.deltaTime * 3f);
     }
 
@@ -1473,6 +1474,7 @@ public class GameFlow : MonoBehaviour
         // 2026-11-25 audit A: two captions close together (a cassette, then the tank) ran off the foot of the screen in
         // an inspect view. The newest ones that fit are shown, the oldest dropped first, and never below the edge.
         var shown = captions.Count > 2 ? captions.GetRange(captions.Count - 2, 2) : new List<(string text, float until)>(captions);
+        if (MemoryScene.Playing) shown.Clear();   // the memory draws its own sound line above its words (no overlap)
         System.Func<string, Vector2> Measure = t =>
         {
             float w = Mathf.Min(small.CalcSize(new GUIContent(t)).x + H * 0.03f, W * 0.8f);

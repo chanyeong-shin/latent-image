@@ -35,7 +35,7 @@ public class MemoryScene : MonoBehaviour
         camPos = new Vector3(-0.55f, 1.55f, -0.55f), camLook = new Vector3(1.7f, 1.0f, 0.25f), fov = 58f,
         foot = new Vector3(1.0f, 0f, 0.3f),   // 1st in-game compare: at 1.3 they read smaller than the storyboard
         plateH = 1.62f * 1024f / 940f,
-        backFrom = new Vector3(0.45f, 2.3f, 0.25f), backTo = new Vector3(2.25f, 1.15f, 0.25f), backLumen = 2300f,
+        backFrom = new Vector3(0.45f, 2.3f, 0.45f), backTo = new Vector3(2.25f, 1.15f, 0.5f), backLumen = 3000f,   // 2nd compare: aimed behind the mother (screen left, +z)
         cuts = new[]
         {
             new CutDef { tex = "cut1", sec = 1.2f, line = "현상액은.. 물이랑 반반..", sfx = null },
@@ -54,7 +54,7 @@ public class MemoryScene : MonoBehaviour
     Material matBlur, matSharp, matShadow;
     Light back;
     Volume vol;
-    string subWho, subLine; float subAlpha;
+    string subWho, subLine, sfxLine; float subAlpha;
     string sharpQueued; float sharpAt;
     float nearSince = -1f, freeSince = -1f;
 
@@ -131,10 +131,11 @@ public class MemoryScene : MonoBehaviour
             yield return new WaitForSeconds(0.4f);
             // 0.4-1.2: the memory comes up (volume, backlight), the present goes dull, the ears ring
             Sfx.Play("tinnitus", 1f);
-            flow.Caption("[삐— 귀가 울린다]", 1.6f);
+            sfxLine = "[삐— 귀가 울린다]";
             StartCoroutine(Fade(0f, 1f, 0.8f, k => { SetMood(k, d); Sfx.Muffle = k; }));
             yield return new WaitForSeconds(0.8f);
-            // 1.2: the voice first, the room still empty
+            // 1.2: the voice first, the room still empty (the ringing's line goes as the words come: never both)
+            sfxLine = null;
             Say("엄마", d.cuts[0].line);
             yield return new WaitForSeconds(0.8f);
             for (int i = 0; i < d.cuts.Length; i++)
@@ -178,22 +179,25 @@ public class MemoryScene : MonoBehaviour
         var gr = glowGo != null ? glowGo.GetComponentInChildren<Renderer>() : null;
         bool held = insp.Held != null && insp.Held.id == glow;
         var backRot = r0;
-        if (wOn && gr != null && !held) backRot = Quaternion.LookRotation(gr.bounds.center - p0);
+        // look a little under it: the glowing thing sits above the middle, clear of the line he says at the foot
+        // (1st compare: its name label and his line nearly touched)
+        var lookAt = gr != null ? gr.bounds.center - Vector3.up * 0.22f : Vector3.zero;
+        if (wOn && gr != null && !held) backRot = Quaternion.LookRotation(lookAt - p0);
         yield return Glide(cam, d.camPos, toRot, d.fov, p0, backRot, f0, 0.5f);
         cam.transform.localPosition = lp0; cam.fieldOfView = f0;
-        if (backRot != r0) walker.PlaceAndLook(walker.transform.position, gr.bounds.center);
+        if (backRot != r0) walker.PlaceAndLook(walker.transform.position, lookAt);
         else cam.transform.localRotation = lr0;
         Clear();
         // the thing the memory points at glows (not when it is already in the hand)
         if (!held) flow.GlowOn(glow, new Color(1f, 0.86f, 0.62f), 60f, 3.5f);
         Sfx.Play("glass_ting", 0.6f);
-        if (!sharp) flow.Mutter(d.mutter);
         yield return new WaitForSeconds(0.4f);
         insp.ShowHeld(heldShown);
         walker.enabled = wOn; insp.enabled = iOn;
         if (wOn) walker.SyncLookFromHead();
         Cursor.lockState = lockWas; Cursor.visible = visWas;
         Playing = false;
+        if (!sharp) flow.Mutter(d.mutter);                       // after the memory has let go of the screen's foot
     }
 
     // ------------------------------------------------------------------ pieces
@@ -218,7 +222,7 @@ public class MemoryScene : MonoBehaviour
         back = go.AddComponent<Light>();
         var hd = go.AddComponent<HDAdditionalLightData>();
         back.type = LightType.Spot; back.spotAngle = 80f; back.innerSpotAngle = 5f; back.range = 6f;
-        back.color = new Color(1f, 0.6f, 0.3f); back.shadows = LightShadows.None;
+        back.color = new Color(1f, 0.62f, 0.3f); back.shadows = LightShadows.None;
         back.lightUnit = LightUnit.Lumen; back.intensity = 0f; hd.affectsVolumetric = false;
         backLumen = d.backLumen;
         // the memory's look: the edges close in, a little colour drains (no full-screen blur: it reads as a fault)
@@ -227,9 +231,13 @@ public class MemoryScene : MonoBehaviour
         vol.isGlobal = true; vol.priority = 20f; vol.weight = 0f;
         var prof = ScriptableObject.CreateInstance<VolumeProfile>();
         var vg = prof.Add<Vignette>(true);
-        vg.intensity.Override(0.5f); vg.smoothness.Override(0.65f); vg.color.Override(Color.black);
+        vg.intensity.Override(0.45f); vg.smoothness.Override(0.65f); vg.color.Override(Color.black);
         var ca = prof.Add<ColorAdjustments>(true);
-        ca.saturation.Override(-12f);   // -35 drained the amber (compare with the storyboard) ca.postExposure.Override(-0.25f);
+        // 2nd compare with the storyboard: -35 saturation drained the amber and the room read cool and pink. The memory
+        // is now warmer than the present (a warm colour filter), with the saturation kept
+        ca.saturation.Override(0f);
+        ca.colorFilter.Override(new Color(1f, 0.88f, 0.68f));   // 3rd compare: 0.82/0.58 went too red
+        ca.postExposure.Override(0.3f);
         vol.profile = prof;
     }
 
@@ -349,8 +357,18 @@ public class MemoryScene : MonoBehaviour
     {
         if (!Playing || GameFlow.HideOverlay) return;
         subAlpha = Mathf.MoveTowards(subAlpha, string.IsNullOrEmpty(subLine) ? 0f : 1f, Time.unscaledDeltaTime * 4f);
-        if (subAlpha <= 0.01f || string.IsNullOrEmpty(subLine) && subAlpha <= 0.01f) return;
         float W = Screen.width, H = Screen.height;
+        if (!string.IsNullOrEmpty(sfxLine))
+        {
+            // a sound line in the same place as the words would be (they never show together)
+            var ss = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 34) };
+            GUI.color = new Color(0, 0, 0, 0.8f);
+            GUI.Label(new Rect(2, H * 0.84f + 2, W, H * 0.08f), sfxLine, ss);
+            GUI.color = new Color(0.85f, 0.82f, 0.76f, 0.9f);
+            GUI.Label(new Rect(0, H * 0.84f, W, H * 0.08f), sfxLine, ss);
+            GUI.color = Color.white;
+        }
+        if (subAlpha <= 0.01f) return;
         var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 26), wordWrap = true, richText = true };
         string text = string.IsNullOrEmpty(subLine) ? "" : $"<color=#c9a77a>{subWho}</color>    {subLine}";
         var r = new Rect(W * 0.08f, H * 0.84f, W * 0.84f, H * 0.08f);
