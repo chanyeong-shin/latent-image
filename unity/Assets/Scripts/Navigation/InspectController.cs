@@ -257,6 +257,7 @@ public class InspectController : MonoBehaviour
         if (handLight != null) handLight.enabled = false;
     }
 
+    public void ShowHeld(bool v) => SetHeldVisible(v);   // a memory scene hides what is in the hand
     void SetHeldVisible(bool v)
     {
         if (holdPivot != null) holdPivot.gameObject.SetActive(v);

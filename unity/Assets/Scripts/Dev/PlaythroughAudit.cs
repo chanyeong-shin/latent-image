@@ -84,11 +84,14 @@ public class PlaythroughAudit : MonoBehaviour
         yield return new WaitForSeconds(4.5f);
         yield return Shot("act2_start");
         // ---- 2
+        // 2026-11-28 B-3: the memory at the sink (the player is by the sink after the filter; it plays on its own)
+        yield return Memory("b3", false);
         // Q3: the cylinder is filled at the chemical bottles by dilution, one bath at a time
         yield return MixInto("P07_dev_tray_0", "tray0_filled");
         yield return MixInto("P07_dev_tray_1", "tray1_filled");
         yield return MixInto("P07_dev_tray_2", "tray2_filled");
         yield return Use("C03_water_bottle", "P07_dev_tray_3", "tray3_filled");
+        yield return Memory("b3", true);   // all baths made: the cut that was cut off comes back sharp
         yield return Use("P10_tongs_0", "P07_dev_tray_0", "tray0_tongs");
         yield return Use("P10_tongs_1", "P07_dev_tray_1", "tray1_tongs");
         yield return Use("P10_tongs_2", "P07_dev_tray_2", "print_event");
@@ -228,6 +231,7 @@ public class PlaythroughAudit : MonoBehaviour
 
     IEnumerator WaitIdle()
     {
+        for (float t = 0; t < 30f && MemoryScene.Playing; t += Time.unscaledDeltaTime) yield return null;
         // also wait while a staged moment has taken control away (hiding behind the curtain, act changes)
         for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled && insp.Current == null); i++) yield return null;
         yield return null;
@@ -333,6 +337,35 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Capture(s.shot);
         s.result = GameState.Has(expect) ? "ok" : "FLAG MISSING";
         for (float t = 0; t < 4f && MiniPuzzles.Open; t += Time.deltaTime) yield return null;
+    }
+
+    // a memory scene (MemoryScene): wait for it to start on its own (or walk to the sink), shoot every cut, wait it out
+    IEnumerator Memory(string id, bool sharp)
+    {
+        var s = new Step { n = ++n, what = "memory", target = id + (sharp ? "_sharp" : ""), expect = "mem_" + id + (sharp ? "_sharp" : "") };
+        report.steps.Add(s);
+        if (insp.Current != null) { insp.Leave(); }
+        float t0 = Time.time;
+        while (!MemoryScene.Playing && Time.time - t0 < 8f)
+        {
+            if (!sharp && Time.time - t0 > 3f && walker.enabled) walker.PlaceAndLook(new Vector3(0.9f, walker.transform.position.y, 0.2f), new Vector3(1.9f, 1.0f, 0.3f));
+            yield return null;
+        }
+        if (!MemoryScene.Playing) { s.result = "DID NOT START"; yield break; }
+        int last = -2; float tStart = Time.time;
+        while (MemoryScene.Playing && Time.time - tStart < 20f)
+        {
+            if (MemoryScene.Cut != last && MemoryScene.Cut >= 0)
+            {
+                last = MemoryScene.Cut;
+                yield return new WaitForSeconds(sharp ? 1.0f : 0.5f);   // the sharp one crossfades from blur in 0.7 s
+                yield return Capture($"{n:00}_memory_{id}{(sharp ? "_sharp" : "")}_cut{last + 1}.png");
+            }
+            yield return null;
+        }
+        s.result = GameState.Has(s.expect) && !MemoryScene.Playing ? "ok" : "STUCK";
+        yield return new WaitForSeconds(0.5f);
+        yield return Capture($"{n:00}_memory_{id}{(sharp ? "_sharp" : "")}_after.png");
     }
 
     // pick the cylinder, mix at the bottles, carry it to the tray

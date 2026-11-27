@@ -71,7 +71,7 @@ public class MiniPuzzles : MonoBehaviour
 
     void OnFlag(string f)
     {
-        if (f.StartsWith("mini_") && panel == null) StartCoroutine(OpenPanel(f.Substring(5)));
+        if (f.StartsWith("mini_") && panel == null && !gating) StartCoroutine(OpenPanel(f.Substring(5)));
         if (f == "mix_used") foreach (var m in new[] { "mix_dev", "mix_stop", "mix_fix" }) GameState.Unset(m);
     }
 
@@ -90,8 +90,18 @@ public class MiniPuzzles : MonoBehaviour
         return null;
     }
 
+    bool gating;   // a memory is playing before the panel (B-3 before the first mix)
     IEnumerator OpenPanel(string name)
     {
+        // 2026-11-28 B-3: the mixing is what the mother showed. If the player reaches the bottles before the sink's
+        // memory has played, it plays first, then the panel opens
+        if (name == "mix" && MemoryScene.Instance != null && !GameState.Has("mem_b3"))
+        {
+            gating = true;
+            for (float t = 0; t < 1.5f && insp.Busy; t += Time.deltaTime) yield return null;
+            yield return MemoryScene.Instance.Play("b3", false);
+            gating = false;
+        }
         var p = Make(name);
         if (p == null) yield break;
         if (!p.Ready()) yield break;
@@ -524,6 +534,13 @@ public class MiniPuzzles : MonoBehaviour
                     if (i == 3) { m.Say("수세는 생수를 그대로 쓰면 돼.", 2f); continue; }
                     chem = i; stock = 0; water = 0;
                 }
+            // 2026-11-26 user feedback 5: the measures moved before a bottle was chosen. Nothing moves until one is
+            if (chem < 0)
+            {
+                foreach (var id in new[] { "stock+", "stock-", "water+", "water-", "water+5", "empty", "pour" })
+                    if (m.Clicked(id)) { m.Say("약품 병부터 골라야지.", 2f); break; }
+                return;
+            }
             if (m.Clicked("stock+") && stock + water < 20) stock++;
             if (m.Clicked("stock-") && stock > 0) stock--;
             if (m.Clicked("water+") && stock + water < 20) water++;
@@ -532,7 +549,6 @@ public class MiniPuzzles : MonoBehaviour
             if (m.Clicked("empty")) { stock = 0; water = 0; }
             if (m.Clicked("pour"))
             {
-                if (chem < 0) { m.Say("약품 병부터 골라야지.", 2f); return; }
                 if (stock > 0 && water == stock * Water[chem])
                 {
                     foreach (var f in Flags) GameState.Unset(f);

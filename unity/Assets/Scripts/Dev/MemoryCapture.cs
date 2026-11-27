@@ -1,0 +1,79 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Reflection;
+using UnityEngine;
+
+// Dev (2026-11-28): stage act 2 straight from the title, walk up to the sink and record the B-3 memory frame by frame
+// (Time.captureFramerate) with every sound it plays and when, so concept/memory_b3_video.py can make a video with the
+// sound for the user (who plays remotely). sharp: after the blurred one, also play the sharp replay.
+public class MemoryCapture : MonoBehaviour
+{
+    public static bool Done { get; private set; }
+    const int Fps = 30;
+    string dir;
+    readonly List<string> sounds = new List<string>();
+    int frame;
+
+    public static void Run(string outDir, bool sharp)
+    {
+        Done = false;
+        var go = new GameObject("MemoryCapture");
+        var c = go.AddComponent<MemoryCapture>();
+        c.dir = outDir;
+        c.StartCoroutine(c.Go(sharp));
+    }
+
+    IEnumerator Go(bool sharp)
+    {
+        Directory.CreateDirectory(dir);
+        foreach (var f in Directory.GetFiles(dir, "*.png")) File.Delete(f);
+        var p = GameObject.Find("Player");
+        var flow = p.GetComponent<GameFlow>();
+        var walker = p.GetComponent<PlayerWalker>();
+        typeof(GameFlow).GetField("titleOpen", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(flow, false);
+        foreach (var f in new[] { "intro_done", "door_shut", "lock_on", "lamp_on", "safelight_on", "act1", "choice1_done" }) GameState.Set(f);
+        var enter = (IEnumerator)typeof(GameFlow).GetMethod("EnterAct", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(flow, new object[] { 2 });
+        flow.StartCoroutine(enter);
+        yield return new WaitForSeconds(5f);
+        // stand back from the sink (outside the 1.2 m), facing it, then step in: the memory starts on its own
+        walker.PlaceAndLook(new Vector3(-0.6f, walker.transform.position.y, 0.3f), new Vector3(1.9f, 1.0f, 0.3f));
+        yield return new WaitForSeconds(1f);
+        Sfx.Played += OnSound;
+        Time.captureFramerate = Fps;
+        frame = 0;
+        StartCoroutine(Record());
+        for (int i = 0; i < 45; i++) { walker.PlaceAndLook(walker.transform.position + new Vector3(0.025f, 0, 0), new Vector3(1.9f, 1.0f, 0.3f)); yield return null; }
+        for (float t = 0; t < 6f && !MemoryScene.Playing; t += Time.deltaTime) yield return null;
+        while (MemoryScene.Playing) yield return null;
+        yield return new WaitForSeconds(2.5f);
+        if (sharp)
+        {
+            foreach (var f in new[] { "tray0_filled", "tray1_filled", "tray2_filled", "tray3_filled" }) GameState.Set(f);   // -> trays_filled
+            for (float t = 0; t < 8f && !MemoryScene.Playing; t += Time.deltaTime) yield return null;
+            while (MemoryScene.Playing) yield return null;
+            yield return new WaitForSeconds(2.5f);
+        }
+        recording = false;
+        Time.captureFramerate = 0;
+        Sfx.Played -= OnSound;
+        File.WriteAllLines(Path.Combine(dir, "sounds.txt"), sounds);
+        Done = true;
+    }
+
+    bool recording = true;
+    IEnumerator Record()
+    {
+        while (recording)
+        {
+            yield return new WaitForEndOfFrame();
+            ScreenCapture.CaptureScreenshot(Path.Combine(dir, $"f{frame:0000}.png"));
+            frame++;
+        }
+    }
+
+    void OnSound(string name, float vol, bool inMemory, bool room)
+    {
+        sounds.Add($"{frame / (float)Fps:0.000}\t{name}\t{vol:0.00}\t{(inMemory ? 1 : 0)}\t{(room ? 1 : 0)}");
+    }
+}

@@ -44,6 +44,7 @@ public class GameFlow : MonoBehaviour
         menu = GetComponent<GameMenu>();
         // the hands-on puzzle panels (2026-11-24 퍼즐 보강) live on the player next to the flow
         if (GetComponent<MiniPuzzles>() == null) gameObject.AddComponent<MiniPuzzles>();
+        if (GetComponent<MemoryScene>() == null) gameObject.AddComponent<MemoryScene>();   // 2026-11-28 memories
     }
 
     // ---- monologue (Resources/Story/monologue.json): short dry lines that keep the player oriented
@@ -104,7 +105,8 @@ public class GameFlow : MonoBehaviour
         (new[] { "film_rewound" }, "tank_opened", "서랍 열쇠 찾기", new[] { "서랍 열쇠가 필요해.", "싱크대 쪽 암실 도구 어딘가였는데..", "둥근 현상 탱크였나.. 뚜껑을 열어 보자." }),
         (new[] { "tank_opened" }, "desk_drawer_open", "책상 서랍 열기", new[] { "이 열쇠, 어디 쓰는 거였지..", "책상 서랍 열쇠였어.", "열쇠를 든 채로 책상 서랍에 대 보자." }),
         (new[] { "choice1_done" }, "act2", "안전등에 호박색 필터 끼우기", new[] { "불빛을 바꿔야 해.", "서랍에서 호박색 필터가 나왔었지.", "필터를 들고 싱크대 위 안전등에 끼우자." }),
-        (new[] { "act2" }, "trays_filled", "약품을 희석해 트레이 채우기", new[] { "약부터 만들어야지.", "계량 실린더로 원액을 묽혀야 했어.", "병 라벨 비율대로 섞어서 맞는 트레이에.. 수세는 생수였지." }),
+        // 2026-11-28 B-3: the objective comes out of the memory at the sink (MemoryScene), in his words
+        (new[] { "act2", "mem_b3" }, "trays_filled", "엄마가 섞던 대로.. 약품 만들기", new[] { "엄마가 섞던 대로 해 보자.", "실린더로.. 반반, 스무 칸에 한 칸, 다섯 칸에 한 칸이었지.", "병을 고르고 원액 한 칸에 물을 맞춰서.. 트레이에 붓자. 수세는 생수였어." }),
         (new[] { "trays_filled" }, "print_event", "작업 순서대로 집게 옮기기", new[] { "이제 집게 차례야.", "벽에 작업 순서표가 붙어 있었지.", "현상은 빨강, 정지는 노랑, 정착은 파랑.. 순서대로 옮기자." }),
         (new[] { "choice2_done" }, "pinhole_seen", "수제 핀홀 카메라 살펴보기", new[] { "그 수제 카메라.. 다시 볼까.", "책상 위 작은 나무 상자였어.", "간유리를 돌리면 거꾸로 맺힌 상이 바로 설 거야." }),
         (new[] { "pinhole_seen" }, "bellows_searched", "대형 카메라 살펴보기", new[] { "구석의 대형 카메라가 마음에 걸려.", "주름상자 틈이었나..", "주름 사이를 건드려 보자. 열쇠가 비쳤었어." }),
@@ -483,6 +485,7 @@ public class GameFlow : MonoBehaviour
         }
         if (leaf != null) leaf.localRotation = Quaternion.identity;
         if (seal != null) seal.gameObject.SetActive(true);
+        Sfx.Play("door_slam", 1f);
         if (introStairLight != null) { introStairLight.color = introStairColor; introStairLight.intensity = introStairI; }
         Caption("[쾅]", 1.5f);
         shake = 0.25f;
@@ -617,6 +620,7 @@ public class GameFlow : MonoBehaviour
         for (float t = 0; t < 1; t += Time.deltaTime / 1.0f) { dateAlpha = 1 - t; yield return null; }
         dateAlpha = 0;
         if (act == 0) Caption("[환풍기 도는 소리]", 4f);
+        Sfx.RoomTone(true);
     }
 
     void OnFlag(string f)
@@ -879,7 +883,7 @@ public class GameFlow : MonoBehaviour
 
     // 2026-11-24 human playtest (H10): the raised frame and the hung print were right but read as dark shapes in the
     // act's dim light. A small soft light comes up on the result for a few seconds, from the room side.
-    void GlowOn(string id, Color c, float lumen, float seconds)
+    public void GlowOn(string id, Color c, float lumen, float seconds)
     {
         var t = FindRoom(id);
         var r = t != null ? t.GetComponentInChildren<Renderer>() : null;
@@ -1495,7 +1499,7 @@ public class GameFlow : MonoBehaviour
     string objShown; float objAlpha, objFlash;
     void UpdateObjective()
     {
-        var want = titleOpen || !GameState.Has("intro_done") ? null : CurrentObjective();
+        var want = titleOpen || !GameState.Has("intro_done") || MemoryScene.Playing ? null : CurrentObjective();
         float dt = Time.unscaledDeltaTime;
         if (want != objShown)
         {

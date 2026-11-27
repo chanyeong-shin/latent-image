@@ -1,0 +1,373 @@
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Rendering;
+using UnityEngine.Rendering.HighDefinition;
+
+// A remembered moment (흐름_재설계_기억중심 4장, B3_엄마와트레이_제작명세_2026-11-26.md). Control and the view are
+// taken away (the user's decision: "완전 고정"), the camera turns to a fixed framing, the safelight flickers and the
+// ears ring, and black paper cutouts of the people stand in the room as still photo cuts with their words under them.
+// Blurred the first time; after the player has done what the memory showed, the cut that was cut off comes back sharp
+// with the rest of the line. The same machine is meant for the other memories; B-3 is the first one in the game.
+public class MemoryScene : MonoBehaviour
+{
+    public static MemoryScene Instance { get; private set; }
+    public static bool Playing { get; private set; }
+    public static int Cut { get; private set; } = -1;          // the cut on screen now (-1 none), for the audit's captures
+    public static bool SharpPending => Instance != null && Instance.sharpQueued != null;
+
+    class CutDef { public string tex; public float sec; public string line; public string sfx; }
+    class Def
+    {
+        public string id;
+        public Vector3 camPos, camLook; public float fov;
+        public Vector3 foot;                                     // the plate stands here, turned to the camera
+        public float plateH;                                     // the canvas height in metres (figure 940 of 1024 px)
+        public Vector3 backFrom, backTo; public float backLumen;
+        public CutDef[] cuts;
+        public string glowId, mutter;                            // after the blurred memory
+        public int sharpCut; public string sharpLine, sharpGlowId;
+    }
+
+    // B-3 「엄마와 트레이」: the mother and 12-year-old Doyun at the developing trays (2-1, 2-2 of the spec)
+    static readonly Def B3 = new Def
+    {
+        id = "b3",
+        camPos = new Vector3(-0.55f, 1.55f, -0.55f), camLook = new Vector3(1.7f, 1.0f, 0.25f), fov = 58f,
+        foot = new Vector3(1.0f, 0f, 0.3f),   // 1st in-game compare: at 1.3 they read smaller than the storyboard
+        plateH = 1.62f * 1024f / 940f,
+        backFrom = new Vector3(0.45f, 2.3f, 0.25f), backTo = new Vector3(2.25f, 1.15f, 0.25f), backLumen = 2300f,
+        cuts = new[]
+        {
+            new CutDef { tex = "cut1", sec = 1.2f, line = "현상액은.. 물이랑 반반..", sfx = null },
+            new CutDef { tex = "cut2", sec = 1.4f, line = "정지액은 아주 묽게.. 스무 칸에 한 칸..", sfx = "pour" },
+            new CutDef { tex = "cut3", sec = 1.8f, line = "정착액은.. 다섯 칸에.. 한 칸..", sfx = null },
+            new CutDef { tex = "cut4", sec = 1.8f, line = "집게는 자기 트레이에만.. 섞이면 ……", sfx = null },
+        },
+        glowId = "P11_graduate", mutter = "…반반. 스무 칸. 다섯 칸.",
+        sharpCut = 3, sharpLine = "..섞이면 사진 다 죽어. 잘했네, 다음엔 네가 해 봐.", sharpGlowId = "P10_tongs_1",
+    };
+
+    GameFlow flow;
+    InspectController insp;
+    PlayerWalker walker;
+    GameObject plateBlur, plateSharp, shadow;
+    Material matBlur, matSharp, matShadow;
+    Light back;
+    Volume vol;
+    string subWho, subLine; float subAlpha;
+    string sharpQueued; float sharpAt;
+    float nearSince = -1f, freeSince = -1f;
+
+    void Awake()
+    {
+        Instance = this;
+        flow = GetComponent<GameFlow>();
+        insp = GetComponent<InspectController>();
+        walker = GetComponent<PlayerWalker>();
+        Playing = false; Cut = -1;
+    }
+
+    void OnEnable() => GameState.Changed += OnFlag;
+    void OnDisable() => GameState.Changed -= OnFlag;
+
+    void OnFlag(string f)
+    {
+        // 2-2: all three baths made (and the water tray) -> the cut that was cut off comes back sharp
+        if (f == "trays_filled" && GameState.Has("mem_b3") && !GameState.Has("mem_b3_sharp")) { sharpQueued = "b3"; sharpAt = Time.time + 2.6f; }
+    }
+
+    bool ControlFree => walker.enabled && insp.enabled && insp.Current == null && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp;
+
+    void Update()
+    {
+        if (Playing || flow == null) return;
+        // the first time the player comes up to the sink in act 2 (within 1.2 m of its front, a moment there)
+        if (flow.Act == 2 && !GameState.Has("mem_b3"))
+        {
+            bool free = ControlFree;
+            freeSince = free ? (freeSince < 0 ? Time.time : freeSince) : -1f;
+            var p = transform.position;
+            float dz = Mathf.Max(0f, Mathf.Abs(p.z) - 1f), dx = Mathf.Max(0f, 1.53f - p.x);
+            bool near = Mathf.Sqrt(dx * dx + dz * dz) < 1.2f;
+            nearSince = near && free ? (nearSince < 0 ? Time.time : nearSince) : -1f;
+            if (nearSince > 0 && Time.time - nearSince > 0.6f && Time.time - freeSince > 1.2f) StartCoroutine(Play("b3", false));
+        }
+        if (sharpQueued != null && Time.time > sharpAt && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp)
+        {
+            if (insp.Current != null) { if (insp.enabled) insp.Leave(); return; }   // back from the close look first
+            if (!walker.enabled) return;
+            sharpQueued = null;
+            StartCoroutine(Play("b3", true));
+        }
+    }
+
+    static Def Find(string id) => B3;
+
+    // ------------------------------------------------------------------ the scene
+    public IEnumerator Play(string id, bool sharp)
+    {
+        if (Playing) yield break;
+        var d = Find(id);
+        Playing = true;
+        GameState.Set(sharp ? "mem_" + d.id + "_sharp" : "mem_" + d.id);
+        // take control; remember the view and what was on (a memory can start from a close look, holding something)
+        bool wOn = walker.enabled, iOn = insp.enabled;
+        var lockWas = Cursor.lockState; bool visWas = Cursor.visible;
+        bool heldShown = insp.Current == null;                  // a close look already hides the hand
+        walker.enabled = false; insp.enabled = false;
+        insp.ShowHeld(false);
+        var cam = insp.cam;
+        var p0 = cam.transform.position; var r0 = cam.transform.rotation; float f0 = cam.fieldOfView;
+        var lp0 = cam.transform.localPosition; var lr0 = cam.transform.localRotation;
+        var toRot = Quaternion.LookRotation(d.camLook - d.camPos);
+
+        Build(d);
+        // 0.0: turn to the framing (0.5 s) while the safelight flickers twice
+        StartCoroutine(Flicker());
+        Sfx.Play("tick", 0.8f);
+        StartCoroutine(Glide(cam, p0, r0, f0, d.camPos, toRot, d.fov, 0.5f));
+        if (!sharp)
+        {
+            yield return new WaitForSeconds(0.4f);
+            // 0.4-1.2: the memory comes up (volume, backlight), the present goes dull, the ears ring
+            Sfx.Play("tinnitus", 1f);
+            flow.Caption("[삐— 귀가 울린다]", 1.6f);
+            StartCoroutine(Fade(0f, 1f, 0.8f, k => { SetMood(k, d); Sfx.Muffle = k; }));
+            yield return new WaitForSeconds(0.8f);
+            // 1.2: the voice first, the room still empty
+            Say("엄마", d.cuts[0].line);
+            yield return new WaitForSeconds(0.8f);
+            for (int i = 0; i < d.cuts.Length; i++)
+            {
+                var c = d.cuts[i];
+                ShowCut(c.tex, false);
+                Cut = i;
+                Sfx.Play("shutter", 0.9f, true);
+                if (c.sfx != null) Sfx.Play(c.sfx, 0.7f, true);
+                if (i > 0) Say("엄마", c.line);
+                yield return new WaitForSeconds(c.sec);
+            }
+        }
+        else
+        {
+            // 2-2: no ear ringing (the ringing has lifted: the memory is clear now)
+            yield return new WaitForSeconds(0.3f);
+            StartCoroutine(Fade(0f, 1f, 0.5f, k => { SetMood(k, d); Sfx.Muffle = k * 0.5f; }));
+            yield return new WaitForSeconds(0.4f);
+            var c = d.cuts[d.sharpCut];
+            ShowCut(c.tex, false);
+            Cut = d.sharpCut;
+            Sfx.Play("shutter", 1f, false);
+            Say("엄마", d.sharpLine);
+            yield return new WaitForSeconds(0.4f);
+            yield return Fade(0f, 1f, 0.3f, k => SetSharp(k));
+            yield return new WaitForSeconds(2.4f);
+        }
+        // the shadow folds away like paper (0.2 s)
+        Sfx.Play("paper", 0.8f);
+        subLine = null;
+        yield return Fade(1f, 0f, 0.2f, k => FoldPlates(k));
+        Cut = -1;
+        // back to the present
+        StartCoroutine(Fade(1f, 0f, 0.8f, k => { SetMood(k, d); Sfx.Muffle = sharp ? k * 0.5f : k; }));
+        yield return new WaitForSeconds(0.3f);
+        // walking: come back facing the thing the memory points at, so its glow is seen (1st test run came back
+        // facing the safelight and the cylinder's glow was behind the player)
+        string glow = sharp ? d.sharpGlowId : d.glowId;
+        var glowGo = GameObject.Find(glow);
+        var gr = glowGo != null ? glowGo.GetComponentInChildren<Renderer>() : null;
+        bool held = insp.Held != null && insp.Held.id == glow;
+        var backRot = r0;
+        if (wOn && gr != null && !held) backRot = Quaternion.LookRotation(gr.bounds.center - p0);
+        yield return Glide(cam, d.camPos, toRot, d.fov, p0, backRot, f0, 0.5f);
+        cam.transform.localPosition = lp0; cam.fieldOfView = f0;
+        if (backRot != r0) walker.PlaceAndLook(walker.transform.position, gr.bounds.center);
+        else cam.transform.localRotation = lr0;
+        Clear();
+        // the thing the memory points at glows (not when it is already in the hand)
+        if (!held) flow.GlowOn(glow, new Color(1f, 0.86f, 0.62f), 60f, 3.5f);
+        Sfx.Play("glass_ting", 0.6f);
+        if (!sharp) flow.Mutter(d.mutter);
+        yield return new WaitForSeconds(0.4f);
+        insp.ShowHeld(heldShown);
+        walker.enabled = wOn; insp.enabled = iOn;
+        if (wOn) walker.SyncLookFromHead();
+        Cursor.lockState = lockWas; Cursor.visible = visWas;
+        Playing = false;
+    }
+
+    // ------------------------------------------------------------------ pieces
+    void Build(Def d)
+    {
+        var face = d.foot - d.camPos; face.y = 0f;
+        var rot = Quaternion.LookRotation(face.normalized);
+        matBlur = new Material(Resources.Load<Material>("Memory/cutout"));
+        matSharp = new Material(matBlur);
+        plateBlur = MakeQuad("MemoryPlate", matBlur, d.foot, rot, Vector3.zero);
+        plateSharp = MakeQuad("MemoryPlateSharp", matSharp, d.foot - face.normalized * 0.002f, rot, Vector3.zero);
+        matSharp.SetColor("_UnlitColor", new Color(1, 1, 1, 0));
+        matSharp.renderQueue = matBlur.renderQueue + 1;          // the sharp one is drawn over the blurred one
+        matShadow = new Material(Resources.Load<Material>("Memory/floor_shadow"));
+        matShadow.SetColor("_UnlitColor", new Color(1, 1, 1, 0.85f));
+        shadow = MakeQuad("MemoryShadow", matShadow, d.foot + Vector3.up * 0.004f, rot * Quaternion.Euler(90f, 0f, 0f), Vector3.zero);
+        plateH = d.plateH;
+        // the backlight: a warm spot on the wall and counter behind the people (a black cutout reads only against light)
+        var go = new GameObject("MemoryBacklight");
+        go.transform.position = d.backFrom;
+        go.transform.rotation = Quaternion.LookRotation(d.backTo - d.backFrom);
+        back = go.AddComponent<Light>();
+        var hd = go.AddComponent<HDAdditionalLightData>();
+        back.type = LightType.Spot; back.spotAngle = 80f; back.innerSpotAngle = 5f; back.range = 6f;
+        back.color = new Color(1f, 0.6f, 0.3f); back.shadows = LightShadows.None;
+        back.lightUnit = LightUnit.Lumen; back.intensity = 0f; hd.affectsVolumetric = false;
+        backLumen = d.backLumen;
+        // the memory's look: the edges close in, a little colour drains (no full-screen blur: it reads as a fault)
+        var vgo = new GameObject("MemoryVolume");
+        vol = vgo.AddComponent<Volume>();
+        vol.isGlobal = true; vol.priority = 20f; vol.weight = 0f;
+        var prof = ScriptableObject.CreateInstance<VolumeProfile>();
+        var vg = prof.Add<Vignette>(true);
+        vg.intensity.Override(0.5f); vg.smoothness.Override(0.65f); vg.color.Override(Color.black);
+        var ca = prof.Add<ColorAdjustments>(true);
+        ca.saturation.Override(-12f);   // -35 drained the amber (compare with the storyboard) ca.postExposure.Override(-0.25f);
+        vol.profile = prof;
+    }
+
+    float plateH, backLumen;
+
+    GameObject MakeQuad(string name, Material m, Vector3 at, Quaternion rot, Vector3 scale)
+    {
+        var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        q.name = name;
+        Destroy(q.GetComponent<Collider>());
+        var r = q.GetComponent<MeshRenderer>();
+        r.sharedMaterial = m;
+        r.shadowCastingMode = ShadowCastingMode.Off;
+        r.receiveShadows = false;
+        q.transform.SetPositionAndRotation(at, rot);
+        q.transform.localScale = scale;
+        return q;
+    }
+
+    void ShowCut(string tex, bool sharpToo)
+    {
+        var tb = Resources.Load<Texture2D>("Memory/B3/" + tex + "_blur");
+        var ts = Resources.Load<Texture2D>("Memory/B3/" + tex + "_sharp");
+        matBlur.SetTexture("_UnlitColorMap", tb);
+        matSharp.SetTexture("_UnlitColorMap", ts);
+        matBlur.SetColor("_UnlitColor", Color.white);
+        float w = plateH * tb.width / tb.height;
+        const float foot = 16f / 1024f;                          // the feet stand 16 px above the canvas edge
+        foreach (var p in new[] { plateBlur, plateSharp })
+        {
+            p.transform.localScale = new Vector3(w, plateH, 1f);
+            var pos = p.transform.position; pos.y = plateH * (0.5f - foot); p.transform.position = pos;
+        }
+        shadow.transform.localScale = new Vector3(w * 0.75f, 0.42f, 1f);
+        SetSharp(sharpToo ? 1f : 0f);
+    }
+
+    void SetSharp(float k)
+    {
+        if (matSharp != null) matSharp.SetColor("_UnlitColor", new Color(1, 1, 1, k));
+        // the blurred one stays solid under the sharp one until it is fully there (1st run: both half see-through)
+        if (matBlur != null) matBlur.SetColor("_UnlitColor", new Color(1, 1, 1, k >= 1f ? 0f : 1f));
+    }
+
+    void FoldPlates(float k)
+    {
+        float w = Mathf.Max(0.0001f, baseW() * k);
+        foreach (var p in new[] { plateBlur, plateSharp })
+            if (p != null) p.transform.localScale = new Vector3(w, plateH, 1f);
+        if (matShadow != null) matShadow.SetColor("_UnlitColor", new Color(1, 1, 1, 0.85f * k));
+    }
+
+    float baseW()
+    {
+        var t = matBlur != null ? matBlur.GetTexture("_UnlitColorMap") : null;
+        return t != null ? plateH * t.width / t.height : 1f;
+    }
+
+    void SetMood(float k, Def d)
+    {
+        if (vol != null) vol.weight = k;
+        if (back != null) back.intensity = backLumen * k;
+    }
+
+    void Clear()
+    {
+        foreach (var g in new[] { plateBlur, plateSharp, shadow }) if (g != null) Destroy(g);
+        if (back != null) Destroy(back.gameObject);
+        if (vol != null) { Destroy(vol.profile); Destroy(vol.gameObject); }
+        if (matBlur != null) Destroy(matBlur);
+        if (matSharp != null) Destroy(matSharp);
+        if (matShadow != null) Destroy(matShadow);
+        Sfx.Muffle = 0f;
+    }
+
+    void Say(string who, string line) { subWho = who; subLine = line; }
+
+    IEnumerator Flicker()
+    {
+        var root = GameObject.Find("Lights");
+        Light sl = null;
+        if (root != null) foreach (var l in root.GetComponentsInChildren<Light>()) if (l.name == "Safelight") { sl = l; break; }
+        if (sl == null) yield break;
+        float i0 = sl.intensity;
+        float[] beats = { 0.07f, 0.1f, 0.06f, 0.2f };          // off, on, off, on
+        for (int k = 0; k < beats.Length; k++)
+        {
+            sl.intensity = k % 2 == 0 ? i0 * 0.08f : i0;
+            if (k % 2 == 0) Sfx.Play("tick", 0.5f);
+            yield return new WaitForSeconds(beats[k]);
+        }
+        sl.intensity = i0;
+    }
+
+    static IEnumerator Glide(Camera cam, Vector3 p0, Quaternion r0, float f0, Vector3 p1, Quaternion r1, float f1, float sec)
+    {
+        for (float t = 0; t < 1; t += Time.deltaTime / sec)
+        {
+            float s = Mathf.SmoothStep(0, 1, t);
+            cam.transform.SetPositionAndRotation(Vector3.Lerp(p0, p1, s), Quaternion.Slerp(r0, r1, s));
+            cam.fieldOfView = Mathf.Lerp(f0, f1, s);
+            yield return null;
+        }
+        cam.transform.SetPositionAndRotation(p1, r1);
+        cam.fieldOfView = f1;
+    }
+
+    static IEnumerator Fade(float a, float b, float sec, System.Action<float> set)
+    {
+        for (float t = 0; t < 1; t += Time.deltaTime / sec) { set(Mathf.Lerp(a, b, t)); yield return null; }
+        set(b);
+    }
+
+    // ------------------------------------------------------------------ words
+    static Texture2D band;
+    void OnGUI()
+    {
+        if (!Playing || GameFlow.HideOverlay) return;
+        subAlpha = Mathf.MoveTowards(subAlpha, string.IsNullOrEmpty(subLine) ? 0f : 1f, Time.unscaledDeltaTime * 4f);
+        if (subAlpha <= 0.01f || string.IsNullOrEmpty(subLine) && subAlpha <= 0.01f) return;
+        float W = Screen.width, H = Screen.height;
+        var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 26), wordWrap = true, richText = true };
+        string text = string.IsNullOrEmpty(subLine) ? "" : $"<color=#c9a77a>{subWho}</color>    {subLine}";
+        var r = new Rect(W * 0.08f, H * 0.84f, W * 0.84f, H * 0.08f);
+        if (band == null)
+        {
+            band = new Texture2D(64, 1);
+            for (int x = 0; x < 64; x++) band.SetPixel(x, 0, new Color(0, 0, 0, Mathf.Sin(Mathf.PI * x / 63f)));
+            band.Apply();
+        }
+        GUI.color = new Color(0, 0, 0, 0.55f * subAlpha);
+        GUI.DrawTexture(new Rect(W * 0.12f, r.y, W * 0.76f, r.height), band);
+        GUI.color = new Color(0, 0, 0, 0.8f * subAlpha);
+        GUI.Label(new Rect(r.x + 2, r.y + 2, r.width, r.height), StripColor(text), st);
+        GUI.color = new Color(0.95f, 0.91f, 0.84f, subAlpha);
+        GUI.Label(r, text, st);
+        GUI.color = Color.white;
+    }
+
+    static string StripColor(string s) => s.Replace("<color=#c9a77a>", "").Replace("</color>", "");
+}
