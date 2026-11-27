@@ -107,7 +107,9 @@ public class GameFlow : MonoBehaviour
         // 2026-11-28 A-1: the objective comes out of the mother's voice in the dark (MemoryScene)
         (new[] { "film_rewound", "mem_a1" }, "tank_opened", "서랍 열쇠.. 탱크에 넣어 뒀었지", new[] { "서랍 열쇠가 필요해.", "엄마가 그랬지.. 중요한 건 현상 탱크에.", "싱크대 옆 둥근 현상 탱크.. 뚜껑을 돌려 열자." }),
         (new[] { "tank_opened" }, "desk_drawer_open", "책상 서랍 열기", new[] { "이 열쇠, 어디 쓰는 거였지..", "책상 서랍 열쇠였어.", "열쇠를 든 채로 책상 서랍에 대 보자." }),
-        (new[] { "choice1_done" }, "act2", "안전등에 호박색 필터 끼우기", new[] { "불빛을 바꿔야 해.", "서랍에서 호박색 필터가 나왔었지.", "필터를 들고 싱크대 위 안전등에 끼우자." }),
+        // 2026-11-28 father event rework: the photo under the door, then A-2 (MemoryScene), then the filter
+        (new[] { "photo_returned" }, "mem_a2", "문 밑으로 들어온 사진..", new[] { "문 밑으로 뭔가 들어왔어.", "철문 앞 바닥이야.", "문 앞에 떨어진 사진.. 집어서 보자." }),
+        (new[] { "choice1_done", "mem_a2" }, "act2", "잘라 낸 바깥을 보려면.. 불부터 바꾸기", new[] { "불빛을 바꿔야 해.", "엄마가 그랬지.. 주황으로 바꿔 보라고.", "서랍에서 나온 호박색 필터.. 싱크대 위 안전등에 끼우자." }),
         // 2026-11-28 B-3: the objective comes out of the memory at the sink (MemoryScene), in his words
         (new[] { "act2", "mem_b3" }, "trays_filled", "엄마가 섞던 대로.. 약품 만들기", new[] { "엄마가 섞던 대로 해 보자.", "실린더로.. 반반, 스무 칸에 한 칸, 다섯 칸에 한 칸이었지.", "병을 고르고 원액 한 칸에 물을 맞춰서.. 트레이에 붓자. 수세는 생수였어." }),
         (new[] { "trays_filled" }, "print_event", "작업 순서대로 집게 옮기기", new[] { "이제 집게 차례야.", "벽에 작업 순서표가 붙어 있었지.", "현상은 빨강, 정지는 노랑, 정착은 파랑.. 순서대로 옮기자." }),
@@ -127,7 +129,7 @@ public class GameFlow : MonoBehaviour
         (new[] { "safe_open" }, "dawn", "금고 속 필름 확인하기", new[] { "그 필름.. 확인해야 해.", "3컷 네거티브, 라이트박스에 올려야지.", "금고에서 꺼낸 필름을 들고 라이트박스에 대자." }),
         (new[] { "dawn" }, "door_open", "철문 열고 나가기", new[] { "이제 나가자.", "들어왔던 철문이야.", "철문 손잡이.. 잡고 열자." }),
         // the three choices (the things that can be done glow); placed after the steps they interrupt so they win
-        (new[] { "choice1_open" }, "choice1_done", "문밖의 기척에 대처하기", new[] { "누구지.. 문 앞에 누가 있어.", "커튼 뒤에 숨을까.. 아니면 뭐라도 해 둘까.", "액자.. 계획표.. 빛이 닿은 것들이야." }),
+        (new[] { "choice1_open" }, "choice1_done", "문밖의 기척..", new[] { "누구지.. 문 앞에 누가 있어.", "커튼 뒤에 숨을까.. 아니면 뭐라도 해 둘까.", "액자.. 계획표.. 빛이 닿은 것들이야." }),
         (new[] { "choice2_open" }, "choice2_done", "떠오르는 사진을 어떻게 할지 정하기", new[] { "이 사진.. 어떡하지.", "건조줄에 걸어 둘까.. 라이트박스 불에 태워 버릴까.", "아니면.. 그냥 가라앉게 둘까." }),
         (new[] { "choice3_open" }, "choice3_done", "필름과 테이프 앞에서 마음 정하기", new[] { "정해야 해..", "필름 조각.. 접합 키트.. 카메라. 빛이 닿은 것들이야.", "하나를 들고.. 어디에 댈지 정하자." }),
     };
@@ -783,7 +785,7 @@ public class GameFlow : MonoBehaviour
         switch (n * 10 + (c - 'A'))
         {
             case 10: Caption("[칼끝으로 계획표의 오늘 날짜를 깊이 긋는다]", 3f); Caption("[낮은 현악기 소리가 길게 이어진다]", 4f); StopHandle(); break;
-            case 11: Caption("[깨진 액자를 바닥에 조용히 바로 세운다]", 3f); Caption("[손잡이가 멈추고, 계단 올라가는 발소리]", 5f); StopHandle(); RaiseFrame(); GlowOn("P06_photo_frame_broken", new Color(1f, 0.55f, 0.48f), 40f, 8f); break;
+            case 11: Caption("[깨진 액자를 바닥에 조용히 바로 세운다]", 3f); Caption("[손잡이가 멈춘다]", 3f); StopHandle(); RaiseFrame(); GlowOn("P06_photo_frame_broken", new Color(1f, 0.55f, 0.48f), 40f, 8f); break;
             case 12: Caption("[거친 숨소리. 손으로 타이머 소리를 막는다]", 5f); StartCoroutine(Hide()); break;
             case 20: Caption("[치익, 백색광에 인화지가 검게 타 버린다]", 3f); StartCoroutine(BurnPrint()); break;
             case 21: Caption("[젖은 인화지에서 물방울 떨어지는 소리]", 4f); GlowOn("PRINT_surfacing", new Color(1f, 0.72f, 0.42f), 30f, 8f); break;
@@ -793,6 +795,7 @@ public class GameFlow : MonoBehaviour
             case 32: StartCoroutine(EmptyShutter()); break;
         }
         GameState.Set($"choice{n}_done");   // the other two actions stop working
+        if (n == 1) StartCoroutine(PhotoUnderDoor(c));
         // 2026-11-24 human playtest: act 4 flashed in the same frame as choice 3, so its result (the cut plan, the
         // family on the wall, the empty shutter) was never seen. Four seconds to take it in first.
         if (n == 3) StartCoroutine(AfterEvent(3, () => StartCoroutine(Later(4f, () => StartCoroutine(EnterAct(4))))));
@@ -819,17 +822,20 @@ public class GameFlow : MonoBehaviour
         }
     }
 
+    // 2026-11-28 rework (흐름_재설계 6장, user feedback "아버지 출현 이벤트는 뭐가 뭔지 모르겠음"): it used to pass as
+    // two captions and a moving handle. Now in order: steps above, steps down the stairs (heard from the door), the
+    // feet's shadow under the door, three knocks, the lever alone goes down and is caught by the timer lock, his
+    // "…아빠.", and only then the choice. At the end a photo comes in under the door (PhotoUnderDoor).
+    static readonly Vector3 DoorOutside = new Vector3(-0.6f, 1.1f, -3.4f);
     IEnumerator DoorEvent()
     {
         yield return new WaitForSeconds(4f);
-        Caption("[천장 위, 계단 내려오는 발소리]", 4f);
-        yield return new WaitForSeconds(4f);
-        Caption("[철문 손잡이 돌아가는 소리]", 5f);
-        OpenEvent(1, 20f);
-        // 2026-11-25 (fix list 1): in both agent runs the event passed as a cut scene. The three things that can be
-        // done now take a soft light while it lasts (the knife and today's plan, the broken frame, the curtain)
-        foreach (var id in new[] { "TOOL_knife", "R10_plan_today", "P06_photo_frame_broken", "R07_curtain_fold_3" })
-            GlowOn(id, new Color(1f, 0.6f, 0.45f), 22f, 18f);
+        Sfx.PlayAt("steps_above", new Vector3(-0.6f, 2.9f, -1.6f), 0.9f);
+        Caption("[천장 위, 발소리]", 3f);
+        yield return new WaitForSeconds(3f);
+        Sfx.PlayAt("steps_stairs", new Vector3(-0.6f, 1.6f, -4.2f), 1f);
+        Caption("[계단을 내려오는 발소리. 점점 가까워진다]", 3.4f);
+        yield return new WaitForSeconds(2.6f);
         var handle = FindRoom("R04_door_handle");
         // the lever model turns on its own spindle; the old handle's pivot sat on the door hinge (2026-11-24)
         var lever = FindRoom("R04_handle_lever");
@@ -842,7 +848,8 @@ public class GameFlow : MonoBehaviour
         if (hr != null)
         {
             if (insp.Current != null) insp.ForceExit();   // reading something: look up from it
-            StartCoroutine(TurnHeadTo(hr.bounds.center, 0.9f));
+            // 2026-11-28: a little left of the handle, so the aim mark does not sit on the lever it is about to watch
+            StartCoroutine(TurnHeadTo(hr.bounds.center + new Vector3(-0.3f, -0.05f, 0f), 0.9f));
         }
         var slit = new GameObject("DoorEventSlit");
         var sl = slit.AddComponent<Light>();
@@ -865,14 +872,29 @@ public class GameFlow : MonoBehaviour
             var inward = new Vector3(-hr.bounds.center.x, 0, -hr.bounds.center.z).normalized;
             glint.transform.position = hr.bounds.center + inward * 0.3f + Vector3.up * 0.1f;
         }
+        // he stands at the door: the feet's shadow in the stair light under it
+        for (float t = 0; t < 1.2f; t += Time.deltaTime) { sl.intensity = 70f * (0.55f + 0.45f * Mathf.PerlinNoise(Time.time * 2.3f, 0.7f)); yield return null; }
+        Sfx.PlayAt("knock", DoorOutside, 1f);
+        Caption("[똑, 똑, 똑]", 2f);
+        for (float t = 0; t < 1.9f; t += Time.deltaTime) { sl.intensity = 70f * (0.55f + 0.45f * Mathf.PerlinNoise(Time.time * 2.3f, 0.7f)); yield return null; }
+        // the lever alone goes down and is caught by the timer lock (user feedback 3: the whole handle used to turn)
+        yield return PressLever(handle, lever != null, rest);
+        Caption("[타이머 잠금에 걸려 덜컥 막힌다]", 2.5f);
+        yield return new WaitForSeconds(1.0f);
+        Mutter("…아빠.");
+        yield return new WaitForSeconds(2.2f);
+        Mutter("잠가 둬서 다행이야.. 뭐라도 해야 해.");
+        OpenEvent(1, 20f);
+        // 2026-11-25 (fix list 1): in both agent runs the event passed as a cut scene. The three things that can be
+        // done now take a soft light while it lasts (the knife and today's plan, the broken frame, the curtain)
+        foreach (var id in new[] { "TOOL_knife", "R10_plan_today", "P06_photo_frame_broken", "R07_curtain_fold_3" })
+            GlowOn(id, new Color(1f, 0.6f, 0.45f), 22f, 18f);
+        float nextTry = Time.time + 5f;
         while (openEvent == 1)
         {
-            if (handle != null)
-                handle.localRotation = lever != null
-                    ? rest * Quaternion.Euler(0, 0, -32f * Mathf.Pow(Mathf.Abs(Mathf.Sin(Time.time * 2.2f)), 0.6f))   // pressed down, let up
-                    : rest * Quaternion.Euler(0, 0, Mathf.Sin(Time.time * 9f) * 18f);
+            // now and then he tries the lever again
+            if (Time.time > nextTry) { nextTry = Time.time + 6f; StartCoroutine(PressLever(handle, lever != null, rest)); }
             sl.intensity = 70f * (0.55f + 0.45f * Mathf.PerlinNoise(Time.time * 2.3f, 0.7f));   // feet moving outside (2026-11-25: 30 was lost at a distance)
-            shake = 0.1f;
             vignette = Mathf.MoveTowards(vignette, 0.35f, Time.deltaTime);
             yield return null;
         }
@@ -883,6 +905,63 @@ public class GameFlow : MonoBehaviour
     }
 
     void StopHandle() { }
+
+    // the lever goes down, catches on the timer lock with a clunk, and comes back up
+    IEnumerator PressLever(Transform handle, bool isLever, Quaternion rest)
+    {
+        if (handle == null) yield break;
+        Sfx.PlayAt("lever_lock", DoorOutside + new Vector3(0f, 0f, 0.5f), 1f);
+        var axis = isLever ? new Vector3(0, 0, -1) : new Vector3(0, 0, 1);
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.4f) { handle.localRotation = rest * Quaternion.Euler(axis * 32f * Mathf.SmoothStep(0, 1, t)); yield return null; }
+        shake = 0.12f;
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.15f) { handle.localRotation = rest * Quaternion.Euler(axis * (32f - 4f * Mathf.Sin(t * Mathf.PI))); yield return null; }
+        yield return new WaitForSeconds(0.5f);
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.5f) { handle.localRotation = rest * Quaternion.Euler(axis * 32f * (1 - Mathf.SmoothStep(0, 1, t))); yield return null; }
+        handle.localRotation = rest;
+    }
+
+    // the end of the event, whatever was chosen: the photo the father took from the frame on the B-1 night (the
+    // mother in front of her studio) is pushed in under the door; then his steps go. No words: why he gives it back
+    // is never said (기획 원칙). Looking at it brings his two lines and the A-2 memory (MemoryScene).
+    IEnumerator PhotoUnderDoor(char c)
+    {
+        // B lights the raised frame for 8 s: the photo comes after it, or the frame's glow hid it (1st in-game run)
+        yield return new WaitForSeconds(c == 'A' ? 4f : c == 'B' ? 7f : 2.5f);
+        for (float t = 0; t < 15f && !walker.enabled && insp.Current == null; t += Time.deltaTime) yield return null;   // back out from behind the curtain
+        // named like the room's own clickables (HOT_<id> holding the Hotspot, the mesh under Room): the audit finds it
+        // and GlowOn (FindRoom) lights it (1st run: neither did)
+        var go = new GameObject("HOT_PHOTO_mother");
+        var roomRoot = GameObject.Find("Room");
+        if (roomRoot != null) go.transform.SetParent(roomRoot.transform, true);
+        var hs = go.AddComponent<Hotspot>();
+        hs.id = "PHOTO_mother"; hs.label = "문 밑으로 들어온 사진";
+        var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+        q.name = "PHOTO_mother"; q.layer = LayerMask.NameToLayer("Hotspot");
+        q.transform.SetParent(go.transform, false);
+        Destroy(q.GetComponent<Collider>());
+        q.AddComponent<MeshCollider>();
+        q.AddComponent<HotspotPart>().owner = hs;
+        q.GetComponent<MeshRenderer>().sharedMaterial = Resources.Load<Material>("Memory/photo_mother");
+        q.transform.localScale = new Vector3(0.15f, 0.1f, 1f);
+        q.transform.localRotation = Quaternion.Euler(90f, 180f, 0f);   // face up, the picture upright seen from the room
+        var from = new Vector3(-0.55f, 0.004f, -3.12f); var to = new Vector3(-0.5f, 0.004f, -2.72f);
+        go.transform.position = from;
+        go.transform.rotation = Quaternion.Euler(0f, 8f, 0f);
+        Sfx.PlayAt("paper_slide", new Vector3(-0.55f, 0.1f, -3.0f), 1f);
+        Caption("[문 밑으로 종이가 밀려 들어오는 소리]", 2.5f);
+        if (walker.enabled) StartCoroutine(TurnHeadTo(to, 0.8f));
+        for (float t = 0; t < 1; t += Time.deltaTime / 1.1f) { go.transform.position = Vector3.Lerp(from, to, 1 - (1 - t) * (1 - t)); yield return null; }
+        go.transform.position = to;
+        hs.inspectPosition = to + new Vector3(0f, 0.42f, 0.16f);
+        hs.inspectLookAt = to;
+        hs.inspectFov = 38f;
+        hs.bounds = q.GetComponent<Renderer>().bounds;
+        GlowOn("PHOTO_mother", new Color(1f, 0.86f, 0.7f), 45f, 6f);
+        GameState.Set("photo_returned");
+        yield return new WaitForSeconds(1.6f);
+        Sfx.PlayAt("steps_away", new Vector3(-0.6f, 1.6f, -4.2f), 0.9f);
+        Caption(c == 'A' ? "[한참 머물던 발소리가 계단을 올라간다]" : "[계단을 올라가는 발소리]", 3f);
+    }
 
     // 2026-11-24 human playtest (H10): the raised frame and the hung print were right but read as dark shapes in the
     // act's dim light. A small soft light comes up on the result for a few seconds, from the room side.

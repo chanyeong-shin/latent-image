@@ -28,6 +28,56 @@ public class MemoryCapture : MonoBehaviour
     // the game is decided after the storyboard is approved)
     public static void RunB1(string outDir) => RunAct1(outDir, "b1", null);
 
+    // the father event (2026-11-28 rework): from opening the desk drawer to the photo under the door and A-2. The
+    // choice is made by setting its flag (as the use would), the photo is looked at by opening its close view.
+    public static void RunDoorEvent(string outDir, char choice)
+    {
+        Done = false;
+        var go = new GameObject("MemoryCapture");
+        var c = go.AddComponent<MemoryCapture>();
+        c.dir = outDir;
+        c.StartCoroutine(c.GoDoor(choice));
+    }
+
+    IEnumerator GoDoor(char choice)
+    {
+        Directory.CreateDirectory(dir);
+        foreach (var f in Directory.GetFiles(dir, "*.png")) File.Delete(f);
+        var p = GameObject.Find("Player");
+        var flow = p.GetComponent<GameFlow>();
+        var walker = p.GetComponent<PlayerWalker>();
+        var insp = p.GetComponent<InspectController>();
+        typeof(GameFlow).GetField("titleOpen", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(flow, false);
+        foreach (var f in new[] { "intro_done", "door_shut", "lock_on", "lamp_on", "safelight_on", "mem_b1", "mem_b2", "mem_b2_sharp", "mem_a1", "film_rewound", "tank_opened" }) GameState.Set(f);
+        var enter = (IEnumerator)typeof(GameFlow).GetMethod("EnterAct", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(flow, new object[] { 1 });
+        flow.StartCoroutine(enter);
+        yield return new WaitForSeconds(5f);
+        walker.PlaceAndLook(new Vector3(-1.0f, walker.transform.position.y, -1.1f), new Vector3(-1.9f, 0.6f, -1.3f));   // at the desk
+        yield return new WaitForSeconds(1f);
+        Sfx.Played += OnSound;
+        Time.captureFramerate = Fps;
+        frame = 0;
+        StartCoroutine(Record());
+        yield return new WaitForSeconds(0.5f);
+        GameState.Set("desk_drawer_open");
+        for (float t = 0; t < 30f && !GameState.Has("choice1_open"); t += Time.deltaTime) yield return null;
+        yield return new WaitForSeconds(5f);
+        GameState.Set("choice1_" + choice);
+        for (float t = 0; t < 25f && !GameState.Has("photo_returned"); t += Time.deltaTime) yield return null;
+        yield return new WaitForSeconds(3.5f);
+        Hotspot photo = null;
+        foreach (var h in FindObjectsByType<Hotspot>(FindObjectsSortMode.None)) if (h.id == "PHOTO_mother") photo = h;
+        if (photo != null) insp.Inspect(photo);
+        for (float t = 0; t < 12f && !MemoryScene.Playing; t += Time.deltaTime) yield return null;
+        while (MemoryScene.Playing) yield return null;
+        yield return new WaitForSeconds(3f);
+        recording = false;
+        Time.captureFramerate = 0;
+        Sfx.Played -= OnSound;
+        File.WriteAllLines(Path.Combine(dir, "sounds.txt"), sounds);
+        Done = true;
+    }
+
     // an act-1 memory played directly; doneFlag (e.g. "film_rewound") then sets off its sharp replay
     public static void RunAct1(string outDir, string id, string doneFlag)
     {

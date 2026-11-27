@@ -125,3 +125,40 @@ save("paper_tear", (tear * 0.6 + bandpass(crackle, 900, 5000)) * env(len(tt), 0.
 tt = t(0.9)
 save("bottle", sum(a * np.sin(2 * np.pi * f * tt) * np.exp(-tt / d) for f, a, d in [(1180, 1, 0.25), (2930, 0.4, 0.12), (520, 0.5, 0.15)])
      + 0.4 * bandpass(rng.normal(0, 1, len(tt)), 400, 3000) * np.exp(-tt / 0.01), -10)
+
+# 2026-11-28 father event (흐름_재설계 6장): footsteps above and down the stairs, three knocks on the steel door, the
+# lever caught by the timer lock, a photo pushed in under the door, steps going away
+def step(len_s, f0, scuff):
+    tt = t(len_s)
+    th = np.sin(2 * np.pi * (f0 * (1 + 0.6 * np.exp(-tt * 30))) * tt) * np.exp(-tt / 0.05)
+    sc = bandpass(rng.normal(0, 1, len(tt)), 300, 2500) * np.exp(-tt / 0.03) * scuff
+    return th + sc
+
+
+def walk(times, gains, f0, scuff, total, lp=None):
+    x = np.zeros(int(SR * total))
+    for tm, gn in zip(times, gains):
+        s = step(0.35, f0 * rng.uniform(0.9, 1.1), scuff) * gn
+        i = int(tm * SR); x[i:i + len(s)] += s[:len(x) - i]
+    return onepole_lp(x, lp) if lp else x
+
+
+save("steps_above", walk([0.1, 0.75, 1.4, 2.05], [1, 1, 0.9, 0.8], 70, 0.15, 2.6, lp=500), -14)          # through the ceiling
+save("steps_stairs", walk([0.1, 0.62, 1.12, 1.6, 2.06, 2.5, 2.92], [0.35, 0.45, 0.55, 0.68, 0.8, 0.92, 1], 95, 0.5, 3.4), -8)
+save("steps_away", walk([0.1, 0.55, 1.02, 1.5, 1.98, 2.5], [1, 0.85, 0.7, 0.55, 0.4, 0.28], 95, 0.5, 3.0), -11)
+tt = t(0.25)
+k1 = (np.sin(2 * np.pi * 140 * tt) * np.exp(-tt / 0.04) + 0.5 * np.sin(2 * np.pi * 610 * tt) * np.exp(-tt / 0.06)
+      + 0.3 * bandpass(rng.normal(0, 1, len(tt)), 800, 4000) * np.exp(-tt / 0.008))
+kn = np.zeros(int(SR * 1.3))
+for tm in (0.05, 0.42, 0.79):
+    i = int(tm * SR); kn[i:i + len(k1)] += k1
+save("knock", kn, -5)
+tt = t(0.9)
+rattle = bandpass(rng.normal(0, 1, len(tt)), 1500, 6000) * (np.abs(np.sin(2 * np.pi * 18 * tt)) ** 4) * np.exp(-tt / 0.3) * 0.4
+clunk = np.zeros(len(tt)); i = int(0.42 * SR)
+cl = (np.sin(2 * np.pi * 180 * t(0.3)) * np.exp(-t(0.3) / 0.05) + 0.6 * np.sin(2 * np.pi * 1250 * t(0.3)) * np.exp(-t(0.3) / 0.04))
+clunk[i:i + len(cl)] += cl
+save("lever_lock", rattle + clunk, -6)
+tt = t(1.3)
+slide = bandpass(rng.normal(0, 1, len(tt)), 900, 5000) * (0.5 + 0.5 * np.sin(np.pi * tt / tt[-1])) * env(len(tt), 0.08, 0.3)
+save("paper_slide", slide, -12)

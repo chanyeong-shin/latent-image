@@ -76,13 +76,21 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Click("P12_dev_tank", "tank_opened");
         yield return Use("P04_key", "F02_desk", "desk_drawer_open");
         if (r == 'A') yield return Pick("TOOL_knife");         // be ready before the footsteps come
-        yield return new WaitForSeconds(8.5f);                // footsteps, the handle starts turning
-        yield return Shot("door_event");
+        yield return new WaitForSeconds(12f);                 // 2026-11-28 rework: steps above, down the stairs, knock
+        yield return Shot("door_event");                       // the lever caught by the timer lock
+        for (float t = 0; t < 15f && !GameState.Has("choice1_open"); t += Time.deltaTime) yield return null;   // "…아빠." first, then the choice
+        yield return Shot("door_event_choice");
         if (r == 'A') yield return UseHeld("R10_plan_today", "choice1_A");
         if (r == 'B') yield return Click("P06_photo_frame_broken", "choice1_B");
         if (r == 'C') yield return Click("R07_curtain_fold_3", "choice1_C");
         yield return new WaitForSeconds(2f);
         yield return Shot("after_choice1");
+        // 2026-11-28: the photo under the door, then A-2 (the objective for the filter comes after it)
+        for (float t = 0; t < 20f && !GameState.Has("photo_returned"); t += Time.deltaTime) yield return null;
+        yield return Shot("photo_under_door");
+        yield return Click("PHOTO_mother", null, leave: false);
+        yield return Memory("a2", false);
+        if (insp.Current != null) { insp.Leave(); yield return WaitIdle(); }
         yield return Use("P23_safelight_filters", "F14_safelight", "filter_amber");
         yield return new WaitForSeconds(4.5f);
         yield return Shot("act2_start");

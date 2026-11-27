@@ -47,6 +47,22 @@ public static class Sfx
         Played?.Invoke(name, volume, inMemory, false);
     }
 
+    // a sound from a place in the room (the father outside the steel door, 흐름_재설계 6장: "문 쪽 3D 위치")
+    public static void PlayAt(string name, Vector3 at, float volume = 1f)
+    {
+        Ensure();
+        var c = Clip(name);
+        if (c == null) return;
+        var go = new GameObject("Sfx3D_" + name);
+        go.transform.position = at;
+        var s = go.AddComponent<AudioSource>();
+        s.clip = c; s.volume = volume; s.spatialBlend = 0.85f; s.rolloffMode = AudioRolloffMode.Linear;
+        s.minDistance = 1.5f; s.maxDistance = 12f; s.dopplerLevel = 0f;
+        s.Play();
+        Object.Destroy(go, c.length + 0.2f);
+        Played?.Invoke(name, volume, false, false);
+    }
+
     // the exhaust fan of the opening, on for the rest of the game
     public static void RoomTone(bool on)
     {

@@ -122,6 +122,18 @@ public class MemoryScene : MonoBehaviour
         glowId = "P12_dev_tank", mutter = "서랍 열쇠도.. 거기 넣어 뒀었지.",
     };
 
+    // A-2 (blackout): after the photo from under the door, the mother on the red light (시나리오_새흐름 1-5)
+    static readonly Def A2 = new Def
+    {
+        id = "a2", black = true,
+        cuts = new[]
+        {
+            new CutDef { sec = 2.4f, line = "빨간 불에선.. 빨간 글씨가 안 보여." },
+            new CutDef { sec = 2.0f, line = "주황으로.. 바꿔 봐." },
+        },
+        glowId = "F14_safelight", mutter = "주황.. 서랍에서 나온 필터.",
+    };
+
     GameFlow flow;
     InspectController insp;
     PlayerWalker walker;
@@ -145,8 +157,16 @@ public class MemoryScene : MonoBehaviour
     void OnEnable() => GameState.Changed += OnFlag;
     void OnDisable() => GameState.Changed -= OnFlag;
 
+    float a2At = -1f;
     void OnFlag(string f)
     {
+        // A-2: looking at the photo from under the door. His two lines first, then the memory
+        if (f == "look:PHOTO_mother" && GameState.Has("photo_returned") && !GameState.Has("mem_a2") && a2At < 0f)
+        {
+            flow.Mutter("왜 이제 와서..");
+            flow.Mutter("그날 아빠는.. 뭘 하고 있었던 거야.");
+            a2At = Time.time + 6.5f;
+        }
         // 2-2: all three baths made (and the water tray) -> the cut that was cut off comes back sharp
         if (f == "trays_filled" && GameState.Has("mem_b3") && !GameState.Has("mem_b3_sharp")) { sharpQueued = "b3"; sharpAt = Time.time + 2.6f; }
         if (f == "film_rewound" && GameState.Has("mem_b2") && !GameState.Has("mem_b2_sharp")) { sharpQueued = "b2"; sharpAt = Time.time + 2.0f; }
@@ -157,6 +177,7 @@ public class MemoryScene : MonoBehaviour
     void Update()
     {
         if (Playing || flow == null) return;
+        if (a2At > 0f && Time.time > a2At && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp) { a2At = -1f; StartCoroutine(Play("a2", false)); }
         // B-1: act 1, once the room is his again and he has had the planning wall in front of him for a while
         // (EnterAct turns his head to it). Before the film (B-2) so the two memories have play between them.
         // A-1: a few seconds after B-2's sharp replay (the film is out; the drawer is next)
@@ -193,7 +214,7 @@ public class MemoryScene : MonoBehaviour
         }
     }
 
-    static Def Find(string id) => id == "b1" ? B1 : id == "b2" ? B2 : id == "a1" ? A1 : B3;
+    static Def Find(string id) => id == "b1" ? B1 : id == "b2" ? B2 : id == "a1" ? A1 : id == "a2" ? A2 : B3;
 
     // ------------------------------------------------------------------ the scene
     public IEnumerator Play(string id, bool sharp)
