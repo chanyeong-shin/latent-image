@@ -98,10 +98,10 @@ public class GameFlow : MonoBehaviour
     // what; the lines he says while stuck start from where (lines[1]).
     static readonly (string[] after, string goal, string objective, string[] lines)[] Steps =
     {
-        (new[] { "intro_done" }, "door_shut", "철문 닫기", new[] { "문부터 닫아야겠어.", "문 오른쪽.. 손잡이였지.", "문 오른쪽 손잡이였지.. 당겨서 닫자." }),
-        (new[] { "door_shut" }, "lock_on", "타이머로 문 잠그기", new[] { "다음은 잠금이었지.", "손잡이 위에 둥근 다이얼이 있었어.", "초록 바늘 타이머.. 돌려서 잠가야 해." }),
-        (new[] { "lock_on" }, "lamp_on", "문 위 '사용 중' 등 켜기", new[] { "불을 켜야지.", "문 바로 위에 있었는데..", "고개를 들면 '사용 중' 표지가 있어. 저걸 켜야 해." }),
-        (new[] { "lamp_on" }, "safelight_on", "안전등 켜기", new[] { "이제 안전등만 남았어.", "싱크대 쪽 벽 위였지.", "싱크대 위 작은 사각 등.. 저걸 켜면 돼." }),
+        (new[] { "intro_done" }, "door_shut", "엄마가 하던 대로.. 문부터 닫기", new[] { "문부터 닫아야겠어.", "문 오른쪽.. 손잡이였지.", "문 오른쪽 손잡이였지.. 당겨서 닫자." }),
+        (new[] { "door_shut" }, "lock_on", "정하기 전엔 못 나가게.. 문 잠그기", new[] { "다음은 잠금이었지.", "손잡이 위에 둥근 다이얼이 있었어.", "초록 바늘 타이머.. 돌려서 잠가야 해." }),
+        (new[] { "lock_on" }, "lamp_on", "'사용 중' 불 켜기", new[] { "불을 켜야지.", "문 바로 위에 있었는데..", "고개를 들면 '사용 중' 표지가 있어. 저걸 켜야 해." }),
+        (new[] { "lamp_on" }, "safelight_on", "마지막으로.. 안전등", new[] { "이제 안전등만 남았어.", "싱크대 쪽 벽 위였지.", "싱크대 위 작은 사각 등.. 저걸 켜면 돼." }),
         // 2026-11-28 B-2: the reason first (흐름_재설계 5장 1막); how is in the mother's memory at the camera
         (new[] { "act1" }, "film_rewound", "오늘 찍은 아빠 사진.. 필름 꺼내기", new[] { "필름부터 꺼내야겠어.", "책상 위 망원 카메라에 들어 있었지.", "엄마가 그랬지.. 밑에 단추 누르고 감으라고." }),
         // 2026-11-28 A-1: the objective comes out of the mother's voice in the dark (MemoryScene)
@@ -112,22 +112,22 @@ public class GameFlow : MonoBehaviour
         (new[] { "choice1_done", "mem_a2" }, "act2", "잘라 낸 바깥을 보려면.. 불부터 바꾸기", new[] { "불빛을 바꿔야 해.", "엄마가 그랬지.. 주황으로 바꿔 보라고.", "서랍에서 나온 호박색 필터.. 싱크대 위 안전등에 끼우자." }),
         // 2026-11-28 B-3: the objective comes out of the memory at the sink (MemoryScene), in his words
         (new[] { "act2", "mem_b3" }, "trays_filled", "엄마가 섞던 대로.. 약품 만들기", new[] { "엄마가 섞던 대로 해 보자.", "실린더로.. 반반, 스무 칸에 한 칸, 다섯 칸에 한 칸이었지.", "병을 고르고 원액 한 칸에 물을 맞춰서.. 트레이에 붓자. 수세는 생수였어." }),
-        (new[] { "trays_filled" }, "print_event", "작업 순서대로 집게 옮기기", new[] { "이제 집게 차례야.", "벽에 작업 순서표가 붙어 있었지.", "현상은 빨강, 정지는 노랑, 정착은 파랑.. 순서대로 옮기자." }),
-        (new[] { "choice2_done" }, "pinhole_seen", "수제 핀홀 카메라 살펴보기", new[] { "그 수제 카메라.. 다시 볼까.", "책상 위 작은 나무 상자였어.", "간유리를 돌리면 거꾸로 맺힌 상이 바로 설 거야." }),
-        (new[] { "pinhole_seen" }, "bellows_searched", "대형 카메라 살펴보기", new[] { "구석의 대형 카메라가 마음에 걸려.", "주름상자 틈이었나..", "주름 사이를 건드려 보자. 열쇠가 비쳤었어." }),
-        (new[] { "bellows_searched" }, "flat_file_open", "작은 열쇠로 도면함 열기", new[] { "이 작은 열쇠도 쓸 데가 있을 텐데.", "남쪽 구석 도면함이었지.", "작은 열쇠를 들고 도면함에 대 보자." }),
-        (new[] { "flat_file_open" }, "board1_done", "계획 벽의 사진과 시간표 맞추기", new[] { "계획 벽을 다시 봐야겠어.", "감시 사진이랑 시간표.. 맞춰 봐야 해.", "시간표에 적힌 장소를 사진에서 찾아서 빈칸에 넣자." }),
-        (new[] { "act3" }, "film_in_enlarger", "필름 조각을 확대기에 올리기", new[] { "확대기로 봐야 할 게 있었어.", "잘린 필름 조각.. 확대기에 올려야지.", "작업대 위 필름 조각을 들고 확대기에 대자." }),
-        (new[] { "film_in_enlarger" }, "enlarger_focused", "확대기 초점 맞추기", new[] { "초점이 안 맞아..", "조리개였지. 심도를 깊게 해야 해.", "조리개를 조이고.. 초점은 뒤쪽으로." }),
-        (new[] { "enlarger_focused" }, "cassette4_spliced", "끊어진 카세트 ④ 잇기", new[] { "끊어진 테이프가 있었지.", "카세트 ④.. 안락의자 위에 뒀었지.", "접합 키트는 확대기 옆이야.. 들고 카세트 ④에 대 보자." }),
-        (new[] { "cassette4_spliced" }, "cassette4_heard", "카세트 ④ 들어 보기", new[] { "녹음기로 들어 봐야겠어.", "재생 속도가 이상했지..", "속도는 가운데, 표준 눈금이었어." }),
-        (new[] { "cassette4_heard" }, "board2_done", "계획 벽 카드를 시간순으로 놓기", new[] { "계획 벽을 다시 보자..", "카드 아래 연도가 적혀 있었지.", "2020년부터.. 오래된 날짜 순으로 놓자." }),
-        (new[] { "board2_done" }, "bulb_on", "천장 맨전구 켜기", new[] { "불을 켜야겠어.", "방 가운데 천장이었지.", "천장에 매달린 전구 줄.. 당기면 켜져." }),
-        (new[] { "act4" }, "mirror_uncovered", "덮인 거울 살펴보기", new[] { "거울.. 덮어 뒀었지.", "덮어 둔 천을 걷어 볼까.", "안락의자 쪽 벽, 천으로 덮인 거울이야." }),
-        (new[] { "mirror_uncovered" }, "candle_lit", "초에 불 붙이기", new[] { "불이 필요해.", "라이터로 초를 녹여 볼까.", "라이터를 들고 타다 남은 초에 대자." }),
-        (new[] { "candle_lit" }, "safe_open", "금고 열기", new[] { "금고를 열어야 해.", "번호는.. 그날 날짜였지.", "달력이 멈춘 달, 동그라미 친 날. 네 자리야." }),
-        (new[] { "safe_open" }, "dawn", "금고 속 필름 확인하기", new[] { "그 필름.. 확인해야 해.", "3컷 네거티브, 라이트박스에 올려야지.", "금고에서 꺼낸 필름을 들고 라이트박스에 대자." }),
-        (new[] { "dawn" }, "door_open", "철문 열고 나가기", new[] { "이제 나가자.", "들어왔던 철문이야.", "철문 손잡이.. 잡고 열자." }),
+        (new[] { "trays_filled" }, "print_event", "집게 섞이지 않게.. 순서대로", new[] { "이제 집게 차례야.", "벽에 작업 순서표가 붙어 있었지.", "현상은 빨강, 정지는 노랑, 정착은 파랑.. 순서대로 옮기자." }),
+        (new[] { "choice2_done", "mem_a3" }, "pinhole_seen", "기록을 다시 맞춰 보려면.. 도면함 열쇠", new[] { "도면함 열쇠.. 주름 속에 숨겼지.", "큰 카메라 주름 속을 들여다볼 게 필요해. 책상 위 수제 핀홀 카메라.", "핀홀 카메라 간유리를 돌리면 거꾸로 맺힌 상이 바로 설 거야." }),
+        (new[] { "pinhole_seen" }, "bellows_searched", "큰 카메라 주름 속..", new[] { "구석의 대형 카메라가 마음에 걸려.", "주름상자 틈이었나..", "주름 사이를 건드려 보자. 열쇠가 비쳤었어." }),
+        (new[] { "bellows_searched" }, "flat_file_open", "도면함 열기", new[] { "이 작은 열쇠도 쓸 데가 있을 텐데.", "남쪽 구석 도면함이었지.", "작은 열쇠를 들고 도면함에 대 보자." }),
+        (new[] { "flat_file_open" }, "board1_done", "내 기록이 맞는지.. 사진과 시간표 맞추기", new[] { "계획 벽을 다시 봐야겠어.", "감시 사진이랑 시간표.. 맞춰 봐야 해.", "시간표에 적힌 장소를 사진에서 찾아서 빈칸에 넣자." }),
+        (new[] { "act3", "mem_b4" }, "film_in_enlarger", "잘라 버린 조각.. 확대기에 올리기", new[] { "확대기로 봐야 할 게 있었어.", "잘린 필름 조각.. 확대기에 올려야지.", "작업대 위 필름 조각을 들고 확대기에 대자." }),
+        (new[] { "film_in_enlarger" }, "enlarger_focused", "뒤에 뭐가 있었는지.. 초점 맞추기", new[] { "초점이 안 맞아..", "조리개였지. 심도를 깊게 해야 해.", "조리개를 조이고.. 초점은 뒤쪽으로." }),
+        (new[] { "enlarger_focused", "mem_b5" }, "cassette4_spliced", "끊어 버린 상담 테이프.. 이어 붙이기", new[] { "끊어진 테이프가 있었지.", "카세트 ④.. 안락의자 위에 뒀었지.", "접합 키트는 확대기 옆이야.. 들고 카세트 ④에 대 보자." }),
+        (new[] { "cassette4_spliced" }, "cassette4_heard", "그때 내가 뭐라고 했는지.. 들어 보기", new[] { "녹음기로 들어 봐야겠어.", "재생 속도가 이상했지..", "속도는 가운데, 표준 눈금이었어." }),
+        (new[] { "cassette4_heard" }, "board2_done", "처음부터 순서대로.. 카드 놓기", new[] { "계획 벽을 다시 보자..", "카드 아래 연도가 적혀 있었지.", "2020년부터.. 오래된 날짜 순으로 놓자." }),
+        (new[] { "board2_done", "mem_a5" }, "bulb_on", "이제 다 말랐어.. 큰 불 켜기", new[] { "불을 켜야겠어.", "방 가운데 천장이었지.", "천장에 매달린 전구 줄.. 당기면 켜져." }),
+        (new[] { "act4", "mem_b6" }, "mirror_uncovered", "가려 둔 거울.. 걷어 보기", new[] { "거울.. 덮어 뒀었지.", "덮어 둔 천을 걷어 볼까.", "안락의자 쪽 벽, 천으로 덮인 거울이야." }),
+        (new[] { "mirror_uncovered" }, "candle_lit", "촛농 아래.. 불 붙이기", new[] { "불이 필요해.", "라이터로 초를 녹여 볼까.", "라이터를 들고 타다 남은 초에 대자." }),
+        (new[] { "candle_lit" }, "safe_open", "그날.. 네 자리", new[] { "금고를 열어야 해.", "번호는.. 그날 날짜였지.", "달력이 멈춘 달, 동그라미 친 날. 네 자리야." }),
+        (new[] { "safe_open" }, "dawn", "그날 필름.. 라이트박스에", new[] { "그 필름.. 확인해야 해.", "3컷 네거티브, 라이트박스에 올려야지.", "금고에서 꺼낸 필름을 들고 라이트박스에 대자." }),
+        (new[] { "dawn" }, "door_open", "문 열고 나가기", new[] { "이제 나가자.", "들어왔던 철문이야.", "철문 손잡이.. 잡고 열자." }),
         // the three choices (the things that can be done glow); placed after the steps they interrupt so they win
         (new[] { "choice1_open" }, "choice1_done", "문밖의 기척..", new[] { "누구지.. 문 앞에 누가 있어.", "커튼 뒤에 숨을까.. 아니면 뭐라도 해 둘까.", "액자.. 계획표.. 빛이 닿은 것들이야." }),
         (new[] { "choice2_open" }, "choice2_done", "떠오르는 사진을 어떻게 할지 정하기", new[] { "이 사진.. 어떡하지.", "건조줄에 걸어 둘까.. 라이트박스 불에 태워 버릴까.", "아니면.. 그냥 가라앉게 둘까." }),
@@ -166,8 +166,48 @@ public class GameFlow : MonoBehaviour
     void OnEnable() => GameState.Changed += OnFlag;
     void OnDisable() => GameState.Changed -= OnFlag;
 
+    // 2026-11-28 polish (사용자 피드백 1, 4, 6): a ceiling skin that continues the walls' plaster and stains, and the
+    // hand-written papers again in Nanum Pen Script with darker ink (concept/polish_textures.py). The papers' meshes
+    // come from the room model, so their textures are swapped here.
+    void DressRoom()
+    {
+        var room = GameObject.Find("Room");
+        var skin = Resources.Load<Texture2D>("Polish/ceiling_skin");
+        if (skin != null && GameObject.Find("CeilingSkin") == null)
+        {
+            var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            q.name = "CeilingSkin";
+            Destroy(q.GetComponent<Collider>());
+            if (room != null) q.transform.SetParent(room.transform, true);
+            q.transform.position = new Vector3(0f, 2.698f, 0f);
+            q.transform.rotation = Quaternion.Euler(-90f, 0f, 0f);       // facing down into the room
+            q.transform.localScale = new Vector3(4.5f, 6.0f, 1f);
+            var ceil = GameObject.Find("R03_ceiling");
+            var src = ceil != null ? ceil.GetComponent<Renderer>().sharedMaterial : null;
+            var m = src != null ? new Material(src) : new Material(Shader.Find("HDRP/Lit"));
+            m.SetTexture("_BaseColorMap", skin);
+            m.SetTextureScale("_BaseColorMap", Vector2.one); m.SetTextureOffset("_BaseColorMap", Vector2.zero);
+            q.GetComponent<Renderer>().sharedMaterial = m;
+        }
+        foreach (var (obj, tex) in new[] { ("D11_process_chart", "D-11_process_chart"), ("R10_plan_today", "R-10_plan_today"),
+                                           ("D13_timetable", "D-13_timetable"), ("D05_mirror_memo", "D-05_mirror_memo") })
+        {
+            var go = GameObject.Find(obj);
+            var t = Resources.Load<Texture2D>("Polish/docs/" + tex);
+            if (go == null || t == null) continue;
+            foreach (var r in go.GetComponentsInChildren<Renderer>())
+            {
+                var m = new Material(r.sharedMaterial);
+                if (m.HasProperty("baseColorTexture")) m.SetTexture("baseColorTexture", t);
+                if (m.HasProperty("_BaseColorMap")) m.SetTexture("_BaseColorMap", t);
+                r.sharedMaterial = m;
+            }
+        }
+    }
+
     void Start()
     {
+        DressRoom();
         LoadMonologue();
         negTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_negative")).ToArray();
         posTex = Enumerable.Range(1, 3).Select(i => Resources.Load<Texture2D>($"Story/frame{i}_positive")).ToArray();
@@ -514,6 +554,15 @@ public class GameFlow : MonoBehaviour
             (new Vector3(-0.6f, 0f, -3.65f), new Vector3(-0.6f, 1.05f, -3.0f)),
         };
         walker.PlaceAndLook(keys[0].Item1, keys[0].Item2);
+        // 2026-11-28 intro (흐름_재설계 5장 인트로): the date on black - the title print's date, her anniversary - then
+        // her voice (A-0): what this room asks of whoever comes in. The steps the opening then asks for are hers.
+        dateCard = "2026. 5. 7";
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.8f) { dateAlpha = t; yield return null; }
+        yield return new WaitForSeconds(1.6f);
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.8f) { dateAlpha = 1 - t; yield return null; }
+        dateAlpha = 0; dateCard = "";
+        var mem = GetComponent<MemoryScene>();
+        if (mem != null) yield return mem.Play("a0", false);
         yield return new WaitForSeconds(0.6f);
         Caption("[2층에서 작게 들리는 TV 소리]", 4f);
         for (float t = 0; t < 1; t += Time.deltaTime / 0.8f) { fadeBlack = 1 - t; yield return null; }
@@ -562,6 +611,7 @@ public class GameFlow : MonoBehaviour
         if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, 80f, 0f);
         if (seal != null) seal.gameObject.SetActive(false);
         walker.PlaceAndLook(new Vector3(-0.6f, 0f, -1.65f), new Vector3(-0.6f, 1.4f, -3f));
+        Mutter("오늘이야.. 여기서 정하고 올라가.");
         introStairLight = sl; introStairColor = slc; introStairI = sli;
         GameState.Set("intro_done");
         StartCoroutine(EnterAct(0));
@@ -1225,7 +1275,8 @@ public class GameFlow : MonoBehaviour
     // (new wording) are baked into room_layout.glb, so the new prints replace them at run time
     static void SwapDocs()
     {
-        foreach (var (id, res) in new[] { ("D11_process_chart", "Story/puzzle/process_chart"), ("D15_third_person_note", "Story/puzzle/third_person_note") })
+        // 2026-11-28: the pen-hand versions (concept/polish_textures.py; the old ones lost their yellow and pale words under amber)
+        foreach (var (id, res) in new[] { ("D11_process_chart", "Polish/docs/D-11_process_chart"), ("D15_third_person_note", "Polish/docs/D-15_third_person_note") })
         {
             var t = Resources.Load<Texture2D>(res); var o = FindRoom(id);
             if (t == null || o == null) continue;
@@ -1314,6 +1365,9 @@ public class GameFlow : MonoBehaviour
         captions.Clear();
         SetControl(false);
         // 2026-11-24 human playtest: 9.5 s without control felt long; 6.7 s now
+        // A-6: frame 1, the mother's voice only - her last words in the game (same voice as cassette ⑤)
+        var memA6 = GetComponent<MemoryScene>();
+        if (memA6 != null) StartCoroutine(memA6.Play("a6", false));
         yield return new WaitForSeconds(2.2f);   // the uncut strip as a negative on the light box
         for (float t = 0; t < 1; t += Time.deltaTime / 2.0f) { negPhase = t; yield return null; }   // reads as positive
         negPhase = 1;
@@ -1504,9 +1558,19 @@ public class GameFlow : MonoBehaviour
                 // white print with a white border, the title written by hand on the border ("사진 속 글씨")
                 // 2026-11-26: back to the plain words in the game's own font (no print, no handwriting)
                 {
-                    GUI.color = new Color(1, 1, 1, 0.9f);
-                    GUI.Label(new Rect(0, H * 0.3f, W, H * 0.12f), "잠상", big);
-                    GUI.Label(new Rect(0, H * 0.42f, W, H * 0.06f), "닫힌 방의 기억", mid);
+                    // 2026-11-28 (user: "타이틀 화면 너무 대충 만든 느낌"): the two words spaced out like a print's
+                    // caption, a thin amber rule between them, the sub-title smaller and lighter
+                    var t1 = new GUIStyle(big) { fontSize = (int)(H / 11), fontStyle = FontStyle.Normal };
+                    var t2 = new GUIStyle(mid) { fontSize = (int)(H / 34) };
+                    GUI.color = new Color(0, 0, 0, 0.55f);
+                    GUI.Label(new Rect(3, H * 0.29f + 3, W, H * 0.13f), "잠   상", t1);
+                    GUI.color = new Color(0.97f, 0.94f, 0.88f, 0.95f);
+                    GUI.Label(new Rect(0, H * 0.29f, W, H * 0.13f), "잠   상", t1);
+                    GUI.color = new Color(1f, 0.62f, 0.22f, 0.8f);
+                    GUI.DrawTexture(new Rect(W / 2f - H * 0.06f, H * 0.432f, H * 0.12f, Mathf.Max(1f, H * 0.002f)), Texture2D.whiteTexture);
+                    GUI.color = new Color(0.9f, 0.87f, 0.82f, 0.75f);
+                    GUI.Label(new Rect(0, H * 0.445f, W, H * 0.05f), "닫 힌  방 의  기 억", t2);
+                    GUI.color = Color.white;
                 }
             }
         }

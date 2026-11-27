@@ -131,14 +131,38 @@ public class GameMenu : MonoBehaviour
     {
         bool over = r.Contains(Event.current.mousePosition);
         if (over && Event.current.type == EventType.Repaint) hover = idx;
-        var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(Screen.height / 30) };
-        GUI.color = over ? Color.white : new Color(1, 1, 1, 0.55f);
-        GUI.Label(r, over ? "—  " + text + "  —" : text, st);
+        var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(Screen.height / 32) };
+        // 2026-11-28 (user: "타이틀 화면 너무 대충 만든 느낌.. - 글씨 - 이게 문제"): no dashes. The item under the pointer
+        // brightens and a small amber dot - the safelight's colour - stands to its left
+        GUI.color = over ? new Color(1f, 0.96f, 0.9f, 1f) : new Color(1, 1, 1, 0.5f);
+        GUI.Label(r, text, st);
+        if (over)
+        {
+            float tw = st.CalcSize(new GUIContent(text)).x, dot = st.fontSize * 0.32f;
+            GUI.color = new Color(1f, 0.62f, 0.22f, 0.95f);
+            GUI.DrawTexture(new Rect(r.center.x - tw / 2f - dot * 3.2f, r.center.y - dot / 2f, dot, dot), DotTex());
+        }
         GUI.color = Color.white;
         return over && Event.current.type == EventType.MouseUp && Event.current.button == 0 && Use();
     }
 
     static bool Use() { Event.current.Use(); return true; }
+
+    static Texture2D dotTex;
+    static Texture2D DotTex()
+    {
+        if (dotTex != null) return dotTex;
+        const int n = 32;
+        dotTex = new Texture2D(n, n);
+        for (int y = 0; y < n; y++)
+            for (int x = 0; x < n; x++)
+            {
+                float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(n / 2f, n / 2f)) / (n / 2f);
+                dotTex.SetPixel(x, y, new Color(1, 1, 1, Mathf.Clamp01((1f - d) * 6f)));
+            }
+        dotTex.Apply();
+        return dotTex;
+    }
 
     void DrawSettings(float W, float H)
     {

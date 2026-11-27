@@ -50,9 +50,16 @@ public class PlaythroughAudit : MonoBehaviour
 
         yield return Shot("title");
         flow.StartGame();
+        yield return new WaitForSeconds(4.5f);
+        yield return Shot("intro_date");                        // 2026-11-28: the date card, then A-0 over black
+        for (float t = 0; t < 20f && !MemoryScene.Playing; t += Time.deltaTime) yield return null;
+        yield return new WaitForSeconds(2.5f);
+        yield return Shot("intro_a0");
+        for (float t = 0; t < 20f && MemoryScene.Playing; t += Time.deltaTime) yield return null;
         yield return new WaitForSeconds(2.5f);
         yield return Shot("intro_stairs");
-        yield return new WaitForSeconds(6f);
+        for (float t = 0; t < 30f && !GameState.Has("intro_done"); t += Time.deltaTime) yield return null;
+        yield return new WaitForSeconds(1f);
         yield return Shot("intro_inside");
 
         // ---- 0. opening: the player shuts the steel door, then lock, lamp, safelight
@@ -115,6 +122,7 @@ public class PlaythroughAudit : MonoBehaviour
         if (r == 'C') yield return new WaitForSeconds(13f);
         else yield return new WaitForSeconds(3f);   // the burn (A) darkens over 2.5 s
         yield return Shot("after_choice2");
+        yield return Memory("a3", false);   // 2026-11-28: where the flat file's key was hidden
         yield return Mini("P26_diy_camera_kit", "pinhole", "pinhole_seen");
         yield return Click("F11_large_format_camera", "bellows_searched");
         yield return Use("P04_key_2", "F10_flat_file", "flat_file_open");
@@ -123,11 +131,15 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Shot("act3_start");
         // ---- 3
         yield return Click("P14_light_box", "neg_pos_compared");
+        yield return Memory("b4", false);   // the father at the door, 2024
         yield return Use("FILM_cut_pieces", "F05_enlarger", "film_in_enlarger");
-        yield return Mini("F05_enlarger", "enlarger", "enlarger_focused");
+        yield return Mini("F05_enlarger", "enlarger", "enlarger_focused");   // A-4 plays before the panel
+        yield return Memory("b5", false);   // the mother splicing tape
         yield return Use("P24_cassette_splicer", "P02_cassette_3", "cassette4_spliced");
+        yield return Memory("b5", true);
         yield return Mini("P03_cassette_recorder", "tape", "cassette4_heard");
         yield return Mini("R10_planning_board", "board2", "board2_done");
+        yield return Memory("a5", false);
         yield return Click("R08_bulb", "bulb_on");
         yield return new WaitForSeconds(2f);
         yield return Shot("bulb_on");
@@ -138,6 +150,7 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Shot("after_choice3");
         yield return new WaitForSeconds(4.5f);
         yield return Shot("act4_start");
+        yield return Memory("b6", false);   // the father and Doyun over the film
         // ---- 4
         yield return Click("F16_covered_mirror", "mirror_uncovered");
         yield return Use("P05_lighter", "P21_candle", "candle_lit");

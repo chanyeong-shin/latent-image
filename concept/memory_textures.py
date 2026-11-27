@@ -16,19 +16,27 @@ SCENE = sys.argv[1] if len(sys.argv) > 1 else "B3"
 SRC = os.path.join(H, "memory_ref_2026-11-26", sys.argv[2] if len(sys.argv) > 2 else "b3_cutouts")
 PICK = dict(p.split(":") for p in sys.argv[3].split(",")) if len(sys.argv) > 3 else {str(n): "s1" for n in range(1, 5)}
 OUT = os.path.join(H, "..", "unity", "Assets", "Resources", "Memory", SCENE)
+FILL = int(os.environ.get("MEMORY_FILL", "2500"))   # enclosed white areas smaller than this become paper (B-6 white shirts: 60000)
 os.makedirs(OUT, exist_ok=True)
 rng = np.random.default_rng(3)
 CANVAS_H, FIG_H, FOOT, SIDE = 1024, 940, 16, 40
 BLUR = 5.5          # storyboard: 4 px on a 700 px figure; here the figure is 940 px
 
 
+def src_of(v, n):
+    # "s1" -> cut<n>_s1 in SRC; "b4_cut1_s1" / "cut5b_s1" -> that file in SRC; "b1_cutouts/cut5b_s1" -> another folder
+    if "/" in v:
+        return os.path.join(H, "memory_ref_2026-11-26", v + ".png")
+    return os.path.join(SRC, (v if not v.startswith("s") else f"cut{n}_{v}") + ".png")
+
+
 def mask(n):
-    g = np.asarray(Image.open(os.path.join(SRC, (PICK[str(n)] if PICK[str(n)].startswith("cut") else f"cut{n}_{PICK[str(n)]}") + ".png")).convert("L")).astype(np.float32)
+    g = np.asarray(Image.open(src_of(PICK[str(n)], n)).convert("L")).astype(np.float32)
     m = g < 110
     lab, k = ndimage.label(~m)
     sizes = ndimage.sum(np.ones_like(g), lab, range(1, k + 1))
     for i, s in enumerate(sizes, 1):           # white strokes and small enclosed gaps inside the paper -> paper
-        if s < 2500:
+        if s < FILL:
             m[lab == i] = True
     m = ndimage.binary_opening(m, iterations=1)
     ys, xs = np.where(m)

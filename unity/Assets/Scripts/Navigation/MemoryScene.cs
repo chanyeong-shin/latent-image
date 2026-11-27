@@ -36,6 +36,8 @@ public class MemoryScene : MonoBehaviour
         public int sharpCut = -1; public string sharpLine, sharpGlowId;
         public string texDir = "B3", who = "엄마";
         public bool black;                                       // form A (흐름 4장): the screen goes black, voice only
+        public bool voice;                                       // only the voice: no black, no hold on the controls
+        public string glow2;                                     // a second thing that glows at the end (B-5)
         public float doorAngle = float.NaN;                      // the steel door stands open in the memory
         public Color backColor = new Color(1f, 0.62f, 0.3f);
         public float saturation, exposure = 0.3f;
@@ -134,6 +136,117 @@ public class MemoryScene : MonoBehaviour
         glowId = "F14_safelight", mutter = "주황.. 서랍에서 나온 필터.",
     };
 
+    // ---- 2026-11-28 the rest of the memories (user: "전체 다 해봐"), 흐름_재설계 5장 ----
+    static readonly Color Neutral = new Color(0.94f, 0.93f, 0.95f);
+    // A-0 (voice over the black of the intro, before the stairs)
+    static readonly Def A0 = new Def
+    {
+        id = "a0", voice = true,
+        cuts = new[]
+        {
+            new CutDef { sec = 1.4f, sfxText = "[셔터 내리는 소리]", sfx = "shutter" },
+            new CutDef { sec = 2.8f, line = "들어오면 문부터 닫아. 빛 새면 다 망가져." },
+            new CutDef { sec = 2.8f, line = "'사용 중' 불 켜고.. 안전등은 맨 나중." },
+        },
+    };
+    // A-3 (blackout, act 2 after the print): where the flat file's key was hidden
+    static readonly Def A3 = new Def
+    {
+        id = "a3", black = true,
+        cuts = new[]
+        {
+            new CutDef { sec = 2.4f, line = "큰 카메라 주름 속은.. 아무도 안 봐." },
+            new CutDef { sec = 2.2f, line = "엄마 비상금도 거기 있다?" },
+            new CutDef { sec = 1.2f, sfxText = "[작게 웃는 소리]" },
+        },
+        glowId = "F11_large_format_camera", mutter = "주름 속.. 도면함 열쇠도 거기 숨겼었지.",
+    };
+    // B-4 (shadow, the father at the steel door in 2024; no words). After the negative turned positive on the light box
+    static readonly Def B4 = new Def
+    {
+        id = "b4", texDir = "B4", who = "아빠",
+        camPos = new Vector3(-0.6f, 1.55f, -0.3f), camLook = new Vector3(-0.6f, 1.05f, -3.0f), fov = 58f,
+        foot = new Vector3(-0.6f, 0f, -2.75f), plateH = 1.78f * 1024f / 940f, doorAngle = -100f,
+        backFrom = new Vector3(-0.6f, 2.0f, -3.7f), backTo = new Vector3(-0.6f, 0.2f, -1.9f), backLumen = 1400f,
+        backColor = new Color(1f, 0.86f, 0.7f), saturation = -30f, exposure = 0f, tint = Neutral,
+        cuts = new[]
+        {
+            new CutDef { tex = "cut1", sec = 2.4f, sfxText = "[문간에 멈춰 선다. 들어오지 않는다]" },
+            new CutDef { tex = "cut2", sec = 2.0f, sfx = "bottle", sfxText = "[술병을 든 채 돌아선다]", push = 0.55f },
+        },
+        glowId = "FILM_cut_pieces", mutter = "그날 사진.. 내가 잘라 버린 조각들. 뭐가 찍혀 있었지.",
+    };
+    // A-4 (blackout, before the enlarger's focus panel)
+    static readonly Def A4 = new Def
+    {
+        id = "a4", black = true,
+        cuts = new[]
+        {
+            new CutDef { sec = 2.2f, line = "앞사람만 보지 말고.." },
+            new CutDef { sec = 2.4f, line = "뒤까지 보려면.. 조여. 11까지." },
+        },
+        mutter = "11까지.. 조이라고 했지.",
+    };
+    // B-5 (shadow, the mother splicing tape in the armchair, Doyun 15, 2020.10). After the enlarger shows the receipt
+    static readonly Def B5 = new Def
+    {
+        id = "b5", texDir = "B5",
+        camPos = new Vector3(0.6f, 1.5f, 0.45f), camLook = new Vector3(-1.8f, 0.75f, 1.15f), fov = 58f,
+        foot = new Vector3(-1.25f, 0f, 1.12f), plateH = 1.58f * 1024f / 940f,
+        backFrom = new Vector3(-0.3f, 2.4f, 1.1f), backTo = new Vector3(-2.2f, 0.9f, 1.15f), backLumen = 2600f,
+        cuts = new[]
+        {
+            new CutDef { tex = "cut1", sec = 1.6f, line = "끊어져도.. 버리지 마." },
+            new CutDef { tex = "cut2", sec = 1.8f, line = "비스듬히 자르고.. 붙이면..", sfx = "paper" },
+            new CutDef { tex = "cut3", sec = 1.8f, line = "또 나와.." },
+        },
+        glowId = "P02_cassette_3", glow2 = "P24_cassette_splicer", mutter = "접합 키트.. 확대기 옆에 있었지.",
+        sharpCut = 2, sharpLine = "..봐, 또 나오지. 사람도 그래.", sharpGlowId = "P03_cassette_recorder",
+    };
+    // the one line that follows B-5, voice only, before the tape deck (흐름: "암전 없이 목소리만")
+    static readonly Def V48 = new Def
+    {
+        id = "v48", voice = true,
+        cuts = new[]
+        {
+            new CutDef { sec = 1.8f, line = "카세트는 4.8." },
+            new CutDef { sec = 2.2f, line = "빠르면.. 다람쥐 목소리야." },
+        },
+    };
+    // A-5 (blackout, after the planning wall's cards are in order)
+    static readonly Def A5 = new Def
+    {
+        id = "a5", black = true,
+        cuts = new[]
+        {
+            new CutDef { sec = 2.2f, line = "다 마르면.. 큰 불 켜도 돼." },
+            new CutDef { sec = 2.2f, line = "그때는.. 봐도 괜찮아." },
+        },
+        glowId = "R08_bulb", mutter = "이제 다 말랐어..",
+    };
+    // B-6 (shadow, the father and Doyun 16 over the film strip at the workbench, 2021 after the funeral). Act 4 start
+    static readonly Def B6 = new Def
+    {
+        id = "b6", texDir = "B6", who = "아빠",
+        camPos = new Vector3(-0.4f, 1.55f, -0.7f), camLook = new Vector3(1.9f, 1.0f, -2.0f), fov = 58f,
+        foot = new Vector3(1.05f, 0f, -1.85f), plateH = 1.78f * 1024f / 940f,
+        backFrom = new Vector3(0.4f, 2.4f, -1.9f), backTo = new Vector3(2.25f, 1.1f, -1.9f), backLumen = 1800f,
+        backColor = new Color(1f, 0.9f, 0.8f), saturation = -30f, exposure = 0f, tint = Neutral,
+        cuts = new[]
+        {
+            new CutDef { tex = "cut1", sec = 1.8f, sfxText = "[필름 띠를 끌어안는다]" },
+            new CutDef { tex = "cut2", sec = 2.0f, line = "그날 걸.." },
+            new CutDef { tex = "cut3", sec = 2.2f, line = "..왜 아직 갖고 있어." },
+        },
+        glowId = "P01_safe", mutter = "그날 필름.. 금고에 넣었었지.",
+    };
+    // A-6 (voice only, in the 3-frame negative on the light box): the mother's last words in the game
+    static readonly Def A6 = new Def
+    {
+        id = "a6", voice = true,
+        cuts = new[] { new CutDef { sec = 2.6f, line = "셔터는.. 숨 내쉴 때." } },
+    };
+
     GameFlow flow;
     InspectController insp;
     PlayerWalker walker;
@@ -170,6 +283,12 @@ public class MemoryScene : MonoBehaviour
         // 2-2: all three baths made (and the water tray) -> the cut that was cut off comes back sharp
         if (f == "trays_filled" && GameState.Has("mem_b3") && !GameState.Has("mem_b3_sharp")) { sharpQueued = "b3"; sharpAt = Time.time + 2.6f; }
         if (f == "film_rewound" && GameState.Has("mem_b2") && !GameState.Has("mem_b2_sharp")) { sharpQueued = "b2"; sharpAt = Time.time + 2.0f; }
+        if (f == "cassette4_spliced" && GameState.Has("mem_b5") && !GameState.Has("mem_b5_sharp")) { sharpQueued = "b5"; sharpAt = Time.time + 2.6f; }
+        // 2026-11-28 the rest (흐름_재설계 5장)
+        if (f == "choice2_done") { flow.Mutter("매일 같은 시간.. 내가 찍은 게 다 맞긴 해?"); Due("a3", 5.5f); }
+        if (f == "neg_pos_compared") Due("b4", 5.5f);
+        if (f == "enlarger_focused") { flow.Mutter("상담.. 그때 녹음한 테이프가 있었지. 끊어 버렸는데."); Due("b5", 6.5f); }
+        if (f == "board2_done") Due("a5", 3.5f);
     }
 
     bool ControlFree => walker.enabled && insp.enabled && insp.Current == null && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp;
@@ -178,6 +297,24 @@ public class MemoryScene : MonoBehaviour
     {
         if (Playing || flow == null) return;
         if (a2At > 0f && Time.time > a2At && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp) { a2At = -1f; StartCoroutine(Play("a2", false)); }
+        foreach (var kv in due)
+            if (Time.time > kv.Value && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp)
+            {
+                var id = kv.Key;
+                due.Remove(id);
+                var d = Find(id);
+                // a shadow memory turns the view: from a close look, step back out first
+                if (!d.black && !d.voice && insp.Current != null) { if (insp.enabled) insp.Leave(); due[id] = Time.time + 0.8f; return; }
+                StartCoroutine(Play(id, false));
+                return;
+            }
+        // B-6: act 4, the room in the bare bulb's light, a moment after it is his again
+        if (flow.Act == 4 && !GameState.Has("mem_b6"))
+        {
+            bool free = ControlFree;
+            freeSince = free ? (freeSince < 0 ? Time.time : freeSince) : -1f;
+            if (freeSince > 0 && Time.time - freeSince > 2.5f) { freeSince = -1f; StartCoroutine(Play("b6", false)); }
+        }
         // B-1: act 1, once the room is his again and he has had the planning wall in front of him for a while
         // (EnterAct turns his head to it). Before the film (B-2) so the two memories have play between them.
         // A-1: a few seconds after B-2's sharp replay (the film is out; the drawer is next)
@@ -214,14 +351,27 @@ public class MemoryScene : MonoBehaviour
         }
     }
 
-    static Def Find(string id) => id == "b1" ? B1 : id == "b2" ? B2 : id == "a1" ? A1 : id == "a2" ? A2 : B3;
+    static Def Find(string id)
+    {
+        switch (id)
+        {
+            case "a0": return A0; case "a1": return A1; case "a2": return A2; case "a3": return A3; case "a4": return A4;
+            case "a5": return A5; case "a6": return A6; case "v48": return V48;
+            case "b1": return B1; case "b2": return B2; case "b4": return B4; case "b5": return B5; case "b6": return B6;
+        }
+        return B3;
+    }
+
+    // a memory that comes a few seconds after a flag, when nothing else holds the screen
+    readonly System.Collections.Generic.Dictionary<string, float> due = new System.Collections.Generic.Dictionary<string, float>();
+    void Due(string id, float seconds) { if (!GameState.Has("mem_" + id) && !due.ContainsKey(id)) due[id] = Time.time + seconds; }
 
     // ------------------------------------------------------------------ the scene
     public IEnumerator Play(string id, bool sharp)
     {
         if (Playing) yield break;
         var d = Find(id);
-        if (d.black) { yield return PlayBlack(d); yield break; }
+        if (d.black || d.voice) { yield return PlayBlack(d); yield break; }
         Playing = true;
         GameState.Set(sharp ? "mem_" + d.id + "_sharp" : "mem_" + d.id);
         // take control; remember the view and what was on (a memory can start from a close look, holding something)
@@ -331,6 +481,7 @@ public class MemoryScene : MonoBehaviour
         if (seal != null) seal.SetActive(sealOn);
         // the thing the memory points at glows (not when it is already in the hand)
         if (!held) flow.GlowOn(glow, new Color(1f, 0.86f, 0.62f), 60f, 3.5f);
+        if (!sharp && d.glow2 != null) flow.GlowOn(d.glow2, new Color(1f, 0.86f, 0.62f), 60f, 4.5f);
         Sfx.Play("glass_ting", 0.6f);
         yield return new WaitForSeconds(0.4f);
         insp.ShowHeld(heldShown);
@@ -347,17 +498,22 @@ public class MemoryScene : MonoBehaviour
     {
         Playing = true;
         GameState.Set("mem_" + d.id);
+        bool hold = !d.voice;                                   // a voice alone leaves the controls as they are
         bool wOn = walker.enabled, iOn = insp.enabled;
         var lockWas = Cursor.lockState; bool visWas = Cursor.visible;
-        walker.enabled = false; insp.enabled = false;
-        StartCoroutine(Flicker());
-        Sfx.Play("tick", 0.8f);
-        yield return new WaitForSeconds(0.3f);
-        Sfx.Play("tinnitus", 0.8f);
-        sfxLine = "[삐— 귀가 울린다]";
-        yield return Fade(0f, 1f, 0.6f, k => { blackAlpha = k; Sfx.Muffle = k; });
-        sfxLine = null;
-        yield return new WaitForSeconds(0.3f);
+        if (hold) { walker.enabled = false; insp.enabled = false; }
+        if (!d.voice)
+        {
+            StartCoroutine(Flicker());
+            Sfx.Play("tick", 0.8f);
+            yield return new WaitForSeconds(0.3f);
+            Sfx.Play("tinnitus", 0.8f);
+            sfxLine = "[삐— 귀가 울린다]";
+            yield return Fade(0f, 1f, 0.6f, k => { blackAlpha = k; Sfx.Muffle = k; });
+            sfxLine = null;
+            yield return new WaitForSeconds(0.3f);
+        }
+        else yield return Fade(0f, 1f, 0.4f, k => Sfx.Muffle = k * 0.6f);
         for (int i = 0; i < d.cuts.Length; i++)
         {
             var c = d.cuts[i];
@@ -372,15 +528,18 @@ public class MemoryScene : MonoBehaviour
         // tank's glow by the sink was out of sight)
         var g = d.glowId != null ? GameObject.Find(d.glowId) : null;
         var gr = g != null ? g.GetComponentInChildren<Renderer>() : null;
-        if (wOn && gr != null) walker.PlaceAndLook(walker.transform.position, gr.bounds.center - Vector3.up * 0.12f);
-        yield return Fade(1f, 0f, 0.7f, k => { blackAlpha = k; Sfx.Muffle = k; });
-        if (d.glowId != null) flow.GlowOn(d.glowId, new Color(1f, 0.86f, 0.62f), 60f, 3.5f);
-        Sfx.Play("glass_ting", 0.6f);
-        walker.enabled = wOn; insp.enabled = iOn;
-        if (wOn) walker.SyncLookFromHead();
-        Cursor.lockState = lockWas; Cursor.visible = visWas;
+        if (hold && wOn && gr != null) walker.PlaceAndLook(walker.transform.position, gr.bounds.center - Vector3.up * 0.12f);
+        if (!d.voice) yield return Fade(1f, 0f, 0.7f, k => { blackAlpha = k; Sfx.Muffle = k; });
+        else yield return Fade(0.6f, 0f, 0.4f, k => Sfx.Muffle = k);
+        if (d.glowId != null) { flow.GlowOn(d.glowId, new Color(1f, 0.86f, 0.62f), 60f, 3.5f); Sfx.Play("glass_ting", 0.6f); }
+        if (hold)
+        {
+            walker.enabled = wOn; insp.enabled = iOn;
+            if (wOn) walker.SyncLookFromHead();
+            Cursor.lockState = lockWas; Cursor.visible = visWas;
+        }
         Playing = false;
-        flow.Mutter(d.mutter);
+        if (d.mutter != null) flow.Mutter(d.mutter);
     }
 
     float blackAlpha;
@@ -546,6 +705,7 @@ public class MemoryScene : MonoBehaviour
     void OnGUI()
     {
         if (!Playing || GameFlow.HideOverlay) return;
+        GUI.depth = -10;   // over GameFlow's own overlay (the intro's black, the negatives on the light box)
         subAlpha = Mathf.MoveTowards(subAlpha, string.IsNullOrEmpty(subLine) ? 0f : 1f, Time.unscaledDeltaTime * 4f);
         float W = Screen.width, H = Screen.height;
         float ba = blackout ? 1f : blackAlpha;

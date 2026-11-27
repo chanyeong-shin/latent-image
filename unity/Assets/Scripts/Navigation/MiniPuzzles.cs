@@ -26,6 +26,7 @@ public class MiniPuzzles : MonoBehaviour
     readonly Dictionary<string, int> fails = new Dictionary<string, int>();
 
     static Texture2D bg, edge, key, keyHot, keyOn, ink;
+    static Font pen;
 
     // 2026-11-24 generated panel art (user: "생성 이미지로 패널"): each panel is a close-up picture of the real thing
     // (concept/panel_art_2026-11-24, drawn from a layout guide so its parts sit where the controls are), and the
@@ -49,7 +50,13 @@ public class MiniPuzzles : MonoBehaviour
     // words written on the picture: dark ink on paper, or light letters with a shadow on dark parts
     void Ink(Rect r, string text, float H, float size, bool onPaper, TextAnchor anchor = TextAnchor.MiddleCenter, bool bold = false)
     {
-        var st = Text(H, size, anchor, onPaper ? new Color(0.16f, 0.13f, 0.11f) : new Color(0.95f, 0.9f, 0.82f), bold);
+        var st = Text(H, size, anchor, onPaper ? new Color(0.1f, 0.08f, 0.07f) : new Color(0.95f, 0.9f, 0.82f), bold);
+        // 2026-11-28 (user feedback 6: "종이에는 글씨체 폰트"): words on paper in a pen hand (Nanum Pen Script, OFL)
+        if (onPaper)
+        {
+            if (pen == null) pen = Resources.Load<Font>("Fonts/NanumPenScript-Regular");
+            if (pen != null) { st.font = pen; st.fontStyle = FontStyle.Normal; st.fontSize = (int)(st.fontSize * 1.3f); }
+        }
         if (!onPaper)
         {
             var sh = Text(H, size, anchor, new Color(0, 0, 0, 0.85f), bold);
@@ -96,7 +103,7 @@ public class MiniPuzzles : MonoBehaviour
         // 2026-11-28 B-3: the mixing is what the mother showed. If the player reaches the bottles before the sink's
         // memory has played, it plays first, then the panel opens
         // (B-2 the same for the film camera's rewind, 2026-11-28)
-        string mem = name == "mix" ? "b3" : name == "rewind" ? "b2" : null;
+        string mem = name == "mix" ? "b3" : name == "rewind" ? "b2" : name == "enlarger" ? "a4" : name == "tape" ? "v48" : null;
         if (mem != null && MemoryScene.Instance != null && !GameState.Has("mem_" + mem))
         {
             gating = true;
@@ -1061,7 +1068,7 @@ public class MiniPuzzles : MonoBehaviour
         struct Card { public string tex, title, date; }
         static readonly Card[] Cards =
         {
-            new Card { tex = "cassette_1", title = "기록 1 · 파열음", date = "26. 05. 07" },
+            new Card { tex = "cassette_1", title = "기록 1 · 파열음", date = "25. 05. 07" },   // 2026-11-28: the B-1 night (흐름 0장)
             new Card { tex = "cassette_2", title = "기록 2 · 2층 생활음", date = "25. 11" },
             new Card { tex = "cassette_3", title = "기록 3 · 침묵", date = "24. 08" },
             new Card { tex = "cassette_4", title = "기록 4 · 상담실", date = "21. 05. 14" },
@@ -1069,7 +1076,7 @@ public class MiniPuzzles : MonoBehaviour
             new Card { tex = "graduation", title = "졸업사진", date = "21. 02" },
             new Card { tex = "test_strips", title = "테스트 스트립", date = "21. 04" },
         };
-        static readonly int[] Answer = { 4, 5, 6, 3, 2, 1, 0 };   // oldest first (graduation 21. 02, script v2 2026-11-25)
+        static readonly int[] Answer = { 4, 5, 6, 3, 2, 0, 1 };   // oldest first: 20.10, 21.02, 21.04, 21.05.14, 24.08, 25.05.07, 25.11
         static readonly int[] Shown = { 2, 5, 0, 6, 3, 1, 4 };    // laid out mixed up
         readonly List<int> row = new List<int>();
         Texture2D[] tex;
