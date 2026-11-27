@@ -87,6 +87,26 @@ public class MemoryScene : MonoBehaviour
         glowId = "D17_calendar", mutter = "..작년 오늘. 5월 7일.",
     };
 
+    // B-2 「엄마와 필름 되감기」: the mother and 10-year-old Doyun at the desk (시나리오_새흐름 1-2). Plays the first time
+    // the player takes up the camera to rewind; after the rewind, cut 3 comes back sharp.
+    static readonly Def B2 = new Def
+    {
+        id = "b2", texDir = "B2",
+        camPos = new Vector3(0.5f, 1.55f, -1.0f), camLook = new Vector3(-1.9f, 1.0f, -1.3f), fov = 58f,
+        foot = new Vector3(-1.2f, 0f, -1.25f),
+        plateH = 1.62f * 1024f / 940f,
+        // warm light on the desk and the wall behind them (the planning wall of today: the memory stands in front of it)
+        backFrom = new Vector3(-0.2f, 2.4f, -1.2f), backTo = new Vector3(-2.2f, 1.0f, -1.3f), backLumen = 2600f,
+        cuts = new[]
+        {
+            new CutDef { tex = "cut1", sec = 1.4f, line = "다 찍었으면.. 되감아야지." },
+            new CutDef { tex = "cut2", sec = 1.8f, line = "밑에 단추 누르고.. 감아." },
+            new CutDef { tex = "cut3", sec = 1.9f, line = "그냥 감으면.. 필름 찢어져.." },
+        },
+        glowId = "P18_film_camera", mutter = "…밑에 단추. 그리고 감기.",
+        sharpCut = 2, sharpLine = "..그렇지. 손이 기억하네.", sharpGlowId = "P18_film_camera",
+    };
+
     GameFlow flow;
     InspectController insp;
     PlayerWalker walker;
@@ -114,6 +134,7 @@ public class MemoryScene : MonoBehaviour
     {
         // 2-2: all three baths made (and the water tray) -> the cut that was cut off comes back sharp
         if (f == "trays_filled" && GameState.Has("mem_b3") && !GameState.Has("mem_b3_sharp")) { sharpQueued = "b3"; sharpAt = Time.time + 2.6f; }
+        if (f == "film_rewound" && GameState.Has("mem_b2") && !GameState.Has("mem_b2_sharp")) { sharpQueued = "b2"; sharpAt = Time.time + 2.0f; }
     }
 
     bool ControlFree => walker.enabled && insp.enabled && insp.Current == null && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp;
@@ -123,7 +144,7 @@ public class MemoryScene : MonoBehaviour
         if (Playing || flow == null) return;
         // B-1: act 1, once the room is his again and he has had the planning wall in front of him for a while
         // (EnterAct turns his head to it). Before the film (B-2) so the two memories have play between them.
-        if (flow.Act == 1 && !GameState.Has("mem_b1") && !GameState.Has("film_rewound"))
+        if (flow.Act == 1 && !GameState.Has("mem_b1"))
         {
             bool free = ControlFree;
             freeSince = free ? (freeSince < 0 ? Time.time : freeSince) : -1f;
@@ -144,12 +165,13 @@ public class MemoryScene : MonoBehaviour
         {
             if (insp.Current != null) { if (insp.enabled) insp.Leave(); return; }   // back from the close look first
             if (!walker.enabled) return;
+            var sharpQueued0 = sharpQueued;
             sharpQueued = null;
-            StartCoroutine(Play("b3", true));
+            StartCoroutine(Play(sharpQueued0, true));
         }
     }
 
-    static Def Find(string id) => id == "b1" ? B1 : B3;
+    static Def Find(string id) => id == "b1" ? B1 : id == "b2" ? B2 : B3;
 
     // ------------------------------------------------------------------ the scene
     public IEnumerator Play(string id, bool sharp)
@@ -253,8 +275,8 @@ public class MemoryScene : MonoBehaviour
         bool held = insp.Held != null && insp.Held.id == glow;
         var backRot = r0;
         // look a little under it: the glowing thing sits above the middle, clear of the line he says at the foot
-        // (1st compare: its name label and his line nearly touched)
-        var lookAt = gr != null ? gr.bounds.center - Vector3.up * 0.22f : Vector3.zero;
+        // (1st compare: its name label and his line nearly touched; B-2: 0.22 m put the desk drawer in the middle)
+        var lookAt = gr != null ? gr.bounds.center - Vector3.up * 0.12f : Vector3.zero;
         if (wOn && gr != null && !held) backRot = Quaternion.LookRotation(lookAt - p0);
         yield return Glide(cam, d.camPos, toRot, d.fov, p0, backRot, f0, 0.5f);
         cam.transform.localPosition = lp0; cam.fieldOfView = f0;

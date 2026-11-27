@@ -70,6 +70,7 @@ public class PlaythroughAudit : MonoBehaviour
         yield return Click("R10_plan_today", null);
         yield return Click("D13_timetable", null);
         yield return Mini("P18_film_camera", "rewind", "film_rewound");   // 2026-11-24 퍼즐 보강 Q1
+        yield return Memory("b2", true);   // 2026-11-28 B-2 played before the panel; after the rewind its cut 3 comes back sharp
         yield return Use("P02_cassette_0", "P03_cassette_recorder", "cassette_in_recorder");
         yield return Click("P12_dev_tank", "tank_opened");
         yield return Use("P04_key", "F02_desk", "desk_drawer_open");
@@ -326,7 +327,7 @@ public class PlaythroughAudit : MonoBehaviour
     {
         var s = new Step { n = ++n, what = "panel", target = panel, expect = expect };
         report.steps.Add(s);
-        for (float t = 0; t < 3f && MiniPuzzles.Instance.Current != panel; t += Time.deltaTime) yield return null;
+        for (float t = 0; t < 3f && MiniPuzzles.Instance.Current != panel; t += Time.deltaTime) { if (MemoryScene.Playing) t = 0f; yield return null; }   // a memory may play first (B-2, B-3)
         if (MiniPuzzles.Instance.Current != panel) { s.result = "PANEL NOT OPEN"; yield break; }
         yield return new WaitForSeconds(0.6f);
         yield return Capture($"{n:00}_panel_{panel}.png");

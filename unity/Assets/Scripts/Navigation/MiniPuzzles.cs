@@ -95,11 +95,13 @@ public class MiniPuzzles : MonoBehaviour
     {
         // 2026-11-28 B-3: the mixing is what the mother showed. If the player reaches the bottles before the sink's
         // memory has played, it plays first, then the panel opens
-        if (name == "mix" && MemoryScene.Instance != null && !GameState.Has("mem_b3"))
+        // (B-2 the same for the film camera's rewind, 2026-11-28)
+        string mem = name == "mix" ? "b3" : name == "rewind" ? "b2" : null;
+        if (mem != null && MemoryScene.Instance != null && !GameState.Has("mem_" + mem))
         {
             gating = true;
             for (float t = 0; t < 1.5f && insp.Busy; t += Time.deltaTime) yield return null;
-            yield return MemoryScene.Instance.Play("b3", false);
+            yield return MemoryScene.Instance.Play(mem, false);
             gating = false;
         }
         var p = Make(name);

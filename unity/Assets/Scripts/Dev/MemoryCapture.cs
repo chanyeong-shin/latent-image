@@ -26,16 +26,19 @@ public class MemoryCapture : MonoBehaviour
 
     // B-1 (2026-11-28): act 1, standing in the room facing the door; the memory is started directly (its trigger in
     // the game is decided after the storyboard is approved)
-    public static void RunB1(string outDir)
+    public static void RunB1(string outDir) => RunAct1(outDir, "b1", null);
+
+    // an act-1 memory played directly; doneFlag (e.g. "film_rewound") then sets off its sharp replay
+    public static void RunAct1(string outDir, string id, string doneFlag)
     {
         Done = false;
         var go = new GameObject("MemoryCapture");
         var c = go.AddComponent<MemoryCapture>();
         c.dir = outDir;
-        c.StartCoroutine(c.GoB1());
+        c.StartCoroutine(c.GoAct1(id, doneFlag));
     }
 
-    IEnumerator GoB1()
+    IEnumerator GoAct1(string id, string doneFlag)
     {
         Directory.CreateDirectory(dir);
         foreach (var f in Directory.GetFiles(dir, "*.png")) File.Delete(f);
@@ -44,6 +47,7 @@ public class MemoryCapture : MonoBehaviour
         var walker = p.GetComponent<PlayerWalker>();
         typeof(GameFlow).GetField("titleOpen", BindingFlags.NonPublic | BindingFlags.Instance).SetValue(flow, false);
         foreach (var f in new[] { "intro_done", "door_shut", "lock_on", "lamp_on", "safelight_on" }) GameState.Set(f);
+        if (id != "b1") GameState.Set("mem_b1");   // B-1 would start on its own six seconds into act 1
         var enter = (IEnumerator)typeof(GameFlow).GetMethod("EnterAct", BindingFlags.NonPublic | BindingFlags.Instance).Invoke(flow, new object[] { 1 });
         flow.StartCoroutine(enter);
         yield return new WaitForSeconds(5f);
@@ -55,10 +59,17 @@ public class MemoryCapture : MonoBehaviour
         StartCoroutine(Record());
         yield return new WaitForSeconds(1f);
         var mem = p.GetComponent<MemoryScene>();
-        mem.StartCoroutine(mem.Play("b1", false));
+        mem.StartCoroutine(mem.Play(id, false));
         yield return null;
         while (MemoryScene.Playing) yield return null;
         yield return new WaitForSeconds(3f);
+        if (doneFlag != null)
+        {
+            GameState.Set(doneFlag);
+            for (float t = 0; t < 8f && !MemoryScene.Playing; t += Time.deltaTime) yield return null;
+            while (MemoryScene.Playing) yield return null;
+            yield return new WaitForSeconds(2.5f);
+        }
         recording = false;
         Time.captureFramerate = 0;
         Sfx.Played -= OnSound;
