@@ -149,7 +149,7 @@ const KEY="jamsang_v6_draft";
 let state={edit:{},drop:{},vote:{},cmt:{},pick:{},acmt:{}};
 try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d)state=Object.assign(state,d)}catch(e){}
 state.pick=state.pick||{};state.acmt=state.acmt||{};
-const saveDraft=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+let STAMP=false;const saveDraft=()=>{try{if(STAMP&&typeof cur==="string"&&cur!=="overview"){state.mt=state.mt||{};state.mt[cur]=new Date().toISOString()}localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
 const LINE={};BEATS.forEach(b=>(b.lines||[]).forEach(l=>{LINE[l.key]=l}));
 BEATS.forEach(b=>((b.r2&&b.r2.alts)||b.alts||[]).forEach(a=>(a.lines||[]).forEach(l=>{const base=l.base&&LINE[l.base];LINE[l.key]={key:l.key,kind:l.kind||(base&&base.kind)||"",who:l.who??(base&&base.who)??"",now:base?(base.now||""):"",prop:l.text??"",src:l.src||(base&&base.src)||"",why:l.why||"",alt:a.n}})));
 const altsOf=b=>{if(b.r2)return (b.r2.alts||[]).map(a=>Object.assign({},a,{keys:(a.lines||[]).map(l=>l.key)}));const p=b.proposal||{};return [{n:1,name:p.name||"",angle:b.angle1||"",sum:p.sum,staging:p.staging,puzzle:p.puzzle,cost:p.cost,code:p.code,keys:(b.lines||[]).map(l=>l.key),tl:b.tl,review:b.review}].concat((b.alts||[]).map(a=>Object.assign({},a,{keys:(a.lines||[]).map(l=>l.key)})))};
@@ -161,6 +161,7 @@ BEATS.forEach(b=>{if(!b.rev||state.rev[b.id]===b.rev)return;const pre=b.id+":";
   [state.pick,state.acmt].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(pre))delete o[k]}));delete state.cmt[b.id];
   altsOf(b).forEach(x=>(x.keys||[]).forEach(k=>{delete state.edit[k];delete state.drop[k]}));
   state.rev[b.id]=b.rev;if(!had)delete state.old[b.id]});
+state.lrev=state.lrev||{};BEATS.forEach(b=>{if(!b.lrev||state.lrev[b.id]===b.lrev)return;altsOf(b).forEach(x=>(x.keys||[]).forEach(k=>{delete state.edit[k];delete state.drop[k]}));state.lrev[b.id]=b.lrev});
 saveDraft();
 const redo=b=>!!b.rev&&!beatMarked(b.id)&&!(state.cmt[b.id]||"").trim();
 const beatMarked=id=>Object.keys(state.pick).some(k=>k.startsWith(id+":")&&state.pick[k])||Object.keys(state.acmt).some(k=>k.startsWith(id+":")&&(state.acmt[k]||"").trim());
@@ -273,16 +274,33 @@ let armed={};
 function twoStep(btn,label,fn){btn.addEventListener("click",()=>{if(armed[btn.id]){fn();armed[btn.id]=false;btn.textContent=label;btn.classList.remove("on")}else{armed[btn.id]=true;btn.textContent="한 번 더 누르면 초기화";btn.classList.add("on");setTimeout(()=>{armed[btn.id]=false;btn.textContent=label;btn.classList.remove("on")},3000)}})}
 twoStep(document.getElementById("bRL"),"대사 수정 전체 초기화",()=>{state.edit={};state.drop={};saveDraft();render()});
 twoStep(document.getElementById("bRC"),"코멘트·선택 전체 초기화",()=>{state.cmt={};state.vote={};state.pick={};state.acmt={};saveDraft();render()});
-let db=null;(async()=>{try{db=await window.claude?.use?.("db")}catch(e){db=null}})();
+let db=null;
 const stt=document.getElementById("status");
+const saveDraftRaw=()=>{try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}};
+const OWNER={};BEATS.forEach(b=>altsOf(b).forEach(a=>(a.keys||[]).forEach(k=>{OWNER[k]=b})));
+function clearBeat(b){const pre=b.id+":";[state.pick,state.acmt].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(pre))delete o[k]}));delete state.cmt[b.id];Object.keys(OWNER).forEach(k=>{if(OWNER[k]===b){delete state.edit[k];delete state.drop[k]}})}
+function mergeSaved(d){
+  if(!d||!d.savedAt||d.savedAt<=(state.syncedAt||""))return 0;
+  state.mt=state.mt||{};
+  if(!state.migrated){const now=new Date().toISOString();BEATS.forEach(b=>{if(!state.mt[b.id]&&(beatMarked(b.id)||(state.cmt[b.id]||"").trim()||Object.keys(OWNER).some(k=>OWNER[k]===b&&changed(k))))state.mt[b.id]=now});state.migrated=1}
+  const rrev=d.rev||{},rb={};(d.beats||[]).forEach(x=>{rb[x.id]=rb[x.id]||{lines:[]};rb[x.id].beat=x});
+  (d.lines||[]).forEach(l=>{const b=OWNER[l.key];if(!b)return;rb[b.id]=rb[b.id]||{lines:[]};rb[b.id].lines.push(l)});
+  let n=0;Object.keys(rb).forEach(id=>{const b=BEATS.find(y=>y.id===id);if(!b)return;if(b.rev&&rrev[id]!==b.rev)return;if(d.savedAt<=(state.mt[id]||""))return;
+    clearBeat(b);const x=rb[id].beat;if(x){(x.alts||[]).forEach(a=>{if(a.checked)state.pick[pk(id,a.n)]=true;if((a.comment||"").trim())state.acmt[pk(id,a.n)]=a.comment});if((x.comment||"").trim())state.cmt[id]=x.comment}
+    if(!(b.lrev&&(d.lrev||{})[id]!==b.lrev))rb[id].lines.forEach(l=>{const L=LINE[l.key];if(!L||(l.prop??"")!==(L.prop??L.now??""))return;if(l.drop)state.drop[l.key]=true;else state.edit[l.key]=l.final});
+    state.mt[id]=d.savedAt;n++});
+  state.syncedAt=d.savedAt;saveDraftRaw();return n}
+(async()=>{try{db=await window.claude?.use?.("db")}catch(e){db=null}
+  if(!db)return;try{const r=await db.doc("script/current").get();const d=r&&(typeof r.data==="function"?r.data():(r.data&&r.data.savedAt?r.data:r));
+    const n=mergeSaved(d);if(n){render();stt.textContent="지난 저장 내용을 불러왔어요 ("+new Date(d.savedAt).toLocaleString()+", "+n+"단계)"}}catch(e){}})();
 document.getElementById("bSave").addEventListener("click",async()=>{
   if(!db){try{db=await window.claude?.use?.("db")}catch(e){db=null}}
   const lines=Object.values(LINE).filter(l=>changed(l.key)).map(l=>({key:l.key,alt:l.alt||1,kind:l.kind,src:l.src||"",now:l.now||"",prop:l.prop??"",final:finalText(l.key),drop:!!state.drop[l.key]}));
   const beats=BEATS.map(b=>({id:b.id,title:b.title,comment:state.cmt[b.id]||"",alts:altsOf(b).map(a=>({n:a.n,name:a.name,checked:!!state.pick[pk(b.id,a.n)],comment:state.acmt[pk(b.id,a.n)]||""})).filter(a=>a.checked||a.comment.trim())})).filter(b=>b.comment.trim()||b.alts.length);
-  const doc={savedAt:new Date().toISOString(),version:"v6",note:"lines=고친 글만, beats=체크·코멘트 있는 단계만",beats,lines};
+  const rev={},lrev={};BEATS.forEach(b=>{if(b.rev)rev[b.id]=b.rev;if(b.lrev)lrev[b.id]=b.lrev});const doc={savedAt:new Date().toISOString(),version:"v6",note:"lines=고친 글만, beats=체크·코멘트 있는 단계만",beats,lines,rev,lrev};
   if(!db){stt.textContent="저장 안 됨: 이 화면에서는 저장소를 쓸 수 없어요 (임시 저장은 됨)";return}
   stt.textContent="저장 중…";
-  try{await db.doc("script/current").set(doc);await db.doc("scripthistory/"+doc.savedAt.replace(/[:.]/g,"-")).set(doc);stt.textContent="저장됨 "+new Date().toLocaleTimeString()}catch(e){stt.textContent="저장 실패: "+(e&&e.code||e)}
+  try{await db.doc("script/current").set(doc);await db.doc("scripthistory/"+doc.savedAt.replace(/[:.]/g,"-")).set(doc);state.syncedAt=doc.savedAt;saveDraftRaw();stt.textContent="저장됨 "+new Date().toLocaleTimeString()}catch(e){stt.textContent="저장 실패: "+(e&&e.code||e)}
 });
 function go(id,push){if(!id||(id!=="overview"&&!BEATS.some(b=>b.id===id)))id="overview";cur=id;if(push){try{history.pushState({b:id},"","#"+id)}catch(_){}}render();window.scrollTo(0,0)}
 window.addEventListener("popstate",()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(_){}go(h,false)});
@@ -309,5 +327,5 @@ function sheetMode(id,an){const b0=BEATS.find(x=>x.id===id);const al=b0&&altsOf(
   document.body.innerHTML=`<div style="color:#fff;font:13px sans-serif;padding:6px 8px">${esc(b.id)} ${esc(b.title)} · ${L.toFixed(1)}초</div><div class="sheet">${ts.map((t,i)=>`<div class="cell"><span class="t">${t}s</span><div id="sh${i}"></div><div class="n" id="shn${i}"></div></div>`).join("")}</div>`;
   ts.forEach((t,i)=>{const S=FXE.build(document.getElementById("sh"+i),b);FXE.render(S,t,finalText);let n=null;for(const e of S.tl){if(e.op==="note"&&e.t<=t)n=e}document.getElementById("shn"+i).textContent=n?n.text:""});const imgs=new Set();document.querySelectorAll(".fxa,.fxb").forEach(d=>{const m=(d.style.backgroundImage||"").match(/url\("?([^")]+)/);if(m)imgs.add(m[1])});Promise.all([...imgs].map(u=>new Promise(r=>{const i=new Image();i.onload=i.onerror=r;i.src=u})).concat([...document.images].map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r})))).then(()=>{document.body.dataset.ready="1"})}
 
-(()=>{let sh=null;try{sh=new URLSearchParams(location.search).get("sheet")}catch(_){}if(sh)sheetMode(sh,+(new URLSearchParams(location.search).get("alt")||1));else render()})();
+(()=>{let sh=null;try{sh=new URLSearchParams(location.search).get("sheet")}catch(_){}if(sh)sheetMode(sh,+(new URLSearchParams(location.search).get("alt")||1));else render();STAMP=true})();
 </script>
