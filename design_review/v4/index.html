@@ -10,16 +10,17 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 var(--sans)}
 header{position:sticky;top:0;z-index:50;background:#0d0c0bf2;backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 header h1{font-size:17px;margin:0 auto 0 0;font-weight:600;color:var(--amber)}
 button{font:inherit;font-size:13px;color:var(--fg);background:var(--sheet);border:1px solid var(--line);border-radius:5px;padding:6px 12px;cursor:pointer}
-button:hover{border-color:var(--amber)}
+button:hover,a[data-b]:hover{border-color:var(--amber)}
+a[data-b]{display:inline-block;font:inherit;font-size:13px;color:var(--fg);background:var(--sheet);border:1px solid var(--line);border-radius:5px;padding:6px 12px;cursor:pointer;text-decoration:none}
 button.primary{background:var(--amber);color:#1a1206;border-color:var(--amber);font-weight:600}
 button.on{border-color:var(--amber);color:var(--amber)}
 #status,#count{font-family:var(--mono);font-size:12px;color:var(--dim)}
 nav{padding:10px 16px;border-bottom:1px solid var(--line);display:grid;gap:6px;max-height:34vh;overflow:auto}
 nav .grp{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
 nav .gl{font-family:var(--mono);font-size:11px;color:var(--faint);width:96px;flex:none}
-nav button{font-size:12px;padding:4px 9px}
-nav button.cur{background:#2a2216;border-color:var(--amber);color:var(--amber)}
-nav button.has{box-shadow:inset 0 -2px 0 var(--amber)}
+nav a[data-b]{font-size:12px;padding:4px 9px}
+nav a[data-b].cur{background:#2a2216;border-color:var(--amber);color:var(--amber)}
+nav a[data-b].has{box-shadow:inset 0 -2px 0 var(--amber)}
 main{max-width:1240px;margin:0 auto;padding:20px 16px 80px}
 h2{font-size:22px;margin:4px 0 6px} h3{font-size:16px;margin:18px 0 8px}
 .meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;margin:0 0 12px}
@@ -72,8 +73,8 @@ table.lines tr.drop td{opacity:.5}
 textarea.cmt{width:100%;min-height:60px;resize:vertical;font:inherit;font-size:14px;background:var(--sheet);color:var(--fg);border:1px solid var(--line);border-radius:4px;padding:8px}
 .pager{display:flex;justify-content:space-between;gap:8px;margin-top:16px}
 .flow{display:flex;flex-wrap:wrap;gap:3px;margin:8px 0 16px}
-.flow button{font-size:11px;padding:3px 6px;border-radius:3px;border:none;color:#140f08}
-.t-기억{background:#d99a85}.t-퍼즐{background:#e0a243}.t-선택{background:#c9a6e8}.t-이벤트{background:#9fc4e8}.t-행동{background:#bdb3a2}.t-연출{background:#8fb573}.t-공통{background:#777}
+.flow a[data-b]{font-size:11px;padding:3px 6px;border-radius:3px;border:none;color:#140f08}
+.t-기억{background:#d99a85!important}.t-퍼즐{background:#e0a243!important}.t-선택{background:#c9a6e8!important}.t-이벤트{background:#9fc4e8!important}.t-행동{background:#bdb3a2!important}.t-연출{background:#8fb573!important}.t-공통{background:#777!important}
 .legend span{display:inline-block;font-size:11.5px;padding:1px 7px;border-radius:3px;color:#140f08;margin:0 4px 4px 0}
 .ov{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:14px}
 .ov h3{margin:0 0 6px}.ov ul{margin:0;padding-left:18px;color:var(--dim)}
@@ -98,7 +99,7 @@ const finalText=k=>{const l=LINE[k];if(!l)return"";if(state.drop[k])return"";ret
 const changed=k=>{const l=LINE[k];return !!state.drop[k]||(state.edit[k]!==undefined&&state.edit[k]!==(l.prop??l.now??""))};
 function nav(){
   const segs=[...new Set(BEATS.map(b=>b.seg))];
-  document.getElementById("nav").innerHTML=`<div class="grp"><span class="gl">전체</span><button data-b="overview" class="${cur==="overview"?"cur":""}">흐름 분석 · 지도</button></div>`+segs.map(s=>`<div class="grp"><span class="gl">${esc(s)}</span>${BEATS.filter(b=>b.seg===s).map(b=>{const i=BEATS.indexOf(b)+1;const has=(b.lines||[]).some(l=>changed(l.key))||state.vote[b.id]||(state.cmt[b.id]||"").trim();return `<button data-b="${b.id}" class="${b.id===cur?"cur":""} ${has?"has":""}">${i}. ${esc(b.title)}</button>`}).join("")}</div>`).join("");
+  document.getElementById("nav").innerHTML=`<div class="grp"><span class="gl">전체</span><a href="#overview" data-b="overview" class="${cur==="overview"?"cur":""}">흐름 분석 · 지도</a></div>`+segs.map(s=>`<div class="grp"><span class="gl">${esc(s)}</span>${BEATS.filter(b=>b.seg===s).map(b=>{const i=BEATS.indexOf(b)+1;const has=(b.lines||[]).some(l=>changed(l.key))||state.vote[b.id]||(state.cmt[b.id]||"").trim();return `<a href="#${b.id}" data-b="${b.id}" class="${b.id===cur?"cur":""} ${has?"has":""}">${i}. ${esc(b.title)}</a>`}).join("")}</div>`).join("");
 }
 function subHTML(keys,which){
   return (keys||[]).map(k=>{const l=LINE[k];if(!l)return"";const t=which==="now"?l.now:finalText(k);if(!t)return"";const fx=l.kind==="효과음"||/^\[.*\]$/.test(t);const who=(l.kind==="엄마"||l.kind==="아빠"||l.kind==="상담사")?(l.who||l.kind):"";return `<div class="sub${fx?" fx":""}">${who?`<b>${esc(who)}</b>`:""}${esc(t)}</div>`}).join("");
@@ -144,7 +145,7 @@ function beatHTML(b){
   <div class="card" style="margin-top:12px"><div class="psum">${esc(p.sum||"")}</div>${(p.staging||[]).length?`<ol class="psteps">${p.staging.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}<div class="pmeta">${p.puzzle?`<div><b>퍼즐</b>${esc(p.puzzle)}</div>`:""}${p.v3?`<div><b>v3 참고안</b>${esc(p.v3)}</div>`:""}${p.cost?`<div><b>품</b>${esc(p.cost)}</div>`:""}${p.code?`<div><b>고칠 곳</b>${esc(p.code)}</div>`:""}</div></div>
   <h3>이 단계의 모든 글 — 고쳐 쓰면 위 시안 장면에 바로 반영돼요</h3>${linesHTML(b)}
   <h3>이 단계 코멘트</h3><textarea class="cmt" data-cmt="${b.id}" placeholder="연출·퍼즐·흐름에 대해 (선택)">${esc(state.cmt[b.id]||"")}</textarea>
-  <div class="pager">${i>0?`<button data-b="${BEATS[i-1].id}">← ${esc(BEATS[i-1].title)}</button>`:`<button data-b="overview">← 흐름 분석</button>`}${i<BEATS.length-1?`<button data-b="${BEATS[i+1].id}">${esc(BEATS[i+1].title)} →</button>`:""}</div>`;
+  <div class="pager">${i>0?`<a href="#${BEATS[i-1].id}" data-b="${BEATS[i-1].id}">← ${esc(BEATS[i-1].title)}</a>`:`<a href="#overview" data-b="overview">← 흐름 분석</a>`}${i<BEATS.length-1?`<a href="#${BEATS[i+1].id}" data-b="${BEATS[i+1].id}">${esc(BEATS[i+1].title)} →</a>`:""}</div>`;
 }
 function overviewHTML(){
   const types=["기억","퍼즐","선택","이벤트","행동","연출","공통"];
@@ -152,9 +153,9 @@ function overviewHTML(){
   const tsum=s=>BEATS.filter(b=>b.seg===s).reduce((a,b)=>a+(parseFloat(b.t)||0),0);
   return `<h2>흐름 분석 · 진행 지도</h2><p class="small">게임을 처음부터 끝까지 ${BEATS.length}단계로 나눴어요. 단계를 누르면 지금 화면과 시안, 그 단계의 모든 글이 나와요. 글은 직접 고칠 수 있고, 다 보면 위의 저장을 눌러 주세요.</p>
   <div class="legend">${types.map(t=>`<span class="t-${t}">${t}</span>`).join("")}</div>
-  ${segs.map(s=>`<div class="dk">${esc(s)} · 지금 약 ${Math.round(tsum(s)/60*10)/10}분</div><div class="flow">${BEATS.filter(b=>b.seg===s).map(b=>`<button class="t-${esc(b.type||"행동")}" data-b="${b.id}" title="${esc(b.problem||"")}">${BEATS.indexOf(b)+1}. ${esc(b.title)}</button>`).join("")}</div>`).join("")}
+  ${segs.map(s=>`<div class="dk">${esc(s)} · 지금 약 ${Math.round(tsum(s)/60*10)/10}분</div><div class="flow">${BEATS.filter(b=>b.seg===s).map(b=>`<a href="#${b.id}" class="t-${esc(b.type||"행동")}" data-b="${b.id}" title="${esc(b.problem||"")}">${BEATS.indexOf(b)+1}. ${esc(b.title)}</a>`).join("")}</div>`).join("")}
   ${OVERVIEW.map(o=>`<div class="ov"><h3>${esc(o.h)}</h3><ul>${o.items.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("")}
-  <div class="pager"><span></span><button data-b="${BEATS[0].id}">${esc(BEATS[0].title)} →</button></div>`;
+  <div class="pager"><span></span><a href="#${BEATS[0].id}" data-b="${BEATS[0].id}">${esc(BEATS[0].title)} →</a></div>`;
 }
 function render(){
   Object.values(timers).forEach(clearTimeout);
@@ -165,7 +166,7 @@ function render(){
 function count(){const e=Object.keys(LINE).filter(changed).length,c=Object.values(state.cmt).filter(s=>s&&s.trim()).length,g=Object.values(state.vote).filter(v=>v==="good").length,bd=Object.values(state.vote).filter(v=>v==="bad").length;document.getElementById("count").textContent=`고친 글 ${e} · 코멘트 ${c} · 좋음 ${g} · 싫음 ${bd}`}
 function markRow(k){const r=document.querySelector(`[data-row="${CSS.escape(k)}"]`);if(r){r.classList.toggle("chg",changed(k));r.classList.toggle("drop",!!state.drop[k])}}
 document.addEventListener("click",e=>{
-  const g=e.target.closest("[data-b]");if(g){cur=g.dataset.b;try{history.replaceState(null,"","#"+cur)}catch(_){}render();window.scrollTo(0,0);return}
+  const g=e.target.closest("[data-b]");if(g){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button!==0)return;e.preventDefault();go(g.dataset.b,true);return}
   const s=e.target.closest("[data-step]");if(s){play(s.dataset.step,+s.dataset.k,false);return}
   const r=e.target.closest("[data-replay]");if(r){play(r.dataset.replay,0,true);return}
   const sp=e.target.closest("[data-speed]");if(sp){const id=sp.dataset.speed;const v={1:.5,.5:.25,.25:1}[speed[id]||1];speed[id]=v;sp.textContent=`속도 ×${v}`;play(id,0,true);return}
@@ -196,5 +197,8 @@ document.getElementById("bSave").addEventListener("click",async()=>{
   stt.textContent="저장 중…";
   try{await db.doc("script/current").set(doc);await db.doc("scripthistory/"+doc.savedAt.replace(/[:.]/g,"-")).set(doc);stt.textContent="저장됨 "+new Date().toLocaleTimeString()}catch(e){stt.textContent="저장 실패: "+(e&&e.code||e)}
 });
+function go(id,push){if(!id||(id!=="overview"&&!BEATS.some(b=>b.id===id)))id="overview";cur=id;if(push){try{history.pushState({b:id},"","#"+id)}catch(_){}}render();window.scrollTo(0,0)}
+window.addEventListener("popstate",()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(_){}go(h,false)});
+window.addEventListener("hashchange",()=>{let h="";try{h=decodeURIComponent(location.hash.slice(1))}catch(_){}if(h&&h!==cur)go(h,false)});
 render();
 </script>
