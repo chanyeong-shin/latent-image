@@ -5571,9 +5571,9 @@
     ],
     "frames": [
      {
-      "label": "금이 간 엄마 사진(건조줄)",
+      "label": "금이 간 엄마 사진: 비 오는 날 우산 들고 웃는 엄마(건조줄)",
       "baseShot": "prop:s4-13_a3:1",
-      "prompt": "The white sheet hanging from the clothespin is now a finished black-and-white photograph print: a smiling woman in her forties standing on a sunny street seen from across the road, soft focus, 1990s-2010s Korean street. ONE thin jagged white scratch line runs diagonally across the whole photograph like a crack from damaged film. The room is lit by a warm bare bulb from above so the print is clearly visible; background walls stay dim."
+      "prompt": "The white sheet hanging from the clothespin is now a finished black-and-white photograph print: a smiling woman in her forties in a coat holding an umbrella and waving on a rainy street in front of a small shop, soft focus. ONE thin jagged white scratch line runs diagonally across the whole photograph like a crack from damaged film. The room is lit by a warm bare bulb from above so the print is clearly visible; background walls stay dim. (현재 파일은 기준 그림 g-02_r1_3 '우산 들고 웃는 엄마'를 합성해 만든 것)"
      }
     ],
     "tl": [

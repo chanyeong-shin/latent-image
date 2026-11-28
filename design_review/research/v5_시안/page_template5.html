@@ -154,6 +154,15 @@ const LINE={};BEATS.forEach(b=>(b.lines||[]).forEach(l=>{LINE[l.key]=l}));
 BEATS.forEach(b=>((b.r2&&b.r2.alts)||b.alts||[]).forEach(a=>(a.lines||[]).forEach(l=>{const base=l.base&&LINE[l.base];LINE[l.key]={key:l.key,kind:l.kind||(base&&base.kind)||"",who:l.who??(base&&base.who)??"",now:base?(base.now||""):"",prop:l.text??"",src:l.src||(base&&base.src)||"",why:l.why||"",alt:a.n}})));
 const altsOf=b=>{if(b.r2)return (b.r2.alts||[]).map(a=>Object.assign({},a,{keys:(a.lines||[]).map(l=>l.key)}));const p=b.proposal||{};return [{n:1,name:p.name||"",angle:b.angle1||"",sum:p.sum,staging:p.staging,puzzle:p.puzzle,cost:p.cost,code:p.code,keys:(b.lines||[]).map(l=>l.key),tl:b.tl,review:b.review}].concat((b.alts||[]).map(a=>Object.assign({},a,{keys:(a.lines||[]).map(l=>l.key)})))};
 const TAB={};const pk=(id,n)=>id+":"+n;
+state.rev=state.rev||{};state.old=state.old||{};
+BEATS.forEach(b=>{if(!b.rev||state.rev[b.id]===b.rev)return;const pre=b.id+":";
+  const had=Object.keys(state.pick).some(k=>k.startsWith(pre)&&state.pick[k])||(state.cmt[b.id]||"").trim();
+  if((state.cmt[b.id]||"").trim())state.old[b.id]=state.cmt[b.id];
+  [state.pick,state.acmt].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(pre))delete o[k]}));delete state.cmt[b.id];
+  altsOf(b).forEach(x=>(x.keys||[]).forEach(k=>{delete state.edit[k];delete state.drop[k]}));
+  state.rev[b.id]=b.rev;if(!had)delete state.old[b.id]});
+saveDraft();
+const redo=b=>!!b.rev&&!beatMarked(b.id)&&!(state.cmt[b.id]||"").trim();
 const beatMarked=id=>Object.keys(state.pick).some(k=>k.startsWith(id+":")&&state.pick[k])||Object.keys(state.acmt).some(k=>k.startsWith(id+":")&&(state.acmt[k]||"").trim());
 const cur0="overview";let cur=cur0;try{const h=decodeURIComponent(location.hash.slice(1));if(h==="overview"||BEATS.some(b=>b.id===h))cur=h}catch(e){}
 const timers={},speed={};
@@ -161,7 +170,7 @@ const finalText=k=>{const l=LINE[k];if(!l)return"";if(state.drop[k])return"";ret
 const changed=k=>{const l=LINE[k];return !!state.drop[k]||(state.edit[k]!==undefined&&state.edit[k]!==(l.prop??l.now??""))};
 function nav(){
   const segs=[...new Set(BEATS.map(b=>b.seg))];
-  const mark=b=>(b.lines||[]).some(l=>changed(l.key))||beatMarked(b.id)||(state.cmt[b.id]||"").trim()?" ●":"";
+  const mark=b=>redo(b)?" ↻ 다시 확인":((b.lines||[]).some(l=>changed(l.key))||beatMarked(b.id)||(state.cmt[b.id]||"").trim()?" ●":"");
   document.getElementById("nav").innerHTML=`<select id="navSel"><option value="overview" ${cur==="overview"?"selected":""}>전체 지도</option>${segs.map(s=>`<optgroup label="${esc(s)}">${BEATS.filter(b=>b.seg===s).map(b=>`<option value="${b.id}" ${b.id===cur?"selected":""}>${BEATS.indexOf(b)+1}. ${esc(b.title)}${mark(b)}</option>`).join("")}</optgroup>`).join("")}</select>`;
 }
 function subHTML(keys,which){
@@ -195,7 +204,7 @@ function linesHTML(keys){
 function beatHTML(b){
   const i=BEATS.indexOf(b);
   return `<h2>${i+1}. ${esc(b.title)}</h2>
-  ${b.problem?`<p class="prob">${esc(b.problem)}</p>`:""}
+  ${b.revnote?`<p class="prob" style="border-left:3px solid #d9a441;padding-left:10px"><b>↻ 다시 확인해 주세요.</b> ${esc(b.revnote)}${state.old[b.id]?`<br><span class="small">지난번 코멘트(반영함): ${esc(state.old[b.id])}</span>`:""}</p>`:""}${b.problem?`<p class="prob">${esc(b.problem)}</p>`:""}
   <div class="atabs" id="atabs">${tabsHTML(b)}</div>
   <div id="altcard"></div>
   <div id="altbody"></div>
