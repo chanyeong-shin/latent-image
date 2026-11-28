@@ -307,9 +307,9 @@ let db=null;(async()=>{try{db=await window.claude?.use?.("db")}catch(e){db=null}
 const stt=document.getElementById("status");
 document.getElementById("bSave").addEventListener("click",async()=>{
   if(!db){try{db=await window.claude?.use?.("db")}catch(e){db=null}}
-  const lines=Object.values(LINE).map(l=>({key:l.key,alt:l.alt||1,kind:l.kind,src:l.src||"",now:l.now||"",prop:l.prop??"",final:finalText(l.key),drop:!!state.drop[l.key],userEdited:changed(l.key)}));
-  const beats=BEATS.map(b=>({id:b.id,title:b.title,comment:state.cmt[b.id]||"",alts:altsOf(b).map(a=>({n:a.n,name:a.name,checked:!!state.pick[pk(b.id,a.n)],comment:state.acmt[pk(b.id,a.n)]||""}))}));
-  const doc={savedAt:new Date().toISOString(),version:"v4.5",state,beats,lines};
+  const lines=Object.values(LINE).filter(l=>changed(l.key)).map(l=>({key:l.key,alt:l.alt||1,kind:l.kind,src:l.src||"",now:l.now||"",prop:l.prop??"",final:finalText(l.key),drop:!!state.drop[l.key]}));
+  const beats=BEATS.map(b=>({id:b.id,title:b.title,comment:state.cmt[b.id]||"",alts:altsOf(b).map(a=>({n:a.n,name:a.name,checked:!!state.pick[pk(b.id,a.n)],comment:state.acmt[pk(b.id,a.n)]||""})).filter(a=>a.checked||a.comment.trim())})).filter(b=>b.comment.trim()||b.alts.length);
+  const doc={savedAt:new Date().toISOString(),version:"v4.6",note:"lines=고친 글만, beats=체크·코멘트 있는 단계만",beats,lines};
   if(!db){stt.textContent="저장 안 됨: 이 화면에서는 저장소를 쓸 수 없어요 (임시 저장은 됨)";return}
   stt.textContent="저장 중…";
   try{await db.doc("script/current").set(doc);await db.doc("scripthistory/"+doc.savedAt.replace(/[:.]/g,"-")).set(doc);stt.textContent="저장됨 "+new Date().toLocaleTimeString()}catch(e){stt.textContent="저장 실패: "+(e&&e.code||e)}
