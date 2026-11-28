@@ -53,7 +53,7 @@ const FXE=(()=>{
     const dt=vis("date").pop();el.date.textContent=dt?txt(dt[0]):"";el.date.style.opacity=dt?dt[1]:0;
     const ob=vis("obj").pop();el.obj.textContent=ob?txt(ob[0]):"";el.obj.style.opacity=ob&&txt(ob[0])?ob[1]*(ob[0].a??0.9):0;
     el.labels.innerHTML=vis("label").map(([e,a])=>`<span style="left:${e.x}%;top:${e.y}%;opacity:${a}">${esc(txt(e))}</span>`).join("");
-    el.subs.innerHTML=vis("sub").slice(-2).map(([e,a])=>{const s=txt(e);if(!s)return"";const fx=!e.plain&&/^\[.*\]$/.test(s);return `<div class="sub${fx?" fx":""}${e.bare?" bare":""}" style="opacity:${a};${e.align==="left"?"align-self:flex-start;text-align:left":""}">${e.who?`<b>${esc(e.who)}</b>`:""}${esc(s)}</div>`}).join("");
+    el.subs.innerHTML=vis("sub").slice(-2).map(([e,a])=>{const s=txt(e);if(!s)return"";const fx=!e.plain&&/^\[.*\]$/.test(s);return `<div class="sub${fx?" fx":""}${e.bare?" bare":""}${e.think?" think think"+(+e.think||1):""}" style="opacity:${a};${e.align==="left"?"align-self:flex-start;text-align:left":""}">${e.who?`<b>${esc(e.who)}</b>`:""}${esc(s)}</div>`}).join("");
     el.time.textContent=t.toFixed(1)+"초";
     S.t=t;
   }
