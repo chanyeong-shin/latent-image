@@ -1,0 +1,637 @@
+0.0	-	0.00	cmd	title
+0.8	-	0.00	shot	001_x_title_paper.png
+2.5	-	0.00	shot	002_x_title_coming.png
+4.7	-	0.00	shot	003_x_title_words.png
+7.3	-	0.00	state	title open True, remembered ending 'murder'
+7.3	-	0.00	shot	004_x_title.png
+7.3	-	0.00	cmd	start
+7.7	-	0.00	shot	005_x_start_red.png
+9.0	a-03/0	0.00	cmd	skipintro
+9.0	a-03/0	0.00	STEP	a-03
+9.6	a-03/0	0.00	sfx	loop+ radio_upstairs_loop	0.22
+9.6	a-03/0	0.00	sfx	dinner_spoon_bowl	0.35
+9.6	a-03/0	0.00	caption	[라디오 소리. 수저가 그릇에 닿는다]
+12.4	a-03/0	0.00	sfx	glass_down	0.40
+12.4	a-03/0	0.00	caption	[잔을 내려놓는 소리]
+13.8	a-03/0	0.00	line:Named:아빠	내일 1층 싹 비울 거니까 그렇게 알아라.
+19.2	a-03/0	0.00	line:Named:아빠	뭘 그렇게 쳐다봐?
+23.6	a-03/0	0.00	line:Named:아빠	애초에 그날 네가 사..만 안 했어도!!!!
+24.7	a-03/0	0.00	sfx	ear_muffle	0.50
+27.7	a-03/0	0.00	sfx	chair_drag	0.45
+28.5	a-03/0	0.00	sfx	door_slam_3	0.23
+30.5	a-03/0	0.00	sfx	steps_stairs_self	0.50
+30.5	a-03/0	0.00	line:Mono	이것만 인화하면 알 수 있을 거야.
+34.6	a-03/0	0.00	line:Mono	이 사진만 있으면...
+37.1	a-04/0	0.00	STEP	a-04
+37.5	a-04/0	0.00	sfx	shutter_3	0.65
+37.5	a-04/0	0.00	caption	[찰칵]
+38.0	a-04/0	0.00	shot	006_a-04_snapshot.png
+40.5	a-04/0	0.00	line:Named:엄마	엄마 예쁘게 나오고 있어?
+43.8	a-04/0	0.00	line:Named:엄마	이따 같이 뽑아 보자.
+46.3	a-05/0	0.00	caption	[2층에서 작게 들리는 라디오 소리]
+46.3	a-05/0	0.00	STEP	a-05
+48.8	a-05/0	0.00	shot	007_a-05_intro_stairs.png
+48.8	b-01/0	0.00	state	clicked during the stairs
+48.8	b-01/0	0.00	cmd	auto c-01
+48.8	b-01/0	0.00	STEP	b-01
+48.9	b-01/0	0.00	caption	[위층 라디오 소리]
+48.9	b-01/0	0.00	shot	008_b-01_say.png
+51.4	b-01/0	0.00	sfx	door_thud	0.45
+51.4	b-01/0	0.00	caption	[툭]
+53.1	b-01/0	0.00	line:Thought	문부터 닫자...
+54.0	b-01/0	0.00	shot	009_b-01_say.png
+55.3	b-01/0	0.00	objective	빛이 새지 않게 문을 닫기
+56.1	b-01/0	0.00	aim	R04_door_handle from (-0.3,-2.0) dist 1.20 pitch 30 -> aimed R04_door_handle label '철문 손잡이' action True
+56.5	b-01/0	0.00	shot	010_b-01_aim_R04_door_handle.png
+57.0	b-01/0	0.00	objective	
+57.5	b-01/0	0.00	shot	011_b-01_did_R04_door_handle.png
+57.6	b-01/0	0.00	sfx	door_slam_3	0.75
+57.6	b-01/0	0.00	sfx	loop- radio_upstairs_loop	0.00
+58.9	b-02/0	0.00	STEP	b-02
+59.7	b-02/0	0.00	line:Thought	잠그기도 해야겠지.
+60.7	b-02/0	0.00	shot	012_b-02_say.png
+62.0	b-02/0	0.00	objective	아무도 못 들어오게 문 잠그기
+62.9	b-02/0	0.00	aim	N05_door_bolt from (0.0,-2.4) dist 1.20 pitch 16 -> aimed N05_door_bolt label '잠금쇠' action True
+63.3	b-02/0	0.00	shot	013_b-02_aim_N05_door_bolt.png
+63.3	b-02/0	0.00	sfx	bolt_lock	0.65
+63.3	b-02/0	0.00	caption	[철컥]
+64.3	b-02/0	0.00	shot	014_b-02_did_N05_door_bolt.png
+64.5	b-02/0	0.00	line:Thought	문이 잠겼다.
+65.4	b-02/0	0.00	shot	015_b-02_say.png
+68.5	b-02/0	0.00	sfx	lamp_buzz_on	0.40
+69.0	b-03/0	0.00	objective	
+69.0	b-03/0	0.00	STEP	b-03
+72.2	b-03/0	0.00	line:Thought	사진 인화를 위해서 안전등을 켜야 한다
+73.2	b-03/0	0.00	shot	016_b-03_say.png
+76.4	b-03/0	0.00	aim	F14_safelight from (1.1,0.4) dist 1.20 pitch -21 -> aimed F14_safelight label '안전등' action True
+76.8	b-03/0	0.00	shot	017_b-03_aim_F14_safelight.png
+76.8	b-03/0	0.00	sfx	switch_click	0.50
+77.8	b-03/0	0.00	shot	018_b-03_did_F14_safelight.png
+79.8	b-03/0	0.00	line:Mono	붉은 안전등은 인화지를 태우지 않는 빛이라고 했었지.
+80.8	b-03/0	0.00	shot	019_b-03_say.png
+84.4	b-04/0	0.00	STEP	b-04
+85.3	b-04/0	0.00	aim	N03_fan_switch from (1.1,0.9) dist 1.20 pitch 16 -> aimed N03_fan_switch label '환풍기 스위치' action True
+85.7	b-04/0	0.00	shot	020_b-04_aim_N03_fan_switch.png
+85.7	b-04/0	0.00	sfx	switch_click	0.50
+85.7	b-04/0	0.00	caption	[딸깍]
+86.5	b-04/0	0.00	sfx	fan_rattle_stop	0.55
+86.5	b-04/0	0.00	caption	[덜덜덜덜]
+86.7	b-04/0	0.00	shot	021_b-04_did_N03_fan_switch.png
+88.4	b-04/0	0.00	caption	[환풍기가 멈춘다]
+88.5	b-04/0	0.00	sfx	breaker_trip	0.55
+90.6	b-04/0	0.01	line:Thought	환풍기가 돌지 않는다.
+91.6	b-04/0	0.01	shot	022_b-04_say.png
+93.1	b-04/0	0.01	line:Mono	잠깐이면 돼. 한 장만 뽑으면 되니까.
+94.1	b-04/0	0.01	shot	023_b-04_say.png
+96.4	c-01/0	0.15	state	auto reached c-01 at c-01
+96.4	c-01/0	0.15	cmd	fixfan
+96.4	c-01/0	0.15	STEP	c-01
+96.5	c-01/0	0.15	aim	N03_fan_switch from (1.1,0.9) dist 1.20 pitch 16 -> aimed N03_fan_switch label '환풍기 스위치' action True
+96.9	c-01/0	0.15	shot	024_c-01_aim_N03_fan_switch.png
+96.9	c-01/0	0.15	line:Thought	그날 카메라는 책상 서랍에 넣어 뒀다.
+96.9	c-01/0	0.15	sfx	switch_click	0.50
+96.9	c-01/0	0.15	caption	[딸깍. 아무 반응이 없다]
+100.1	c-01/0	0.15	shot	025_c-01_fan_note.png
+100.2	c-01/0	0.15	objective	그날의 카메라 찾기
+100.8	c-01/0	0.15	aim	N02_fan_cover from (1.3,1.2) dist 1.20 pitch -41 -> aimed N02_fan_cover label '환풍기 덮개' action True
+101.2	c-01/0	0.15	shot	026_c-01_aim_N02_fan_cover.png
+101.2	c-01/0	0.15	sfx	dust_fall	0.45
+101.2	c-01/0	0.15	caption	[먼지가 쏟아진다, 기침]
+101.8	c-01/0	0.15	shot	027_c-01_fan_cover_dust.png
+102.1	c-01/0	0.15	line:Mono	'사진보다 네가 먼저야.' 라고 엄마가 말했었지.
+103.5	c-01/0	0.16	shot	028_c-01_fan_cover_off.png
+106.0	c-01/0	0.16	aim	N04_breaker_box from (-0.3,-2.4) dist 1.20 pitch 5 -> aimed N04_breaker_box label '두꺼비집' action True
+106.4	c-01/0	0.16	shot	029_c-01_aim_N04_breaker_box.png
+106.4	c-01/0	0.16	sfx	switch_click	0.30
+107.6	c-01/0	0.16	shot	030_c-01_breaker_open.png
+107.6	c-01/0	0.16	aim	N04_breaker_box from (-0.7,-1.9) dist 1.20 pitch 8 -> aimed N04_breaker_box label '두꺼비집' action True
+108.0	c-01/0	0.16	shot	031_c-01_aim_N04_breaker_box.png
+108.0	c-01/0	0.16	sfx	loop+ fan_loop	0.30
+108.1	c-01/0	0.16	sfx	breaker_on	0.55
+108.1	c-01/0	0.16	caption	[탁]
+109.2	c-01/0	0.12	sfx	fan_start	0.45
+109.3	c-01/0	0.12	caption	[웅— 환풍기가 돈다]
+110.6	c-01/0	0.07	shot	032_c-01_breaker_up.png
+111.4	c-01/0	0.04	shot	033_c-01_fan_turning.png
+111.4	c-01/0	0.04	state	fan_fixed True
+111.4	c-01/0	0.04	cmd	opt focus=miss
+111.4	c-01/0	0.04	cmd	opt burst
+111.4	c-01/0	0.04	cmd	auto i-01
+111.5	c-01/0	0.04	shot	034_c-01_say.png
+112.3	c-01/0	0.01	aim	F02_desk from (-1.4,-0.9) dist 1.20 pitch 56 -> aimed F02_desk label '책상 서랍' action True
+112.7	c-01/0	0.00	shot	035_c-01_aim_F02_desk.png
+112.7	c-01/0	0.00	sfx	drawer_locked	0.55
+112.7	c-01/0	0.00	line:Thought	서랍이 잠겨 있다.
+112.7	c-01/0	0.00	caption	[덜컥]
+113.6	c-01/0	0.00	shot	036_c-01_say.png
+113.7	c-01/0	0.00	shot	037_c-01_did_F02_desk.png
+115.0	c-01/0	0.00	line:Mono	이제야 숨이 좀 쉬어지네.
+115.9	c-01/0	0.00	shot	038_c-01_say.png
+118.6	c-01/0	0.00	line:Named:엄마	엄마는 중요한 건 현상 탱크에 넣어.
+119.5	c-01/0	0.00	shot	039_c-01_say.png
+121.8	c-01/0	0.00	line:Named:엄마	여긴 빛도 못 들어가는 곳이거든!
+122.8	c-01/0	0.00	shot	040_c-01_say.png
+125.7	c-01/1	0.00	aim	P12_dev_tank from (1.3,-0.3) dist 1.20 pitch 32 -> aimed P12_dev_tank label '현상 탱크' action True
+126.1	c-01/1	0.00	shot	041_c-01_aim_P12_dev_tank.png
+126.1	c-01/1	0.00	sfx	tank_lid_open	0.45
+126.1	c-01/1	0.00	caption	[끼익]
+127.1	c-01/1	0.00	sfx	key_pickup	0.45
+127.2	c-01/1	0.00	shot	042_c-01_did_P12_dev_tank.png
+127.2	c-01/1	0.00	line:Mono	내가 넣어 놓고, 5년을 모른 척했어.
+128.1	c-01/1	0.00	shot	043_c-01_say.png
+131.3	c-01/2	0.00	aim	F02_desk from (-1.4,-0.9) dist 1.20 pitch 56 -> aimed F02_desk label '책상 서랍' action True
+131.7	c-01/2	0.00	shot	044_c-01_aim_F02_desk.png
+131.7	c-01/2	0.00	sfx	key_unlock	0.50
+131.7	c-01/2	0.00	caption	[철컥, 드르륵]
+132.3	c-01/2	0.00	sfx	drawer_open	0.50
+132.8	c-01/2	0.00	shot	045_c-01_did_F02_desk.png
+133.0	c-01/2	0.00	line:Mono	그날 넣어 두고.. 한 번도 안 열었어.
+133.9	c-01/2	0.00	shot	046_c-01_say.png
+137.2	c-01/3	0.00	aim	N07_camera_cloth from (-1.0,-0.5) dist 1.23 pitch 58 -> aimed N07_camera_cloth label '천에 싸인 카메라' action True
+137.6	c-01/3	0.00	shot	047_c-01_aim_N07_camera_cloth.png
+138.2	c-01/3	0.00	line:Thought	필름이 아직 카메라 안에 있다.
+138.7	c-01/3	0.00	shot	048_c-01_did_N07_camera_cloth.png
+139.2	c-01/3	0.00	shot	049_c-01_say.png
+141.2	c-02/0	0.00	objective	
+141.2	c-02/0	0.00	STEP	c-02
+142.1	c-02/0	0.00	aim	P18_film_camera from (-0.8,-0.9) dist 1.24 pitch 58 -> aimed P18_film_camera label '그날 카메라' action True
+142.5	c-02/0	0.00	shot	050_c-02_aim_P18_film_camera.png
+143.6	c-02/0	0.00	shot	051_c-02_did_P18_film_camera.png
+145.8	c-02/0	0.00	line:Mono	엄마 글씨네.
+146.8	c-02/0	0.00	shot	052_c-02_say.png
+148.0	c-02/0	0.00	line:Thought	필름을 다 감기 전에 뚜껑을 열면, 빛 때문에 사진이 날아간다.
+149.0	c-02/0	0.00	shot	053_c-02_say.png
+153.2	c-03/0	0.00	STEP	c-03
+153.2	c-03/0	0.00	objective	필름을 되감아 꺼내기
+154.1	c-03/0	0.00	aim	P18_film_camera from (-0.8,-0.9) dist 1.24 pitch 58 -> aimed P18_film_camera label '그날 카메라' action True
+154.5	c-03/0	0.00	shot	054_c-03_aim_P18_film_camera.png
+154.7	c-03/0	0.00	sfx	rewind_button	0.50
+154.7	c-03/0	0.00	caption	[딸깍]
+155.0	c-03/0	0.00	sfx	rewind_crank	0.40
+155.1	c-03/0	0.00	caption	[사각, 사각]
+155.5	c-03/0	0.00	shot	055_c-03_gesture_crank.png
+156.1	c-03/0	0.00	sfx	rewind_crank	0.40
+156.1	c-03/0	0.00	sfx	rewind_done	0.50
+156.1	c-03/0	0.00	gesture	crank finished in 1.5 s, 238 frames, 85 axis units (~853 px)
+156.1	c-03/0	0.00	caption	[사각, 사각]
+156.1	c-03/0	0.00	caption	[틱]
+156.8	c-03/0	0.00	sfx	camera_back_open	0.50
+157.1	c-03/0	0.00	shot	056_c-03_did_P18_film_camera.png
+158.6	c-03/0	0.00	line:Mono	아직 안 잊었네, 엄마.
+159.5	c-03/0	0.00	shot	057_c-03_say.png
+161.7	c-03/0	0.00	line:Thought	필름을 현상하려면 약부터 타야 한다.
+162.7	c-03/0	0.00	shot	058_c-03_say.png
+164.9	d-01/0	0.00	objective	
+164.9	d-01/0	0.00	STEP	d-01
+168.0	d-01/0	0.00	line:Named:엄마	현상액은 물 두 번에 약 한 번 넣으면 돼.
+168.9	d-01/0	0.00	shot	059_d-01_say.png
+170.6	d-01/0	0.00	sfx	pour_in	0.18
+170.6	d-01/0	0.00	line:Named:엄마	정지액은 아주 묽게. 스무 칸에 한 칸이야.
+171.6	d-01/0	0.00	shot	060_d-01_say.png
+173.8	d-01/0	0.00	line:Named:엄마	정착액은 다섯 칸에 한 칸이면 돼.
+174.8	d-01/0	0.00	shot	061_d-01_say.png
+176.5	d-01/0	0.00	line:Named:엄마	집게는 각자 자기 트레이에만 써야 해. 섞이면 독해지거든.
+177.4	d-01/0	0.00	shot	062_d-01_say.png
+181.7	d-01/0	0.00	line:Mono	..엄마 앞치마에서 나던 냄새.
+182.6	d-01/0	0.00	shot	063_d-01_say.png
+184.6	d-01/0	0.00	line:Thought	엄마가 섞던 대로 약을 타야 한다.
+185.6	d-01/0	0.00	shot	064_d-01_say.png
+187.7	d-03/0	0.00	STEP	d-03
+189.4	d-03/0	0.00	line:Thought	엄마 쪽지가 많다.
+190.3	d-03/0	0.00	shot	065_d-03_say.png
+193.2	d-03/0	0.00	line:Mono	여전하네, 엄마 잔소리.
+194.1	d-03/0	0.00	shot	066_d-03_say.png
+196.5	d-02/0	0.00	STEP	d-02
+197.1	d-02/0	0.00	line:Thought	이제 약을 타야 한다.
+198.0	d-02/0	0.00	shot	067_d-02_say.png
+199.6	d-02/0	0.00	objective	엄마가 섞던 대로 약 타기
+200.5	d-02/0	0.00	aim	P08_chem_bottle_0 from (1.2,0.3) dist 1.20 pitch 27 -> aimed P08_chem_bottle_0 label '약병 라벨' action True
+200.8	d-02/0	0.00	shot	068_d-02_aim_P08_chem_bottle_0.png
+201.8	d-02/0	0.00	sfx	pour	0.30
+201.9	d-02/0	0.00	shot	069_d-02_did_P08_chem_bottle_0.png
+203.0	d-02/0	0.00	aim	P08_chem_bottle_0 from (1.1,1.1) dist 1.20 pitch 16 -> aimed P08_chem_bottle_0 label '약병 라벨' action True
+203.4	d-02/0	0.00	shot	070_d-02_aim_P08_chem_bottle_0.png
+203.5	d-02/0	0.00	sfx	pour	0.30
+204.4	d-02/0	0.00	shot	071_d-02_did_P08_chem_bottle_0.png
+205.3	d-02/0	0.00	aim	P08_chem_bottle_0 from (1.1,1.1) dist 1.20 pitch 16 -> aimed P08_chem_bottle_0 label '약병 라벨' action True
+205.7	d-02/0	0.00	shot	072_d-02_aim_P08_chem_bottle_0.png
+205.8	d-02/0	0.00	sfx	pour	0.30
+206.7	d-02/0	0.00	shot	073_d-02_did_P08_chem_bottle_0.png
+207.6	d-02/0	0.00	aim	P08_chem_bottle_0 from (1.1,1.1) dist 1.20 pitch 16 -> aimed P08_chem_bottle_0 label '약병 라벨' action True
+208.0	d-02/0	0.00	shot	074_d-02_aim_P08_chem_bottle_0.png
+208.1	d-02/0	0.00	sfx	pour	0.30
+209.0	d-02/0	0.00	shot	075_d-02_did_P08_chem_bottle_0.png
+209.9	d-02/0	0.00	aim	P08_chem_bottle_0 from (1.1,1.1) dist 1.20 pitch 16 -> aimed P08_chem_bottle_0 label '약병 라벨' action True
+210.3	d-02/0	0.00	shot	076_d-02_aim_P08_chem_bottle_0.png
+210.4	d-02/0	0.00	sfx	pour	0.30
+211.4	d-02/0	0.00	shot	077_d-02_did_P08_chem_bottle_0.png
+212.2	d-02/0	0.00	aim	N15_storage_bottle_0 from (1.3,1.0) dist 1.20 pitch 30 -> aimed N15_storage_bottle_0 label '보관 병' action True
+212.6	d-02/0	0.00	shot	078_d-02_aim_N15_storage_bottle_0.png
+213.5	d-02/0	0.00	sfx	pour	0.35
+214.3	d-02/0	0.00	shot	079_d-02_did_N15_storage_bottle_0.png
+215.5	d-02/0	0.00	sfx	pour_in	0.40
+217.4	d-02/0	0.00	sfx	bottle_cap	0.50
+217.4	d-02/0	0.00	caption	[딸깍]
+218.3	d-02/1	0.00	aim	P08_chem_bottle_1 from (1.2,1.1) dist 1.20 pitch 30 -> aimed P08_chem_bottle_1 label '약병 라벨' action True
+218.7	d-02/1	0.00	shot	080_d-02_aim_P08_chem_bottle_1.png
+219.6	d-02/1	0.00	sfx	pour	0.30
+219.7	d-02/1	0.00	shot	081_d-02_did_P08_chem_bottle_1.png
+220.9	d-02/1	0.00	aim	N15_storage_bottle_1 from (1.2,0.0) dist 1.20 pitch 30 -> aimed N15_storage_bottle_1 label '보관 병' action True
+221.3	d-02/1	0.00	shot	082_d-02_aim_N15_storage_bottle_1.png
+222.1	d-02/1	0.00	sfx	pour	0.35
+222.9	d-02/1	0.00	shot	083_d-02_did_N15_storage_bottle_1.png
+224.1	d-02/1	0.00	sfx	pour_in	0.40
+226.0	d-02/1	0.00	sfx	bottle_cap	0.50
+226.0	d-02/1	0.00	caption	[딸깍]
+226.9	d-02/2	0.00	aim	P08_chem_bottle_2 from (1.2,1.0) dist 1.20 pitch 30 -> aimed P08_chem_bottle_2 label '약병 라벨' action True
+227.3	d-02/2	0.00	shot	084_d-02_aim_P08_chem_bottle_2.png
+228.2	d-02/2	0.00	sfx	pour	0.30
+228.4	d-02/2	0.00	shot	085_d-02_did_P08_chem_bottle_2.png
+229.5	d-02/2	0.00	aim	P08_chem_bottle_2 from (1.0,0.7) dist 1.20 pitch 14 -> aimed P08_chem_bottle_2 label '약병 라벨' action True
+229.9	d-02/2	0.00	shot	086_d-02_aim_P08_chem_bottle_2.png
+230.0	d-02/2	0.00	sfx	pour	0.30
+230.9	d-02/2	0.00	shot	087_d-02_did_P08_chem_bottle_2.png
+231.8	d-02/2	0.00	aim	P08_chem_bottle_2 from (1.0,0.7) dist 1.20 pitch 14 -> aimed P08_chem_bottle_2 label '약병 라벨' action True
+232.2	d-02/2	0.00	shot	088_d-02_aim_P08_chem_bottle_2.png
+232.3	d-02/2	0.00	sfx	pour	0.30
+233.3	d-02/2	0.00	shot	089_d-02_did_P08_chem_bottle_2.png
+234.2	d-02/2	0.00	aim	P08_chem_bottle_2 from (1.0,0.7) dist 1.20 pitch 14 -> aimed P08_chem_bottle_2 label '약병 라벨' action True
+234.6	d-02/2	0.00	shot	090_d-02_aim_P08_chem_bottle_2.png
+234.7	d-02/2	0.00	sfx	pour	0.30
+235.6	d-02/2	0.00	shot	091_d-02_did_P08_chem_bottle_2.png
+236.5	d-02/2	0.00	aim	N15_storage_bottle_2 from (1.2,0.0) dist 1.20 pitch 32 -> aimed N15_storage_bottle_2 label '보관 병' action True
+236.9	d-02/2	0.00	shot	092_d-02_aim_N15_storage_bottle_2.png
+237.7	d-02/2	0.00	sfx	pour	0.35
+238.5	d-02/2	0.00	shot	093_d-02_did_N15_storage_bottle_2.png
+239.7	d-02/2	0.00	sfx	pour_in	0.40
+241.6	d-02/2	0.00	sfx	bottle_cap	0.50
+241.6	d-02/2	0.00	caption	[딸깍]
+241.6	e-01/0	0.00	objective	
+241.6	e-01/0	0.00	STEP	e-01
+242.2	e-01/0	0.00	line:Thought	필름은 안전등 빛에도 타 버린다. 불을 끄고 감아야 한다.
+243.2	e-01/0	0.00	shot	094_e-01_say.png
+246.5	e-01/0	0.00	objective	불을 끄고 필름을 릴에 감기
+247.4	e-01/0	0.00	aim	F14_safelight from (1.1,0.4) dist 1.20 pitch -21 -> aimed F14_safelight label '안전등' action True
+247.8	e-01/0	0.00	shot	095_e-01_aim_F14_safelight.png
+248.7	e-01/0	0.00	sfx	switch_click	0.50
+248.7	e-01/0	0.00	caption	[딸깍]
+248.8	e-01/1	0.00	shot	096_e-01_did_F14_safelight.png
+249.7	e-01/1	0.00	aim	P12_dev_tank from (1.3,-0.3) dist 1.20 pitch 32 -> aimed P12_dev_tank label '현상 탱크' action True
+250.1	e-01/1	0.00	shot	097_e-01_aim_P12_dev_tank.png
+250.1	e-01/1	0.00	sfx	film_pull	0.40
+250.1	e-01/1	0.00	caption	[사르륵]
+250.1	e-01/1	0.00	shot	098_e-01_burst_wind.png
+250.5	e-01/1	0.00	sfx	reel_wind	0.50
+250.5	e-01/1	0.00	caption	[드륵]
+251.0	e-01/1	0.00	shot	099_e-01_burst_wind.png
+251.5	e-01/1	0.00	sfx	reel_wind	0.50
+251.5	e-01/1	0.00	caption	[드륵]
+251.9	e-01/1	0.00	shot	100_e-01_burst_wind.png
+252.6	e-01/1	0.00	sfx	reel_wind	0.50
+252.6	e-01/1	0.00	caption	[드륵]
+252.6	e-01/1	0.00	shot	101_e-01_gesture_wind.png
+252.8	e-01/1	0.00	shot	102_e-01_burst_wind.png
+253.6	e-01/1	0.00	sfx	reel_wind	0.50
+253.6	e-01/1	0.00	caption	[드륵]
+253.7	e-01/1	0.00	shot	103_e-01_burst_wind.png
+254.3	e-01/1	0.00	gesture	wind finished in 4.2 s, 717 frames, 204 axis units (~2041 px)
+255.3	e-01/1	0.00	sfx	reel_end	0.50
+255.3	e-01/1	0.00	caption	[드륵.. 탁]
+255.4	e-01/1	0.00	shot	104_e-01_did_P12_dev_tank.png
+256.7	e-01/1	0.00	sfx	tank_lid_lock	0.50
+256.7	e-01/1	0.00	caption	[철컥]
+257.5	e-01/1	0.00	line:Thought	뚜껑이 잠겼다. 이제 불을 켜도 된다.
+258.4	e-01/1	0.00	shot	105_e-01_say.png
+261.6	e-01/2	0.00	aim	F14_safelight from (1.1,0.4) dist 1.20 pitch -21 -> aimed F14_safelight label '안전등' action True
+262.0	e-01/2	0.00	shot	106_e-01_aim_F14_safelight.png
+262.0	e-01/2	0.00	sfx	switch_click	0.50
+262.0	e-01/2	0.00	caption	[딸깍]
+263.1	e-01/2	0.00	shot	107_e-01_did_F14_safelight.png
+263.2	e-01/2	0.00	line:Mono	엄마는 이걸 눈 감고도 했었지.
+264.2	e-01/2	0.00	shot	108_e-01_say.png
+266.2	e-02/0	0.00	objective	
+266.2	e-02/0	0.00	STEP	e-02
+266.8	e-02/0	0.00	line:Thought	현상액부터 부어야 한다.
+267.7	e-02/0	0.00	shot	109_e-02_say.png
+269.4	e-02/0	0.00	objective	탱크에 약을 차례로 붓고 시간 재기
+270.2	e-02/0	0.00	aim	P12_dev_tank from (1.3,-0.3) dist 1.20 pitch 32 -> aimed P12_dev_tank label '현상 탱크' action True
+270.6	e-02/0	0.00	shot	110_e-02_aim_P12_dev_tank.png
+271.7	e-02/0	0.00	shot	111_e-02_did_P12_dev_tank.png
+271.8	e-02/0	0.00	sfx	pour_in	0.40
+273.8	e-02/0	0.00	caption	[쪼르륵]
+274.7	e-02/1	0.00	aim	P09_timer from (1.3,-1.3) dist 1.20 pitch 27 -> aimed P09_timer label '타이머' action True
+275.1	e-02/1	0.00	shot	112_e-02_aim_P09_timer.png
+275.1	e-02/1	0.00	sfx	timer_wind	0.50
+275.1	e-02/1	0.00	caption	[째깍, 째깍]
+275.5	e-02/1	0.00	line:Thought	종이 울릴 때까지 기다려야 한다.
+276.1	e-02/1	0.00	shot	113_e-02_did_P09_timer.png
+276.4	e-02/1	0.00	shot	114_e-02_say.png
+278.5	e-02/2	0.00	timer	began, control walker True insp True
+278.5	e-02/2	0.00	sfx	loop+ timer_tick_loop	0.30
+280.5	e-02/2	0.00	line:Mono	6분이 이렇게 길었나.
+281.4	e-02/2	0.00	shot	115_e-02_say.png
+282.5	e-02/2	0.00	sfx	timer_bell	0.60
+282.5	e-02/2	0.00	sfx	loop- timer_tick_loop	0.00
+282.5	e-02/2	0.00	caption	[땡]
+283.0	e-02/2	0.00	line:Thought	종이 울렸다. 약을 따라 내야 한다.
+283.9	e-02/2	0.00	shot	116_e-02_say.png
+285.1	e-02/2	0.00	shot	117_e-02_timer.png
+286.2	e-02/3	0.00	timer	ended after 7.7 s; walked 1.52 m from start
+287.1	e-02/3	0.00	aim	P12_dev_tank from (1.3,-0.3) dist 1.20 pitch 32 -> aimed P12_dev_tank label '현상 탱크' action True
+287.5	e-02/3	0.00	shot	118_e-02_aim_P12_dev_tank.png
+288.4	e-02/3	0.00	sfx	pour_out	0.40
+288.5	e-02/3	0.00	shot	119_e-02_did_P12_dev_tank.png
+291.0	e-02/4	0.00	aim	P12_dev_tank from (1.3,-0.3) dist 1.20 pitch 32 -> aimed P12_dev_tank label '현상 탱크' action True
+291.4	e-02/4	0.00	shot	120_e-02_aim_P12_dev_tank.png
+292.4	e-02/4	0.00	shot	121_e-02_did_P12_dev_tank.png
+292.5	e-02/4	0.00	sfx	pour_in	0.40
+295.5	e-02/4	0.00	sfx	pour_out	0.40
+297.2	e-02/4	0.00	caption	[쪼르륵]
+298.1	e-02/5	0.00	aim	P12_dev_tank from (1.3,-0.3) dist 1.20 pitch 32 -> aimed P12_dev_tank label '현상 탱크' action True
+298.4	e-02/5	0.00	shot	122_e-02_aim_P12_dev_tank.png
+299.5	e-02/5	0.00	shot	123_e-02_did_P12_dev_tank.png
+299.6	e-02/5	0.00	sfx	pour_in	0.40
+301.6	e-02/5	0.00	caption	[쪼르륵]
+302.5	e-02/6	0.00	aim	P09_timer from (1.3,-1.3) dist 1.20 pitch 27 -> aimed P09_timer label '타이머' action True
+302.9	e-02/6	0.00	shot	124_e-02_aim_P09_timer.png
+302.9	e-02/6	0.00	sfx	timer_wind	0.50
+302.9	e-02/6	0.00	caption	[째깍, 째깍]
+302.9	e-02/7	0.00	sfx	loop+ timer_tick_loop	0.30
+303.9	e-02/7	0.00	shot	125_e-02_did_P09_timer.png
+303.9	e-02/7	0.00	timer	began, control walker True insp True
+305.9	e-02/7	0.00	sfx	timer_bell	0.60
+305.9	e-02/7	0.00	sfx	loop- timer_tick_loop	0.00
+305.9	e-02/7	0.00	line:Thought	종이 울렸다. 약을 따라 내야 한다.
+305.9	e-02/7	0.00	caption	[땡]
+306.8	e-02/7	0.00	shot	126_e-02_say.png
+309.1	e-02/8	0.00	timer	ended after 5.2 s; walked 0.86 m from start
+310.0	e-02/8	0.00	aim	P12_dev_tank from (1.3,-0.3) dist 1.20 pitch 32 -> aimed P12_dev_tank label '현상 탱크' action True
+310.4	e-02/8	0.00	shot	127_e-02_aim_P12_dev_tank.png
+311.3	e-02/8	0.00	sfx	pour_out	0.40
+311.4	e-02/8	0.00	shot	128_e-02_did_P12_dev_tank.png
+313.0	f-01/0	0.00	objective	
+313.0	f-01/0	0.00	STEP	f-01
+313.6	f-01/0	0.00	line:Thought	젖은 필름을 라이트박스에 비춰 봐야 한다.
+314.5	f-01/0	0.00	shot	129_f-01_say.png
+317.1	f-01/0	0.00	objective	필름을 라이트박스에 올리기
+317.9	f-01/0	0.00	aim	P14_light_box from (0.8,-1.9) dist 1.20 pitch 33 -> aimed P14_light_box label '라이트박스' action True
+318.3	f-01/0	0.00	shot	130_f-01_aim_P14_light_box.png
+318.3	f-01/0	0.00	sfx	lightbox_ting	0.45
+319.4	f-01/0	0.00	caption	[팅]
+319.4	f-01/0	0.00	shot	131_f-01_did_P14_light_box.png
+320.5	f-01/0	0.00	line:Thought	웃고 있는 엄마다.
+321.5	f-01/0	0.00	shot	132_f-01_say.png
+322.9	f-01/0	0.00	line:Thought	...
+323.8	f-01/0	0.00	shot	133_f-01_say.png
+326.0	f-01/0	0.00	line:Thought	사고가 나서..
+326.9	f-01/0	0.00	shot	134_f-01_say.png
+328.2	f-01/0	0.00	line:Thought	...
+329.1	f-01/0	0.00	shot	135_f-01_say.png
+330.4	f-01/0	0.00	line:Thought	못 보겠다.
+331.3	f-01/0	0.00	shot	136_f-01_say.png
+332.6	f-01/0	0.00	line:Thought	...
+333.5	f-01/0	0.00	shot	137_f-01_say.png
+334.8	g-02/0	0.00	objective	
+334.8	g-02/0	0.00	STEP	g-02
+335.4	g-02/0	0.00	line:Thought	인화하려면 안전등을 주황으로 바꿔야 한다.
+336.3	g-02/0	0.00	shot	138_g-02_say.png
+339.8	g-02/0	0.00	aim	F14_safelight from (1.1,0.4) dist 1.20 pitch -21 -> aimed F14_safelight label '안전등' action True
+340.1	g-02/0	0.00	shot	139_g-02_aim_F14_safelight.png
+340.2	g-02/0	0.00	sfx	filter_slot	0.50
+340.2	g-02/0	0.00	caption	[달칵]
+341.2	g-02/0	0.00	line:Thought	필름이 마를 때까지 기다려야 한다.
+341.2	g-02/0	0.00	shot	140_g-02_did_F14_safelight.png
+342.1	g-02/0	0.00	shot	141_g-02_say.png
+348.0	g-02/1	0.00	aim	F05_enlarger from (1.1,-1.5) dist 1.20 pitch 1 -> aimed F05_enlarger label '확대기' action True
+348.4	g-02/1	0.00	shot	142_g-02_aim_F05_enlarger.png
+349.4	g-02/1	0.00	shot	143_g-02_did_F05_enlarger.png
+349.5	g-02/1	0.00	sfx	film_carrier	0.50
+349.6	g-02/1	0.00	caption	[철컥]
+350.4	g-02/1	0.00	line:Thought	받침판의 모습이 흐리다. 초점을 맞춰야 또렷하게 뽑힌다.
+351.3	g-02/1	0.00	shot	144_g-02_say.png
+354.6	g-02/2	0.00	objective	웃는 컷이 또렷해질 때까지 초점 맞추기
+355.4	g-02/2	0.00	aim	F05_enlarger from (1.1,-1.5) dist 1.20 pitch 1 -> aimed F05_enlarger label '확대기' action True
+355.8	g-02/2	0.00	shot	145_g-02_aim_F05_enlarger.png
+356.4	g-02/2	0.00	line:Thought	아직 흐리다. 조금 더 돌려야 한다.
+357.3	g-02/2	0.00	shot	146_g-02_say.png
+357.9	g-02/2	0.00	shot	147_g-02_focus_miss.png
+359.6	g-02/2	0.00	sfx	focus_turn	0.30
+360.1	g-02/2	0.00	sfx	focus_turn	0.30
+360.6	g-02/2	0.00	sfx	focus_turn	0.30
+361.1	g-02/2	0.00	sfx	focus_turn	0.30
+361.1	g-02/2	0.00	gesture	focus sharpness 1.00 after 39.3 units
+361.7	g-02/2	0.00	shot	148_g-02_gesture_focus.png
+361.7	g-02/2	0.00	gesture	focus finished in 5.9 s, 241 frames, 39 axis units (~393 px)
+361.7	g-02/2	0.00	sfx	focus_click	0.50
+361.7	g-02/2	0.00	line:Thought	됐다. 웃는 얼굴이 또렷하다.
+361.7	g-02/2	0.00	caption	[딸깍]
+362.7	g-02/2	0.00	shot	149_g-02_say.png
+362.7	g-02/2	0.00	shot	150_g-02_did_F05_enlarger.png
+364.6	g-02/2	0.00	line:Thought	초점은 맞췄다. 이 한 장부터 뽑자.
+365.5	g-02/2	0.00	shot	151_g-02_say.png
+367.8	g-02/3	0.00	objective	
+368.7	g-02/3	0.00	aim	P13_paper_safe from (1.3,-2.3) dist 1.26 pitch 52 -> aimed P13_paper_safe label '인화지 보관함' action True
+369.0	g-02/3	0.00	shot	152_g-02_aim_P13_paper_safe.png
+370.1	g-02/4	0.00	shot	153_g-02_did_P13_paper_safe.png
+371.0	g-02/4	0.00	aim	F05_enlarger from (1.1,-1.5) dist 1.20 pitch 1 -> aimed F05_enlarger label '확대기' action True
+371.3	g-02/4	0.00	shot	154_g-02_aim_F05_enlarger.png
+372.4	g-02/4	0.00	shot	155_g-02_did_F05_enlarger.png
+373.4	g-02/4	0.00	sfx	enlarger_on	0.50
+373.4	g-02/4	0.00	caption	[탁]
+373.4	h-01/0	0.00	sfx	pour	0.35
+373.4	h-01/0	0.00	STEP	h-01
+373.4	h-01/0	0.00	objective	인화지를 약 세 가지에 차례로 담그기
+373.8	h-01/0	0.00	sfx	pour	0.35
+374.0	h-01/0	0.00	line:Thought	병에 타 둔 약을 트레이 셋에 붓는다.
+374.3	h-01/0	0.00	sfx	pour	0.35
+374.9	h-01/0	0.00	shot	156_h-01_say.png
+377.3	h-01/1	0.00	line:Thought	빛을 쬔 인화지를 현상액에 넣자.
+378.2	h-01/1	0.00	shot	157_h-01_say.png
+381.2	h-01/1	0.00	aim	P07_dev_tray_0 from (0.9,0.4) dist 1.20 pitch 33 -> aimed P07_dev_tray_0 label '현상액' action True
+381.6	h-01/1	0.00	shot	158_h-01_aim_P07_dev_tray_0.png
+382.6	h-01/1	0.00	shot	159_h-01_did_P07_dev_tray_0.png
+382.9	h-01/1	0.00	sfx	tongs	0.40
+382.9	h-01/1	0.00	caption	[찰랑]
+383.0	h-02/0	0.00	objective	
+383.0	h-02/0	0.00	STEP	h-02
+383.3	h-02/0	0.00	sfx	tray_slosh	0.40
+387.0	h-02/0	0.00	line:Thought	트레이를 살살 흔들어야 약이 고르게 닿는다.
+387.9	h-02/0	0.00	shot	160_h-02_say.png
+390.5	h-02/0	0.00	objective	트레이를 흔들어 사진을 떠올리기
+391.4	h-02/0	0.00	aim	P07_dev_tray_0 from (0.9,0.4) dist 1.20 pitch 33 -> aimed P07_dev_tray_0 label '현상액' action True
+391.8	h-02/0	0.00	shot	161_h-02_aim_P07_dev_tray_0.png
+391.8	h-02/0	0.00	sfx	loop+ tray_slosh_loop	0.08
+391.9	h-02/0	0.00	shot	162_h-02_burst_rock.png
+391.9	h-02/0	0.00	caption	[찰랑, 찰랑]
+392.8	h-02/0	0.00	shot	163_h-02_burst_rock.png
+392.8	h-02/0	0.00	caption	[찰랑, 찰랑]
+393.7	h-02/0	0.00	shot	164_h-02_burst_rock.png
+393.7	h-02/0	0.00	caption	[찰랑, 찰랑]
+394.3	h-02/0	0.00	shot	165_h-02_gesture_rock.png
+394.6	h-02/0	0.00	shot	166_h-02_burst_rock.png
+394.6	h-02/0	0.00	caption	[찰랑, 찰랑]
+395.5	h-02/0	0.00	shot	167_h-02_burst_rock.png
+395.5	h-02/0	0.00	caption	[찰랑, 찰랑]
+396.4	h-02/0	0.00	shot	168_h-02_burst_rock.png
+396.4	h-02/0	0.00	caption	[찰랑, 찰랑]
+396.6	h-02/0	0.00	gesture	rock finished in 4.8 s, 651 frames, 317 axis units (~3166 px)
+396.6	h-02/0	0.00	sfx	loop- tray_slosh_loop	0.00
+396.6	h-03/0	0.00	STEP	h-03
+396.6	h-03/0	0.00	sfx	steps_above_3	0.55
+396.6	h-03/0	0.00	line:Thought	발소리가 내려온다.
+397.6	h-03/0	0.00	shot	169_h-03_say.png
+397.7	h-03/0	0.00	shot	170_h-03_did_P07_dev_tray_0.png
+397.8	h-03/0	0.00	sfx	steps_stairs_down	0.55
+399.5	h-03/0	0.00	sfx	knock3	0.70
+399.6	h-03/0	0.00	caption	[똑, 똑, 똑]
+401.2	h-03/0	0.00	line:Thought	문 밑에 빛이 들었다. 문 앞에 아빠가 서 있다.
+402.1	h-03/0	0.00	shot	171_h-03_say.png
+405.6	h-03/0	0.00	line:Mono	왜 내려왔어요.
+406.6	h-03/0	0.00	shot	172_h-03_say.png
+409.4	h-03/0	0.00	line:Mono	아까 그 말을 하고도 할 말이 남았어요?
+410.4	h-03/0	0.00	shot	173_h-03_say.png
+414.0	h-03/0	0.00	sfx	knock2	0.70
+414.0	h-03/0	0.00	caption	[똑, 똑]
+415.8	h-03/0	0.00	sfx	steps_stairs_up	0.55
+415.8	h-03/0	0.00	caption	[말없이, 발소리가 계단을 올라간다]
+418.6	h-03/0	0.00	line:Mono	엄마 저 어떻게 해야 돼요...
+419.6	h-03/0	0.00	shot	174_h-03_say.png
+421.6	h-02#2/0	0.00	STEP	h-02#2
+422.5	h-02#2/0	0.00	aim	P07_dev_tray_0 from (0.9,0.4) dist 1.20 pitch 33 -> aimed P07_dev_tray_0 label '현상액' action True
+422.9	h-02#2/0	0.00	shot	175_h-02p2_aim_P07_dev_tray_0.png
+422.9	h-02#2/0	0.00	sfx	loop+ tray_slosh_loop	0.08
+422.9	h-02#2/0	0.00	shot	176_h-02p2_burst_rock.png
+422.9	h-02#2/0	0.00	caption	[찰랑, 찰랑]
+423.8	h-02#2/0	0.00	shot	177_h-02p2_burst_rock.png
+423.9	h-02#2/0	0.00	caption	[찰랑, 찰랑]
+424.5	h-02#2/0	0.00	shot	178_h-02p2_gesture_rock.png
+424.7	h-02#2/0	0.00	shot	179_h-02p2_burst_rock.png
+424.8	h-02#2/0	0.00	caption	[찰랑, 찰랑]
+425.6	h-02#2/0	0.00	shot	180_h-02p2_burst_rock.png
+425.7	h-02#2/0	0.00	caption	[찰랑, 찰랑]
+426.1	h-02#2/0	0.00	gesture	rock finished in 3.2 s, 413 frames, 210 axis units (~2104 px)
+426.1	h-02#2/0	0.00	sfx	loop- tray_slosh_loop	0.00
+426.7	h-02#2/0	0.00	line:Mono	조금 흐리고 한쪽이 덜 나왔어. 그래도 엄마가 웃고 있어.
+427.1	h-02#2/0	0.00	shot	181_h-02p2_did_P07_dev_tray_0.png
+427.6	h-02#2/0	0.00	shot	182_h-02p2_say.png
+431.0	h-01#2/0	0.00	objective	
+431.0	h-01#2/0	0.00	STEP	h-01#2
+431.4	h-01#2/0	0.00	line:Thought	상이 다 떠올랐다. 옆 통으로 옮기자.
+432.3	h-01#2/0	0.00	shot	183_h-01p2_say.png
+434.7	h-01#2/0	0.00	objective	인화지를 약 세 가지에 차례로 담그기
+435.5	h-01#2/0	0.00	aim	P07_dev_tray_1 from (1.2,0.5) dist 1.20 pitch 51 -> aimed P07_dev_tray_1 label '정지액' action True
+435.9	h-01#2/0	0.00	shot	184_h-01p2_aim_P07_dev_tray_1.png
+437.0	h-01#2/0	0.00	shot	185_h-01p2_did_P07_dev_tray_1.png
+437.6	h-01#2/0	0.00	sfx	tongs	0.40
+437.6	h-01#2/0	0.00	caption	[찰랑]
+437.9	h-01#2/1	0.00	sfx	tray_slosh	0.40
+438.0	h-01#2/1	0.00	line:Thought	하나 더 옮기면 된다.
+438.9	h-01#2/1	0.00	shot	186_h-01p2_say.png
+441.3	h-01#2/1	0.00	aim	P07_dev_tray_2 from (1.2,-0.5) dist 1.20 pitch 51 -> aimed P07_dev_tray_2 label '정착액' action True
+441.7	h-01#2/1	0.00	shot	187_h-01p2_aim_P07_dev_tray_2.png
+442.8	h-01#2/1	0.00	shot	188_h-01p2_did_P07_dev_tray_2.png
+443.1	h-01#2/1	0.00	sfx	tongs	0.40
+443.1	h-01#2/1	0.00	caption	[찰랑]
+443.1	h-02#3/0	0.00	STEP	h-02#3
+443.1	h-02#3/0	0.00	objective	
+443.4	h-02#3/0	0.00	sfx	tray_slosh	0.40
+444.6	h-02#3/0	0.00	line:Thought	확대기의 필름에는 아직 두 컷이 남아 있다.
+445.5	h-02#3/0	0.00	shot	189_h-02p3_say.png
+448.2	i-01/0	0.00	state	auto reached i-01 at i-01
+448.2	i-01/0	0.00	cmd	click F05_enlarger
+448.2	i-01/0	0.00	caption	[약이 잔잔해진다]
+448.2	i-01/0	0.00	STEP	i-01
+448.2	i-01/0	0.00	aim	F05_enlarger from (1.1,-1.5) dist 1.20 pitch 1 -> aimed F05_enlarger label '확대기' action True
+448.6	i-01/0	0.00	shot	190_i-01_aim_F05_enlarger.png
+448.6	h-02#4/0	0.00	cmd	auto end
+448.6	h-02#4/0	0.00	objective	남은 두 컷도 인화하기
+448.6	h-02#4/0	0.00	line:Thought	아래만 보고 빠르게 비춘다. 초점은 아까 맞춘 그대로다.
+449.6	h-02#4/0	0.00	shot	191_h-02p4_say.png
+452.8	h-02#4/0	0.00	line:Thought	정착이 끝났다. 물에 씻어서 줄에 건다.
+453.8	h-02#4/0	0.00	shot	192_h-02p4_say.png
+456.2	h-02#4/0	0.00	objective	사진을 씻어 줄에 걸기
+456.8	h-02#4/0	0.00	sfx	enlarger_on	0.50
+456.8	h-02#4/0	0.00	caption	[확대기 불이 두 번 켜졌다 꺼진다]
+457.7	h-02#4/0	0.00	sfx	enlarger_on	0.50
+458.0	h-02#4/0	0.00	sfx	tick	1.00
+458.1	h-02#4/1	0.00	objective	
+458.1	h-02#4/1	0.00	objective	남은 두 컷도 인화하기
+459.0	h-02#4/1	0.00	aim	P07_dev_tray_0 from (0.9,0.4) dist 1.20 pitch 33 -> aimed P07_dev_tray_0 label '현상액' action True
+459.3	h-02#4/1	0.00	shot	193_h-02p4_aim_P07_dev_tray_0.png
+459.4	h-02#4/1	0.00	sfx	loop+ tray_slosh_loop	0.08
+459.4	h-02#4/1	0.00	shot	194_h-02p4_burst_rock.png
+459.4	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+460.3	h-02#4/1	0.00	shot	195_h-02p4_burst_rock.png
+460.4	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+461.2	h-02#4/1	0.00	shot	196_h-02p4_burst_rock.png
+461.3	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+462.1	h-02#4/1	0.00	shot	197_h-02p4_burst_rock.png
+462.2	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+463.0	h-02#4/1	0.00	shot	198_h-02p4_burst_rock.png
+463.1	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+463.4	h-02#4/1	0.00	shot	199_h-02p4_gesture_rock.png
+463.9	h-02#4/1	0.00	shot	200_h-02p4_burst_rock.png
+464.0	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+464.8	h-02#4/1	0.00	shot	201_h-02p4_burst_rock.png
+464.9	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+465.7	h-02#4/1	0.00	shot	202_h-02p4_burst_rock.png
+465.8	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+466.6	h-02#4/1	0.00	shot	203_h-02p4_burst_rock.png
+466.7	h-02#4/1	0.00	caption	[찰랑, 찰랑]
+467.4	h-02#4/1	0.00	gesture	rock finished in 8.0 s, 1110 frames, 532 axis units (~5319 px)
+467.4	h-02#4/1	0.00	sfx	loop- tray_slosh_loop	0.00
+467.4	h-02#4/1	0.00	sfx	tongs	0.40
+467.4	h-02#4/1	0.00	caption	[찰랑]
+467.7	h-02#4/1	0.00	sfx	tray_slosh	0.40
+468.4	h-02#4/1	0.00	shot	204_h-02p4_did_P07_dev_tray_0.png
+469.8	h-02#4/1	0.00	line:Mono	... 결국 이것도 인화해버렸네
+470.7	h-02#4/1	0.00	shot	205_h-02p4_say.png
+472.7	i-01/0	0.00	objective	
+473.6	i-01/0	0.00	aim	P07_dev_tray_3 from (0.9,-0.4) dist 1.20 pitch 33 -> aimed P07_dev_tray_3 label '물' action True
+474.0	i-01/0	0.00	shot	206_i-01_aim_P07_dev_tray_3.png
+475.1	i-01/0	0.00	shot	207_i-01_did_P07_dev_tray_3.png
+475.6	i-01/0	0.00	sfx	tray_slosh	0.35
+475.7	i-01/1	0.00	objective	사진을 씻어 줄에 걸기
+476.5	i-01/1	0.00	aim	R09_drying_line_0 from (-0.8,0.2) dist 1.20 pitch -20 -> aimed R09_drying_line_0 label '건조줄' action True
+476.9	i-01/1	0.00	shot	208_i-01_aim_R09_drying_line_0.png
+478.0	i-01/1	0.00	shot	209_i-01_did_R09_drying_line_0.png
+481.5	i-01/1	0.00	line:Named:엄마	다 마르면 불 켜도 돼. 그때는 봐도 괜찮아.
+482.5	i-01/1	0.00	shot	210_i-01_say.png
+484.9	i-01/2	0.00	objective	
+484.9	i-01/2	0.00	objective	큰 불 켜기
+485.8	i-01/2	0.00	aim	R08_bulb from (-0.9,0.6) dist 1.20 pitch -26 -> aimed R08_bulb label '전구 줄' action True
+486.2	i-01/2	0.00	shot	211_i-01_aim_R08_bulb.png
+486.2	i-01/2	0.00	sfx	pull_cord	0.50
+486.2	i-01/2	0.00	caption	[딸깍]
+487.3	i-01/2	0.00	shot	212_i-01_did_R08_bulb.png
+488.2	i-01/2	0.00	line:Thought	줄에 세 장이 나란히 걸려 있다.
+489.2	i-01/2	0.00	shot	213_i-01_say.png
+491.3	i-01/2	0.00	line:Mono	셋 다 걸었어, 엄마. 양옆은 아직 못 보겠어.
+492.2	i-01/2	0.00	shot	214_i-01_say.png
+495.0	j-02/0	0.00	STEP	j-02
+495.0	j-02/0	0.00	objective	
+501.6	j-02/0	0.00	line:Named:엄마	마음에 안 드는 컷이라도 오려 내지 않아도 돼.
+502.5	j-02/0	0.00	shot	215_j-02_say.png
+506.9	j-02/0	0.00	line:Named:엄마	모아서 보면 하나의 멋진 이야기가 되거든.
+507.8	j-02/0	0.00	shot	216_j-02_say.png
+512.4	j-02/0	0.00	line:Mono	엄마, 마지막에는 웃고 있었구나.
+513.4	j-02/0	0.00	shot	217_j-02_say.png
+522.9	j-02/0	0.00	line:Mono	엄마. 나 아빠랑 다시 대화해 볼게.
+523.9	j-02/0	0.00	shot	218_j-02_say.png
+526.3	j-02/0	0.00	sfx	door_unlock_open	0.50
+529.3	j-02/0	0.00	line:Mono	고마워 엄마.
+530.2	j-02/0	0.00	shot	219_j-02_say.png
+531.7	j-02/0	0.00	line:Mono	사랑해.
+532.6	j-02/0	0.00	shot	220_j-02_say.png
+534.9	j-02/0	0.00	sfx	shutter_3	0.65
+534.9	j-02/0	0.00	caption	[찰칵]
+536.3	j-02/0	0.00	sfx	loop- fan_loop	0.00
+539.7	-	0.00	STEP	
+539.7	-	0.00	state	auto reached end at 
+539.7	-	0.00	cmd	title
+540.5	-	0.00	shot	221_x_title_paper.png
+542.1	-	0.00	shot	222_x_title_coming.png
+544.4	-	0.00	shot	223_x_title_words.png
+547.0	-	0.00	state	title open True, remembered ending 'hope'
+547.0	-	0.00	shot	224_x_title.png
+547.0	-	0.00	cmd	DONE

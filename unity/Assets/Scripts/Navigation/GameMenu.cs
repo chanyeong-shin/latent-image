@@ -179,7 +179,7 @@ public class GameMenu : MonoBehaviour
         vol = Mathf.Round(Row(2, "음량", vol, 0f, 1f, W, H, cx, tx, tw, y0 + dy * 2f, fs, ref row) * 12f) / 12f;      // twelve steps
         if (Event.current.type == EventType.Repaint) activeRow = row;
         if (!Mathf.Approximately(before, sens + bright + vol)) Apply();
-        if (!Mathf.Approximately(v0, vol)) Sfx.Play("tick", 1f);            // 시안 5.6 s: a tick at each step, as loud as the step
+        if (!Mathf.Approximately(v0, vol)) Sfx.Play("ui_blip", 0.6f);            // 시안 5.6 s: a tick at each step, as loud as the step
     }
 
     float Row(int idx, string name, float v, float lo, float hi, float W, float H, float cx, float tx, float tw, float y, float fs, ref int row)

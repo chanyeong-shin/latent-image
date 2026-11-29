@@ -341,12 +341,13 @@ public class Flow3 : MonoBehaviour
             devSkipWait = false;
             for (float t = 0; t < dur && !abort && !devSkipWait; t += Time.deltaTime)
             {
-                if (t >= nextTick) { nextTick += 1f; Sfx.Play("tick", 0.18f); }
+                timerOn = true;
                 if (room != null) room.TimerHand(a.arg * (1f - t / dur));      // e-02: the luminous hand comes round to the top
                 if (!mid && t > dur * 0.5f) { mid = true; StartCoroutine(Play(a.mid)); }
                 yield return null;
             }
             if (room != null) room.TimerHand(0f);
+            timerOn = false;
             GameState.Set(a.flag);
             yield return Play(a.after);
         }
@@ -401,11 +402,47 @@ public class Flow3 : MonoBehaviour
             if (!Pass(l, drunk)) continue;
             for (float t = 0; t < l.w && !abort; t += Time.deltaTime) yield return null;
             if (abort) yield break;
-            if (!Empty(l.sfx)) Sfx.Play(l.sfx, l.vol > 0 ? l.vol : 1f);
+            if (!Empty(l.sfx)) PlaySfx(l.sfx, l.vol > 0 ? l.vol : 1f);
             if (!Empty(l.fx)) yield return Fx(l.fx);
             Show(l);
             if (Queued(l.k) && !l.nw) while (flow.LineBusy && !abort) yield return null;
         }
+    }
+
+    // a line's sounds: "a,b@0.6" plays b 0.6 s after a; "door:name" comes from outside the steel door
+    static readonly Vector3 DoorOutside = new Vector3(-0.6f, 1.1f, -3.4f);
+    void PlaySfx(string list, float vol)
+    {
+        foreach (var raw in list.Split(','))
+        {
+            string name = raw.Trim(); float delay = 0f, v = vol;
+            int at = name.IndexOf('@'); if (at > 0) { delay = Num(name.Substring(at + 1), 0f); name = name.Substring(0, at); }
+            int st = name.IndexOf('*'); if (st > 0) { v = vol * Num(name.Substring(st + 1), 1f); name = name.Substring(0, st); }
+            Vector3? where = null;
+            if (name.StartsWith("door:")) { name = name.Substring(5); where = DoorOutside; }
+            if (delay > 0f) Sfx.PlayIn(delay, name, v, where);
+            else if (where.HasValue) Sfx.PlayAt(name, where.Value, v);
+            else Sfx.Play(name, v);
+        }
+    }
+    // the sounds that go on, from the state of the night (so a rewind, a dev start and the pause all come out right)
+    bool radioOn, hushed, timerOn, fanJustFixed; float fanLoopAt = -1f;
+    void Loops()
+    {
+        Sfx.Tick(Time.deltaTime);
+        bool room = running && Has("door_shut");
+        // the fan, once it is mended: it starts with fan_start, the steady loop comes in 1.3 s later over 0.8 s
+        bool fan = room && Has("fan_fixed") && !(inEnding && flow.FadeBlack > 0.9f);
+        if (fan && fanLoopAt < 0f) fanLoopAt = Time.time + (fanJustFixed ? 2.5f : 0f);      // fan_start comes 1.2 s after the lever, the loop 1.3 s into it
+        fanJustFixed = false;
+        if (!fan) fanLoopAt = -1f;
+        Sfx.Loop("fan_loop", fan && Time.time >= fanLoopAt ? 0.3f : 0f, fan ? 0.8f : 0.4f);
+        // his breath: one loop for each stage (none when clear), the ringing from stage 2 by how far gone he is
+        int lv = room && !inEnding ? Level : 0;
+        for (int i = 1; i <= 3; i++) Sfx.Loop("breath_loop_" + i, lv == i && !hushed ? (i == 1 ? 0.22f : i == 2 ? 0.3f : 0.4f) : 0f, 1.5f);
+        Sfx.Loop("tinnitus_loop", room && !inEnding && !hushed && intox >= ForkThreshold ? Mathf.Lerp(0.1f, 0.3f, intox - 2f) : 0f, 1.2f);
+        Sfx.Loop("timer_tick_loop", timerOn ? 0.3f : 0f, 0.1f);
+        Sfx.Loop("radio_upstairs_loop", radioOn && running ? 0.22f : 0f, radioOn ? 0.6f : 0.03f);      // the slam cuts it dead
     }
 
     void Show(Line l)
@@ -447,10 +484,11 @@ public class Flow3 : MonoBehaviour
         }
     }
 
-    IEnumerator Later(float seconds, Line[] lines)
+    IEnumerator Later(float seconds, Line[] lines, int minLevel = 0)
     {
         yield return new WaitForSeconds(seconds);
-        if (!inEnding) yield return Play(lines);
+        // a rewind may have taken him back below the stage that called for these lines (the cut-off memory of stage 3)
+        if (!inEnding && Level >= minLevel) yield return Play(lines);
     }
 
     Line[] GroupOf(Step s, string name)
@@ -514,8 +552,11 @@ public class Flow3 : MonoBehaviour
                 case "blip":          // b-05: pressed too early, the safelight shows the sink wall dimly for 0.3 s and goes out
                     StartCoroutine(Blip());
                     break;
-                case "lamp_breathe":      // b-02: the lamp over the door catches twice before it stays on
-                    for (int i = 0; i < 2; i++) { flow.Lamp(true); yield return new WaitForSeconds(0.22f); flow.Lamp(false); yield return new WaitForSeconds(0.34f); }
+                case "lamp_breathe":      // b-02: the lamp over the door catches twice before it stays on (lamp_buzz_on: 0.02 / 0.24 / 0.52 s)
+                    Sfx.Play("lamp_buzz_on", 0.4f);
+                    yield return new WaitForSeconds(0.02f);
+                    flow.Lamp(true); yield return new WaitForSeconds(0.12f); flow.Lamp(false); yield return new WaitForSeconds(0.10f);
+                    flow.Lamp(true); yield return new WaitForSeconds(0.14f); flow.Lamp(false); yield return new WaitForSeconds(0.14f);
                     break;
                 case "inspect":           // a paper is brought up close without a click (the note by the fan switch)
                     {
@@ -523,10 +564,13 @@ public class Flow3 : MonoBehaviour
                         if (h != null && insp.enabled && insp.Current == null && !insp.Busy) insp.Inspect(h);
                     }
                     break;
+                case "radio": radioOn = arg == "1"; break;                   // the radio upstairs, heard through the open door / on the stairs
+                case "hush": hushed = arg == "1"; break;                     // k-04: every sound of the room stops first
                 case "door_shut":
                     SetObjective(null);
                     GameState.Set("door_shut");
                     yield return flow.ShutDoor3();
+                    radioOn = false; Sfx.StopLoop("radio_upstairs_loop", 0.02f);     // 시안 b-01 11.85 s: the radio is cut off with the slam
                     flow.Switches3();
                     break;
                 case "door_open": StartCoroutine(OpenDoor()); break;
@@ -575,9 +619,9 @@ public class Flow3 : MonoBehaviour
             case "fan_trip": GameState.Set("fan_tripped"); break;      // from here the air gets worse
             case "fan_on":
                 GameState.Set("fan_fixed");
+                fanJustFixed = true; fanLoopAt = -1f;
                 lateFixFactor = intox >= ForkThreshold ? LateFixFallFactor : 1f;
                 soberDue = intox >= ForkThreshold;      // 15-10: one thought when the head clears (only a sign, decides nothing)
-                Sfx.RoomTone(true);
                 break;
             case "camera_show": { var p = GameFlow.PickableOf("P18_film_camera"); if (p != null) p.SetVisible(true); } break;
             default: return;
@@ -947,7 +991,7 @@ public class Flow3 : MonoBehaviour
     IEnumerator Rewind(Step s)
     {
         Debug.Log("Flow3: REWIND to the start of " + KeyOf(s));
-        stack.Clear(); voices.Clear(); extrasOn.Clear(); focusing = false;
+        stack.Clear(); voices.Clear(); extrasOn.Clear(); focusing = false; timerOn = false; hushed = false;
         flow.ClearLines3();
         foreach (var l in GroupOf("l-04", "rewind")) if (l.k == "sound") flow.Caption(l.t, l.sec > 0 ? l.sec : 2f);
         Hold(true);
@@ -1042,6 +1086,7 @@ public class Flow3 : MonoBehaviour
 
     void Update()
     {
+        Loops();
         if (!running) return;
         flow.Objective3 = objectiveOff || inEnding ? null : objective;
         if (!inEnding && Has("fan_tripped"))
@@ -1052,7 +1097,7 @@ public class Flow3 : MonoBehaviour
             levelSeen = Level;
             Debug.Log($"Flow3: intoxication stage {levelSeen} ({intox:0.00}) at {StepKey}");
             StartCoroutine(Play(GroupOf("k-01", "lvl" + levelSeen)));
-            if (levelSeen == 3 && !Has("fork_clear") && !Has("fork_drunk")) StartCoroutine(Later(4f, GroupOf(table.steps.FirstOrDefault(s => s.id == "d-01"), "recall3")));
+            if (levelSeen == 3 && !Has("fork_clear") && !Has("fork_drunk")) StartCoroutine(Later(4f, GroupOf(table.steps.FirstOrDefault(s => s.id == "d-01"), "recall3"), 3));
         }
         if (soberDue && intox < ForkThreshold && !inEnding)
         {

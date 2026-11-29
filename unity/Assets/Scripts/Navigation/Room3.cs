@@ -625,7 +625,7 @@ public class Room3 : MonoBehaviour
                 go.GetComponent<HDAdditionalLightData>().affectsVolumetric = false;
             }
             handLight.color = Has("filter_amber") ? new Color(0.91f, 0.54f, 0.14f) : new Color(0.85f, 0.2f, 0.17f);
-            handLight.intensity = 14f; handLight.enabled = true;
+            handLight.intensity = 9f;       // only enough to see what is held (the tag itself is read in its own colours) handLight.enabled = true;
         }
         Vector3 p0 = c.localPosition; Quaternion r0 = c.localRotation;
         yield return Tw(sec, k => { c.localPosition = Vector3.Lerp(p0, lp, k); c.localRotation = Quaternion.Slerp(r0, lr, k); });
@@ -710,7 +710,7 @@ public class Room3 : MonoBehaviour
         Vector3 lift = Vector3.Lerp(home, over, 0.5f) + Vector3.up * 0.12f;
         yield return Tw(0.45f, k => v.position = Vector3.Lerp(home, lift, k));
         yield return Tw(0.45f, k => { v.position = Vector3.Lerp(lift, over, k); v.rotation = Quaternion.Slerp(hr, tip, k); });
-        Sfx.Play("pour", 0.5f);
+        Sfx.Play(pourOut ? "pour_out" : "pour_in", 0.4f);
         Stream(mouthOfTarget + Vector3.up * 0.04f, mouthOfTarget - Vector3.up * 0.05f, sec);
         yield return Tw(sec, k => { if (during != null) during(k); });
         yield return Tw(0.4f, k => { v.position = Vector3.Lerp(over, lift, k); v.rotation = Quaternion.Slerp(tip, hr, k); });
@@ -836,6 +836,7 @@ public class Room3 : MonoBehaviour
     // ---- e-01 / e-02: the tank
     // e-02: the timer is one piece (its own hands are part of the picture on its face), so the hand that is set and
     // runs down is a thin luminous blade put on the dial: `remain` seconds of a 60 s dial, at the top when it rings.
+    bool pourOut; float nextKnob;
     Transform timerPivot;
     public static Vector3 TimerHub = new Vector3(2.064f, 1.008f, -0.6157f);
     public void TimerHand(float remain)
@@ -909,7 +910,9 @@ public class Room3 : MonoBehaviour
         var tank = T("P12_dev_tank"); if (tank == null) yield break;
         var sink = T("P07_dev_tray_2");
         Vector3 over = sink != null ? new Vector3(1.92f, tank.position.y - 0.1f, tank.position.z + 0.52f) : tank.position + new Vector3(-0.3f, 0f, 0f);
+        pourOut = true;
         yield return Pour(tank, null, over, 0.11f, 0.9f, null);
+        pourOut = false;
     }
 
     // ---- f-01 / g-02: film, filter, enlarger
@@ -1338,6 +1341,7 @@ public class Room3 : MonoBehaviour
         bool moving = PlayInput.GetMouseButton(0) && Mathf.Abs(PlayInput.GetAxis("Mouse X")) > 0.01f;
         // the tray rocked: it tips from side to side while the hand moves, and the picture comes up
         rockAmp = Mathf.MoveTowards(rockAmp, how == "rock" && moving ? 1f : 0f, Time.deltaTime * (how == "rock" && moving ? 6f : 1.5f));
+        Sfx.Loop("tray_slosh_loop", how == "rock" ? 0.34f * rockAmp : 0f, 0.25f);          // the lapping follows the hand
         var tray = T("P07_dev_tray_0");
         if (tray != null && (rockAmp > 0.001f || how == "rock"))
         {
@@ -1358,6 +1362,7 @@ public class Room3 : MonoBehaviour
         if (how == "focus")
         {
             if (PlayInput.GetMouseButton(0)) knobAngle += PlayInput.GetAxis("Mouse X") * 14f;
+            if (moving && Time.time > nextKnob) { nextKnob = Time.time + 0.5f; Sfx.Play("focus_turn", 0.3f); }
             var knob = T("F05_enlarger__focus_knob"); if (knob != null) knob.localRotation = rest[knob].r * Quaternion.Euler(0f, 0f, knobAngle);
             sharp = flow.GestureProgress;
         }

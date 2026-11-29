@@ -48,12 +48,19 @@ public class Flow3Play : MonoBehaviour
         }
         if (inst.busy) return "busy";
         Application.runInBackground = true;
+        Sfx.Played -= inst.OnSound; Sfx.Played += inst.OnSound;      // every sound goes into the log: which step played what
         PlayInput.Scripted = true;
         if (inst.run != runName) { inst.run = runName; inst.shotN = 0; inst.log.Clear(); inst.t0 = Time.realtimeSinceStartup; }
         inst.dir = Root + runName;
         Directory.CreateDirectory(inst.dir);
         inst.StartCoroutine(inst.Play(script));
         return "started " + runName;
+    }
+
+    void OnSound(string name, float vol, bool mem, bool room)
+    {
+        if (name == "muffle" || dir == null) return;
+        Note("sfx", name + "	" + vol.ToString("0.00"));
     }
 
     bool Grab()

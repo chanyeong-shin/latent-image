@@ -10,7 +10,7 @@ public static class Flow3Dev
 {
     static Flow3Dev() { EditorApplication.playModeStateChanged += Changed; }
 
-    public static string Go(string step, float intox, string route, string run, string script, string root = "Temp/t/")
+    public static string Go(string step, float intox, string route, string run, string script, string root = "Temp/t/", bool fast = false)
     {
         if (EditorApplication.isPlaying) return "already playing: Flow3Dev.Stop() first";
         if (!string.IsNullOrEmpty(step))
@@ -23,6 +23,7 @@ public static class Flow3Dev
         SessionState.SetString("flow3dev_run", run);
         SessionState.SetString("flow3dev_script", script);
         SessionState.SetString("flow3dev_root", root);
+        SessionState.SetBool("flow3dev_fast", fast);
         EditorApplication.isPlaying = true;
         return "entering play: " + step + " / " + run;
     }
@@ -36,6 +37,7 @@ public static class Flow3Dev
         if (string.IsNullOrEmpty(script)) return;
         SessionState.EraseString("flow3dev_script");
         Flow3Play.Root = SessionState.GetString("flow3dev_root", "Temp/t/");
+        Flow3.DevFast = SessionState.GetBool("flow3dev_fast", false);      // timers ten times faster
         Flow3Play.Run(SessionState.GetString("flow3dev_run", "T"), script);
     }
 }

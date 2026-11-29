@@ -39,6 +39,44 @@ public static class Sfx
         return c;
     }
 
+    // ---- 3판: sounds that go on (the fan, the timer, his breath, the ringing, the radio upstairs), several at once.
+    // Each has its own voice; Loop() sets the loudness it should have and Tick() (every frame, from Flow3) moves it
+    // there over `fade` seconds. Loudness 0: it fades out and stops.
+    class LoopVoice { public AudioSource src; public float want, fade = 0.5f; }
+    static readonly Dictionary<string, LoopVoice> loops = new Dictionary<string, LoopVoice>();
+    public static void Loop(string name, float volume, float fade = 0.5f)
+    {
+        Ensure();
+        if (!loops.TryGetValue(name, out var v) || v.src == null)
+        {
+            if (volume <= 0f) return;
+            var c = Clip(name); if (c == null) return;
+            var go = new GameObject("Loop_" + name); go.transform.SetParent(host.transform, false);
+            v = new LoopVoice { src = go.AddComponent<AudioSource>() };
+            v.src.clip = c; v.src.loop = true; v.src.playOnAwake = false; v.src.spatialBlend = 0f; v.src.volume = 0f;
+            loops[name] = v;
+        }
+        if ((v.want <= 0f) != (volume <= 0f)) Played?.Invoke((volume > 0f ? "loop+ " : "loop- ") + name, volume, false, true);
+        v.want = Mathf.Max(0f, volume); v.fade = Mathf.Max(0.01f, fade);
+        if (volume > 0f && !v.src.isPlaying) v.src.Play();
+    }
+    public static void StopLoop(string name, float fade = 0.05f) => Loop(name, 0f, fade);
+    public static void StopAllLoops() { foreach (var k in new List<string>(loops.Keys)) Loop(k, 0f, 0.05f); }
+    public static void Tick(float dt)
+    {
+        foreach (var v in loops.Values)
+        {
+            if (v.src == null) continue;
+            float full = Mathf.Max(v.want, v.src.volume, 0.05f);
+            v.src.volume = Mathf.MoveTowards(v.src.volume, v.want, dt / v.fade * full);
+            if (v.want <= 0f && v.src.volume <= 0.0005f && v.src.isPlaying) v.src.Stop();
+        }
+        for (int i = later.Count - 1; i >= 0; i--)
+            if (Time.time >= later[i].at) { var l = later[i]; later.RemoveAt(i); if (l.at3d.HasValue) PlayAt(l.name, l.at3d.Value, l.vol); else Play(l.name, l.vol); }
+    }
+    static readonly List<(float at, string name, float vol, Vector3? at3d)> later = new List<(float, string, float, Vector3?)>();
+    public static void PlayIn(float seconds, string name, float volume = 1f, Vector3? at = null) { Ensure(); later.Add((Time.time + seconds, name, volume, at)); }
+
     public static void Play(string name, float volume = 1f, bool inMemory = false)
     {
         Ensure();

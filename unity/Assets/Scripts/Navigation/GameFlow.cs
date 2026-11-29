@@ -621,7 +621,7 @@ public class GameFlow : MonoBehaviour
         }
         if (leaf != null) leaf.localRotation = Quaternion.identity;
         if (seal != null) seal.gameObject.SetActive(true);
-        Sfx.Play("door_slam", 1f);
+        Sfx.Play(UseFlow3 ? "door_slam_3" : "door_slam", UseFlow3 ? 0.75f : 1f);
         if (introStairLight != null) { introStairLight.color = introStairColor; introStairLight.intensity = introStairI; }
         if (!UseFlow3) Caption("[쾅]", 1.5f);              // 3판 b-01: no caption on the slam
         shake = 0.25f;
@@ -681,10 +681,10 @@ public class GameFlow : MonoBehaviour
         {
             if (UseFlow3)
             {
-                if (!string.IsNullOrEmpty(IntroCaptions3[1])) Caption(IntroCaptions3[1], 1.6f);   // a breath at the door
+                if (!string.IsNullOrEmpty(IntroCaptions3[1])) { Caption(IntroCaptions3[1], 1.6f); Sfx.Play("breath_out", 0.45f); }   // a breath at the door
                 yield return new WaitForSeconds(2.0f);
                 if (!string.IsNullOrEmpty(IntroCaptions3[2])) Caption(IntroCaptions3[2], 2.5f);
-                Sfx.Play("lever_lock", 0.7f);
+                Sfx.Play(UseFlow3 ? "door_open_heavy" : "lever_lock", UseFlow3 ? 0.55f : 0.7f);
             }
             else Caption("[무거운 철문 여는 소리]", 2.5f);
             if (seal != null) seal.gameObject.SetActive(false);

@@ -1,0 +1,60 @@
+0.0	-	0.00	cmd	title
+0.8	-	0.00	shot	001_x_title_paper.png
+2.5	-	0.00	shot	002_x_title_coming.png
+4.7	-	0.00	shot	003_x_title_words.png
+7.3	-	0.00	state	title open True, remembered ending 'stay'
+7.3	-	0.00	shot	004_x_title.png
+7.3	-	0.00	cmd	start
+7.7	-	0.00	shot	005_x_start_red.png
+9.0	a-03/0	0.00	cmd	wait 14
+9.0	a-03/0	0.00	STEP	a-03
+9.6	a-03/0	0.00	sfx	loop+ radio_upstairs_loop	0.22
+9.6	a-03/0	0.00	sfx	dinner_spoon_bowl	0.35
+9.6	a-03/0	0.00	caption	[라디오 소리. 수저가 그릇에 닿는다]
+12.4	a-03/0	0.00	sfx	glass_down	0.40
+12.4	a-03/0	0.00	caption	[잔을 내려놓는 소리]
+13.8	a-03/0	0.00	line:Named:아빠	내일 1층 싹 비울 거니까 그렇게 알아라.
+19.3	a-03/0	0.00	line:Named:아빠	뭘 그렇게 쳐다봐?
+23.0	a-03/0	0.00	cmd	shot s00
+23.0	a-03/0	0.00	shot	006_a-03_s00.png
+23.0	a-03/0	0.00	cmd	wait 0.7
+23.6	a-03/0	0.00	line:Named:아빠	애초에 그날 네가 사..만 안 했어도!!!!
+23.7	a-03/0	0.00	cmd	shot s01
+23.7	a-03/0	0.00	shot	007_a-03_s01.png
+23.7	a-03/0	0.00	cmd	wait 0.7
+24.4	a-03/0	0.00	cmd	shot s02
+24.4	a-03/0	0.00	shot	008_a-03_s02.png
+24.4	a-03/0	0.00	cmd	wait 0.7
+24.7	a-03/0	0.00	sfx	ear_muffle	0.50
+25.1	a-03/0	0.00	cmd	shot s03
+25.1	a-03/0	0.00	shot	009_a-03_s03.png
+25.1	a-03/0	0.00	cmd	wait 0.7
+25.8	a-03/0	0.00	cmd	shot s04
+25.9	a-03/0	0.00	shot	010_a-03_s04.png
+25.9	a-03/0	0.00	cmd	wait 0.7
+26.6	a-03/0	0.00	cmd	shot s05
+26.6	a-03/0	0.00	shot	011_a-03_s05.png
+26.6	a-03/0	0.00	cmd	wait 0.7
+27.3	a-03/0	0.00	cmd	shot s06
+27.3	a-03/0	0.00	shot	012_a-03_s06.png
+27.3	a-03/0	0.00	cmd	wait 0.7
+27.7	a-03/0	0.00	sfx	chair_drag	0.45
+28.0	a-03/0	0.00	cmd	shot s07
+28.0	a-03/0	0.00	shot	013_a-03_s07.png
+28.0	a-03/0	0.00	cmd	wait 0.7
+28.5	a-03/0	0.00	sfx	door_slam_3	0.23
+28.7	a-03/0	0.00	cmd	shot s08
+28.7	a-03/0	0.00	shot	014_a-03_s08.png
+28.7	a-03/0	0.00	cmd	wait 0.7
+29.5	a-03/0	0.00	cmd	shot s09
+29.5	a-03/0	0.00	shot	015_a-03_s09.png
+29.5	a-03/0	0.00	cmd	wait 0.7
+30.2	a-03/0	0.00	cmd	shot s10
+30.2	a-03/0	0.00	shot	016_a-03_s10.png
+30.2	a-03/0	0.00	cmd	wait 0.7
+30.5	a-03/0	0.00	sfx	steps_stairs_self	0.50
+30.5	a-03/0	0.00	line:Mono	이것만 인화하면 알 수 있을 거야.
+30.9	a-03/0	0.00	cmd	shot s11
+30.9	a-03/0	0.00	shot	017_a-03_s11.png
+30.9	a-03/0	0.00	cmd	DONE
+37.5	a-04/0	0.00	sfx	shutter_3	0.65

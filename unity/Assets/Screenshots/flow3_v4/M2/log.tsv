@@ -1,0 +1,79 @@
+0.0	-	0.00	cmd	wait 6
+3.7	h-01#2/0	2.10	sfx	loop+ breath_loop_2	0.30
+3.7	h-01#2/0	2.10	sfx	loop+ tinnitus_loop	0.12
+3.7	h-01#2/0	2.10	STEP	h-01#2
+4.1	h-01#2/0	2.10	line:Thought	상이 다 떠올랐다. 옆 통으로 옮기자.
+5.5	h-01#2/0	2.10	line:Thought	서둘러야 한다.
+6.1	h-01#2/0	2.10	cmd	click P07_dev_tray_3
+6.1	h-01#2/0	2.10	aim	P07_dev_tray_3 from (0.9,-0.4) dist 1.20 pitch 33 -> aimed P07_dev_tray_3 label '물' action True
+6.5	h-01#2/0	2.10	shot	001_h-01p2_aim_P07_dev_tray_3.png
+6.6	h-01#2/0	2.45	cmd	wait 1.8
+6.9	h-01#2/0	2.45	objective	인화지를 약 세 가지에 차례로 담그기
+7.4	h-01#2/0	2.46	line:Mono	코가 맵다. 뭐가 섞였나 봐.
+7.4	h-01#2/0	2.46	caption	[기침]
+8.4	h-01#2/0	2.46	cmd	shot wrong1_cough
+8.4	h-01#2/0	2.46	shot	002_h-01p2_wrong1_cough.png
+8.4	h-01#2/0	2.46	cmd	wait 2.2
+10.2	h-01#2/0	2.46	caption	[숨소리가 커진다]
+10.2	h-01#2/0	2.46	voice	또 틀렸네.
+10.6	h-01#2/0	2.46	cmd	shot k03_right
+10.7	h-01#2/0	2.46	shot	003_h-01p2_k03_right.png
+10.7	h-01#2/0	2.46	cmd	wait 3
+12.6	h-01#2/0	2.46	sfx	tinnitus_3	0.50
+12.6	h-01#2/0	2.46	caption	[귀가 울린다]
+12.6	h-01#2/0	2.46	caption	[매캐한 냄새, 기침]
+13.7	h-01#2/0	2.46	cmd	shot k03_breath
+13.7	h-01#2/0	2.47	shot	004_h-01p2_k03_breath.png
+13.7	h-01#2/0	2.47	cmd	wait 5.6
+14.9	h-01#2/0	2.47	voice	앞을 봤어야지.
+17.3	h-01#2/0	2.47	caption	[내 숨소리]
+19.3	h-01#2/0	2.47	cmd	shot k03_left
+19.3	h-01#2/0	2.47	shot	005_h-01p2_k03_left.png
+19.3	h-01#2/0	2.47	cmd	wait 4.6
+23.3	h-01#2/0	2.48	voice	또 뒤도 안 보고.
+23.9	h-01#2/0	2.48	cmd	shot k03_mono
+24.0	h-01#2/0	2.48	shot	006_h-01p2_k03_mono.png
+24.0	h-01#2/0	2.48	cmd	wait 2.8
+25.7	h-01#2/0	2.48	caption	[내 숨소리]
+26.8	h-01#2/0	2.48	cmd	shot k03_bottom
+26.8	h-01#2/0	2.48	shot	007_h-01p2_k03_bottom.png
+26.8	h-01#2/0	2.48	cmd	wait 3
+28.0	h-01#2/0	2.49	line:Mono	아무도 없어. 문은 잠갔어.
+29.8	h-01#2/0	2.49	cmd	click P07_dev_tray_3
+29.9	h-01#2/0	2.49	aim	P07_dev_tray_3 from (0.9,-0.4) dist 1.20 pitch 33 -> aimed P07_dev_tray_3 label '물' action True
+30.3	h-01#2/0	2.49	shot	008_h-01p2_aim_P07_dev_tray_3.png
+30.3	h-01#2/0	2.84	cmd	wait 2.2
+31.1	h-01#2/0	2.84	voice	앞을 봤어야지.
+31.1	h-01#2/0	2.84	line:Mono	코가 맵다. 뭐가 섞였나 봐.
+31.1	h-01#2/0	2.84	caption	[기침]
+32.5	h-01#2/0	2.84	cmd	shot wrong2_eyes
+32.6	h-01#2/0	2.84	shot	009_h-01p2_wrong2_eyes.png
+32.6	h-01#2/0	2.84	cmd	wait 7
+34.0	h-01#2/0	2.85	voice	또 틀렸네.
+34.0	h-01#2/0	2.85	line:Mono	눈이 따갑다.
+36.2	h-01#2/0	2.85	caption	[숨소리가 커진다]
+38.6	h-01#2/0	2.85	sfx	tinnitus_3	0.50
+38.6	h-01#2/0	2.85	caption	[귀가 울린다]
+39.6	h-01#2/0	2.85	cmd	click P07_dev_tray_3
+39.6	h-01#2/0	2.85	aim	P07_dev_tray_3 from (0.9,-0.4) dist 1.20 pitch 33 -> aimed P07_dev_tray_3 label '물' action True
+40.0	h-01#2/0	2.85	shot	010_h-01p2_aim_P07_dev_tray_3.png
+40.1	h-01#2/-1	3.00	sfx	loop- breath_loop_2	0.00
+40.1	h-01#2/-1	3.00	sfx	loop+ breath_loop_3	0.40
+40.1	h-01#2/-1	3.00	caption	[소리가 꺼진다]
+40.1	h-01#2/-1	3.00	cmd	wait 1.0
+41.1	h-01#2/-1	3.00	cmd	shot rewind_quiet
+41.1	h-01#2/-1	3.00	shot	011_h-01p2_rewind_quiet.png
+41.1	h-01#2/-1	3.00	cmd	wait 1.4
+42.5	h-01#2/-1	2.10	sfx	loop+ breath_loop_2	0.30
+42.5	h-01#2/-1	2.10	sfx	loop- breath_loop_3	0.00
+42.5	h-01#2/-1	2.10	cmd	shot rewind_white
+42.5	h-01#2/-1	2.10	shot	012_h-01p2_rewind_white.png
+42.5	h-01#2/-1	2.10	cmd	wait 1.6
+44.1	h-01#2/-1	2.10	cmd	shot rewind_rise
+44.2	h-01#2/-1	2.10	shot	013_h-01p2_rewind_rise.png
+44.2	h-01#2/-1	2.10	cmd	wait 2.6
+44.7	h-01#2/-1	2.10	line:Named:엄마	현상액은 물 두 번에 약 한 번 넣으면 돼.
+46.7	h-01#2/0	2.11	line:Thought	상이 다 떠올랐다. 옆 통으로 옮기자.
+46.8	h-01#2/0	2.11	cmd	shot rewind_back
+46.8	h-01#2/0	2.11	shot	014_h-01p2_rewind_back.png
+46.8	h-01#2/0	2.11	cmd	DONE
