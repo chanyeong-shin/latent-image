@@ -182,13 +182,10 @@ public static class Room3Setup
         for (int i = 0; i < 9; i++) map["T07_note_" + i] = Paper("T07_note_" + i, Tex("T07_note_" + Notes[i]), true);
         for (int i = 0; i < 5; i++)
         {
-            // the tape patch on the bottle is 78 degrees of its round x 1.9 cm (2.84 : 1) while mother's tape pictures
-            // are 2 : 1 to 1 : 1 with her warnings under the name. The patch shows the band with the name, unstretched
-            // (the warnings are on her order sheet and notes).
+            // the tape patch (room_layout_3판_v2): 6.6 x 3.8 cm (1.74 : 1), the toner bottle's 6.6 x 3.2 cm (2.06 : 1).
+            // Mother's tape pictures are 2 : 1 to 1 : 1: shown whole and unstretched, the rest of the patch cut away.
             var tape = Tex("T08_label_" + Chem[i]);
-            float band = (1.9f / 5.4f) * tape.width / tape.height;                  // the part of the picture's height that fits
-            float top = tape.height == tape.width ? 0.05f : tape.height * 4 == tape.width * 3 ? 0.04f : (1f - band) / 2f;   // the name: near the top, or centred on the short tapes
-            var ts = new Vector2(1f, band); var of = new Vector2(0f, 1f - band - top);
+            Fit((float)tape.width / tape.height, i == 3 ? 6.6f / 3.2f : 6.6f / 3.8f, out var ts, out var of);
             map["T08_tape_" + i] = Paper("T08_tape_" + i, tape, true, ts, of);
             if (i < 3) map["T08_tape_storage_" + i] = Paper("T08_tape_storage_" + i, tape, true, ts, of);
             map["T08_label_" + i] = Paper("T08_label_" + i, Tex(Factory[i]), false, null, null, 0.3f);
@@ -241,23 +238,6 @@ public static class Room3Setup
             // flat papers throw no shadow of their own onto what they lie on (z-fight-like dark edges)
             if (ms.Length == 1 && ms[0] != null && AssetDatabase.GetAssetPath(ms[0]).StartsWith(MatDir) && !ms[0].name.StartsWith("g3_") && ms[0].name != "P14_light_box__opal")
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
-        }
-
-        // --- the breakers: cream bodies with black slots read as three letters "C" from across the room, and the
-        // one lever that is down could not be told from the others. Dark bodies, pale levers.
-        var brkBody = Plain("N04_breaker_body", new Color(0.13f, 0.12f, 0.11f), 0.35f);
-        var brkLever = Plain("N04_breaker_lever", new Color(0.86f, 0.82f, 0.7f), 0.3f);
-        foreach (var r in room.GetComponentsInChildren<Renderer>(true))
-        {
-            if (!r.name.StartsWith("N04_breaker_box")) continue;
-            var ms = r.sharedMaterials;
-            for (int i = 0; i < ms.Length; i++)
-            {
-                if (ms[i] == null) continue;
-                if (r.name.Contains("__lever_")) ms[i] = brkLever;
-                else if (ms[i].name == "g3_paint_cream") ms[i] = brkBody;
-            }
-            r.sharedMaterials = ms;
         }
 
         // --- shapes: some planes came out portrait where their picture is landscape (or the other way round).
