@@ -4,7 +4,7 @@
 
   "labels": [
     { "id": "R04_door_handle", "label": "철문 손잡이" },
-    { "id": "N05_door_bolt", "label": "빗장" },
+    { "id": "N05_door_bolt", "label": "잠금쇠" },
     { "id": "F14_safelight", "label": "안전등" },
     { "id": "N03_fan_switch", "label": "환풍기 스위치" },
     { "id": "N02_fan_cover", "label": "환풍기 덮개" },
@@ -486,24 +486,24 @@
             { "k": "thought", "t": "확대기의 필름에는 아직 두 컷이 남아 있다.", "key": "h-02-r4-t2", "has": "fork_clear", "w": 1.5, "fx": "look:F05_enlarger" },
 
             { "k": "fx", "fx": "objective_off", "has": "fork_drunk" },
-            { "k": "fx", "fx": "look:F05_enlarger", "has": "fork_drunk", "w": 1 },
-            { "k": "voice", "t": "뭘 그렇게 쳐다봐?", "key": "h-02-r4-n1", "has": "fork_drunk", "sec": -1, "w": 1.2 },
-            { "k": "voice", "t": "애초에 그날 네가 사진만 안 찍었어도.", "key": "h-02-r4-n2", "has": "fork_drunk", "sec": -1, "w": 1.6 },
-            { "k": "voice", "t": "네가 찍자고 했잖아.", "key": "h-02-r4-n3", "has": "fork_drunk", "sec": -1, "w": 1.5 },
-            { "k": "voice", "t": "너 때문이야.", "key": "h-02-r4-n4", "has": "fork_drunk", "sec": -1, "w": 1.3 },
-            { "k": "voice", "t": "그걸 뽑아서 뭘 어쩌게.", "key": "h-02-r4-n5", "has": "fork_drunk", "sec": -1, "w": 1.2 },
-            { "k": "voice", "t": "너만 아니었어도.", "key": "h-02-r4-n6", "has": "fork_drunk", "sec": -1, "w": 1.0 },
-            { "k": "sound", "t": "[찰랑이는 소리가 멎는다]", "key": "k-04-r3-s1", "has": "fork_drunk", "w": 1.4, "sec": 1.6 },
-            { "k": "sound", "t": "[귀 울림이 멎는다]", "key": "k-04-r3-s2", "has": "fork_drunk", "w": 1.6, "sec": 1.8 },
-            { "k": "voice", "t": "거기 두 칸 남았잖아.", "key": "k-04-r3-vd", "has": "fork_drunk", "sec": -1, "w": 2.4, "fx": "glow:F05_enlarger" },
-            { "k": "voice", "t": "쟤는 못 봐.", "key": "k-04-r3-va", "has": "fork_drunk", "sec": -1, "w": 2.6, "pos": "left" },
-            { "k": "voice", "t": "그래, 쟤는 끝까지 못 봐.", "key": "k-04-r3-vb", "has": "fork_drunk", "sec": -1, "w": 1.2, "pos": "right" },
-            { "k": "voice", "t": "찢어 버려.", "key": "h-02-r4-n7", "has": "fork_drunk", "sec": -1, "w": 2.6, "pos": "center" },
+            { "k": "fx", "fx": "zoom:30:1.2,stand:1.3/-1.7:1.93/1.4/-2.3:1.2", "has": "fork_drunk", "w": 0.6 },
+            { "k": "nag", "t": "뭘 그렇게 쳐다봐?", "key": "h-02-r4-n1", "has": "fork_drunk", "w": 0.8 },
+            { "k": "nag", "t": "애초에 그날 네가 사진만 안 찍었어도.", "key": "h-02-r4-n2", "has": "fork_drunk" },
+            { "k": "nag", "t": "네가 찍자고 했잖아.", "key": "h-02-r4-n3", "has": "fork_drunk" },
+            { "k": "sound", "t": "[찰랑이는 소리가 멎는다]", "key": "k-04-r3-s1", "has": "fork_drunk", "w": 0.2, "sec": 1.2 },
+            { "k": "sound", "t": "[귀 울림이 멎는다]", "key": "k-04-r3-s2", "has": "fork_drunk", "w": 1.4, "sec": 1.2 },
+            { "k": "voice", "t": "거기 두 칸 남았잖아.", "key": "k-04-r3-vd", "has": "fork_drunk", "sec": -1, "w": 2.2, "pos": "50/63", "size": 1.89, "fx": "glow:F05_enlarger:7:14" },
+            { "k": "nag", "t": "너 때문이야.", "key": "h-02-r4-n4", "has": "fork_drunk", "w": 1.4 },
+            { "k": "voice", "t": "쟤는 못 봐.", "key": "k-04-r3-va", "has": "fork_drunk", "sec": -1, "pos": "9/42", "size": 1.49 },
+            { "k": "nag", "t": "그걸 뽑아서 뭘 어쩌게.", "key": "h-02-r4-n5", "has": "fork_drunk" },
+            { "k": "voice", "t": "그래, 쟤는 끝까지 못 봐.", "key": "k-04-r3-vb", "has": "fork_drunk", "sec": -1, "pos": "88/32", "size": 1.49 },
+            { "k": "nag", "t": "너만 아니었어도.", "key": "h-02-r4-n6", "has": "fork_drunk" },
+            { "k": "voice", "t": "찢어 버려.", "key": "h-02-r4-n7", "has": "fork_drunk", "sec": 2.9, "w": 0.6, "pos": "center" },
             { "k": "voice", "t": "찢어 버려.", "key": "k-04-r3-vc", "has": "fork_drunk", "sec": -1, "w": 3.0, "pos": "center2" },
-            { "k": "sound", "t": "[필름이 찢어지는 소리]", "key": "h-02-r4-tear", "has": "fork_drunk", "w": 3.0, "sfx": "paper_tear", "fx": "r:tear_film", "sec": 2.2 },
-            { "k": "fx", "fx": "voices_clear", "has": "fork_drunk", "w": 0.2 },
-            { "k": "mono", "t": "나도 아니까 닥쳐!!!", "key": "h-02-r4-m3", "has": "fork_drunk", "w": 0.8, "fx": "shake" },
-            { "k": "thought", "t": "확대기는 비었다. 필름 두 칸이 찢어져 바닥에 떨어져 있다. 웃는 사진은 그대로다.", "key": "h-02-r4-t4", "has": "fork_drunk", "w": 2.5 }
+            { "k": "sound", "t": "[필름이 찢어지는 소리]", "key": "h-02-r4-tear", "has": "fork_drunk", "w": 2.4, "sfx": "paper_tear", "fx": "shake,r:tear_film", "sec": 1.6 },
+            { "k": "fx", "fx": "voices_clear", "has": "fork_drunk", "w": 0.1 },
+            { "k": "mono", "t": "나도 아니까 닥쳐!!!", "key": "h-02-r4-m3", "has": "fork_drunk", "w": 1.6, "fx": "zoom:0:0.8" },
+            { "k": "thought", "t": "확대기는 비었다. 필름 두 칸이 찢어져 바닥에 떨어져 있다. 웃는 사진은 그대로다.", "key": "h-02-r4-t4", "has": "fork_drunk", "w": 0.4 }
           ] }
       ]
     },
@@ -553,73 +553,83 @@
       ]
     },
     {
-      "id": "j-06", "part": 2, "title": "'그대로 살기' 엔딩: 계단에서, 라디오 소리 속에 끝난다", "ending": "stay",
+      "id": "j-06", "part": 2, "title": "'그대로 살기' 엔딩 (시안 5): 문을 열고 계단을 올라간다. 화면은 계단에 머물고, 라디오 소리 속에 꺼진다", "ending": "stay",
       "acts": [
         { "how": "auto", "hold": true, "before": [
-          { "k": "sound", "t": "[철컥]", "key": "j-06-r5-s1", "sfx": "lever_lock", "fx": "door_open", "sec": 1.6 },
-          { "k": "thought", "t": "찬 공기가 들어온다. 숨이 편해진다.", "key": "j-06-r5-t2", "w": 1.6 },
-          { "k": "sound", "t": "[계단을 올라가는 발소리]", "key": "j-06-r5-s2", "w": 0.8, "sfx": "steps_stairs", "fx": "black", "sec": 3 },
-          { "k": "sound", "t": "[위층에서 라디오 소리가 새어 나온다]", "key": "j-06-r5-dad", "w": 3.4, "sec": 3.5 },
-          { "k": "thought", "t": "아빠 방에는 불이 켜져 있다.", "key": "j-06-r5-t3", "w": 1.5 },
+          { "k": "sound", "t": "[철컥]", "key": "j-06-r5-s1", "sfx": "lever_lock", "fx": "door_open", "sec": 1.2 },
+          { "k": "thought", "t": "찬 공기가 들어온다. 숨이 편해진다.", "key": "j-06-r5-t2", "w": 1.4, "sec": 2.6 },
+          { "k": "sound", "t": "[계단을 올라가는 발소리]", "key": "j-06-r5-s2", "w": 0.6, "sfx": "steps_stairs", "vol": 0.4, "fx": "r:climb", "sec": 2.2 },
+          { "k": "sound", "t": "[위층에서 라디오 소리가 새어 나온다]", "key": "j-06-r5-dad", "w": 3.2, "sec": 3.0 },
+          { "k": "thought", "t": "아빠 방에는 불이 켜져 있다.", "key": "j-06-r5-t3", "w": 3.4, "sec": 2.8 },
           { "k": "thought", "t": "...", "key": "j-06-r5-t3b" },
-          { "k": "thought", "t": "변한 것은 없다. 내일도 오늘 같을 것이다.", "key": "j-06-r5-t4", "w": 1 },
-          { "k": "fx", "w": 2 }
+          { "k": "fx", "fx": "still", "w": 0.5 },
+          { "k": "fx", "fx": "black", "w": 0.2 },
+          { "k": "thought", "t": "변한 것은 없다. 내일도 오늘 같을 것이다.", "key": "j-06-r5-t4", "w": 1.2, "sec": 3.6 },
+          { "k": "fx", "w": 1.2 }
         ] }
       ]
     },
     {
-      "id": "j-01", "title": "살해 엔딩 앞: 자책, 목소리가 뒷말을 잇는다, 사진이 찢어진다",
+      "id": "j-01", "title": "살해 엔딩 앞 (시안 2): 자책, 목소리가 뒷말을 잇는다(갈수록 자막 옆으로 붙는다), 흰 금이 내려가고 사진이 찢어진다",
       "acts": [
         { "how": "auto", "hold": true, "fx": "objective_off", "before": [
-          { "k": "fx", "fx": "r:face_prints", "w": 0.6 },
-          { "k": "mono", "t": "왜 그때 날 구한 거야 엄마.", "key": "j-01-r2-u1", "w": 1 },
-          { "k": "voice", "t": "네가 그날 사진만 안 찍었어도.", "key": "j-01-r2-v1", "min": 0, "sec": 3, "pos": "right" },
-          { "k": "mono", "t": "그 이후로 괴로운 일뿐이었다고.", "key": "j-01-r2-u2", "w": 0.6 },
-          { "k": "mono", "t": "마지막에는 엄마도 날 원망했을 거잖아.", "key": "j-01-r2-u3", "w": 0.4 },
-          { "k": "voice", "t": "..원망했지. 당연히.", "key": "j-01-r2-v2", "min": 0, "sec": 3, "pos": "near" },
-          { "k": "mono", "t": "엄마... 엄마 미안해... 미안해...", "key": "j-01-r2-u4", "w": 0.8 },
-          { "k": "voice", "t": "..미안해. 내가 미안해.", "key": "j-01-r2-v3", "min": 0, "sec": 3, "pos": "near" },
-          { "k": "mono", "t": "이제는 다 끝내고 싶어...", "key": "j-01-r2-u5", "w": 0.8 },
-          { "k": "voice", "t": "..끝내고 싶어.", "key": "j-01-r2-v4", "min": 0, "sec": 3.2, "pos": "near" },
-          { "k": "sound", "t": "[사진이 찢어진다]", "key": "j-01-r2-tear", "w": 3.2, "sfx": "paper_tear", "fx": "r:tear_photo", "sec": 2.2 },
-          { "k": "fx", "fx": "black", "w": 2.4 }
+          { "k": "fx", "fx": "ghost:3,r:face_prints,zoom:15:1.0,stand:1.15/0.45:1.15/1.86/-0.6:1.0", "w": 0.4 },
+          { "k": "mono", "t": "왜 그때 날 구한 거야 엄마.", "key": "j-01-r2-u1", "w": 1.0, "sec": 2.6, "nw": true },
+          { "k": "voice", "t": "네가 그날 사진만 안 찍었어도.", "key": "j-01-r2-v1", "min": 0, "w": 1.0, "sec": 1.8, "pos": "84/20" },
+          { "k": "mono", "t": "그 이후로 괴로운 일뿐이었다고.", "key": "j-01-r2-u2", "w": 2.0, "sec": 2.6, "nw": true },
+          { "k": "mono", "t": "마지막에는 엄마도 날 원망했을 거잖아.", "key": "j-01-r2-u3", "w": 2.8, "sec": 3.0, "nw": true },
+          { "k": "voice", "t": "..원망했지. 당연히.", "key": "j-01-r2-v2", "min": 0, "w": 1.8, "sec": 1.6, "pos": "72/69" },
+          { "k": "mono", "t": "엄마... 엄마 미안해... 미안해...", "key": "j-01-r2-u4", "w": 1.6, "sec": 3.2, "nw": true },
+          { "k": "voice", "t": "..미안해. 내가 미안해.", "key": "j-01-r2-v3", "min": 0, "w": 1.6, "sec": 1.8, "pos": "67/72" },
+          { "k": "mono", "t": "이제는 다 끝내고 싶어...", "key": "j-01-r2-u5", "w": 1.8, "sec": 3.0, "nw": true },
+          { "k": "voice", "t": "..끝내고 싶어.", "key": "j-01-r2-v4", "min": 0, "w": 0.8, "sec": 2.0, "pos": "join" },
+          { "k": "fx", "fx": "crack", "w": 2.4 },
+          { "k": "sound", "t": "[사진이 찢어진다]", "key": "j-01-r2-tear", "w": 1.2, "sfx": "paper_tear", "fx": "r:tear_photo", "sec": 1.6 },
+          { "k": "fx", "fx": "black", "w": 2.8 }
         ] }
       ]
     },
     {
-      "id": "j-03", "title": "살해 엔딩: 검정 + 발소리 → 기사가 한 줄씩 → 바닥의 찢어진 사진과 필름", "ending": "murder",
+      "id": "j-03", "title": "살해 엔딩 (시안 3): 검정 + 철컥(한쪽에 새벽빛) + 발소리 → 신문이 한 줄씩 → 바닥의 찢어진 조각을 가까이 내려다봄", "ending": "murder",
       "acts": [
         { "how": "auto", "hold": true, "before": [
-          { "k": "fx", "fx": "voices_clear" },
-          { "k": "sound", "t": "[철컥]", "key": "j-03-r3-door", "w": 1.2, "sfx": "lever_lock", "sec": 1.8 },
-          { "k": "sound", "t": "[계단을 올라가는 발소리]", "key": "j-03-r3-steps", "w": 2, "sfx": "steps_stairs", "sec": 3.6 },
-          { "k": "sound", "t": "[발소리가 멎는다]", "key": "j-03-r3-stop", "w": 4, "sec": 2 },
+          { "k": "fx", "fx": "voices_clear,ghost:0,zoom:0:0.1" },
+          { "k": "sound", "t": "[철컥]", "key": "j-03-r3-door", "w": 1.2, "sfx": "lever_lock", "fx": "dawn:8.4", "sec": 1.2 },
+          { "k": "sound", "t": "[계단을 올라가는 발소리]", "key": "j-03-r3-steps", "w": 2, "sfx": "steps_stairs", "sec": 2.6 },
+          { "k": "sound", "t": "[발소리가 멎는다]", "key": "j-03-r3-stop", "w": 4, "sec": 1.6 },
           { "k": "news", "t": "5월 8일 금요일", "key": "j-03-r3-n0", "w": 3.6 },
           { "k": "news", "t": "자택에서 부자 숨진 채 발견", "key": "j-03-r3-n1", "w": 1.6 },
           { "k": "news", "t": "8일 아침, 1층에 사진관이 딸린 주택에서\n50대 아버지와 아들이 숨진 채 발견됐다.", "key": "j-03-r3-n2", "w": 1.6 },
           { "k": "news", "t": "경찰은 외부에서 침입한 흔적은 없다고 밝혔다.", "key": "j-03-r3-n3", "w": 1.6 },
-          { "k": "fx", "w": 6, "fx": "news_clear,r:murder_still" },
-          { "k": "fx", "w": 5 }
+          { "k": "fx", "w": 4.6, "fx": "news_clear,r:murder_still" },
+          { "k": "fx", "w": 3.0, "fx": "still" },
+          { "k": "fx", "w": 0.6, "fx": "black" },
+          { "k": "fx", "w": 1.0 }
         ] }
       ]
     },
     {
-      "id": "j-02", "title": "희망 엔딩: 석 장을 보고, 문 옆 액자, 찰칵", "ending": "hope",
+      "id": "j-02", "title": "희망 엔딩 (시안 5): 가운데 웃는 사진 → 둘째를 들어 본다 → 셋째를 들면 표정이 드러난다 → 석 장을 쭉 → 문 옆 액자 → 찰칵", "ending": "hope",
       "acts": [
         { "how": "auto", "hold": true, "fx": "objective_off", "before": [
-          { "k": "fx", "fx": "r:face_prints", "w": 0.6 },
-          { "k": "mom", "t": "마음에 안 드는 컷이라도 오려 내지 않아도 돼.", "key": "j-02-r5-m1", "w": 5, "fx": "r:eyes" },
-          { "k": "mom", "t": "모아서 보면 하나의 멋진 이야기가 되거든.", "key": "j-02-r5-m2", "w": 0.8, "fx": "r:smile" },
-          { "k": "mono", "t": "엄마, 마지막에는 웃고 있었구나.", "key": "j-02-r5-d1", "w": 2.2 },
-          { "k": "mono", "t": "엄마. 나 아빠랑 다시 대화해 볼게.", "key": "j-02-r5-d2", "w": 1.6 },
-          { "k": "fx", "fx": "door_open", "sfx": "lever_lock", "w": 0.8 },
-          { "k": "fx", "fx": "look:R04_door_leaf" },
-          { "k": "mono", "t": "고마워 엄마.", "key": "j-02-r5-d3", "w": 2.2 },
-          { "k": "mono", "t": "사랑해.", "key": "j-02-r5-d4", "w": 0.4 },
-          { "k": "fx", "fx": "r:frame", "w": 0.8 },
-          { "k": "fx", "fx": "black", "w": 2.6 },
-          { "k": "sound", "t": "[찰칵]", "key": "j-02-r5-shut", "w": 2.2, "sfx": "shutter", "sec": 1.6 },
-          { "k": "fx", "w": 2 }
+          { "k": "fx", "fx": "zoom:20:0.8,r:face_prints", "w": 0.4 },
+          { "k": "fx", "fx": "zoom:46:0.6", "w": 3.0 },
+          { "k": "fx", "fx": "r:lift:1", "w": 0.6 },
+          { "k": "mom", "t": "마음에 안 드는 컷이라도 오려 내지 않아도 돼.", "key": "j-02-r5-m1", "w": 0.4, "sec": 3.2 },
+          { "k": "fx", "fx": "r:lift:2", "w": 0.2 },
+          { "k": "mom", "t": "모아서 보면 하나의 멋진 이야기가 되거든.", "key": "j-02-r5-m2", "w": 0.2, "sec": 3.2 },
+          { "k": "fx", "fx": "r:smile", "w": 0.1 },
+          { "k": "mono", "t": "엄마, 마지막에는 웃고 있었구나.", "key": "j-02-r5-d1", "w": 2.2, "sec": 3.0 },
+          { "k": "fx", "fx": "r:unlift", "w": 0.4 },
+          { "k": "mono", "t": "엄마. 나 아빠랑 다시 대화해 볼게.", "key": "j-02-r5-d2", "w": 1.6, "sec": 3.0, "nw": true, "fx": "r:pan_prints" },
+          { "k": "fx", "fx": "zoom:0:0.8,door_open", "sfx": "lever_lock", "vol": 0.6, "w": 3.4 },
+          { "k": "fx", "fx": "r:frame,zoom:22:4.5", "w": 1.3 },
+          { "k": "mono", "t": "고마워 엄마.", "key": "j-02-r5-d3", "w": 0.4, "sec": 2.0 },
+          { "k": "mono", "t": "사랑해.", "key": "j-02-r5-d4", "w": 0.4, "sec": 2.0 },
+          { "k": "fx", "fx": "still", "w": 1.0 },
+          { "k": "sound", "t": "[찰칵]", "key": "j-02-r5-shut", "w": 0.2, "sfx": "shutter", "fx": "flash", "sec": 1.4 },
+          { "k": "fx", "fx": "black", "w": 0.8 },
+          { "k": "fx", "w": 1.6 }
         ] }
       ]
     },
@@ -733,9 +743,13 @@
     { "id": "k-03", "title": "환청 ①: 2단계에서 처음 틀린 바로 뒤, 등 뒤에서",
       "groups": [
         { "name": "first_mistake", "lines": [
-          { "k": "voice", "t": "앞을 봤어야지.", "key": "k-03-r2-v1", "min": 2, "pos": "right", "sec": 2, "w": 1 },
-          { "k": "voice", "t": "또 뒤도 안 보고.", "key": "k-03-r2-v2", "min": 2, "pos": "left", "sec": 2, "w": 3 },
-          { "k": "mono", "t": "아무도 없어. 문은 잠갔어.", "key": "k-03-r2-mu", "min": 2, "w": 2.5 } ] }
+          { "k": "sound", "t": "[매캐한 냄새, 기침]", "key": "k-03-r2-cough", "min": 2, "sec": 1.8 },
+          { "k": "voice", "t": "앞을 봤어야지.", "key": "k-03-r2-v1", "min": 2, "pos": "98/46", "size": 2.03, "shy": true, "sec": 2.6, "w": 2.3 },
+          { "k": "sound", "t": "[내 숨소리]", "key": "k-03-r2-br", "min": 2, "w": 2.4, "sec": 2.0 },
+          { "k": "voice", "t": "또 뒤도 안 보고.", "key": "k-03-r2-v2", "min": 2, "pos": "2.5/40", "size": 2.03, "shy": true, "sec": 2.4, "w": 6.0 },
+          { "k": "sound", "t": "[내 숨소리]", "key": "k-03-r2-br", "min": 2, "w": 2.4, "sec": 1.6 },
+          { "k": "mono", "t": "아무도 없어. 문은 잠갔어.", "key": "k-03-r2-mu", "min": 2, "w": 2.2 },
+          { "k": "voice", "t": "앞을 봤어야지.", "key": "k-03-r2-v1", "min": 2, "pos": "50/97", "size": 2.29, "sec": 2.2, "w": 0.4 } ] }
       ] },
     { "id": "l-04", "title": "틀렸을 때: 몸으로만 돌아오고, 같은 단계에서 세 번 이어지면 되감기",
       "groups": [

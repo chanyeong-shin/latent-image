@@ -58,7 +58,7 @@ public class Flow3 : MonoBehaviour
     static bool devRead;
 
     // ------------------------------------------------------------------ table (JsonUtility)
-    [Serializable] public class Line { public string k, t, key, sfx, fx, has, lacks, route, pos; public float w, sec, vol; public int min, below; }
+    [Serializable] public class Line { public string k, t, key, sfx, fx, has, lacks, route, pos; public float w, sec, vol, size; public int min, below; public bool nw, shy; }      // nw: the next line does not wait for this one to leave
     // fx: what the wrong move does in the room (the wrong bottle is really poured); group: its lines, by name, from the step's groups
     [Serializable] public class Wrong { public string target, fx, group; public bool free; public float intox; public int skip; public Line[] lines; }
     [Serializable] public class Act
@@ -82,7 +82,9 @@ public class Flow3 : MonoBehaviour
     // ------------------------------------------------------------------ state
     class Ctx { public Step step; public Act act; public bool done, late, prompted; public int skip, nudge; public float began, deadline; public IFlowGesture gesture; }
     class Snapshot { public List<string> flags; public float intox; public int levelSeen; public bool k03Done, lvl3Said; }
-    class Voice { public string text, pos; public float until; public int slot; }
+    // shy: it stops the moment the head turns to look for it (k-03). nag: one of the sentences that crowd in at the fork.
+    class Voice { public string text, pos; public float until, size, from; public int slot, nag = -1; public bool shy; public Vector3 fwd; }
+    int nagN;
 
     GameFlow flow; InspectController insp; PlayerWalker walker; GameMenu menu; Room3 room;
     bool soberDue, mistakeBusy; Ghost3 ghost;
@@ -383,7 +385,7 @@ public class Flow3 : MonoBehaviour
         return true;
     }
 
-    static bool Queued(string k) => k == "thought" || k == "mono" || k == "mom" || k == "dad" || k == "paper";
+    static bool Queued(string k) => k == "thought" || k == "mono" || k == "mom" || k == "dad" || k == "paper" || k == "nag";
 
     IEnumerator Play(Line[] lines)
     {
@@ -398,7 +400,7 @@ public class Flow3 : MonoBehaviour
             if (!Empty(l.sfx)) Sfx.Play(l.sfx, l.vol > 0 ? l.vol : 1f);
             if (!Empty(l.fx)) yield return Fx(l.fx);
             Show(l);
-            if (Queued(l.k)) while (flow.LineBusy && !abort) yield return null;
+            if (Queued(l.k) && !l.nw) while (flow.LineBusy && !abort) yield return null;
         }
     }
 
@@ -426,7 +428,16 @@ public class Flow3 : MonoBehaviour
             case "dad": flow.Line3(GameFlow.LineKind.Named, l.t, "아빠", l.sec); break;
             case "paper": flow.Line3(GameFlow.LineKind.Paper, l.t, null, l.sec); break;
             case "sound": flow.Caption(l.t, l.sec > 0 ? l.sec : 3f); break;
-            case "voice": voices.Add(new Voice { text = l.t, pos = l.pos, slot = voiceSlot++, until = l.sec < 0 ? float.MaxValue : Time.time + (l.sec > 0 ? l.sec : 2f) }); break;
+            case "voice":
+                voices.Add(new Voice { text = l.t, pos = l.pos, slot = voiceSlot++, size = l.size, shy = l.shy, from = Time.time, fwd = insp.cam.transform.forward,
+                                       until = l.sec < 0 ? float.MaxValue : Time.time + (l.sec > 0 ? l.sec : 2f) });
+                break;
+            case "nag":
+                // h-02 시안 4 + k-04: the scolding comes in the place and shape of his own thoughts, one sentence a
+                // second, and each one stays behind on the screen, nearer the film than the last (they close in)
+                flow.Line3(GameFlow.LineKind.Thought, l.t, null, l.sec > 0 ? l.sec : 1f);
+                voices.Add(new Voice { text = l.t, slot = voiceSlot++, nag = nagN++, from = Time.time, until = float.MaxValue });
+                break;
             case "news": news.Add(l.t); break;
             case "todo": Debug.Log("Flow3: " + l.t); break;
         }
@@ -465,15 +476,21 @@ public class Flow3 : MonoBehaviour
                     break;
                 case "shake": flow.Shake(0.35f); break;
                 case "objective_off": objectiveOff = true; break;
-                case "voices_clear": voices.Clear(); break;
+                case "voices_clear": voices.Clear(); nagN = 0; break;
                 case "flag": GameState.Set(arg); break;
                 case "unflag": GameState.Unset(arg); break;
-                case "glow": flow.GlowOn(arg, new Color(1f, 0.86f, 0.62f), 60f, 3.5f); break;
+                case "glow":          // glow:id[:lumen[:seconds]]
+                    { var g = arg.Split(':'); flow.GlowOn(g[0], new Color(1f, 0.86f, 0.62f), g.Length > 1 ? Num(g[1], 60f) : 60f, g.Length > 2 ? Num(g[2], 3.5f) : 3.5f); }
+                    break;
                 case "look": LookAt(arg, 0f); break;
                 case "head_sag": LookAt(null, 0.45f); break;
                 case "head_down": LookAt(null, 1.5f); break;
                 case "paper": timedPaper = table.papers.FirstOrDefault(p => p.id == arg); paperUntil = Time.time + 8f; break;
-                case "news_clear": news.Clear(); break;
+                case "news_clear": news.Clear(); newsAt = new float[4]; break;
+                case "still": yield return Still(); break;                // the picture now on screen is kept: the title dissolves out of it (j-05)
+                case "crack": crackFrom = Time.time; crackRect = room != null ? room.PrintRect() : null; break;     // j-01: a white line runs down the photo (1.2 s)
+                case "dawn": dawnFrom = Time.time; dawnUntil = Time.time + Num(arg, 7.6f); break;                  // j-03: dawn light at one side of the black
+                case "ghost": ghostHold = Num(arg, 0f); break;            // endings: the doubled picture stays at this strength
                 case "mem": yield return Mem(arg); break;                 // a memory begins / ends (d-01, i-01, l-03)
                 case "cut": ShowCut(arg); break;                          // one shadow picture: res:x%:h%:seconds[:alpha[:fadeOut[:tag[:blink]]]]
                 case "cut_fade": ghost.FadeCuts(null, Num(arg, 0.85f)); break;
@@ -590,6 +607,20 @@ public class Flow3 : MonoBehaviour
         float from = rigK;
         for (float t = 0; t < 1; t += Time.deltaTime / Mathf.Max(0.01f, sec)) { RigScale(Mathf.Lerp(from, to, t)); yield return null; }
         RigScale(to);
+    }
+    // j-05 시안 4: the last picture of an ending is the first picture of the title
+    public static Texture2D EndStill; public static float EndStillZoom = 1f;
+    float crackFrom = -9f, dawnFrom = -99f, dawnUntil = -99f, ghostHold; Rect? crackRect;
+    IEnumerator Still()
+    {
+        bool was = GameFlow.HideOverlay;
+        GameFlow.HideOverlay = true;
+        yield return new WaitForEndOfFrame();
+        if (EndStill != null) Destroy(EndStill);
+        EndStill = ScreenCapture.CaptureScreenshotAsTexture();
+        if (EndStill != null) DontDestroyOnLoad(EndStill);
+        GameFlow.HideOverlay = was;
+        yield return null;
     }
     float baseFov, zoomGoal;
     IEnumerator Zoom(float fov, float sec)
@@ -951,12 +982,13 @@ public class Flow3 : MonoBehaviour
         }
         // the screen: darker at the edges from stage 2 (the doubled picture of k-01 comes with the art pass);
         // while focusing, the edges open as the picture gets sharp
-        float vig = Level >= 3 ? 0.34f : Level >= 2 ? 0.24f : 0f;
+        float vig = Level >= 3 ? 0.42f : Level >= 2 ? 0.32f : 0f;        // 시안 k-01: the edges darken at 2 and close in at 3
         var top = Top;
         if (focusing && top != null && top.gesture != null) vig = Mathf.Max(vig, (1f - top.gesture.Progress) * 0.5f);
         flow.Vignette = inEnding ? 0f : Mathf.MoveTowards(flow.Vignette, vig, Time.deltaTime * 0.6f);
         // k-01: the picture doubles (it clears over about six seconds once the fan runs: k-05 18.8 s)
-        if (ghost != null) ghost.Amount = inEnding ? 0f : Mathf.MoveTowards(ghost.Amount, intox, Time.deltaTime * 0.35f);
+        if (ghost != null) ghost.Amount = inEnding ? Mathf.MoveTowards(ghost.Amount, ghostHold, Time.deltaTime * 1.5f) : Mathf.MoveTowards(ghost.Amount, intox, Time.deltaTime * 0.35f);
+        foreach (var v in voices) if (v.shy && Vector3.Angle(v.fwd, insp.cam.transform.forward) > 11f) v.until = Mathf.Min(v.until, Time.time + 0.08f);
         voices.RemoveAll(v => v.until < Time.time);
         // l-03: a safety rule is given only to who looks at the thing for a while
         var aimed = insp.enabled && insp.Current == null ? insp.Aimed : null;
@@ -997,13 +1029,38 @@ public class Flow3 : MonoBehaviour
         // a paper read up close, or one glanced at for a few seconds: its words (until the papers have their own pictures)
         Paper paper = insp.Current != null ? table.papers.FirstOrDefault(p => p.target == insp.Current.id) : Time.time < paperUntil ? timedPaper : null;
         if (paper != null && paper.lines != null && !paper.shown && !insp.Busy) DrawSheet(paper.lines.Select(l => (l.t, l.red)).ToList(), W, H, 0.5f);
-        if (news.Count > 0) DrawSheet(news.Select(t => (t, false)).ToList(), W, H, 0.5f);
+        if (Time.time < dawnUntil)
+        {
+            // 시안 j-03 1.3 s: the door is opened; at one side of the black the blue of early morning spreads (2 s)
+            if (dawnTex == null) dawnTex = SideGlow();
+            float da = 0.5f * Mathf.Clamp01((Time.time - dawnFrom) / 2f) * Mathf.Clamp01((dawnUntil - Time.time) / 0.8f);
+            GUI.color = new Color(0.21f, 0.31f, 0.48f, da);
+            GUI.DrawTexture(new Rect(W * 0.5f, 0, W * 0.5f, H), dawnTex);
+            GUI.color = Color.white;
+        }
+        if (news.Count > 0) DrawNewspaper(news.Count, W, H);
+        if (crackRect.HasValue && Time.time - crackFrom < 1.35f)
+        {
+            // 시안 j-01 16.8 s: a white line from the top of the photo to its foot
+            var cr = crackRect.Value; float ck = Mathf.Clamp01((Time.time - crackFrom) / 1.2f);
+            float cx = cr.center.x, lw = Mathf.Max(2f, H * 0.0035f);
+            GUI.color = new Color(0.98f, 0.97f, 0.93f, 1f);
+            for (int i = 0; i < 24; i++)
+            {
+                float y0 = i / 24f; if (y0 > ck) break;
+                float jag = Mathf.Sin(i * 2.3f) * cr.width * 0.012f + Mathf.Sin(i * 0.9f + 1f) * cr.width * 0.01f;
+                GUI.DrawTexture(new Rect(cx + jag - lw / 2f, cr.y + cr.height * y0, lw, cr.height * Mathf.Min(1f / 24f, ck - y0) + 1f), Texture2D.whiteTexture);
+            }
+            GUI.color = Color.white;
+        }
         // the voice that is not there: small cold words at the edges, never in the place of his own lines
         var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Overflow, fontStyle = FontStyle.Italic };
         foreach (var v in voices)
         {
             var p = VoicePos(v);
-            st.fontSize = (int)(H / (v.pos == "center2" ? 16f : v.pos == "center" ? 24f : 36f));
+            st.fontSize = (int)(H / (v.pos == "center2" ? 15f : v.pos == "center" ? 20f : 36f));
+            if (v.size > 0f) st.fontSize = (int)(H * v.size / 61.8f);          // size as in the 시안 (cqw on a 1280 x 618 stage)
+            if (v.nag >= 0) { p = NagAt[v.nag % NagAt.Length]; st.fontSize = (int)(H / Mathf.Lerp(34f, 24f, v.nag / 5f)); }
             float jx = Mathf.Sin(Time.time * 23f + v.slot * 1.7f) * H * 0.0018f, jy = Mathf.Cos(Time.time * 19f + v.slot) * H * 0.0018f;
             var r = new Rect(p.x * W - W * 0.25f + jx, p.y * H - H * 0.04f + jy, W * 0.5f, H * 0.08f);
             // a dark edge all round: under the big light the pale words were lost on the bright wall (run A, j-01)
@@ -1011,7 +1068,7 @@ public class Flow3 : MonoBehaviour
             for (int o = 0; o < 4; o++) GUI.Label(new Rect(r.x + (o < 2 ? -1.5f : 1.5f), r.y + (o % 2 == 0 ? -1.5f : 1.5f), r.width, r.height), v.text, st);
             GUI.color = new Color(0, 0, 0, 0.7f);
             GUI.Label(new Rect(r.x + 2, r.y + 2, r.width, r.height), v.text, st);
-            GUI.color = new Color(0.8f, 0.86f, 0.93f, v.pos != null && v.pos.StartsWith("center") ? 1f : 0.82f);
+            GUI.color = new Color(0.8f, 0.86f, 0.93f, (v.pos != null && v.pos.StartsWith("center") ? 1f : v.nag >= 0 ? 0.62f : 0.82f) * Mathf.Clamp01((Time.time - v.from) / 0.25f));
             GUI.Label(r, v.text, st);
         }
         GUI.color = Color.white;
@@ -1025,6 +1082,11 @@ public class Flow3 : MonoBehaviour
         }
     }
 
+    // the fork: six sentences, each nearer the middle (where the film is) than the one before
+    static readonly Vector2[] NagAt =
+    {
+        new Vector2(0.15f, 0.2f), new Vector2(0.85f, 0.25f), new Vector2(0.19f, 0.66f), new Vector2(0.8f, 0.62f), new Vector2(0.31f, 0.36f), new Vector2(0.68f, 0.5f),
+    };
     static readonly Vector2[] Corners =
     {
         new Vector2(0.2f, 0.82f), new Vector2(0.8f, 0.2f), new Vector2(0.22f, 0.24f), new Vector2(0.78f, 0.7f),
@@ -1040,9 +1102,48 @@ public class Flow3 : MonoBehaviour
             case "left": return new Vector2(0.035f, 0.64f);
             case "center": return new Vector2(0.5f, 0.42f);
             case "center2": return new Vector2(0.5f, 0.5f);
+            case "join": return new Vector2(0.69f, 0.765f);      // j-01: the last one sits on his own line, as one sentence
             case "near": return new Vector2(0.72f, 0.66f);      // beside his own line (j-01: the voice ends his sentences)
         }
         return Corners[v.slot % Corners.Length];
+    }
+
+    static Texture2D dawnTex, newsTex;
+    static Texture2D SideGlow()
+    {
+        var tx = new Texture2D(64, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        for (int x = 0; x < 64; x++) tx.SetPixel(x, 0, new Color(1, 1, 1, Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((x - 10) / 30f))));
+        tx.Apply();
+        return tx;
+    }
+    // j-03 시안 3: the newspaper (T11, the paper itself) lies on the black and its lines come one at a time: the date,
+    // the headline, the two paragraphs. A line not yet there is covered with blank paper taken from the same sheet.
+    float[] newsAt = new float[4];
+    void DrawNewspaper(int shown, float W, float H)
+    {
+        if (newsTex == null) newsTex = Resources.Load<Texture2D>("Story/Tex/T11_newspaper");
+        if (newsTex == null) return;
+        float side = H * 0.86f; var r = new Rect((W - side) / 2f, (H - side) / 2f, side, side);
+        var m0 = GUI.matrix;
+        GUIUtility.RotateAroundPivot(-1.5f, new Vector2(W / 2f, H / 2f));
+        if (newsAt[0] <= 0f) newsAt[0] = Time.time;
+        GUI.color = new Color(1, 1, 1, Mathf.Clamp01((Time.time - newsAt[0]) / 0.6f));
+        GUI.DrawTexture(r, newsTex);
+        // rows of the sheet (fractions of its height) for: date, headline, first paragraph, second paragraph
+        var rows = new[] { new Vector2(0.100f, 0.142f), new Vector2(0.200f, 0.392f), new Vector2(0.400f, 0.492f), new Vector2(0.498f, 0.545f) };
+        var cols = new[] { new Vector2(0.055f, 0.32f), new Vector2(0.055f, 0.745f), new Vector2(0.055f, 0.745f), new Vector2(0.055f, 0.745f) };
+        for (int i = 0; i < rows.Length; i++)
+        {
+            if (i < shown && newsAt[i] <= 0f) newsAt[i] = Time.time;
+            float cover = i < shown ? 1f - Mathf.Clamp01((Time.time - newsAt[i]) / 0.6f) : 1f;
+            if (i == 0) cover = 0f;
+            if (cover <= 0.002f) continue;
+            GUI.color = new Color(1, 1, 1, cover * GUI.color.a);
+            var dst = new Rect(r.x + r.width * cols[i].x, r.y + r.height * rows[i].x, r.width * (cols[i].y - cols[i].x), r.height * (rows[i].y - rows[i].x));
+            GUI.DrawTextureWithTexCoords(dst, newsTex, new Rect(0.07f, 1f - 0.592f, 0.66f, 0.026f));      // the blank strip under the article
+            GUI.color = new Color(1, 1, 1, Mathf.Clamp01((Time.time - newsAt[0]) / 0.6f));
+        }
+        GUI.matrix = m0; GUI.color = Color.white;
     }
 
     static void DrawSheet(List<(string text, bool red)> lines, float W, float H, float width)

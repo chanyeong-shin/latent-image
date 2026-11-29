@@ -1644,6 +1644,20 @@ public class GameFlow : MonoBehaviour
             {
                 // the white paper the room develops out of (warm white, as paper is)
                 float white = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tt / 4f));
+                if (Flow3.EndStill != null)
+                {
+                    // 시안 j-05 4: no black, no white paper: the ending's last picture (1.4 s) melts into the title room (2 s)
+                    white = 0f;
+                    float sa = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((tt - 1.4f) / 2.0f));
+                    if (sa <= 0.002f) { Destroy(Flow3.EndStill); Flow3.EndStill = null; }
+                    else
+                    {
+                        float zk = Mathf.Lerp(1f, 1.12f, Mathf.Clamp01((tt - 1.4f) / 2.0f));
+                        GUI.color = new Color(0, 0, 0, sa); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
+                        GUI.color = new Color(1, 1, 1, sa * Mathf.Clamp01(tt / 0.5f));
+                        GUI.DrawTexture(new Rect(-W * (zk - 1f) / 2f, -H * (zk - 1f) / 2f, W * zk, H * zk), Flow3.EndStill, ScaleMode.StretchToFill, false);
+                    }
+                }
                 if (white > 0.002f) { GUI.color = new Color(0.97f, 0.96f, 0.93f, white); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }
                 if (startRed > 0f) { GUI.color = new Color(1f, 0.19f, 0.125f, startRed); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }
             }

@@ -164,7 +164,7 @@ public class Room3 : MonoBehaviour
     public void Sync()
     {
         StopAllCoroutines();
-        held = false; busyFan = false; rockAmp = 0f; lineTint = 1f; facePrints = false; faceK = 0f; knobAngle = 0f; reelAngle = 0f; lampOn = false; lampK = 0f; coverDown = false;
+        held = false; busyFan = false; rockAmp = 0f; lineTint = 1f; facePrints = false; faceK = 0f; knobAngle = 0f; reelAngle = 0f; lampOn = false; lampK = 0f; coverDown = false; lifted = null;
         if (handLight != null) handLight.enabled = false;
         foreach (var kv in rest)
         {
@@ -238,8 +238,12 @@ public class Room3 : MonoBehaviour
         }
         On("N13_print_line_0__hidden", hung && !torn);
         On("N13_print_line_1__hidden", hung && three); On("N13_print_line_2__hidden", hung && three);
-        if (hung) { SetPicture(T("N13_print_line_1__hidden"), t2); SetPicture(T("N13_print_line_2__hidden"), t3); }
+        if (hung) for (int k = 0; k < (three ? 3 : 1); k++) SetPicture(T("N13_print_line_" + LineOf(k) + "__hidden"), k == 0 ? t1 : k == 1 ? t2 : t3);
     }
+    // which clip print k (0 = the smiling one, 1 = running, 2 = lying) hangs on. Three prints: the smiling one in the
+    // middle, the two he has not looked at on either side (시안 j-02: "웃는 사진이 가운데"). One print: the first clip.
+    int LineOf(int k) => Has("printed3") ? (k == 0 ? 1 : k == 1 ? 0 : 2) : k;
+    Transform LineNode(int k) => T("N13_print_line_" + LineOf(k) + "__hidden");
 
     // the place of print `k` (0..2) lying in tray `tray` (0..3): the exported place of that tray's paper; the wash
     // tray has none, so the developer tray's is used there. Stacked prints lie a little apart.
@@ -385,7 +389,12 @@ public class Room3 : MonoBehaviour
             case "hang": return Hang();
             case "cord": return Go(Cord());
             case "tear_photo": return TearPhoto();
-            case "eyes": SetPicture(T("N13_print_line_1__hidden"), t2eyes); return Nothing();
+            case "eyes": SetPicture(LineNode(1), t2eyes); return Nothing();
+            case "lift": return Lift(n);
+            case "unlift": return Unlift();
+            case "pan_prints": return PanPrints();
+            case "climb": return Go(Climb());
+            case "floor_look": return FloorLook();
             case "smile": return Go(Smile());
             case "frame": return Frame();
             case "murder_still": return MurderStill();
@@ -910,7 +919,7 @@ public class Room3 : MonoBehaviour
         bool three = Has("printed3");
         for (int k = 0; k < (three ? 3 : 1); k++)
         {
-            var p = T(PrintNode[k]); var line = T("N13_print_line_" + k + "__hidden");
+            var p = T(PrintNode[k]); var line = LineNode(k);
             if (p == null || line == null) continue;
             Vector3 a = p.position, b = line.position;
             Quaternion ra = p.rotation, rb = line.rotation;
@@ -952,7 +961,7 @@ public class Room3 : MonoBehaviour
     IEnumerator TearPhoto()
     {
         GameState.Set("photo_torn");
-        var line = T("N13_print_line_0__hidden");
+        var line = LineNode(0);
         Vector3 from = line != null ? line.position : Vector3.up * 1.8f;
         if (line != null) line.gameObject.SetActive(false);
         for (int i = 0; i < 3; i++)
@@ -985,17 +994,108 @@ public class Room3 : MonoBehaviour
     }
     IEnumerator Smile()           // the third print's smile shows only now
     {
-        var line = T("N13_print_line_2__hidden");
+        var line = LineNode(2);
         if (line == null) yield break;
-        yield return new WaitForSeconds(1.5f);
+        // 시안 j-02 12.0 s: the smile comes up in white light over 1.5 s (five mixed pictures)
+        var mix = Mix(t3, t3smile, 5);
+        for (int i = 0; i < mix.Length; i++) { SetPicture(line, mix[i]); yield return new WaitForSeconds(1.5f / mix.Length); }
         SetPicture(line, t3smile);
+    }
+    Texture2D[] Mix(Texture2D from, Texture2D to, int steps)
+    {
+        var rt = RenderTexture.GetTemporary(from.width / 2, from.height / 2, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        var rb = RenderTexture.GetTemporary(from.width / 2, from.height / 2, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        Graphics.Blit(from, rt); Graphics.Blit(to, rb);
+        var a = Read(rt); var b = Read(rb);
+        RenderTexture.ReleaseTemporary(rt); RenderTexture.ReleaseTemporary(rb);
+        var pa = a.GetPixels32(); var pb = b.GetPixels32();
+        var res = new Texture2D[steps];
+        for (int s = 0; s < steps; s++)
+        {
+            float w = (s + 1f) / (steps + 1f);
+            var o = new Color32[pa.Length];
+            for (int i = 0; i < o.Length; i++) o[i] = Color32.Lerp(pa[i], pb[i], w);
+            var tx = new Texture2D(a.width, a.height, TextureFormat.RGBA32, true, false);
+            tx.SetPixels32(o); tx.Apply(true); tx.wrapMode = TextureWrapMode.Clamp;
+            res[s] = tx;
+        }
+        Destroy(a); Destroy(b);
+        return res;
+    }
+
+    // j-02: a print is taken down from the line and held before the eyes (no hands are seen); then hung back
+    Transform lifted;
+    IEnumerator Lift(int k)
+    {
+        yield return Unlift();
+        var nd = LineNode(k); if (nd == null) yield break;
+        lifted = nd;
+        var eye = insp.cam.transform;
+        Vector3 a = nd.position, b = eye.position + eye.forward * 0.27f - eye.up * 0.004f;
+        Quaternion ra = nd.rotation, rb = Quaternion.FromToRotation(Vector3.back, eye.forward) * restWorld[nd].r;
+        yield return Tw(1.0f, t => { nd.position = Vector3.Lerp(a, b, t) + Vector3.down * Mathf.Sin(t * Mathf.PI) * 0.03f; nd.rotation = Quaternion.Slerp(ra, rb, t); });
+    }
+    IEnumerator Unlift()
+    {
+        var nd = lifted; if (nd == null) yield break;
+        lifted = null;
+        Vector3 a = nd.position, b = restWorld[nd].p; Quaternion ra = nd.rotation, rb = restWorld[nd].r;
+        yield return Tw(0.7f, t => { nd.position = Vector3.Lerp(a, b, t) + Vector3.down * Mathf.Sin(t * Mathf.PI) * 0.03f; nd.rotation = Quaternion.Slerp(ra, rb, t); });
+    }
+    // the three prints looked along, left to right
+    IEnumerator PanPrints()
+    {
+        var l = LineNode(1); var r = LineNode(2); var m = LineNode(0);
+        if (l == null || r == null || m == null) yield break;
+        var feet = walker.transform.position; var eye = insp.cam.transform;
+        Vector3 from = eye.position + eye.forward * 0.8f;
+        yield return Tw(0.8f, t => walker.PlaceAndLook(feet, Vector3.Lerp(from, l.position, t)));
+        yield return Tw(2.6f, t => walker.PlaceAndLook(feet, Vector3.Lerp(l.position, r.position, t)));
+        yield return Tw(1.4f, t => walker.PlaceAndLook(feet, Vector3.Lerp(r.position, m.position, t)));
+    }
+    // the print on the first clip as a rectangle on the screen (j-01: the white crack runs down its middle)
+    public Rect? PrintRect()
+    {
+        var nd = LineNode(0); var r = nd != null && nd.gameObject.activeInHierarchy ? nd.GetComponent<Renderer>() : null;
+        if (r == null) return null;
+        var b = r.bounds; var cam = insp.cam;
+        Vector3 c = cam.WorldToScreenPoint(b.center), top = cam.WorldToScreenPoint(b.center + Vector3.up * b.extents.y), side = cam.WorldToScreenPoint(b.center + cam.transform.right * b.extents.x);
+        if (c.z <= 0f) return null;
+        float hh = Mathf.Abs(top.y - c.y), hw = Mathf.Abs(side.x - c.x);
+        return new Rect(c.x - hw, Screen.height - c.y - hh, hw * 2f, hh * 2f);
+    }
+    // j-06 시안 5: out through the door and up the stairs; the view stays on the stairs (a light is on upstairs)
+    IEnumerator Climb()
+    {
+        var eye = insp.cam.transform;
+        var go = new GameObject("upstairs_light");
+        go.transform.position = new Vector3(3.4f, 3.3f, -3.75f);
+        var up = go.AddComponent<Light>(); var hd = go.AddComponent<HDAdditionalLightData>();
+        up.type = LightType.Point; up.color = new Color(1f, 0.82f, 0.6f); up.range = 7f; up.shadows = LightShadows.None;
+        up.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; hd.affectsVolumetric = false; up.intensity = 45f;
+        Vector3[] feet = { walker.transform.position, new Vector3(-0.6f, 0f, -2.7f), new Vector3(-0.6f, 0f, -3.65f), new Vector3(0.1f, 0.18f, -3.75f), new Vector3(0.45f, 0.36f, -3.75f) };
+        Vector3[] look = { eye.position + eye.forward * 1.5f, new Vector3(-0.6f, 1.4f, -3.9f), new Vector3(0.6f, 1.5f, -3.75f), new Vector3(2.2f, 1.75f, -3.75f), new Vector3(2.4f, 1.95f, -3.75f) };
+        float[] sec = { 1.3f, 1.2f, 1.6f, 1.8f };
+        for (int i = 0; i < sec.Length; i++)
+        {
+            int k = i;
+            yield return Tw(sec[i], t => walker.PlaceAndLook(Vector3.Lerp(feet[k], feet[k + 1], t), Vector3.Lerp(look[k], look[k + 1], t)));
+        }
+    }
+    // the torn pieces on the floor, looked straight down at from close (j-03 시안 3 20.2 s, and the murder title)
+    IEnumerator FloorLook()
+    {
+        // the eyes come down to knee height over the pieces (he is no longer standing)
+        walker.PlaceAndLook(new Vector3(0.6f, -0.85f, -0.8f), new Vector3(0.6f, 0f, -1.16f));
+        insp.cam.fieldOfView = 44f;
+        yield return null;
     }
     IEnumerator Frame()
     {
         GameState.Set("frame_up");
         On("N16_photo_frame__hidden", true);
         var f = T("N16_photo_frame__hidden");
-        if (f != null) { gf.TurnHead(BoundsOf(f).center, 1.2f); gf.GlowOn("N16_photo_frame__hidden", new Color(1f, 0.9f, 0.75f), 60f, 6f); }
+        if (f != null) { gf.TurnHead(BoundsOf(f).center, 1.2f); gf.GlowOn("N16_photo_frame__hidden", new Color(0.78f, 0.85f, 0.97f), 16f, 12f); }      // 시안: the dawn from the open door lies on it
         yield return new WaitForSeconds(1.2f);
     }
     IEnumerator MurderStill()     // the last picture: what lies on the floor
@@ -1007,7 +1107,7 @@ public class Room3 : MonoBehaviour
         var f0 = T("N11_torn_film_0__hidden"); var f1 = T("N11_torn_film_1__hidden");
         if (f0 != null) f0.position = new Vector3(0.52f, 0.004f, -1.33f);
         if (f1 != null) f1.position = new Vector3(0.68f, 0.004f, -1.12f);
-        walker.PlaceAndLook(new Vector3(0.58f, 0f, -0.62f), new Vector3(0.58f, 0f, -1.14f));
+        yield return FloorLook();
         gf.FadeBlack = 1f;
         yield return Tw(1.6f, k => gf.FadeBlack = 1f - k);
     }
