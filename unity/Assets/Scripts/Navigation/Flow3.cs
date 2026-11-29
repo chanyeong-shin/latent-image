@@ -29,13 +29,13 @@ public class Flow3 : MonoBehaviour
     //    (아무리 빨라도 타이머 70초를 포함해 4분쯤 = 0.36)이 더해져, 환풍기를 한 번도 고치지 않으면 갈림길에서
     //    2.0을 넘는다 = 첫 판은 대개 살해 엔딩. 느긋하게 10분 걸리면 2.85쯤.
     //  - 실수는 단계표의 wrong.intox 만큼 더 오른다(트레이 순서 건너뛰기 0.35).
-    //  - 환풍기를 고치면 더 오르지 않고 FallPerSecond 로 내려간다(2.3 -> 2.0 에 약 40초, 3 -> 0 에 6분쯤).
+    //  - 환풍기를 고치면 더 오르지 않고 FallPerSecond 로 내려간다(2.5 -> 2.0 에 약 15초, 3 -> 0 에 약 85초).
     //    이미 많이 취한 채(2 이상) 고쳤으면 절반 속도로 내려간다.
     public const float ForkThreshold = 2.0f;     // 갈림길과 문을 여는 순간, 이 값 이상이면 '취했다'
     public const float RisePerSecond = 0.0015f;
     public const float StepBump = 0.13f;
-    public const float FallPerSecond = 0.008f;
-    public const float LateFixFallFactor = 0.5f;
+    public const float FallPerSecond = 0.035f;    // 사용자 결정(2026-11-29 "빨리 깨게 해"): 2.5 -> 2.0 에 약 15초
+    public const float LateFixFallFactor = 1f;     // 늦게 고쳐도 같은 속도로 깬다
     public const float MaxIntox = 3f;
     public const int WrongsToRewind = 3;          // 같은 단계에서 이어서 틀린 횟수 (l-04)
     public const float NudgeGlowAt = 45f, NudgeThoughtAt = 75f;   // 막혔을 때 (l-03)
