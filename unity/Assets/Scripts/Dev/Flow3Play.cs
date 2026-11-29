@@ -301,7 +301,7 @@ public class Flow3Play : MonoBehaviour
     // stand `dist` metres from a room node on the side of the middle of the room and look at it (no click)
     IEnumerator LookAt(string node, float dist)
     {
-        for (int i = 0; i < 600 && (insp.Busy || !walker.enabled); i++) yield return null;
+        for (int i = 0; i < 600 && (insp.Busy || !walker.enabled || (F != null && F.ShotOn)); i++) yield return null;
         var t = GameFlow.RoomNode(node);
         var rs = t != null ? t.GetComponentsInChildren<Renderer>() : new Renderer[0];
         if (rs.Length == 0) { Note("FAIL", "look: no node " + node); yield break; }
@@ -326,7 +326,8 @@ public class Flow3Play : MonoBehaviour
     {
         clicked = false;
         if (insp.Current != null) { PlayInput.Press(0); yield return null; yield return null; for (int i = 0; i < 300 && (insp.Busy || insp.Current != null); i++) yield return null; }
-        for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled); i++) yield return null;
+        // a framed shot is still gliding back to the head: the dot is not where the head points yet
+        for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled || (F != null && F.ShotOn)); i++) yield return null;
         var h = Hot(id);
         if (h == null) { Note("FAIL", "no hotspot " + id); yield break; }
         if (!FindStand(h, out var feet, out var look, out var dist)) { Note("FAIL", "no standing spot from which " + id + " can be aimed at"); yield return Shot("nostand_" + id); yield break; }

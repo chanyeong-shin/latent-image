@@ -1166,13 +1166,14 @@ public class Room3 : MonoBehaviour
                 var piece = T("N11_torn_film_" + i + "__hidden"); if (piece == null) continue;
                 piece.gameObject.SetActive(true);
                 int ii = i; Vector3 from = at + right * (i == 0 ? -0.028f : 0.028f), apart = from + right * (i == 0 ? -0.05f : 0.05f) - eye.up * 0.01f, b = restWorld[piece].p;
-                Quaternion r0 = s.rotation * Quaternion.Euler(0f, i == 0 ? -8f : 10f, 0f);
+                // the pieces keep the way they lie on the floor (flat, face up): the strip's own rotation stood them on edge to the eye
+                Quaternion r0 = restWorld[piece].r;
                 // they part before his eyes (0.35 s), hang a moment, then drop out of sight to the floor
                 StartCoroutine(Tw(2.0f, k =>
                 {
                     float open = Mathf.Clamp01(k / 0.18f), fall = Mathf.Clamp01((k - 0.5f) / 0.5f);
                     piece.position = Vector3.Lerp(Vector3.Lerp(from, apart, Mathf.SmoothStep(0, 1, open)), b, fall * fall);
-                    piece.rotation = Quaternion.Slerp(r0 * Quaternion.Euler(0f, (ii == 0 ? -14f : 14f) * open, 0f), restWorld[piece].r, fall);
+                    piece.rotation = Quaternion.Euler(0f, (ii == 0 ? -14f : 14f) * open * (1f - fall), 0f) * r0;
                 }));
             }
             yield return new WaitForSeconds(0.2f);

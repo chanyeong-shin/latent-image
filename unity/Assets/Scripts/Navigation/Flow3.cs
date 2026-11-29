@@ -1330,14 +1330,18 @@ public class Flow3 : MonoBehaviour
             var cr = crackRect.Value; float ck = Mathf.Clamp01((Time.time - crackFrom) / 1.2f);
             // 구도 맞춤: a wide torn gap (dark, with white paper edges) as in the 시안, not a hair line
             float cx = cr.center.x - cr.width * 0.04f, lw = Mathf.Max(4f, cr.width * 0.028f);
-            for (int i = 0; i < 40; i++)
+            const int CN = 120;
+            for (int i = 0; i < CN; i++)
             {
-                float y0 = i / 40f; if (y0 > ck) break;
-                float jag = Mathf.Sin(i * 2.3f) * cr.width * 0.03f + Mathf.Sin(i * 0.9f + 1f) * cr.width * 0.022f;
-                float wv = lw * (0.6f + 0.5f * Mathf.Abs(Mathf.Sin(i * 1.7f)));
-                var seg = new Rect(cx + jag - wv / 2f, cr.y + cr.height * y0, wv, cr.height * Mathf.Min(1f / 40f, ck - y0) + 1f);
+                float y0 = i / (float)CN; if (y0 > ck) break;
+                // a slow zigzag (a few turns down the photo) with a little tremble, the gap widest in the middle
+                float zig = Mathf.PingPong(i / 13f, 1f) * 2f - 1f;
+                float jag = zig * cr.width * 0.035f + Mathf.Sin(i * 0.7f) * cr.width * 0.006f;
+                float wv = lw * (0.35f + 0.65f * Mathf.Sin(y0 * Mathf.PI));
+                float edge = Mathf.Max(1.5f, lw * 0.22f);
+                var seg = new Rect(cx + jag - wv / 2f, cr.y + cr.height * y0, wv, cr.height / CN + 1f);
                 GUI.color = new Color(0.98f, 0.97f, 0.93f, 1f);
-                GUI.DrawTexture(new Rect(seg.x - wv * 0.35f, seg.y, seg.width + wv * 0.7f, seg.height), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(seg.x - edge, seg.y, seg.width + edge * 2f, seg.height), Texture2D.whiteTexture);
                 GUI.color = new Color(0.03f, 0.02f, 0.02f, 1f);
                 GUI.DrawTexture(seg, Texture2D.whiteTexture);
             }
