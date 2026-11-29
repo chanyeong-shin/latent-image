@@ -1,0 +1,620 @@
+[
+ {
+  "name": "radio_upstairs_loop",
+  "dur": 8.0,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -27.7,
+  "loop": true,
+  "seam_step": 0.64,
+  "seam_click": 0.53
+ },
+ {
+  "name": "dinner_spoon_bowl",
+  "dur": 1.51,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -30.1,
+  "loop": false
+ },
+ {
+  "name": "glass_down",
+  "dur": 0.6,
+  "ch": 1,
+  "peak": -8.0,
+  "rms": -27.1,
+  "loop": false
+ },
+ {
+  "name": "chair_drag",
+  "dur": 1.08,
+  "ch": 1,
+  "peak": -8.0,
+  "rms": -24.7,
+  "loop": false
+ },
+ {
+  "name": "breath_out",
+  "dur": 1.51,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -29.3,
+  "loop": false
+ },
+ {
+  "name": "breath_loop_1",
+  "dur": 8.0,
+  "ch": 1,
+  "peak": -20.0,
+  "rms": -37.9,
+  "loop": true,
+  "seam_step": 0.0,
+  "seam_click": 0.0
+ },
+ {
+  "name": "breath_loop_2",
+  "dur": 6.0,
+  "ch": 1,
+  "peak": -17.0,
+  "rms": -35.4,
+  "loop": true,
+  "seam_step": 0.0,
+  "seam_click": 0.0
+ },
+ {
+  "name": "breath_loop_3",
+  "dur": 4.4,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -31.7,
+  "loop": true,
+  "seam_step": 0.0,
+  "seam_click": 0.01
+ },
+ {
+  "name": "door_thud",
+  "dur": 0.51,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -27.9,
+  "loop": false
+ },
+ {
+  "name": "lamp_buzz_on",
+  "dur": 1.73,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -33.1,
+  "loop": false
+ },
+ {
+  "name": "lamp_tick",
+  "dur": 0.2,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -40.2,
+  "loop": false
+ },
+ {
+  "name": "switch_click",
+  "dur": 0.27,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -31.2,
+  "loop": false
+ },
+ {
+  "name": "pull_cord",
+  "dur": 0.43,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -32.4,
+  "loop": false
+ },
+ {
+  "name": "fan_rattle_stop",
+  "dur": 2.9,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -24.2,
+  "loop": false
+ },
+ {
+  "name": "breaker_trip",
+  "dur": 0.34,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -26.6,
+  "loop": false
+ },
+ {
+  "name": "breaker_on",
+  "dur": 0.43,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -28.5,
+  "loop": false
+ },
+ {
+  "name": "fan_start",
+  "dur": 2.77,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -27.0,
+  "loop": false
+ },
+ {
+  "name": "fan_loop",
+  "dur": 8.0,
+  "ch": 2,
+  "peak": -16.0,
+  "rms": -30.7,
+  "loop": true,
+  "seam_step": 0.98,
+  "seam_click": 0.94
+ },
+ {
+  "name": "drawer_locked",
+  "dur": 0.33,
+  "ch": 1,
+  "peak": -7.0,
+  "rms": -26.4,
+  "loop": false
+ },
+ {
+  "name": "drawer_open",
+  "dur": 1.0,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -28.4,
+  "loop": false
+ },
+ {
+  "name": "key_pickup",
+  "dur": 0.8,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -29.8,
+  "loop": false
+ },
+ {
+  "name": "key_unlock",
+  "dur": 0.78,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -31.3,
+  "loop": false
+ },
+ {
+  "name": "tank_lid_open",
+  "dur": 0.83,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -26.0,
+  "loop": false
+ },
+ {
+  "name": "tank_lid_lock",
+  "dur": 0.43,
+  "ch": 1,
+  "peak": -8.0,
+  "rms": -30.7,
+  "loop": false
+ },
+ {
+  "name": "rewind_button",
+  "dur": 0.24,
+  "ch": 1,
+  "peak": -13.0,
+  "rms": -38.3,
+  "loop": false
+ },
+ {
+  "name": "rewind_crank",
+  "dur": 0.71,
+  "ch": 1,
+  "peak": -13.0,
+  "rms": -29.8,
+  "loop": false
+ },
+ {
+  "name": "rewind_done",
+  "dur": 0.24,
+  "ch": 1,
+  "peak": -13.0,
+  "rms": -36.2,
+  "loop": false
+ },
+ {
+  "name": "rewind_stuck",
+  "dur": 0.7,
+  "ch": 1,
+  "peak": -11.0,
+  "rms": -27.7,
+  "loop": false
+ },
+ {
+  "name": "film_rip_in_camera",
+  "dur": 0.54,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -35.3,
+  "loop": false
+ },
+ {
+  "name": "camera_back_open",
+  "dur": 0.43,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -30.3,
+  "loop": false
+ },
+ {
+  "name": "bottle_cap",
+  "dur": 0.29,
+  "ch": 1,
+  "peak": -11.0,
+  "rms": -30.8,
+  "loop": false
+ },
+ {
+  "name": "cough",
+  "dur": 0.46,
+  "ch": 1,
+  "peak": -8.0,
+  "rms": -26.1,
+  "loop": false
+ },
+ {
+  "name": "cough_double",
+  "dur": 0.79,
+  "ch": 1,
+  "peak": -8.0,
+  "rms": -26.9,
+  "loop": false
+ },
+ {
+  "name": "reel_wind",
+  "dur": 0.49,
+  "ch": 1,
+  "peak": -11.0,
+  "rms": -31.0,
+  "loop": false
+ },
+ {
+  "name": "reel_kink",
+  "dur": 0.44,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -31.3,
+  "loop": false
+ },
+ {
+  "name": "reel_end",
+  "dur": 0.82,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -33.2,
+  "loop": false
+ },
+ {
+  "name": "film_pull",
+  "dur": 0.8,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -29.4,
+  "loop": false
+ },
+ {
+  "name": "timer_wind",
+  "dur": 0.92,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -27.3,
+  "loop": false
+ },
+ {
+  "name": "timer_tick_loop",
+  "dur": 4.0,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -41.0,
+  "loop": true,
+  "seam_step": 0.01,
+  "seam_click": 0.25
+ },
+ {
+  "name": "timer_bell",
+  "dur": 1.84,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -27.9,
+  "loop": false
+ },
+ {
+  "name": "pour_in",
+  "dur": 2.44,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -26.6,
+  "loop": false
+ },
+ {
+  "name": "pour_out",
+  "dur": 2.4,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -25.3,
+  "loop": false
+ },
+ {
+  "name": "filter_slot",
+  "dur": 0.39,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -32.2,
+  "loop": false
+ },
+ {
+  "name": "film_carrier",
+  "dur": 0.49,
+  "ch": 1,
+  "peak": -8.0,
+  "rms": -28.7,
+  "loop": false
+ },
+ {
+  "name": "focus_turn",
+  "dur": 0.49,
+  "ch": 1,
+  "peak": -16.0,
+  "rms": -34.3,
+  "loop": false
+ },
+ {
+  "name": "focus_click",
+  "dur": 0.27,
+  "ch": 1,
+  "peak": -11.0,
+  "rms": -33.3,
+  "loop": false
+ },
+ {
+  "name": "enlarger_on",
+  "dur": 0.64,
+  "ch": 1,
+  "peak": -8.0,
+  "rms": -33.7,
+  "loop": false
+ },
+ {
+  "name": "tray_slosh",
+  "dur": 0.92,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -28.3,
+  "loop": false
+ },
+ {
+  "name": "tray_slosh_loop",
+  "dur": 3.2,
+  "ch": 2,
+  "peak": -14.0,
+  "rms": -32.1,
+  "loop": true,
+  "seam_step": 0.01,
+  "seam_click": 0.02
+ },
+ {
+  "name": "tongs",
+  "dur": 0.58,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -35.0,
+  "loop": false
+ },
+ {
+  "name": "film_tear",
+  "dur": 0.7,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -33.1,
+  "loop": false
+ },
+ {
+  "name": "photo_tear",
+  "dur": 1.17,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -29.8,
+  "loop": false
+ },
+ {
+  "name": "dust_fall",
+  "dur": 1.61,
+  "ch": 1,
+  "peak": -10.0,
+  "rms": -31.9,
+  "loop": false
+ },
+ {
+  "name": "ui_blip",
+  "dur": 0.06,
+  "ch": 1,
+  "peak": -16.0,
+  "rms": -29.9,
+  "loop": false
+ },
+ {
+  "name": "door_unlock_open",
+  "dur": 1.86,
+  "ch": 1,
+  "peak": -5.0,
+  "rms": -27.3,
+  "loop": false
+ },
+ {
+  "name": "voice_murmur_low",
+  "dur": 2.13,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -25.9,
+  "loop": false
+ },
+ {
+  "name": "voice_murmur_soft",
+  "dur": 1.93,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -27.0,
+  "loop": false
+ },
+ {
+  "name": "whisper_bed_loop",
+  "dur": 8.0,
+  "ch": 2,
+  "peak": -20.0,
+  "rms": -40.9,
+  "loop": true,
+  "seam_step": 0.35,
+  "seam_click": 1.69
+ },
+ {
+  "name": "bolt_lock",
+  "dur": 0.78,
+  "ch": 1,
+  "peak": -5.0,
+  "rms": -24.5,
+  "loop": false
+ },
+ {
+  "name": "bolt_rattle",
+  "dur": 0.63,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -28.3,
+  "loop": false
+ },
+ {
+  "name": "door_slam",
+  "dur": 1.67,
+  "ch": 1,
+  "peak": -3.0,
+  "rms": -20.6,
+  "loop": false
+ },
+ {
+  "name": "door_open_heavy",
+  "dur": 1.95,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -25.3,
+  "loop": false
+ },
+ {
+  "name": "knock3",
+  "dur": 1.44,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -23.5,
+  "loop": false
+ },
+ {
+  "name": "knock2",
+  "dur": 1.09,
+  "ch": 1,
+  "peak": -6.0,
+  "rms": -24.6,
+  "loop": false
+ },
+ {
+  "name": "steps_stairs_down",
+  "dur": 4.06,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -29.8,
+  "loop": false
+ },
+ {
+  "name": "steps_stairs_up",
+  "dur": 4.13,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -30.0,
+  "loop": false
+ },
+ {
+  "name": "steps_stairs_self",
+  "dur": 3.35,
+  "ch": 1,
+  "peak": -9.0,
+  "rms": -29.0,
+  "loop": false
+ },
+ {
+  "name": "steps_above",
+  "dur": 2.33,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -29.1,
+  "loop": false
+ },
+ {
+  "name": "shutter",
+  "dur": 0.34,
+  "ch": 1,
+  "peak": -5.0,
+  "rms": -27.8,
+  "loop": false
+ },
+ {
+  "name": "lightbox_ting",
+  "dur": 0.99,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -29.3,
+  "loop": false
+ },
+ {
+  "name": "newspaper",
+  "dur": 1.43,
+  "ch": 1,
+  "peak": -12.0,
+  "rms": -34.2,
+  "loop": false
+ },
+ {
+  "name": "paper_rustle",
+  "dur": 0.48,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -32.5,
+  "loop": false
+ },
+ {
+  "name": "tinnitus",
+  "dur": 3.15,
+  "ch": 1,
+  "peak": -20.0,
+  "rms": -28.0,
+  "loop": false
+ },
+ {
+  "name": "tinnitus_loop",
+  "dur": 6.0,
+  "ch": 1,
+  "peak": -22.0,
+  "rms": -28.2,
+  "loop": true,
+  "seam_step": 1.71,
+  "seam_click": 1.29
+ },
+ {
+  "name": "ear_muffle",
+  "dur": 3.39,
+  "ch": 1,
+  "peak": -14.0,
+  "rms": -26.6,
+  "loop": false
+ }
+]
