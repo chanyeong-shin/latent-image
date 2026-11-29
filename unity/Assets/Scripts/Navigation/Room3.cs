@@ -24,6 +24,8 @@ public class Room3 : MonoBehaviour
     public static float BreakerDoorOpen = -115f;    // localEulerAngles.y of the breaker door when open (table said +120)
     public static float BackDoorOpen = 110f;        // camera back
     public static float EaselFrameUp = -55f;        // easel frame lifted
+    public static Vector3 TongsShift = new Vector3(0.14f, 0.02f, -0.175f);
+    public static float PrintYaw = 0f;            // the print in a tray: the top of its picture to the wall (read from above, standing at the sink)
     public static float ProjGlow = 0.42f;           // the enlarger's picture on the easel
     public static Vector3 HoldBack = new Vector3(0.0f, -0.04f, 0.125f);     // close: the tape tag (5 x 1.8 cm) has to be read    // the camera held up, its back to the eyes
     public static Vector3 HoldCrank = new Vector3(0.02f, -0.06f, 0.24f);
@@ -47,6 +49,17 @@ public class Room3 : MonoBehaviour
         var r = GameObject.Find("Room");
         if (r == null) return;
         room = r.transform;
+        // 구도 맞춤 (시안 i-01 / j-01 / j-02: the print hangs under the bulb, three side by side fill the view). The clips
+        // were 0.3 to 1.2 m off to one side of the bulb and faced away from it. They hang in the middle of the line
+        // now and face the door side, so that seen from there the bare bulb stands just over them.
+        float[] lineX = { 0f, -0.24f, 0.24f };
+        for (int k = 0; k < 3; k++)
+            foreach (var t in room.GetComponentsInChildren<Transform>(true))
+                if (t.name == "N13_print_line_" + k + "__hidden")
+                {
+                    t.position = new Vector3(lineX[k], 1.8545f + 0.054f * lineX[k] * lineX[k], t.position.z);
+                    t.rotation = Quaternion.Euler(0f, 180f, 0f) * t.rotation;
+                }
         foreach (var t in room.GetComponentsInChildren<Transform>(true))
         {
             if (!nodes.ContainsKey(t.name)) nodes[t.name] = t;
@@ -54,11 +67,36 @@ public class Room3 : MonoBehaviour
             restWorld[t] = new Pose { p = t.position, r = t.rotation };
         }
         LoadPictures();
+        // the papers in the trays and on the easel carried their (landscape) picture along the short side: seen from
+        // above it lay on its side and was squeezed. The picture's top goes to the wall, its width along the long side.
+        foreach (var n in PrintNode) FixUV(T(n), Vector3.back, Vector3.right);
+        FixUV(T("N13_print_easel__hidden"), EaselRight, EaselUp);
         // each pair of tongs rocks with its tray
-        for (int i = 0; i < 4; i++) { var tg = T("P10_tongs_" + i); var tr = T("P07_dev_tray_" + i); if (tg != null && tr != null) tg.SetParent(tr, true); }
+        // 구도 맞춤 (시안 h-02): seen from above the tongs lay across the print. They rest across the far corner of the rim.
+        for (int i = 0; i < 4; i++) { var tg = T("P10_tongs_" + i); var tr = T("P07_dev_tray_" + i); if (tg != null && tr != null) { tg.position += TongsShift; tg.SetParent(tr, true); } }
         foreach (var t in new[] { "P10_tongs_0", "P10_tongs_1", "P10_tongs_2", "P10_tongs_3" })
         { var x = T(t); if (x != null) rest[x] = new Pose { parent = x.parent, p = x.localPosition, r = x.localRotation, s = x.localScale, on = true }; }
         ApplyFlags();
+    }
+
+    public static Vector3 EaselRight = Vector3.back, EaselUp = Vector3.right;
+    // a flat paper's picture laid so that its right and its top point along these world directions
+    static void FixUV(Transform t, Vector3 right, Vector3 up)
+    {
+        var mf = t != null ? t.GetComponent<MeshFilter>() : null;
+        if (mf == null || mf.sharedMesh == null) return;
+        var m = Instantiate(mf.sharedMesh); var vs = m.vertices; var uv = new Vector2[vs.Length];
+        Vector3 Axis(Vector3 world)
+        {
+            var l = t.InverseTransformDirection(world); Vector3 best = Vector3.right; float bd = -2f;
+            foreach (var a in new[] { Vector3.right, Vector3.left, Vector3.up, Vector3.down, Vector3.forward, Vector3.back }) { float d = Vector3.Dot(a, l); if (d > bd) { bd = d; best = a; } }
+            return best;
+        }
+        Vector3 ar = Axis(right), au = Axis(up);
+        float r0 = float.MaxValue, r1 = float.MinValue, u0 = float.MaxValue, u1 = float.MinValue;
+        foreach (var v in vs) { float a = Vector3.Dot(v, ar), b = Vector3.Dot(v, au); r0 = Mathf.Min(r0, a); r1 = Mathf.Max(r1, a); u0 = Mathf.Min(u0, b); u1 = Mathf.Max(u1, b); }
+        for (int i = 0; i < vs.Length; i++) uv[i] = new Vector2(Mathf.InverseLerp(r0, r1, Vector3.Dot(vs[i], ar)), Mathf.InverseLerp(u0, u1, Vector3.Dot(vs[i], au)));
+        m.uv = uv; mf.sharedMesh = m;
     }
 
     Transform T(string name)
@@ -193,7 +231,7 @@ public class Room3 : MonoBehaviour
     public void Sync()
     {
         StopAllCoroutines();
-        held = false; busyFan = false; rockAmp = 0f; lineTint = 1f; facePrints = false; faceK = 0f; knobAngle = 0f; reelAngle = 0f; lampOn = false; lampK = 0f; coverDown = false; lifted = null; pourHeld = -1; levelNow = 0f; Level(0f); FilmRing(0f); TimerHand(-1f);
+        stripUp = null; held = false; busyFan = false; rockAmp = 0f; lineTint = 1f; facePrints = false; faceK = 0f; knobAngle = 0f; reelAngle = 0f; lampOn = false; lampK = 0f; coverDown = false; lifted = null; pourHeld = -1; levelNow = 0f; Level(0f); FilmRing(0f); TimerHand(-1f);
         if (handLight != null) handLight.enabled = false;
         foreach (var kv in rest)
         {
@@ -271,7 +309,7 @@ public class Room3 : MonoBehaviour
     }
     // which clip print k (0 = the smiling one, 1 = running, 2 = lying) hangs on. Three prints: the smiling one in the
     // middle, the two he has not looked at on either side (시안 j-02: "웃는 사진이 가운데"). One print: the first clip.
-    int LineOf(int k) => Has("printed3") ? (k == 0 ? 1 : k == 1 ? 0 : 2) : k;
+    int LineOf(int k) => k;      // clip 0 is in the middle (under the bulb), 1 to its left, 2 to its right
     Transform LineNode(int k) => T("N13_print_line_" + LineOf(k) + "__hidden");
 
     // the place of print `k` (0..2) lying in tray `tray` (0..3): the exported place of that tray's paper; the wash
@@ -287,7 +325,7 @@ public class Room3 : MonoBehaviour
         var part = p.GetComponent<HotspotPart>();
         if (part != null) { var hs = HotOf("P07_dev_tray_" + tray); if (hs != null) part.owner = hs; }
         p.position = trayT.position + off + new Vector3(k == 1 ? -0.022f : k == 2 ? 0.02f : 0f, k * 0.0006f, k == 1 ? 0.018f : k == 2 ? -0.02f : 0f);
-        p.rotation = restWorld[T(PrintNode[0])].r * Quaternion.Euler(0f, k == 1 ? 9f : k == 2 ? -7f : 0f, 0f);
+        p.rotation = restWorld[T(PrintNode[0])].r * Quaternion.Euler(0f, PrintYaw + (k == 1 ? 9f : k == 2 ? -7f : 0f), 0f);
     }
 
     readonly Dictionary<string, Hotspot> hots = new Dictionary<string, Hotspot>();
@@ -417,6 +455,7 @@ public class Room3 : MonoBehaviour
             case "paper_to": return PaperTo(n);
             case "prints23": if (arg == "done") GameState.Set("prints23_done"); PlacePrints(); return Nothing();
             case "tear_film": return TearFilm();
+            case "strip_up": return Go(StripUp());
             case "hang": return Hang();
             case "cord": return Go(Cord());
             case "tear_photo": return TearPhoto();
@@ -1100,8 +1139,45 @@ public class Room3 : MonoBehaviour
     }
 
     // ---- the fork and the endings
+    // 시안 h-02 32.9 s: the film with the two frames left is before his eyes, over the tray with the smiling print
+    Transform stripUp;
+    IEnumerator StripUp()
+    {
+        var s = T("N10_film_strip_lightbox__hidden"); if (s == null) yield break;
+        On("N10_film_strip_carrier__hidden", false);
+        var eye = insp.cam.transform;
+        yield return new WaitForSeconds(1.3f);          // the shot has to be there first
+        s.gameObject.SetActive(true); stripUp = s;
+        Vector3 b = eye.position + eye.forward * 0.3f + eye.up * 0.075f, a = b + eye.up * 0.08f;
+        s.rotation = restWorld[s].r;          // as it lay on the light box: flat under the eye, its length across the view
+        yield return Tw(0.5f, k => s.position = Vector3.Lerp(a, b, k));
+    }
     IEnumerator TearFilm()
     {
+        if (stripUp != null)
+        {
+            var s = stripUp; stripUp = null;
+            var eye = insp.cam.transform; Vector3 at = s.position, right = eye.right;
+            s.gameObject.SetActive(false);
+            GameState.Set("film_torn");
+            ApplyFilm();
+            for (int i = 0; i < 2; i++)
+            {
+                var piece = T("N11_torn_film_" + i + "__hidden"); if (piece == null) continue;
+                piece.gameObject.SetActive(true);
+                int ii = i; Vector3 from = at + right * (i == 0 ? -0.028f : 0.028f), apart = from + right * (i == 0 ? -0.05f : 0.05f) - eye.up * 0.01f, b = restWorld[piece].p;
+                Quaternion r0 = s.rotation * Quaternion.Euler(0f, i == 0 ? -8f : 10f, 0f);
+                // they part before his eyes (0.35 s), hang a moment, then drop out of sight to the floor
+                StartCoroutine(Tw(2.0f, k =>
+                {
+                    float open = Mathf.Clamp01(k / 0.18f), fall = Mathf.Clamp01((k - 0.5f) / 0.5f);
+                    piece.position = Vector3.Lerp(Vector3.Lerp(from, apart, Mathf.SmoothStep(0, 1, open)), b, fall * fall);
+                    piece.rotation = Quaternion.Slerp(r0 * Quaternion.Euler(0f, (ii == 0 ? -14f : 14f) * open, 0f), restWorld[piece].r, fall);
+                }));
+            }
+            yield return new WaitForSeconds(0.2f);
+            yield break;
+        }
         var car = T("F05_enlarger__neg_carrier");
         if (car != null)
         {
@@ -1148,7 +1224,7 @@ public class Room3 : MonoBehaviour
         if (b == null) yield break;
         // looked at like a paper read up close: the haze round the bare bulb washed the nearest print out to grey
         readExtra = null; facePrints = true;
-        Vector3 c = b.Value.center, feet = new Vector3(c.x, 0f, c.z + (b.Value.size.x > 0.5f ? 0.8f : 0.6f));     // close: a print is only 18 cm wide
+        Vector3 c = b.Value.center, feet = new Vector3(c.x, 0f, c.z - (b.Value.size.x > 0.5f ? 0.9f : 0.7f));     // close: a print is only 18 cm wide (they face the door side)
         var eye = insp.cam.transform;
         Vector3 p0 = walker.transform.position, l0 = eye.position + eye.forward * 1.2f;
         yield return Tw(1.1f, k => walker.PlaceAndLook(Vector3.Lerp(p0, feet, k), Vector3.Lerp(l0, c, k)));
@@ -1192,8 +1268,11 @@ public class Room3 : MonoBehaviour
         var nd = LineNode(k); if (nd == null) yield break;
         lifted = nd;
         var eye = insp.cam.transform;
-        Vector3 a = nd.position, b = eye.position + eye.forward * 0.27f - eye.up * 0.004f;
-        Quaternion ra = nd.rotation, rb = Quaternion.FromToRotation(Vector3.back, eye.forward) * restWorld[nd].r;
+        // 47 % of the screen's width whatever the field of view is (시안 j-02 5.4 s)
+        float hf = 2f * Mathf.Atan(Mathf.Tan(insp.cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * insp.cam.aspect);
+        float ld = 0.178f / (2f * Mathf.Tan(hf * 0.5f) * 0.47f);
+        Vector3 a = nd.position, b = eye.position + eye.forward * ld - eye.up * 0.02f * ld - eye.right * 0.035f * ld;
+        Quaternion ra = nd.rotation, rb = Quaternion.FromToRotation(Vector3.forward, eye.forward) * restWorld[nd].r;
         yield return Tw(1.0f, t => { nd.position = Vector3.Lerp(a, b, t) + Vector3.down * Mathf.Sin(t * Mathf.PI) * 0.03f; nd.rotation = Quaternion.Slerp(ra, rb, t); });
     }
     IEnumerator Unlift()
@@ -1323,7 +1402,8 @@ public class Room3 : MonoBehaviour
 
     // ------------------------------------------------------------------ every frame
     bool facePrints;
-    public static float[] LineUnderBulb = { 0.3f, 0.2f, 0.09f };     // the third print hangs 30 cm from the bulb's axis
+    public static float HungGlowBulb = 0.8f, HungGlowDim = 0.2f;
+    public static float[] LineUnderBulb = { 0.3f, 0.3f, 0.3f };     // the third print hangs 30 cm from the bulb's axis
     float lineTint = 1f;
     float rockAmp, rockPhase; Hotspot readHot; Transform readExtra; float readK;
     readonly List<(Renderer r, int i)> readSlots = new List<(Renderer, int)>();
@@ -1369,7 +1449,8 @@ public class Room3 : MonoBehaviour
         // prints on the line hang 60 cm from the bare bulb: under it they burnt out to white. Their paper reads darker
         // while the bulb is on (the eye's own adjustment, done here per print).
         float want = Has("bulb_on") ? 0f : 1f;
-        float wantFace = facePrints ? 1f : 0f;
+        // seen from the door side the bulb is behind them: without a little light of their own they were black cards
+        float wantFace = facePrints ? 1f : Has("print_hung") ? (Has("bulb_on") ? HungGlowBulb : HungGlowDim) : 0f;
         if (!Mathf.Approximately(want, lineTint) || !Mathf.Approximately(wantFace, faceK))
         {
             lineTint = Mathf.MoveTowards(lineTint, want, Time.deltaTime * 2f);

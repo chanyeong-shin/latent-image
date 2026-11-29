@@ -14,6 +14,7 @@ public class Ghost3 : MonoBehaviour
 {
     public Camera eye;
     public float Amount;          // 0..3 (the intoxication value), eased by the caller
+    public Rect? Hole;            // screen pixels (GUI space) the doubled picture stays out of: the photo he looks at stays readable (j-01)
     public float Soft;            // 0..1 a memory: the room out of focus
     public float SoftWant;
     public Color Glow = new Color(1f, 0.75f, 0.44f, 0f);      // memory: warm light behind the shadows (alpha = strength)
@@ -132,14 +133,14 @@ public class Ghost3 : MonoBehaviour
             float dx = W * shift * (0.55f + 0.45f * Mathf.Sin(t * 1.7f) * sway), dy = H * 0.004f * v * Mathf.Cos(t * 1.1f) * sway;
             float gw = W * sc, gh = H * sc;
             GUI.color = new Color(1f, 1f, 1f, alpha);
-            GUI.DrawTexture(new Rect(dx - (gw - W) / 2f, dy - (gh - H) / 2f, gw, gh), rt, ScaleMode.StretchToFill, false);
+            Around(new Rect(dx - (gw - W) / 2f, dy - (gh - H) / 2f, gw, gh));
             if (v >= 2.5f)
             {
                 // stage 3: a third picture to the other side, and it swims
                 float a3 = Mathf.Lerp(0f, 0.26f, (v - 2.5f) * 2f);
                 float ex = -W * 0.02f * (0.6f + 0.4f * Mathf.Sin(t * 1.3f + 2f)), ey = H * 0.012f * Mathf.Sin(t * 0.9f + 1f);
                 GUI.color = new Color(1f, 1f, 1f, a3);
-                GUI.DrawTexture(new Rect(ex, ey, W, H), rt, ScaleMode.StretchToFill, false);
+                Around(new Rect(ex, ey, W, H));
             }
         }
         if (afterTex != null && AfterAlpha > 0.004f)
@@ -165,6 +166,21 @@ public class Ghost3 : MonoBehaviour
             GUI.DrawTexture(new Rect(W * c.x - cw / 2f, H - ch, cw, ch), c.tex, ScaleMode.StretchToFill, true);
         }
         GUI.color = Color.white;
+    }
+
+    // the small picture drawn over `d`, but not over the hole
+    void Around(Rect d)
+    {
+        if (!Hole.HasValue) { GUI.DrawTexture(d, rt, ScaleMode.StretchToFill, false); return; }
+        var h = Hole.Value;
+        Part(d, Rect.MinMaxRect(d.xMin, d.yMin, d.xMax, h.yMin)); Part(d, Rect.MinMaxRect(d.xMin, h.yMax, d.xMax, d.yMax));
+        Part(d, Rect.MinMaxRect(d.xMin, h.yMin, h.xMin, h.yMax)); Part(d, Rect.MinMaxRect(h.xMax, h.yMin, d.xMax, h.yMax));
+    }
+    void Part(Rect d, Rect p)
+    {
+        p = Rect.MinMaxRect(Mathf.Max(p.xMin, d.xMin), Mathf.Max(p.yMin, d.yMin), Mathf.Min(p.xMax, d.xMax), Mathf.Min(p.yMax, d.yMax));
+        if (p.width <= 0f || p.height <= 0f) return;
+        GUI.DrawTextureWithTexCoords(p, rt, new Rect((p.x - d.x) / d.width, 1f - (p.yMax - d.y) / d.height, p.width / d.width, p.height / d.height), true);
     }
 
     static Texture2D Radial(int n)

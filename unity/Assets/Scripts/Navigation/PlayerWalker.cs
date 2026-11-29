@@ -34,6 +34,10 @@ public class PlayerWalker : MonoBehaviour
         Cursor.visible = false;
     }
 
+    // where the head belongs when nothing else holds the camera (Flow3's framed shots come back to this)
+    public Vector3 HeadRestLocal => new Vector3(0f, eyeHeight, 0f);
+    public Quaternion HeadRestLocalRot => Quaternion.Euler(pitch, 0f, 0f);
+
     // after an inspect view, continue looking where the head was pointing
     public void SyncLookFromHead()
     {

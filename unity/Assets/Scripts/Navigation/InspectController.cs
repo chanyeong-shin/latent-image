@@ -430,7 +430,8 @@ public class InspectController : MonoBehaviour
         {
             GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.35f);
             if (Current == null) GUI.DrawTexture(new Rect(c.x - 2, c.y - 2, 4, 4), Texture2D.whiteTexture);
-            Rect? frame = named && Current == null ? DrawFocusFrame(Aimed, act != null) : null;
+            // 3판 (2026-11-29 구도 맞춤): no brackets round the thing (사각 테두리 금지); it brightens softly instead (Flow3.AimGlow)
+            Rect? frame = named && Current == null ? DrawFocusFrame(Aimed, act != null, !GameFlow.UseFlow3) : null;
             if (named)
             {
                 // the name, and the verb only when it is not just looking (2026-11-24: no "[좌클릭]", fewer words)
@@ -462,7 +463,7 @@ public class InspectController : MonoBehaviour
     // 2026-11-24 UI drafts (concept/ui_2026-11-24/hud, read_s1): the aimed thing is framed by a camera's focus
     // brackets instead of nothing, so it is clear which object the label means; amber when it can be used now
     static readonly Color FocusAmber = new Color(1f, 0.72f, 0.3f);
-    Rect? DrawFocusFrame(Hotspot h, bool usable)
+    Rect? DrawFocusFrame(Hotspot h, bool usable, bool draw = true)
     {
         var b = h.bounds;
         var pk = h.GetComponent<Pickable>();
@@ -482,6 +483,7 @@ public class InspectController : MonoBehaviour
         float minS = H * 0.07f, maxW = W * 0.6f, maxH = H * 0.6f;
         var cen = r.center;
         r.width = Mathf.Clamp(r.width, minS, maxW); r.height = Mathf.Clamp(r.height, minS, maxH); r.center = cen;
+        if (!draw) return r;
         float L = Mathf.Min(r.width, r.height) * 0.22f, t = Mathf.Max(2f, H * 0.0022f);
         var col = usable ? FocusAmber : Color.white;
         GUI.color = new Color(col.r, col.g, col.b, usable ? 0.85f : 0.45f);

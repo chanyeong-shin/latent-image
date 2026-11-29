@@ -8,7 +8,7 @@ using UnityEngine;
 [InitializeOnLoad]
 public static class Flow3Dev
 {
-    static Flow3Dev() { EditorApplication.playModeStateChanged += Changed; }
+    static Flow3Dev() { EditorApplication.playModeStateChanged += Changed; if (SessionState.GetString("flow3dev_pending", "") != "") EditorApplication.update += Pump; }
 
     public static string Go(string step, float intox, string route, string run, string script, string root = "Temp/t/", bool fast = false)
     {
@@ -30,6 +30,32 @@ public static class Flow3Dev
 
     public static string Stop() { EditorApplication.isPlaying = false; return "stopping"; }
 
+    // one call for a try: leave play mode, take in changed scripts and tables, then Go. Temp/flow3play_status.txt
+    // says "DONE <run>" when the script is through, or "FAIL compile".
+    public static string Again(string step, float intox, string route, string run, string script, string root = "Temp/t/", bool fast = false)
+    {
+        SessionState.SetString("flow3dev_pending", string.Join("", step, intox.ToString(System.Globalization.CultureInfo.InvariantCulture), route ?? "", run, script, root, fast ? "1" : "0"));
+        SessionState.SetFloat("flow3dev_at", -1f);
+        System.IO.File.WriteAllText("Temp/flow3play_status.txt", "QUEUED " + run);
+        if (EditorApplication.isPlaying) EditorApplication.isPlaying = false;
+        EditorApplication.update -= Pump; EditorApplication.update += Pump;
+        return "queued " + step + " / " + run;
+    }
+    static void Pump()
+    {
+        string p = SessionState.GetString("flow3dev_pending", "");
+        if (p == "") { EditorApplication.update -= Pump; return; }
+        if (EditorApplication.isPlayingOrWillChangePlaymode || EditorApplication.isCompiling || EditorApplication.isUpdating) return;
+        float at = SessionState.GetFloat("flow3dev_at", -1f);
+        if (at < 0f) { SessionState.SetFloat("flow3dev_at", (float)EditorApplication.timeSinceStartup); AssetDatabase.Refresh(); return; }
+        if (EditorApplication.timeSinceStartup - at < 1.5f) return;
+        SessionState.EraseString("flow3dev_pending");
+        EditorApplication.update -= Pump;
+        if (EditorUtility.scriptCompilationFailed) { System.IO.File.WriteAllText("Temp/flow3play_status.txt", "FAIL compile"); return; }
+        var a = p.Split('');
+        Go(a[0], float.Parse(a[1], System.Globalization.CultureInfo.InvariantCulture), a[2], a[3], a[4], a[5], a[6] == "1");
+    }
+
     static void Changed(PlayModeStateChange c)
     {
         if (c != PlayModeStateChange.EnteredPlayMode) return;
@@ -38,6 +64,7 @@ public static class Flow3Dev
         SessionState.EraseString("flow3dev_script");
         Flow3Play.Root = SessionState.GetString("flow3dev_root", "Temp/t/");
         Flow3.DevFast = SessionState.GetBool("flow3dev_fast", false);      // timers ten times faster
+        Flow3Rec.StartIfArmed();
         Flow3Play.Run(SessionState.GetString("flow3dev_run", "T"), script);
     }
 }

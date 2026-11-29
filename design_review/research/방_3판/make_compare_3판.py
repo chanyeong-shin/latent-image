@@ -1,4 +1,4 @@
-# 단계마다 "왼쪽 시안 프레임 | 오른쪽 같은 순간의 게임 캡처"를 줄마다 나란히 붙인 대조 그림 (2026-11-29, 4차)
+# 단계마다 "왼쪽 시안 프레임 | 오른쪽 같은 순간의 게임 캡처"를 줄마다 나란히 붙인 대조 그림 (2026-11-29, 4차 → 5차 구도 맞춤 뒤 flow3_v5로 다시 만듦)
 #   python design_review/research/방_3판/make_compare_3판.py   (레포 루트에서)  -> design_review/research/대조_3판/<단계>.jpg
 # 왼쪽: design_review/research/시안_프레임/<단계>/alt<번호>_<초>s.jpg (목록.md 에 그 프레임에 보이는 글이 적혀 있다)
 # 오른쪽: unity/Assets/Screenshots/flow3_v4/<판>/ 의 캡처. 짝짓기:
@@ -12,7 +12,7 @@ FONT = r'C:\Windows\Fonts\malgunbd.ttf'
 f_h = ImageFont.truetype(FONT, 20); f_s = ImageFont.truetype(FONT, 12)
 OUT = 'design_review/research/대조_3판'
 REF = 'design_review/research/시안_프레임'
-SHOTS = 'unity/Assets/Screenshots/flow3_v4'
+SHOTS = 'unity/Assets/Screenshots/flow3_v5'      # 5차(구도 맞춤) 캡처. 4차는 flow3_v4
 RUNS = ['A', 'B', 'C1', 'C2', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6']   # M*: 한 장면만 따로 본 실행(뿌예지는 글, 틀렸을 때, 취한 큰 불, 흰 금, 급하게 감기)
 RUNS_FOR = {'j-01': ['A', 'M5'], 'j-03': ['A'], 'j-02': ['B'], 'j-06': ['C1', 'C2'], 'k-05': ['C2', 'B', 'C1'], 'j-05': ['A', 'B', 'C1'], 'a-02': ['A'], 'a-03': ['M1', 'A'],
             'l-02': ['C1'], 'l-03': ['A'], 'd-04': ['C1'], 'l-04': ['M2', 'M3'], 'k-03': ['M2'], 'k-01': ['M6', 'M2', 'A'], 'k-02': ['M2', 'M4', 'A'], 'i-01': ['A', 'B', 'M4'],
@@ -122,7 +122,7 @@ def main():
         sheet = Image.new('RGB', (W, max(H, 160)), (16, 16, 18)); d = ImageDraw.Draw(sheet)
         d.text((10, 8), '%s  %s' % (step, title), fill=(255, 236, 190), font=f_h)
         d.text((10, 40), '왼쪽: 시안 프레임 (시안_프레임/%s)' % step, fill=(240, 210, 130), font=f_s)
-        d.text((20 + cw, 40), '오른쪽: 같은 순간의 게임 캡처 (flow3_v4)', fill=(240, 210, 130), font=f_s)
+        d.text((20 + cw, 40), '오른쪽: 같은 순간의 게임 캡처 (flow3_v5)', fill=(240, 210, 130), font=f_s)
         y = 62
         for f, g, why in rows:
             sheet.paste(Image.open(f).convert('RGB').resize((cw, ch)), (10, y))

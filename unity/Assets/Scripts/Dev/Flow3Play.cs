@@ -27,7 +27,7 @@ public class Flow3Play : MonoBehaviour
     public static bool Busy => inst != null && inst.busy;
     public static string Status => inst == null ? "not started" : string.Join("\n", inst.log.Skip(Mathf.Max(0, inst.log.Count - 25)));
     const string StatusFile = "Temp/flow3play_status.txt";
-    public static string Root = "Assets/Screenshots/flow3_v4/";      // test shots: set to "Temp/t/"
+    public static string Root = "Assets/Screenshots/flow3_v5/";      // test shots: set to "Temp/t/"
 
     bool busy;
     string dir, run;
@@ -50,6 +50,7 @@ public class Flow3Play : MonoBehaviour
         Application.runInBackground = true;
         Sfx.Played -= inst.OnSound; Sfx.Played += inst.OnSound;      // every sound goes into the log: which step played what
         PlayInput.Scripted = true;
+        Flow3.HideDevHud = true;                                     // no dev line in the pictures
         if (inst.run != runName) { inst.run = runName; inst.shotN = 0; inst.log.Clear(); inst.t0 = Time.realtimeSinceStartup; }
         inst.dir = Root + runName;
         Directory.CreateDirectory(inst.dir);
@@ -222,9 +223,10 @@ public class Flow3Play : MonoBehaviour
     IEnumerator Shot(string what)
     {
         string step = F != null && F.Running ? (F.TopKey != "" ? F.TopKey : F.StepKey) : "x";
-        string file = $"{++shotN:000}_{step.Replace('#', 'p')}_{what}.png";
+        string file = $"{++shotN:000}_{step.Replace('#', 'p')}_{what}.jpg";      // v5: jpg (quality 85) to keep the commits small
         yield return new WaitForEndOfFrame();
-        ScreenCapture.CaptureScreenshot(Path.Combine(dir, file));
+        var tx = ScreenCapture.CaptureScreenshotAsTexture();
+        if (tx != null) { File.WriteAllBytes(Path.Combine(dir, file), tx.EncodeToJPG(85)); Destroy(tx); }
         yield return null;
         Note("shot", file);
     }
@@ -364,6 +366,8 @@ public class Flow3Play : MonoBehaviour
                 // timers and the stairs: a picture every few seconds (lines get theirs a second after they come up)
                 if (Time.time - lastShot > (F.WaitHow == "wait" ? 9f : 3f) && (F.WaitHow == "wait" || F.WaitHow == "intro"))
                 { lastShot = Time.time; yield return Shot(F.WaitHow == "wait" ? "timer" : "stairs"); }
+                // a held moment (a framed shot, an ending): a picture every 2.5 s besides those the lines get
+                if (F.Holding && F.WaitHow != "wait" && F.WaitHow != "intro" && Time.time - lastShot > 2.5f && Time.time - lastSay > 1.2f) { lastShot = Time.time; yield return Shot("hold"); }
                 // while a timer runs the room is his: walk and look about (and say where he got to)
                 if (F.WaitHow == "wait")
                 {

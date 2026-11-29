@@ -55,6 +55,7 @@ public class Flow3 : MonoBehaviour
     public static string DevRoute = "";      // after the fork: clear (one print), clear3 (three prints), torn
     public static bool DevFast;              // timers ten times faster
     public static bool DevHud;               // one line of state at the top right (F6 in the editor)
+    public static bool HideDevHud;           // captures and recordings: the dev keys work, the line is not drawn
     static bool devRead;
 
     // ------------------------------------------------------------------ table (JsonUtility)
@@ -63,13 +64,13 @@ public class Flow3 : MonoBehaviour
     [Serializable] public class Wrong { public string target, fx, group; public bool free; public float intox; public int skip; public Line[] lines; }
     [Serializable] public class Act
     {
-        public string how, target, alt, to, objective, fx, skipFx, flag, lateFlag, note;      // to: (count) the thing whose click ends the counting      // skipFx: instead of fx when a wrong move skipped ahead
+        public string how, target, alt, to, objective, fx, skipFx, flag, lateFlag, note, view;      // view: (gesture) the framed shot while the hand works      // to: (count) the thing whose click ends the counting      // skipFx: instead of fx when a wrong move skipped ahead
         public float arg, within; public bool hold;
         public Line[] before, mid, after; public Wrong[] wrong;
     }
     [Serializable] public class Group { public string name; public Line[] lines; }
     [Serializable] public class Step { public string id, title, objective, ending; public int part; public bool sub; public Act[] acts; public Group[] groups; }
-    [Serializable] public class Extra { public string id, target, needs, lacks, flag, fx, call, note; public bool repeat; public float gaze; public Line[] lines; }
+    [Serializable] public class Extra { public string id, target, needs, lacks, flag, fx, call, note; public bool repeat, hold; public float gaze; public Line[] lines; }      // hold: a framed moment (the camera is on what he mends)
     [Serializable] public class PaperLine { public string t, key; public bool red; }
     // shown: the paper is in the room with its own picture (read up close in its own colours, no words drawn over it)
     [Serializable] public class Paper { public string id, target, real; public bool shown; public PaperLine[] lines; }
@@ -536,7 +537,9 @@ public class Flow3 : MonoBehaviour
                 case "mem": yield return Mem(arg); break;                 // a memory begins / ends (d-01, i-01, l-03)
                 case "cut": ShowCut(arg); break;                          // one shadow picture: res:x%:h%:seconds[:alpha[:fadeOut[:tag[:blink]]]]
                 case "cut_fade": ghost.FadeCuts(null, Num(arg, 0.85f)); break;
-                case "stand": yield return Stand(arg); break;             // x/z:lookx/y/z[:seconds]  he steps there and looks
+                case "stand": yield return Stand(arg); break;
+                case "shot": ShotTo(arg); break;                          // shot:px/py/pz:lx/ly/lz:fov[:seconds[:upx/upy/upz]] | shot:off[:seconds]  the framed view of the 시안
+                case "soft": SoftOn(arg); break;                          // soft:node[:lumen] | soft:@x/y/z[:lumen]  the thing to touch now is softly bright until it is touched             // x/z:lookx/y/z[:seconds]  he steps there and looks
                 case "dim": StartCoroutine(RigDim(Num(arg.Split(':')[0], 1f), arg.Contains(":") ? Num(arg.Split(':')[1], 0.4f) : 0.4f)); break;
                 case "flicker": StartCoroutine(Flicker()); break;
                 case "zoom":              // zoom:fov[:seconds]  the eye narrows on what it looks at (0: back to the walking view)
@@ -938,8 +941,11 @@ public class Flow3 : MonoBehaviour
         extrasOn.Add(e.id);
         if (Empty(e.fx) || !e.fx.Contains("paper:")) paperUntil = 0f;      // the next thing is touched: the glanced paper goes
         GameState.Set(e.flag);
+        bool held = e.hold && !holding;
+        if (held) Hold(true);
         if (!Empty(e.fx)) yield return Fx(e.fx);
         yield return Play(e.lines);
+        if (held) Hold(false);
         int i = IndexOf(e.call);
         if (i >= 0 && !abort)
         {
@@ -992,6 +998,7 @@ public class Flow3 : MonoBehaviour
     {
         Debug.Log("Flow3: REWIND to the start of " + KeyOf(s));
         stack.Clear(); voices.Clear(); extrasOn.Clear(); focusing = false; timerOn = false; hushed = false;
+        ShotTo("off:0.3");
         flow.ClearLines3();
         foreach (var l in GroupOf("l-04", "rewind")) if (l.k == "sound") flow.Caption(l.t, l.sec > 0 ? l.sec : 2f);
         Hold(true);
@@ -1023,6 +1030,7 @@ public class Flow3 : MonoBehaviour
         focusing = c.act.how == "focus";
         Hold(true);
         if (room != null) room.GestureBegin(c.act.how, KeyOf(c.step));
+        if (!Empty(c.act.view)) ShotTo(c.act.view);
         StartCoroutine(Play(GroupOf(c.step, "ev_start")));
     }
 
@@ -1112,6 +1120,13 @@ public class Flow3 : MonoBehaviour
         flow.Vignette = inEnding ? 0f : Mathf.MoveTowards(flow.Vignette, vig, Time.deltaTime * 0.6f);
         // k-01: the picture doubles (it clears over about six seconds once the fan runs: k-05 18.8 s)
         if (ghost != null) ghost.Amount = inEnding ? Mathf.MoveTowards(ghost.Amount, ghostHold, Time.deltaTime * 1.5f) : Mathf.MoveTowards(ghost.Amount, intox, Time.deltaTime * 0.35f);
+        if (ghost != null)
+        {
+            // j-01 시안 2: the doubling is round the photo, the photo itself stays readable
+            Rect? pr = inEnding && ghostHold > 0f && room != null ? room.PrintRect() : null;
+            if (pr.HasValue) { var q = pr.Value; float mx = q.width * 0.04f; pr = Rect.MinMaxRect(q.xMin - mx, q.yMin - mx, q.xMax + mx, q.yMax + mx); }
+            ghost.Hole = pr;
+        }
         foreach (var v in voices) if (v.shy && Vector3.Angle(v.fwd, insp.cam.transform.forward) > 11f) v.until = Mathf.Min(v.until, Time.time + 0.08f);
         voices.RemoveAll(v => v.until < Time.time);
         // l-03: a safety rule is given only to who looks at the thing for a while
@@ -1130,6 +1145,132 @@ public class Flow3 : MonoBehaviour
     {
         // the pause menu gives control back when it closes; a held moment keeps it
         if (running && holding && (menu == null || !menu.Paused) && (walker.enabled || insp.enabled)) { walker.enabled = false; insp.enabled = false; }
+        if (shotOn)
+        {
+            // a framed shot belongs to a held moment: when the hands are free again the eye goes back to the head
+            freeFor = holding || !running ? 0f : freeFor + Time.deltaTime;
+            if (freeFor > 0.25f && !shotLeaving) ShotTo("off:0.5");
+            insp.cam.transform.SetPositionAndRotation(shotP, shotR);
+        }
+        AimGlow();
+    }
+
+    // ------------------------------------------------------------------ framed shots (구도: 시안의 프레임)
+    // The 시안 frames what matters (the tray from above, the film filling the screen, the print on the line under the
+    // bulb). The walking eye cannot stand there, so for those moments the camera leaves the head: it glides to a
+    // place and a field of view given in the table and comes back to the head when the moment is over.
+    bool shotOn, shotLeaving; Vector3 shotP; Quaternion shotR; int shotGen; float freeFor;
+    public bool ShotOn => shotOn;
+    void ShotTo(string arg)
+    {
+        var p = arg.Split(':');
+        var cam = insp.cam;
+        if (baseFov <= 0f) baseFov = cam.fieldOfView;
+        if (!shotOn) { shotP = cam.transform.position; shotR = cam.transform.rotation; }
+        if (p[0] == "off") { if (shotOn && !shotLeaving) StartCoroutine(ShotOff(p.Length > 1 ? Num(p[1], 0.8f) : 0.8f)); return; }
+        if (p.Length < 2) return;
+        if (insp.Current != null) insp.ForceExit();
+        Vector3 pos = Vec(p[0]), look = Vec(p[1]);
+        float fov = p.Length > 2 ? Num(p[2], baseFov) : baseFov, sec = p.Length > 3 ? Num(p[3], 1f) : 1f;
+        Vector3 up = p.Length > 4 ? Vec(p[4]) : Vector3.up;
+        shotOn = true; shotLeaving = false; freeFor = 0f;
+        StartCoroutine(ShotTween(pos, Quaternion.LookRotation(look - pos, up), fov <= 0f ? baseFov : fov, sec, ++shotGen));
+    }
+    IEnumerator ShotTween(Vector3 p1, Quaternion r1, float fov, float sec, int gen)
+    {
+        var cam = insp.cam; Vector3 p0 = shotP; Quaternion r0 = shotR; float f0 = cam.fieldOfView;
+        zoomGoal = -1f;
+        for (float t = 0; t < 1 && sec > 0.01f; t += Time.deltaTime / sec)
+        {
+            if (gen != shotGen) yield break;
+            float e = Mathf.SmoothStep(0, 1, t);
+            shotP = Vector3.Lerp(p0, p1, e); shotR = Quaternion.Slerp(r0, r1, e); cam.fieldOfView = Mathf.Lerp(f0, fov, e);
+            yield return null;
+        }
+        if (gen != shotGen) yield break;
+        shotP = p1; shotR = r1; cam.fieldOfView = fov;
+    }
+    IEnumerator ShotOff(float sec)
+    {
+        int gen = ++shotGen; shotLeaving = true;
+        var cam = insp.cam; Vector3 p0 = shotP; Quaternion r0 = shotR; float f0 = cam.fieldOfView;
+        zoomGoal = -1f;
+        for (float t = 0; t < 1 && sec > 0.01f; t += Time.deltaTime / sec)
+        {
+            if (gen != shotGen) yield break;
+            float e = Mathf.SmoothStep(0, 1, t);
+            shotP = Vector3.Lerp(p0, walker.transform.TransformPoint(walker.HeadRestLocal), e);
+            shotR = Quaternion.Slerp(r0, walker.transform.rotation * walker.HeadRestLocalRot, e);
+            cam.fieldOfView = Mathf.Lerp(f0, baseFov, e);
+            yield return null;
+        }
+        if (gen != shotGen) yield break;
+        shotOn = false; shotLeaving = false;
+        cam.transform.localPosition = walker.HeadRestLocal; cam.transform.localRotation = walker.HeadRestLocalRot; cam.fieldOfView = baseFov;
+    }
+
+    // ------------------------------------------------------------------ soft light instead of a frame
+    // 시안: no box round the thing aimed at; what can be touched now is "은은하게 밝다". One small light follows the
+    // aim (AimGlow); another stays on the thing the step waits for when the 시안 says so (SoftOn) and begins to
+    // beat like a pulse when it is left alone.
+    Light aimL, softL; float softLm, softFrom; Act softAct;
+    static Light MakeGlow(string name)
+    {
+        var go = new GameObject(name);
+        var l = go.AddComponent<Light>(); var hd = go.AddComponent<UnityEngine.Rendering.HighDefinition.HDAdditionalLightData>();
+        l.type = LightType.Point; l.color = new Color(1f, 0.84f, 0.62f); l.range = 0.6f; l.shadows = LightShadows.None;
+        l.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; hd.affectsVolumetric = false; l.intensity = 0f; l.enabled = false;
+        return l;
+    }
+    // how strong a hint light may be in the light the room is in now (a lumen in the dark is a lamp)
+    float GlowScale() => !Has("door_shut") ? 0.5f : Has("bulb_on") ? 6f : Has("lights_off") || !Has("safelight_on") ? 0.12f : 1f;
+    public static float AimLumen = 14f;
+    void AimGlow()
+    {
+        if (aimL == null) aimL = MakeGlow("AimGlow");
+        var h = running && insp.enabled && insp.Current == null && !holding && (menu == null || !menu.Paused) ? insp.Aimed : null;
+        bool usable = h != null && ActionFor(h) != null;
+        float want = 0f;
+        if (usable)
+        {
+            var b = h.bounds; var pk = h.GetComponent<Pickable>(); if (pk != null) b = pk.WorldBounds();
+            var eye = insp.cam.transform.position;
+            float size = Mathf.Max(0.06f, b.extents.magnitude);
+            // from the side of the eye, just off the thing, so the thing itself lights up and little else does
+            var at = b.center + (eye - b.center).normalized * Mathf.Min(size + 0.12f, Vector3.Distance(eye, b.center) * 0.5f);
+            if (aimL.intensity < 0.01f) aimL.transform.position = at; else aimL.transform.position = Vector3.Lerp(aimL.transform.position, at, Time.deltaTime * 12f);
+            aimL.range = Mathf.Clamp(size * 2.2f + 0.2f, 0.3f, 1.1f);
+            want = AimLumen * GlowScale() * Mathf.Clamp(size / 0.15f, 0.5f, 2.5f);
+        }
+        aimL.intensity = Mathf.MoveTowards(aimL.intensity, want, Time.deltaTime * Mathf.Max(want, aimL.intensity, 0.2f) * 5f);
+        aimL.enabled = aimL.intensity > 0.002f;
+        // the thing the step waits for
+        if (softL == null) return;
+        var c = Top;
+        bool on = softAct != null && c != null && c.act == softAct && !c.done && running && c.gesture == null;
+        if (!on) softAct = null;
+        float beat = Time.time - softFrom > 7f ? 1f + 0.55f * Mathf.Sin((Time.time - softFrom - 7f) * 2.6f) : 1f;      // left alone: it beats
+        float sw = on ? softLm * GlowScale() * beat : 0f;
+        softL.intensity = Mathf.MoveTowards(softL.intensity, sw, Time.deltaTime * Mathf.Max(sw, softL.intensity, 0.2f) * 2.5f);
+        softL.enabled = softL.intensity > 0.002f;
+    }
+    void SoftOn(string arg)
+    {
+        var p = arg.Split(':');
+        Vector3 at; float size = 0.15f;
+        if (p[0].StartsWith("@")) at = Vec(p[0].Substring(1));
+        else
+        {
+            var t = GameFlow.RoomNode(p[0]); var rs = t != null ? t.GetComponentsInChildren<Renderer>() : new Renderer[0];
+            if (rs.Length == 0) return;
+            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+            size = Mathf.Max(0.06f, b.extents.magnitude);
+            var mid = new Vector3(0f, b.center.y + 0.3f, 0f);
+            at = b.center + (mid - b.center).normalized * (size + 0.1f);
+        }
+        if (softL == null) softL = MakeGlow("SoftGlow");
+        softL.transform.position = at; softL.range = Mathf.Clamp(size * 2.2f + 0.2f, 0.3f, 1.1f);
+        softLm = p.Length > 1 ? Num(p[1], 4f) : 4f; softFrom = Time.time; softAct = Top != null ? Top.act : null;
     }
 
     // ------------------------------------------------------------------ drawing: voices, papers, the article
@@ -1187,13 +1328,18 @@ public class Flow3 : MonoBehaviour
         {
             // 시안 j-01 16.8 s: a white line from the top of the photo to its foot
             var cr = crackRect.Value; float ck = Mathf.Clamp01((Time.time - crackFrom) / 1.2f);
-            float cx = cr.center.x, lw = Mathf.Max(2f, H * 0.0035f);
-            GUI.color = new Color(0.98f, 0.97f, 0.93f, 1f);
-            for (int i = 0; i < 24; i++)
+            // 구도 맞춤: a wide torn gap (dark, with white paper edges) as in the 시안, not a hair line
+            float cx = cr.center.x - cr.width * 0.04f, lw = Mathf.Max(4f, cr.width * 0.028f);
+            for (int i = 0; i < 40; i++)
             {
-                float y0 = i / 24f; if (y0 > ck) break;
-                float jag = Mathf.Sin(i * 2.3f) * cr.width * 0.012f + Mathf.Sin(i * 0.9f + 1f) * cr.width * 0.01f;
-                GUI.DrawTexture(new Rect(cx + jag - lw / 2f, cr.y + cr.height * y0, lw, cr.height * Mathf.Min(1f / 24f, ck - y0) + 1f), Texture2D.whiteTexture);
+                float y0 = i / 40f; if (y0 > ck) break;
+                float jag = Mathf.Sin(i * 2.3f) * cr.width * 0.03f + Mathf.Sin(i * 0.9f + 1f) * cr.width * 0.022f;
+                float wv = lw * (0.6f + 0.5f * Mathf.Abs(Mathf.Sin(i * 1.7f)));
+                var seg = new Rect(cx + jag - wv / 2f, cr.y + cr.height * y0, wv, cr.height * Mathf.Min(1f / 40f, ck - y0) + 1f);
+                GUI.color = new Color(0.98f, 0.97f, 0.93f, 1f);
+                GUI.DrawTexture(new Rect(seg.x - wv * 0.35f, seg.y, seg.width + wv * 0.7f, seg.height), Texture2D.whiteTexture);
+                GUI.color = new Color(0.03f, 0.02f, 0.02f, 1f);
+                GUI.DrawTexture(seg, Texture2D.whiteTexture);
             }
             GUI.color = Color.white;
         }
@@ -1216,7 +1362,7 @@ public class Flow3 : MonoBehaviour
             GUI.Label(r, v.text, st);
         }
         GUI.color = Color.white;
-        if (DevHud)
+        if (DevHud && !HideDevHud)
         {
             var d = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.UpperRight, fontSize = (int)(H / 50) };
             var c = Top;
