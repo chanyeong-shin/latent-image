@@ -123,3 +123,13 @@ REDO = ["radio_upstairs_loop", "glass_down", "breath_out", "door_thud", "lamp_bu
         "filter_slot", "film_carrier", "focus_turn", "focus_click", "enlarger_on", "tongs", "bolt_rattle", "steps_above",
         "lightbox_ting", "ear_muffle", "bolt_lock", "tinnitus_loop", "timer_bell", "rewind_done", "dust_fall",
         "steps_stairs_up", "steps_stairs_self", "reel_kink", "chair_drag", "key_pickup", "ui_blip"]
+
+# 3차(2026-11-30, 사용자 "방에서 일상적인 소음이 계속 들리면"): 지하 암실에 깔리는 집·동네의 낮은 소음
+Q["room_amb_loop"] = (["house ambience night", "apartment room tone", "distant traffic night interior", "basement ambience hum", "neighbours muffled", "refrigerator hum"], 120)
+BAD["room_amb_loop"] = ["rain", "storm", "music", "cafe", "restaurant", "crowd", "party", "voice", "talking"]
+# 3차 보강: 이 방(문 닫힌 지하 암실, 위층에 아버지)에 맞춘 소리
+Q["room_amb_loop2"] = (["water pipes in wall house", "dripping tap sink slow", "boiler room hum", "house creaks night"], 120)
+BAD["room_amb_loop2"] = ["rain", "storm", "music", "crowd", "voice", "talking", "cave", "forest"]
+# 2026-11-30 사용자: h-03 "엄마 저 어떻게 해야 돼요" 앞에 현상되는 사진을 보며 훌쩍
+Q["sniff"] = (["sniff crying", "sniffle", "sniffling male", "nose sniff sad"], 3)
+BAD["sniff"] = ["dog", "cat", "animal", "laugh", "cartoon"]

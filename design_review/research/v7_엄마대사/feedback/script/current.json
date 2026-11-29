@@ -1,0 +1,49 @@
+{
+  "beats": [
+    {
+      "alts": [
+        {
+          "checked": true,
+          "comment": "",
+          "n": 1,
+          "name": "지금 그대로"
+        }
+      ],
+      "comment": "",
+      "id": "a-04",
+      "title": "시작: 찰칵과 엄마 두 마디"
+    },
+    {
+      "alts": [
+        {
+          "checked": true,
+          "comment": "",
+          "n": 2,
+          "name": "불빛이 가라앉고 그 자리만 남는다"
+        }
+      ],
+      "comment": "",
+      "id": "i-01",
+      "title": "사진을 걸었을 때: \"다 마르면 불 켜도 돼\""
+    },
+    {
+      "alts": [
+        {
+          "checked": true,
+          "comment": "",
+          "n": 2,
+          "name": "불빛이 가라앉고 그 자리만 남는다"
+        }
+      ],
+      "comment": "",
+      "id": "j-02",
+      "title": "희망 엔딩: 사진을 들어 볼 때 엄마 두 마디"
+    }
+  ],
+  "lines": [],
+  "lrev": {},
+  "note": "lines=고친 글만, beats=체크·코멘트 있는 단계만",
+  "rev": {},
+  "savedAt": "2026-11-29T22:12:26.503Z",
+  "version": "v6"
+}

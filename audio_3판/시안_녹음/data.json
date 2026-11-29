@@ -4,6 +4,98 @@
  "intro": "지금 효과음은 전부 코드로 만든 합성음이라, 무료로 쓸 수 있는(CC0) 실제 녹음을 Freesound에서 찾아 왔습니다.\n소리마다 1번이 지금 게임 소리, 2~5번이 녹음 후보예요. 마음에 드는 번호를 고르고, 다 별로면 코멘트에 원하는 느낌을 적어 주세요(다시 찾아 옵니다).\n목소리(웅얼거림·속삭임)는 글로만 쓰기로 해서 뺐고, 기침은 이번에 넣었습니다.",
  "items": [
   {
+   "id": "room_amb_loop",
+   "group": "프롤로그·계단",
+   "title": "방에 늘 깔리는 일상 소음(새로 넣음)",
+   "text": "쓰는 곳: 문을 닫은 뒤 엔딩 전까지 내내, 아주 작게.\n엄마 대사가 나올 때만 확 조용해졌다가(0.25초) 말이 끝나고 1.2초 뒤 천천히 돌아온다. 환풍기 소리도 같이 꺼진다.",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "Freesound CC0 녹음",
+    "페이지에서는 크기를 같게 맞춤. 게임에서는 더 작게 깐다"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "녹음: 밤의 거실",
+     "desc": "원본 'Livingroom at night' · 올린 사람 Azrael1905 · 원본 25초 중 30초 반복 · CC0(자유 사용)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Azrael1905/sounds/652415/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: 아파트 부엌 냉장고(멀리)",
+     "desc": "원본 'room tone fridge apartment kitchen2 farther' · 올린 사람 kyles · 원본 78초 중 30초 반복 · CC0(자유 사용)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/kyles/sounds/450923/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: 버려진 지하실의 웅웅거림",
+     "desc": "원본 'Abandoned Basement Drone' · 올린 사람 Ixwolf · 원본 61초 중 30초 반복 · CC0(자유 사용)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Ixwolf/sounds/803970/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: 큰 냉장고 압축기 소리",
+     "desc": "원본 'Large Refrigerator compressor hum 1' · 올린 사람 FOSSarts · 원본 12초 중 30초 반복 · CC0(자유 사용)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/FOSSarts/sounds/740110/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: 밤 마당(창 밖)",
+     "desc": "원본 'amb_garden_night.wav' · 올린 사람 Dokuta_Gerovv · 원본 74초 중 30초 반복 · CC0(자유 사용)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Dokuta_Gerovv/sounds/662093/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 6,
+     "name": "녹음: 작은 방의 정적 + 먼 물방울·차 소리",
+     "desc": "원본 'room tone apartment small room quiet +distant drips and traffic haze.flac' · 올린 사람 kyles · 원본 87초 중 30초 반복 · CC0(자유 사용)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_6.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/kyles/sounds/637797/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 7,
+     "name": "녹음: 집 지하층의 정적(먼 전차 울림, 문 소리)",
+     "desc": "원본 'room tone floor -1 house tram vibration door' · 올린 사람 PivanlaDbrouille · 원본 268초 중 30초 반복 · CC0(자유 사용)\n이 방에 맞춰 더 찾은 것.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_7.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/PivanlaDbrouille/sounds/407424/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 8,
+     "name": "녹음: 아파트 지하실 공기",
+     "desc": "원본 'ambience, basement, Pravdi st. 24, Moscow' · 올린 사람 AlexanderChe · 원본 37초 중 30초 반복 · CC0(자유 사용)\n이 방에 맞춰 더 찾은 것.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_8.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/AlexanderChe/sounds/362430/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 9,
+     "name": "녹음: 지하실",
+     "desc": "원본 'basement.wav' · 올린 사람 poigs · 원본 58초 중 30초 반복 · CC0(자유 사용)\n이 방에 맞춰 더 찾은 것.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_9.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/poigs/sounds/586605/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 10,
+     "name": "녹음: 벽 속 배관을 지나는 물",
+     "desc": "원본 'waterthrupipes.aiff' · 올린 사람 klangfabrik · 원본 194초 중 30초 반복 · CC0(자유 사용)\n이 방에 맞춰 더 찾은 것.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_10.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/klangfabrik/sounds/155515/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 11,
+     "name": "녹음: 보일러 도는 소리",
+     "desc": "원본 'boiler03.wav' · 올린 사람 falisca · 원본 244초 중 30초 반복 · CC0(자유 사용)\n이 방에 맞춰 더 찾은 것.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_11.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/falisca/sounds/667406/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 12,
+     "name": "녹음: 싱크대 수도꼭지 물방울",
+     "desc": "원본 'water, tap, dripping.WAV' · 올린 사람 golovlev.sound · 원본 56초 중 30초 반복 · CC0(자유 사용)\n이 방에 맞춰 더 찾은 것.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/room_amb_loop_12.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/golovlev.sound/sounds/390193/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ],
+   "rev": 2,
+   "revnote": "이 방(문 닫힌 지하 암실, 위층에 아빠)에 맞춰 지하층 정적·배관 물소리·보일러·수도꼭지 물방울 여섯 개(7~12번)를 더 찾았어요."
+  },
+  {
    "id": "radio_upstairs_loop",
    "group": "프롤로그·계단",
    "title": "위층의 먹먹한 라디오(이어짐). 문이 닫히면 뚝 끊는다(파일 없이 정지)",
@@ -1383,6 +1475,36 @@
      "name": "녹음: cough.m4a",
      "desc": "올린 사람 CoolBoy00 · 원본 2.8초 · 내려받기 145회, 별점 3.2 · CC0(자유 사용)\n찾은 말: coughing",
      "html": "<audio controls preload=\"none\" src=\"snd/cough_double_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/CoolBoy00/sounds/459607/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "sniff",
+   "group": "약 타기",
+   "title": "[훌쩍] 현상되는 엄마 사진을 보며(새로 넣음)",
+   "text": "쓰는 곳: h-03 노크가 지나간 뒤, '엄마 저 어떻게 해야 돼요...' 바로 앞.\n지금은 1번을 임시로 넣어 두었어요.",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안_녹음\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면"
+    }
+   ],
+   "rules": [
+    "Freesound CC0 녹음",
+    "크기는 기침보다 조금 작게"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "녹음: 15. Sniff Sniff.wav",
+     "desc": "올린 사람 poderarcano · 1.1초 · CC0",
+     "html": "<audio controls preload=\"none\" src=\"snd/sniff_1.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/poderarcano/sounds/408622/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Sniffles_07.wav",
+     "desc": "올린 사람 deleted_user_2104797 · 1.2초 · CC0",
+     "html": "<audio controls preload=\"none\" src=\"snd/sniff_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/deleted_user_2104797/sounds/346681/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
     }
    ]
   },

@@ -1312,17 +1312,24 @@ public class GameFlow : MonoBehaviour
     }
 
     // smooth head turn toward a point, used when something happens out of view (door handle)
+    // 2026-11-30 (user: camera moves "딱딱딱"): the look point was slid along a straight line at 2 m, so the head turned
+    // unevenly (fast in the middle, a jerk when the target was near), and two turns at once fought each other. Now the
+    // direction itself is turned at an even angular pace with soft ends, and a new turn replaces the old one.
+    int turnGen;
     IEnumerator TurnHeadTo(Vector3 target, float seconds)
     {
+        int gen = ++turnGen;
         var cam = insp.cam.transform;
-        var from = cam.position + cam.forward * 2f;
+        Vector3 eye = cam.position, d0 = cam.forward, d1 = (target - eye).normalized;
+        seconds = Mathf.Max(seconds, Mathf.Lerp(0.7f, 1.4f, Vector3.Angle(d0, d1) / 120f));
         for (float t = 0; t < 1; t += Time.deltaTime / seconds)
         {
-            var look = Vector3.Lerp(from, target, Mathf.SmoothStep(0, 1, t));
-            walker.PlaceAndLook(walker.transform.position, look);
+            if (gen != turnGen) yield break;
+            float e = t * t * t * (t * (t * 6f - 15f) + 10f);
+            walker.PlaceAndLook(walker.transform.position, eye + Vector3.Slerp(d0, d1, e) * 2f);
             yield return null;
         }
-        walker.PlaceAndLook(walker.transform.position, target);
+        if (gen == turnGen) walker.PlaceAndLook(walker.transform.position, target);
     }
 
     void TintPrint(Color c)
@@ -1773,6 +1780,7 @@ public class GameFlow : MonoBehaviour
             if (monoKind == LineKind.Thought) { band = false; ms.fontSize = (int)(H / 33); ink = new Color(0.82f, 0.86f, 0.9f, monoAlpha * 0.92f); }
             else if (monoKind == LineKind.Named && !string.IsNullOrEmpty(monoWho))
             {
+                if (monoWho == "엄마") band = false;     // 2026-11-30 엄마 대사 시안 4: her line is the words alone, no band
                 shownLine = "<color=#ffb84d>" + monoWho + "</color>   " + monoLine;
                 shadowLine = monoWho + "   " + monoLine;
             }

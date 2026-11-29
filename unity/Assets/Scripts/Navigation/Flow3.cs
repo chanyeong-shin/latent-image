@@ -428,7 +428,9 @@ public class Flow3 : MonoBehaviour
     }
     // the sounds that go on, from the state of the night (so a rewind, a dev start and the pause all come out right)
     bool radioOn, hushed, timerOn, fanJustFixed; float fanLoopAt = -1f;
-    public static float TitleMusicVol = 0.45f;
+    public static float TitleMusicVol = 0.45f, RoomAmbVol = 0.3f, AfterKeepAlpha = 0.6f;
+    float momQuietUntil, momGrayUntil;
+    public static float MomGraySat = -100f, MomGrayVig = 0.6f, MomGrayEv = -0.25f;
 
     // 2026-11-30 대조(차이_목록 G1·G2): the 시안 red room is dark with only the work surface glowing red and the walls
     // and corners falling to black (mean R 45~65 against the game's 90~117); its amber is a hazy sepia-khaki with dark
@@ -444,7 +446,7 @@ public class Flow3 : MonoBehaviour
     // j-01 and j-02 a dark brown one, ~60,52,43); the game sat at ~117,101,76 everywhere. A milder darkening between the two
     // the game at ~117,101,76 (an evenly lit beige wall). Same treatment, toward a dark warm brown
     public static float BulbEv = -0.45f, BulbSat = -10f, BulbContrast = 8f, BulbVig = 0.45f;
-    UnityEngine.Rendering.Volume gradeRed, gradeAmber, gradeBulb;
+    UnityEngine.Rendering.Volume gradeRed, gradeAmber, gradeBulb, gradeMom;
     UnityEngine.Rendering.Volume MakeGrade(string name)
     {
         var go = new GameObject(name);
@@ -481,6 +483,12 @@ public class Flow3 : MonoBehaviour
         gradeRed.weight = Mathf.MoveTowards(gradeRed.weight, on && rig == "Act1_Red" ? 1f : 0f, k);
         gradeAmber.weight = Mathf.MoveTowards(gradeAmber.weight, on && rig == "Act2_Amber" ? 1f : 0f, k);
         gradeBulb.weight = Mathf.MoveTowards(gradeBulb.weight, on && rig == "Act3b_Bulb" ? 1f : 0f, k);
+        if (gradeMom == null) { gradeMom = MakeGrade("GradeMom"); gradeMom.priority = 60f; }
+        UnityEngine.Rendering.HighDefinition.ColorAdjustments mca; UnityEngine.Rendering.HighDefinition.Vignette mvg;
+        if (gradeMom.sharedProfile.TryGet(out mca)) { mca.saturation.Override(MomGraySat); mca.postExposure.Override(MomGrayEv); }
+        if (gradeMom.sharedProfile.TryGet(out mvg)) { mvg.intensity.Override(MomGrayVig); mvg.smoothness.Override(0.5f); mvg.color.Override(Color.black); }
+        bool gray = Time.time < momGrayUntil;
+        gradeMom.weight = Mathf.MoveTowards(gradeMom.weight, gray ? 1f : 0f, Time.unscaledDeltaTime / (gray ? 0.6f : 0.9f));
     }
     void Loops()
     {
@@ -491,7 +499,12 @@ public class Flow3 : MonoBehaviour
         if (fan && fanLoopAt < 0f) fanLoopAt = Time.time + (fanJustFixed ? 2.5f : 0f);      // fan_start comes 1.2 s after the lever, the loop 1.3 s into it
         fanJustFixed = false;
         if (!fan) fanLoopAt = -1f;
-        Sfx.Loop("fan_loop", fan && Time.time >= fanLoopAt ? 0.3f : 0f, fan ? 0.8f : 0.4f);
+        // 2026-11-30 (user: "방에서 일상적인 소음이 계속 들리면 좋겠다 ... 그게 엄마 대사 때 확 조용해지고"): the house's
+        // own low noise all through the night in the room; while the mother speaks it drops out at once (0.25 s, the
+        // fan with it) and comes back slowly 1.2 s after her line
+        bool momQuiet = Time.time < momQuietUntil;
+        Sfx.Loop("room_amb_loop", room && !(inEnding && flow.FadeBlack > 0.9f) && !momQuiet ? RoomAmbVol : 0f, momQuiet ? 0.25f : 1.8f);
+        Sfx.Loop("fan_loop", fan && Time.time >= fanLoopAt && !momQuiet ? 0.3f : 0f, momQuiet ? 0.25f : fan ? 0.8f : 0.4f);
         // his breath: one loop for each stage (none when clear), the ringing from stage 2 by how far gone he is
         int lv = room && !inEnding ? Level : 0;
         for (int i = 1; i <= 3; i++) Sfx.Loop("breath_loop_" + i, lv == i && !hushed ? (i == 1 ? 0.22f : i == 2 ? 0.3f : 0.4f) : 0f, 1.5f);
@@ -525,7 +538,14 @@ public class Flow3 : MonoBehaviour
                 if (plain && Level == 2 && !hurrySaid) { hurrySaid = true; foreach (var x in GroupOf("k-02", "lvl2")) flow.Line3(GameFlow.LineKind.Thought, x.t, null, x.sec); }
                 break;
             case "mono": flow.Line3(GameFlow.LineKind.Mono, l.t, null, l.sec); break;
-            case "mom": flow.Line3(GameFlow.LineKind.Named, l.t, "엄마", l.sec); break;
+            case "mom":
+                flow.Line3(GameFlow.LineKind.Named, l.t, "엄마", l.sec);
+                momQuietUntil = Time.time + (l.sec > 0 ? l.sec : 3f) + 1.2f;
+                // 2026-11-30 (user: "엄마 대사 연출 그냥 흑백으로 ... 티가 안 나서", 엄마 대사 연출 시안 4): the edges close in
+                // and the colour drains while she speaks; back 1.4 s after her line. Not over a memory that already has
+                // its own cut (the shadows at the sink keep their warm memory light)
+                if (Empty(l.fx) || !l.fx.Contains("cut:")) momGrayUntil = Time.time + (l.sec > 0 ? l.sec : 3f) + 1.4f;
+                break;
             case "dad": flow.Line3(GameFlow.LineKind.Named, l.t, "아빠", l.sec); break;
             case "paper": flow.Line3(GameFlow.LineKind.Paper, l.t, null, l.sec); break;
             case "sound": flow.Caption(l.t, l.sec > 0 ? l.sec : 3f); break;
@@ -584,7 +604,12 @@ public class Flow3 : MonoBehaviour
                 case "glow":          // glow:id[:lumen[:seconds]]
                     { var g = arg.Split(':'); flow.GlowOn(g[0], new Color(1f, 0.86f, 0.62f), g.Length > 1 ? Num(g[1], 60f) : 60f, g.Length > 2 ? Num(g[2], 3.5f) : 3.5f); }
                     break;
-                case "look": LookAt(arg, 0f); break;
+                case "look":
+                    // 2026-11-30 (user: "사용 중 등 볼 때도 위로 올려 봤다가 다시 각도 바뀌는데 불필요한 이동"): with a framed
+                    // shot in the same breath the head turned on its own first and the shot moved again after it.
+                    // Then the head is set at once, unseen (the shot carries the eye), so after the shot it faces there
+                    if (all.Contains("shot:") && !all.Contains("shot:off")) LookNow(arg); else LookAt(arg, 0f);
+                    break;
                 case "head_sag": LookAt(null, 0.45f); break;
                 case "head_down": LookAt(null, 1.5f); break;
                 case "paper": timedPaper = table.papers.FirstOrDefault(p => p.id == arg); paperUntil = Time.time + 8f; break;
@@ -638,8 +663,9 @@ public class Flow3 : MonoBehaviour
                 case "door_open": StartCoroutine(OpenDoor()); break;
                 case "door_drift": StartCoroutine(DoorDrift()); break;       // b-01: the steel door swings to under its own weight and stops a hand's breadth open
                 case "after_keep":        // e-01 시안 3: what the eye keeps of the lit bench when the light goes out (fades over 4 s)
-                    yield return new WaitForSeconds(0.9f);         // the head has turned to the bench first
-                    ghost.KeepAfterImage(null, null); ghost.AfterAlpha = 0.3f; ghost.AfterWant = 0.03f; ghost.AfterFade = 0.075f;
+                    yield return new WaitForSeconds(0.2f);         // the eye is on the bench already (the act holds its view)
+                    // 2026-11-30: at 0.3 the kept picture was hardly there; the 시안 shows it plainly, then black by ~4 s
+                    ghost.KeepAfterImage(null, null); ghost.AfterAlpha = AfterKeepAlpha; ghost.AfterWant = 0f; ghost.AfterFade = AfterKeepAlpha / 4f;
                     break;
                 case "after_off": ghost.AfterWant = 0f; ghost.AfterAlpha = 0f; break;
                 case "smear":             // a-03: the line on screen goes out of focus (smear:amount:seconds)
@@ -701,6 +727,9 @@ public class Flow3 : MonoBehaviour
         bool lamp = Has("lamp_on") && !Has("lights_off");     // e-01: the lamp over the door goes out with the safelight
         flow.Lamp(lamp);
         if (!lamp) GameFlow.RigLight("InUseLamp", false);
+        // 2026-11-30 (e-01 대조, user "그렇게 고쳐"): in the full dark the green glow of the timer was the brightest thing on
+        // screen; the 시안 has nothing but the after-image. It is out while the lights are off
+        GameFlow.RigLight("Timer", !Has("lights_off"));
     }
 
     // j-06 / j-01: the moment the door is opened (15-10)
@@ -881,6 +910,16 @@ public class Flow3 : MonoBehaviour
         }
         leaf.localRotation = Quaternion.Euler(0f, 60f, 0f);
         if (step) walker.PlaceAndLook(p1, l1);
+    }
+
+    void LookNow(string node)
+    {
+        var t = GameFlow.RoomNode(node);
+        var r = t != null ? t.GetComponentInChildren<Renderer>() : null;
+        if (r == null) return;
+        // hold the view where it is before the head turns under it: the shot that follows starts from here
+        if (!shotOn) { var c = insp.cam.transform; shotP = c.position; shotR = c.rotation; shotOn = true; shotLeaving = false; shotRelease = false; camInit = false; }
+        walker.PlaceAndLook(walker.transform.position, r.bounds.center);
     }
 
     // turn the head to a room object, or (node == null) let it drop by `down` metres at one metre ahead
@@ -1119,7 +1158,7 @@ public class Flow3 : MonoBehaviour
                     if (ev == "tick")
                     {
                         float n = c.gesture.Progress;
-                        if (n < 0.55f) { ghost.KeepAfterImage(() => LitForAfterImage(true), () => LitForAfterImage(false)); ghost.AfterAlpha = Mathf.Lerp(0.24f, 0.12f, n / 0.55f); ghost.AfterWant = 0f; ghost.AfterFade = 0.3f; }
+                        if (n < 0.55f) { ghost.KeepAfterImage(() => LitForAfterImage(true), () => LitForAfterImage(false)); ghost.AfterAlpha = Mathf.Lerp(0.38f, 0.18f, n / 0.55f); ghost.AfterWant = 0f; ghost.AfterFade = 0.3f; }
                     }
                     else if (ev == "kink") { ghost.AfterAlpha = 0f; ghost.AfterWant = 0f; }
                 }
@@ -1204,12 +1243,40 @@ public class Flow3 : MonoBehaviour
     {
         // the pause menu gives control back when it closes; a held moment keeps it
         if (running && holding && (menu == null || !menu.Paused) && (walker.enabled || insp.enabled)) { walker.enabled = false; insp.enabled = false; }
+        // 2026-11-30 (e-01): an act that names a view keeps that framing while it waits for the hand too, so the eye does
+        // not wander off between "turn the light off" and the winding (the aim is the framing's centre: the tank)
+        var top = Top;
+        bool keepView = running && top != null && top.act != null && !top.done && !Empty(top.act.view) && (menu == null || !menu.Paused);
+        if (keepView && (!shotOn || shotLeaving || shotRelease) && keptView != top.act) { keptView = top.act; ShotTo(top.act.view); }
+        if (!keepView) keptView = null;
         if (shotOn)
         {
             // a framed shot belongs to a held moment: when the hands are free again the eye goes back to the head
-            freeFor = holding || !running ? 0f : freeFor + Time.deltaTime;
+            freeFor = holding || keepView || !running ? 0f : freeFor + Time.deltaTime;
             if (freeFor > 0.25f && !shotLeaving) ShotTo("off:0.5");
-            insp.cam.transform.SetPositionAndRotation(shotP, shotR);
+            // 2026-11-30 (user: "카메라 움직임이 딱딱딱 각이 살아있게 움직이는데 좀 자연스러우면"): the tweens below
+            // start and stop dead and a new shot broke the old one mid-way. What is shown now follows the tween through
+            // a soft lag (corners rounded, a change of mind carries on), and a held frame breathes a little like a
+            // camera in the hand instead of standing still.
+            var cam = insp.cam.transform;
+            if (!camInit) { camP = cam.position; camR = cam.rotation; camInit = true; swayK = 0f; }
+            Vector3 tp = shotP; Quaternion tr = shotR;
+            if (shotRelease) { tp = walker.transform.TransformPoint(walker.HeadRestLocal); tr = walker.transform.rotation * walker.HeadRestLocalRot; }
+            swayK = Mathf.MoveTowards(swayK, shotLeaving || shotRelease ? 0f : 1f, Time.deltaTime * 0.8f);
+            if (swayK > 0f)
+            {
+                float tt = Time.time * 0.35f;
+                tr *= Quaternion.Euler((Mathf.PerlinNoise(tt, 1.3f) - 0.5f) * SwayDeg * swayK, (Mathf.PerlinNoise(2.1f, tt) - 0.5f) * SwayDeg * swayK, (Mathf.PerlinNoise(tt, 5.7f) - 0.5f) * SwayDeg * 0.5f * swayK);
+                tp += new Vector3(Mathf.PerlinNoise(tt * 0.8f, 9.1f) - 0.5f, Mathf.PerlinNoise(7.3f, tt * 0.8f) - 0.5f, 0f) * 0.006f * swayK;
+            }
+            float k = 1f - Mathf.Exp(-Time.deltaTime / CamLag);
+            camP = Vector3.Lerp(camP, tp, k); camR = Quaternion.Slerp(camR, tr, k);
+            cam.SetPositionAndRotation(camP, camR);
+            if (shotRelease && (camP - tp).sqrMagnitude < 1e-6f && Quaternion.Angle(camR, tr) < 0.15f)
+            {
+                shotOn = false; shotLeaving = false; shotRelease = false; camInit = false;
+                cam.localPosition = walker.HeadRestLocal; cam.localRotation = walker.HeadRestLocalRot; insp.cam.fieldOfView = baseFov;
+            }
         }
         AimGlow();
     }
@@ -1218,14 +1285,18 @@ public class Flow3 : MonoBehaviour
     // The 시안 frames what matters (the tray from above, the film filling the screen, the print on the line under the
     // bulb). The walking eye cannot stand there, so for those moments the camera leaves the head: it glides to a
     // place and a field of view given in the table and comes back to the head when the moment is over.
-    bool shotOn, shotLeaving; Vector3 shotP; Quaternion shotR; int shotGen; float freeFor;
+    bool shotOn, shotLeaving, shotRelease, camInit; Vector3 shotP, camP; Quaternion shotR, camR; int shotGen; float freeFor, swayK;
+    public static float CamLag = 0.16f, SwayDeg = 0.5f;
+    Act keptView;
     public bool ShotOn => shotOn;
+    public bool ViewHeld => keptView != null;
     void ShotTo(string arg)
     {
         var p = arg.Split(':');
         var cam = insp.cam;
         if (baseFov <= 0f) baseFov = cam.fieldOfView;
-        if (!shotOn) { shotP = cam.transform.position; shotR = cam.transform.rotation; }
+        if (!shotOn) { shotP = cam.transform.position; shotR = cam.transform.rotation; camInit = false; }
+        if (p[0] != "off") shotRelease = false;
         if (p[0] == "off") { if (shotOn && !shotLeaving) StartCoroutine(ShotOff(p.Length > 1 ? Num(p[1], 0.8f) : 0.8f)); return; }
         if (p.Length < 2) return;
         if (insp.Current != null) insp.ForceExit();
@@ -1233,7 +1304,11 @@ public class Flow3 : MonoBehaviour
         float fov = p.Length > 2 ? Num(p[2], baseFov) : baseFov, sec = p.Length > 3 ? Num(p[3], 1f) : 1f;
         Vector3 up = p.Length > 4 ? Vec(p[4]) : Vector3.up;
         shotOn = true; shotLeaving = false; freeFor = 0f;
-        StartCoroutine(ShotTween(pos, Quaternion.LookRotation(look - pos, up), fov <= 0f ? baseFov : fov, sec, ++shotGen));
+        var rot = Quaternion.LookRotation(look - pos, up);
+        // 2026-11-30 (user: "카메라가 순간이동하는 부분들도 있는 것 같던데"): many shots cross the room in 0.4~0.7 s, which
+        // reads as a jump. A move takes at least as long as its distance and its turn need (a cut stays a cut: 0 s)
+        if (sec > 0.01f) sec = Mathf.Max(sec, MoveTime(shotP, shotR, pos, rot));
+        StartCoroutine(ShotTween(pos, rot, fov <= 0f ? baseFov : fov, sec, ++shotGen));
     }
     IEnumerator ShotTween(Vector3 p1, Quaternion r1, float fov, float sec, int gen)
     {
@@ -1249,8 +1324,12 @@ public class Flow3 : MonoBehaviour
         if (gen != shotGen) yield break;
         shotP = p1; shotR = r1; cam.fieldOfView = fov;
     }
+    public static float MoveBase = 0.5f, MovePerMetre = 0.45f, MovePer90 = 0.6f;
+    static float MoveTime(Vector3 p0, Quaternion r0, Vector3 p1, Quaternion r1) =>
+        Mathf.Min(2.4f, MoveBase + Vector3.Distance(p0, p1) * MovePerMetre + Quaternion.Angle(r0, r1) / 90f * MovePer90);
     IEnumerator ShotOff(float sec)
     {
+        if (sec > 0.01f) sec = Mathf.Max(sec, MoveTime(shotP, shotR, walker.transform.TransformPoint(walker.HeadRestLocal), walker.transform.rotation * walker.HeadRestLocalRot));
         int gen = ++shotGen; shotLeaving = true;
         var cam = insp.cam; Vector3 p0 = shotP; Quaternion r0 = shotR; float f0 = cam.fieldOfView;
         zoomGoal = -1f;
@@ -1264,8 +1343,8 @@ public class Flow3 : MonoBehaviour
             yield return null;
         }
         if (gen != shotGen) yield break;
-        shotOn = false; shotLeaving = false;
-        cam.transform.localPosition = walker.HeadRestLocal; cam.transform.localRotation = walker.HeadRestLocalRot; cam.fieldOfView = baseFov;
+        cam.fieldOfView = baseFov;
+        shotRelease = true;          // LateUpdate lets the shown view catch up with the head, then hands it back
     }
 
     // ------------------------------------------------------------------ soft light instead of a frame
@@ -1283,7 +1362,10 @@ public class Flow3 : MonoBehaviour
     }
     // how strong a hint light may be in the light the room is in now (a lumen in the dark is a lamp)
     float GlowScale() => !Has("door_shut") ? 0.5f : Has("bulb_on") ? 6f : Has("lights_off") || !Has("safelight_on") ? 0.12f : 1f;
-    public static float AimLumen = 14f;
+    // 2026-11-30 (user: "포커싱될 때 환풍기나 이런 거 후레쉬같이 늦게 켜진다 ... 어쨌든 후레쉬 같아"): a lamp lit just in
+    // front of whatever the eye rests on reads as a torch swept over the room. Off; the thing the step waits for keeps
+    // its own soft light (SoftOn), and the aim keeps its name tag.
+    public static float AimLumen = 0f;
     void AimGlow()
     {
         if (aimL == null) aimL = MakeGlow("AimGlow");

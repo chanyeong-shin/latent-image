@@ -327,9 +327,21 @@ public class Flow3Play : MonoBehaviour
         clicked = false;
         if (insp.Current != null) { PlayInput.Press(0); yield return null; yield return null; for (int i = 0; i < 300 && (insp.Busy || insp.Current != null); i++) yield return null; }
         // a framed shot is still gliding back to the head: the dot is not where the head points yet
-        for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled || (F != null && F.ShotOn)); i++) yield return null;
+        for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled || (F != null && F.ShotOn && !F.ViewHeld)); i++) yield return null;
         var h = Hot(id);
         if (h == null) { Note("FAIL", "no hotspot " + id); yield break; }
+        if (F != null && F.ViewHeld)
+        {
+            // the act holds its own framing (e-01): the dot is the framing's centre, press there as a player would
+            for (int i = 0; i < 90 && insp.Aimed != h; i++) yield return null;
+            Note("aim", $"{id} in the held view -> aimed {(insp.Aimed != null ? insp.Aimed.id : "none")}");
+            if (insp.Aimed != h) { Note("FAIL", "aim mismatch in held view " + id); yield return Shot("aimfail_" + id); yield break; }
+            if (shot) { yield return new WaitForSeconds(0.35f); yield return Shot("aim_" + id); }
+            PlayInput.Press(0);
+            yield return null; yield return null;
+            clicked = true;
+            yield break;
+        }
         if (!FindStand(h, out var feet, out var look, out var dist)) { Note("FAIL", "no standing spot from which " + id + " can be aimed at"); yield return Shot("nostand_" + id); yield break; }
         walker.PlaceAndLook(feet, look);
         yield return null; yield return null;
