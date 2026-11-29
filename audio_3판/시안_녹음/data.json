@@ -1,0 +1,3177 @@
+{
+ "id": "jamsang-sfx",
+ "title": "잠상 효과음: 실제 녹음 후보",
+ "intro": "지금 효과음은 전부 코드로 만든 합성음이라, 무료로 쓸 수 있는(CC0) 실제 녹음을 Freesound에서 찾아 왔습니다.\n소리마다 1번이 지금 게임 소리, 2~5번이 녹음 후보예요. 마음에 드는 번호를 고르고, 다 별로면 코멘트에 원하는 느낌을 적어 주세요(다시 찾아 옵니다).\n목소리(웅얼거림·속삭임)는 글로만 쓰기로 해서 뺐고, 기침은 이번에 넣었습니다.",
+ "items": [
+  {
+   "id": "radio_upstairs_loop",
+   "group": "프롤로그·계단",
+   "title": "위층의 먹먹한 라디오(이어짐). 문이 닫히면 뚝 끊는다(파일 없이 정지)",
+   "text": "쓰는 곳: a-03 a-05 b-01 j-06\n파일: radio_upstairs_loop.wav  ·  반복되는 소리\n메모: 선율이 단순한 합성음. 아주 작게 깔 때만",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: websdr shortwave am radio weird recording snippet",
+     "desc": "올린 사람 TimLwry · 원본 20.0초 · 내려받기 234회, 별점 4.9 · CC0(자유 사용)\n찾은 말: radio music",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/TimLwry/sounds/697581/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: radio receiver short scrolling",
+     "desc": "올린 사람 Fonografus · 원본 11.0초 · 내려받기 131회, 별점 3.4 · CC0(자유 사용)\n찾은 말: old radio",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Fonografus/sounds/875569/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "dinner_spoon_bowl",
+   "group": "프롤로그·계단",
+   "title": "[수저가 그릇에 닿는다]",
+   "text": "쓰는 곳: a-03\n파일: dinner_spoon_bowl.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Dropping a spoon in a bowl",
+     "desc": "올린 사람 freemaster2 · 원본 2.5초 · 내려받기 239회, 별점 5.0 · CC0(자유 사용)\n찾은 말: spoon ceramic bowl",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/freemaster2/sounds/487211/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Ceramic Tink",
+     "desc": "올린 사람 OwlStorm · 원본 1.0초 · 내려받기 988회, 별점 4.0 · CC0(자유 사용)\n찾은 말: spoon ceramic bowl",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/OwlStorm/sounds/209014/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Spoon into bowl of soup.m4a",
+     "desc": "올린 사람 frenchiefitz · 원본 3.8초 · 내려받기 51회 · CC0(자유 사용)\n찾은 말: spoon bowl eating",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/frenchiefitz/sounds/644393/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Mixing food wooden spoon.wav",
+     "desc": "올린 사람 KidsCastTechy · 원본 4.8초 · 내려받기 7519회, 별점 4.4 · CC0(자유 사용)\n찾은 말: spoon ceramic bowl",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/KidsCastTechy/sounds/42812/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "glass_down",
+   "group": "프롤로그·계단",
+   "title": "[잔을 내려놓는 소리]",
+   "text": "쓰는 곳: a-03\n파일: glass_down.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: glass_set_down 07.wav",
+     "desc": "올린 사람 ShadowSilhouette · 원본 1.3초 · 내려받기 110회 · CC0(자유 사용)\n찾은 말: glass set down",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ShadowSilhouette/sounds/489736/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Glass_Lid_001.wav",
+     "desc": "올린 사람 Brokenphono · 원본 1.3초 · 내려받기 345회, 별점 4.8 · CC0(자유 사용)\n찾은 말: glass placed",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Brokenphono/sounds/344398/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Setting Glass Down.wav",
+     "desc": "올린 사람 Kane53126 · 원본 3.0초 · 내려받기 586회, 별점 4.3 · CC0(자유 사용)\n찾은 말: glass set down",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Kane53126/sounds/257940/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Glass_place",
+     "desc": "올린 사람 Ixwolf · 원본 0.6초 · 내려받기 93회, 별점 5.0 · CC0(자유 사용)\n찾은 말: glass placed",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Ixwolf/sounds/830455/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "chair_drag",
+   "group": "프롤로그·계단",
+   "title": "의자 끄는 소리(17.4초, 자막 없음)",
+   "text": "쓰는 곳: a-03\n파일: chair_drag.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Kids chair against floor_less drag.wav",
+     "desc": "올린 사람 tlcolbe · 원본 2.0초 · 내려받기 233회 · CC0(자유 사용)\n찾은 말: chair drag floor",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/tlcolbe/sounds/406705/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Wooden Chair Dragged Across Floor 3_3",
+     "desc": "올린 사람 Joao_Janz · 원본 2.8초 · 내려받기 99회, 별점 4.7 · CC0(자유 사용)\n찾은 말: chair scrape wooden floor",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Joao_Janz/sounds/485145/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Metal Chair Scraping Concrete Basement Floor.aif",
+     "desc": "올린 사람 RutgerMuller · 원본 4.5초 · 내려받기 566회, 별점 4.8 · CC0(자유 사용)\n찾은 말: chair drag floor",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/RutgerMuller/sounds/104351/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Chair Moving on Wood.wav",
+     "desc": "올린 사람 dannydandanshababaloo · 원본 3.5초 · 내려받기 186회 · CC0(자유 사용)\n찾은 말: chair scrape wooden floor",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/dannydandanshababaloo/sounds/593180/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "breath_out",
+   "group": "프롤로그·계단",
+   "title": "[숨을 내쉰다]",
+   "text": "쓰는 곳: a-05\n파일: breath_out.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-05\\alt5_04.8s.jpg",
+     "caption": "a-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Sighs2_ses1.wav",
+     "desc": "올린 사람 freesound · 원본 1.8초 · 내려받기 638회, 별점 3.8 · CC0(자유 사용)\n찾은 말: sigh",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/freesound/sounds/25281/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Sigh_5_Male",
+     "desc": "올린 사람 Drkvixn91 · 원본 3.1초 · 내려받기 1561회, 별점 4.4 · CC0(자유 사용)\n찾은 말: sigh male",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Drkvixn91/sounds/318091/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음:  sigh",
+     "desc": "올린 사람 wjtaylor · 원본 1.4초 · 내려받기 7211회, 별점 3.2 · CC0(자유 사용)\n찾은 말: sigh",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/wjtaylor/sounds/265249/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "ui_blip",
+   "group": "프롤로그·계단",
+   "title": "음량 조절 띡",
+   "text": "쓰는 곳: a-02\n파일: ui_blip.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-02\\alt1_09.6s.jpg",
+     "caption": "a-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Blip Wave",
+     "desc": "올린 사람 Breviceps · 원본 0.6초 · 내려받기 2074회, 별점 4.8 · CC0(자유 사용)\n찾은 말: ui blip",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Breviceps/sounds/452998/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Electronic Bing Soft.wav",
+     "desc": "올린 사람 baidonovan · 원본 0.6초 · 내려받기 491회, 별점 2.7 · CC0(자유 사용)\n찾은 말: soft beep",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/baidonovan/sounds/187337/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Blip_C_08",
+     "desc": "올린 사람 cabled_mess · 원본 0.3초 · 내려받기 595회, 별점 4.8 · CC0(자유 사용)\n찾은 말: ui blip",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/cabled_mess/sounds/350861/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "door_open_heavy",
+   "group": "프롤로그·계단",
+   "title": "[무거운 철문이 열리는 소리]",
+   "text": "쓰는 곳: a-05\n파일: door_open_heavy.wav  ·  한 번 나는 소리\n메모: 경첩 끼익이 인공적일 수 있음",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-05\\alt5_04.8s.jpg",
+     "caption": "a-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: door wood old heavy cellar door with metal latch basement open slow close.wav",
+     "desc": "올린 사람 kyles · 원본 4.8초 · 내려받기 161회 · CC0(자유 사용)\n찾은 말: heavy metal door open",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/kyles/sounds/452607/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: door iron.wav",
+     "desc": "올린 사람 gecop · 원본 5.3초 · 내려받기 132회 · CC0(자유 사용)\n찾은 말: iron door creak open",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/gecop/sounds/525019/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Metal Door Open and Close 01",
+     "desc": "올린 사람 MalikArsYasakani · 원본 2.8초 · 내려받기 21회, 별점 4.0 · CC0(자유 사용)\n찾은 말: heavy metal door open",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/MalikArsYasakani/sounds/880543/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Door Opening",
+     "desc": "올린 사람 ominouswhoosh · 원본 6.0초 · 내려받기 41회 · CC0(자유 사용)\n찾은 말: heavy metal door open",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ominouswhoosh/sounds/679771/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "steps_stairs_self",
+   "group": "프롤로그·계단",
+   "title": "도윤이 계단을 내려감(가까움)",
+   "text": "쓰는 곳: a-03 끝\n파일: steps_stairs_self.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: footsteps - wood stairs 03.wav",
+     "desc": "올린 사람 Anthousai · 원본 3.9초 · 내려받기 455회, 별점 4.6 · CC0(자유 사용)\n찾은 말: footsteps wooden stairs",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Anthousai/sounds/398783/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Walk Down Stairs",
+     "desc": "올린 사람 qubodup · 원본 1.0초 · 내려받기 1562회, 별점 4.8 · CC0(자유 사용)\n찾은 말: footsteps wooden stairs",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/qubodup/sounds/442770/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Walk Up Stairs",
+     "desc": "올린 사람 qubodup · 원본 1.0초 · 내려받기 1261회, 별점 4.9 · CC0(자유 사용)\n찾은 말: footsteps wooden stairs",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/qubodup/sounds/442771/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "shutter",
+   "group": "프롤로그·계단",
+   "title": "[찰칵]",
+   "text": "쓰는 곳: a-04 j-02\n파일: shutter.wav  ·  한 번 나는 소리\n메모: 지금의 shutter 대신",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-04\\alt2_03.6s.jpg",
+     "caption": "a-04 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Pentax K1000 Camera Shutter.wav",
+     "desc": "올린 사람 yfjesse · 원본 0.9초 · 내려받기 522회, 별점 4.8 · CC0(자유 사용)\n찾은 말: film camera shutter",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/yfjesse/sounds/579883/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Canon A-1 Shutter and Film Advance",
+     "desc": "올린 사람 lisaisanut · 원본 1.5초 · 내려받기 276회, 별점 4.0 · CC0(자유 사용)\n찾은 말: film camera shutter",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/lisaisanut/sounds/734819/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Camera Shutter Click",
+     "desc": "올린 사람 Kodack · 원본 1.6초 · 내려받기 4560회, 별점 4.6 · CC0(자유 사용)\n찾은 말: camera shutter click",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Kodack/sounds/271010/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Analog Camera Shutter",
+     "desc": "올린 사람 Kinoton · 원본 1.7초 · 내려받기 424회, 별점 4.3 · CC0(자유 사용)\n찾은 말: film camera shutter",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Kinoton/sounds/515652/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "door_thud",
+   "group": "문·불·환풍기",
+   "title": "[툭] 문이 제 무게로 닫혀 오다 멈춤",
+   "text": "쓰는 곳: b-01\n파일: door_thud.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-01\\alt1_09.0s.jpg",
+     "caption": "b-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Door closed_2",
+     "desc": "올린 사람 Weak_Hero · 원본 2.1초 · 내려받기 6403회, 별점 4.6 · CC0(자유 사용)\n찾은 말: door close",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Weak_Hero/sounds/652347/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Door Close 4_Soft_Near_Mono",
+     "desc": "올린 사람 _stubb · 원본 0.7초 · 내려받기 94회, 별점 5.0 · CC0(자유 사용)\n찾은 말: door shut soft",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/_stubb/sounds/406593/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Creaky Door Closing Slowly",
+     "desc": "올린 사람 Rudmer_Rotteveel · 원본 1.9초 · 내려받기 2091회, 별점 4.8 · CC0(자유 사용)\n찾은 말: door closing wood",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Rudmer_Rotteveel/sounds/590950/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: door close",
+     "desc": "올린 사람 PostProdDog · 원본 1.5초 · 내려받기 640회, 별점 4.4 · CC0(자유 사용)\n찾은 말: door close",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/PostProdDog/sounds/537824/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "lamp_buzz_on",
+   "group": "문·불·환풍기",
+   "title": "'사용 중' 등이 두 번 깜박이고 켜지는 지잉",
+   "text": "쓰는 곳: b-02\n파일: lamp_buzz_on.wav  ·  한 번 나는 소리\n메모: 깜박임 0.02·0.24·0.52초. 화면의 숨 두 번과 길이를 맞춰야 함",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-02\\alt1_08.6s.jpg",
+     "caption": "b-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Fluorescent lamp start 8.wav",
+     "desc": "올린 사람 gilligan_itm · 원본 3.3초 · 내려받기 647회, 별점 3.1 · CC0(자유 사용)\n찾은 말: fluorescent",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/gilligan_itm/sounds/145120/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Fluorescent Light Flicker On",
+     "desc": "올린 사람 Qvantor · 원본 3.6초 · 내려받기 10회 · CC0(자유 사용)\n찾은 말: neon flicker",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Qvantor/sounds/881763/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "lamp_tick",
+   "group": "문·불·환풍기",
+   "title": "[틱] 등이 0.3초 켜졌다 꺼짐",
+   "text": "쓰는 곳: b-03\n파일: lamp_tick.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-03\\alt5_08.4s.jpg",
+     "caption": "b-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Relay and loud click",
+     "desc": "올린 사람 bassmosphere · 원본 0.6초 · 내려받기 461회 · CC0(자유 사용)\n찾은 말: relay click",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/bassmosphere/sounds/384701/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Foley_Object_Flashlight_Small_SingleButton_Mono.wav",
+     "desc": "올린 사람 Nox_Sound · 원본 0.6초 · 내려받기 443회, 별점 5.0 · CC0(자유 사용)\n찾은 말: click small",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Nox_Sound/sounds/557509/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "switch_click",
+   "group": "문·불·환풍기",
+   "title": "[딸깍] 스위치 공용",
+   "text": "쓰는 곳: b-03 b-04 e-01 i-01 k-05\n파일: switch_click.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-03\\alt5_08.4s.jpg",
+     "caption": "b-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Switch Light 05.wav",
+     "desc": "올린 사람 tbrook · 원본 0.3초 · 내려받기 1816회, 별점 4.7 · CC0(자유 사용)\n찾은 말: light switch click",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/tbrook/sounds/348225/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Switch-089",
+     "desc": "올린 사람 Moulaythami · 원본 0.5초 · 내려받기 16회 · CC0(자유 사용)\n찾은 말: toggle switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Moulaythami/sounds/842479/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Lightswitch Flick 01",
+     "desc": "올린 사람 loganzsound · 원본 0.3초 · 내려받기 4회 · CC0(자유 사용)\n찾은 말: light switch click",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/loganzsound/sounds/872833/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Switch - 7.wav",
+     "desc": "올린 사람 SpaceJoe · 원본 0.5초 · 내려받기 280회, 별점 5.0 · CC0(자유 사용)\n찾은 말: toggle switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/SpaceJoe/sounds/484082/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "fan_rattle_stop",
+   "group": "문·불·환풍기",
+   "title": "[덜덜덜덜] 2초 -> 느려져 멎음(2.0~2.9초)",
+   "text": "쓰는 곳: b-04\n파일: fan_rattle_stop.wav  ·  한 번 나는 소리\n메모: 2.0초에 breaker_trip을 겹친다",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-04\\alt1_08.6s.jpg",
+     "caption": "b-04 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Extractor fan turn on.wav",
+     "desc": "올린 사람 greatsoundstube · 원본 9.7초 · 내려받기 305회, 별점 4.4 · CC0(자유 사용)\n찾은 말: fan turn off",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/greatsoundstube/sounds/630555/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Wind-down 1.aif",
+     "desc": "올린 사람 timgormly · 원본 3.2초 · 내려받기 1073회, 별점 4.2 · CC0(자유 사용)\n찾은 말: motor wind down",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/timgormly/sounds/151288/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "breaker_trip",
+   "group": "문·불·환풍기",
+   "title": "[탁] 차단기 떨어짐",
+   "text": "쓰는 곳: b-04\n파일: breaker_trip.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-04\\alt1_08.6s.jpg",
+     "caption": "b-04 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: CircuitBreaker Remix",
+     "desc": "올린 사람 rentless · 원본 2.0초 · 내려받기 312회, 별점 5.0 · CC0(자유 사용)\n찾은 말: circuit breaker",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/rentless/sounds/560879/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Switch breaker",
+     "desc": "올린 사람 NguyenTranhMy67 · 원본 0.9초 · 내려받기 85회 · CC0(자유 사용)\n찾은 말: breaker switch off",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/NguyenTranhMy67/sounds/819469/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: jp_circuitbox_locked01.flac",
+     "desc": "올린 사람 JPolito · 원본 0.7초 · 내려받기 4873회, 별점 4.8 · CC0(자유 사용)\n찾은 말: circuit breaker",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/JPolito/sounds/391724/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Circuit Breaker 1 SP.wav",
+     "desc": "올린 사람 sribubba · 원본 0.5초 · 내려받기 1630회, 별점 4.6 · CC0(자유 사용)\n찾은 말: circuit breaker",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/sribubba/sounds/130152/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "bolt_lock",
+   "group": "문·불·환풍기",
+   "title": "[철컥] 빗장을 잠금",
+   "text": "쓰는 곳: b-02\n파일: bolt_lock.wav  ·  한 번 나는 소리\n메모: 지금의 lever_lock 대신",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-02\\alt1_08.6s.jpg",
+     "caption": "b-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: double door lock",
+     "desc": "올린 사람 DesignDean · 원본 1.7초 · 내려받기 1786회, 별점 4.9 · CC0(자유 사용)\n찾은 말: door bolt lock",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/DesignDean/sounds/397314/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Metallic Bolt Lock 4",
+     "desc": "올린 사람 LordForklift · 원본 1.3초 · 내려받기 76회 · CC0(자유 사용)\n찾은 말: slide bolt lock",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/LordForklift/sounds/448399/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Lock - strong door",
+     "desc": "올린 사람 Vrymaa · 원본 1.7초 · 내려받기 473회, 별점 4.7 · CC0(자유 사용)\n찾은 말: door bolt lock",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Vrymaa/sounds/734641/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "door_slam",
+   "group": "문·불·환풍기",
+   "title": "쾅: 철문을 닫음(라디오 뚝)",
+   "text": "쓰는 곳: b-01\n파일: door_slam.wav  ·  한 번 나는 소리\n메모: 지금의 door_slam 대신",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-01\\alt1_09.0s.jpg",
+     "caption": "b-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Metal Door Slam_SoundSmith.wav",
+     "desc": "올린 사람 Lunardrive · 원본 1.2초 · 내려받기 12954회, 별점 4.3 · CC0(자유 사용)\n찾은 말: metal door slam",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Lunardrive/sounds/48980/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: door metal big heavy close kinda slam thud echo offmic.wav",
+     "desc": "올린 사람 kyles · 원본 3.0초 · 내려받기 5948회, 별점 4.7 · CC0(자유 사용)\n찾은 말: heavy door slam",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/kyles/sounds/406197/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Fire door closing",
+     "desc": "올린 사람 wlabarron · 원본 1.4초 · 내려받기 2813회, 별점 4.3 · CC0(자유 사용)\n찾은 말: heavy door slam",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/wlabarron/sounds/475313/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Slamming Door.wav",
+     "desc": "올린 사람 MTJohnson · 원본 0.7초 · 내려받기 1085회, 별점 3.9 · CC0(자유 사용)\n찾은 말: metal door slam",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/MTJohnson/sounds/444425/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "drawer_locked",
+   "group": "카메라 찾기·되감기",
+   "title": "[덜컥] 잠긴 서랍",
+   "text": "쓰는 곳: c-01\n파일: drawer_locked.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_locked_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: drawer handle tried.wav",
+     "desc": "올린 사람 vestibule-door · 원본 0.7초 · 내려받기 43회 · CC0(자유 사용)\n찾은 말: drawer rattle",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_locked_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/vestibule-door/sounds/669058/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "drawer_open",
+   "group": "카메라 찾기·되감기",
+   "title": "[드르륵] 서랍 열림",
+   "text": "쓰는 곳: c-01\n파일: drawer_open.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Wooden Drawer Open Close",
+     "desc": "올린 사람 FishPlinko · 원본 3.9초 · 내려받기 111회 · CC0(자유 사용)\n찾은 말: drawer open wooden",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/FishPlinko/sounds/756424/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: drawer sliding 02",
+     "desc": "올린 사람 rubberduck9999 · 원본 1.5초 · 내려받기 140회, 별점 4.8 · CC0(자유 사용)\n찾은 말: drawer slide open",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/rubberduck9999/sounds/676351/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: SFX DRWRWood_INT_Gently Opening Drawer_Group 29_OWSFX",
+     "desc": "올린 사람 Karla_Bezuidenhout · 원본 3.7초 · 내려받기 51회 · CC0(자유 사용)\n찾은 말: drawer open wooden",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Karla_Bezuidenhout/sounds/708644/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Sliding Squeaking Drawer Soft Opening",
+     "desc": "올린 사람 qubodup · 원본 2.2초 · 내려받기 382회, 별점 4.6 · CC0(자유 사용)\n찾은 말: drawer slide open",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/qubodup/sounds/752216/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "key_pickup",
+   "group": "카메라 찾기·되감기",
+   "title": "탱크 안 열쇠를 집음(짤랑)",
+   "text": "쓰는 곳: c-01\n파일: key_pickup.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Picking Up Keys",
+     "desc": "올린 사람 WeeJee_vdH · 원본 2.2초 · 내려받기 9470회, 별점 4.7 · CC0(자유 사용)\n찾은 말: keys pick up",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/WeeJee_vdH/sounds/267711/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: KeyJingle.aif",
+     "desc": "올린 사람 timgormly · 원본 2.1초 · 내려받기 113회 · CC0(자유 사용)\n찾은 말: keys jingle",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/timgormly/sounds/145383/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Keys_pickup_3.wav",
+     "desc": "올린 사람 cribbler · 원본 1.0초 · 내려받기 156회 · CC0(자유 사용)\n찾은 말: keys pick up",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/cribbler/sounds/440440/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: door wood ext front door close solid +keys jingle.flac",
+     "desc": "올린 사람 kyles · 원본 1.7초 · 내려받기 271회, 별점 4.1 · CC0(자유 사용)\n찾은 말: keys jingle",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/kyles/sounds/637486/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "key_unlock",
+   "group": "카메라 찾기·되감기",
+   "title": "[철컥] 열쇠를 꽂고 돌림(뒤에 drawer_open)",
+   "text": "쓰는 곳: c-01\n파일: key_unlock.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Unlocking Door with Key.wav",
+     "desc": "올린 사람 baidonovan · 원본 1.0초 · 내려받기 659회, 별점 4.6 · CC0(자유 사용)\n찾은 말: key unlock lock",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/baidonovan/sounds/187341/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Opening a steel padlock shackle with key turning noise",
+     "desc": "올린 사람 ani_music · 원본 0.3초 · 내려받기 271회, 별점 4.0 · CC0(자유 사용)\n찾은 말: key turn lock",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ani_music/sounds/632488/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Key Removal from lock",
+     "desc": "올린 사람 KieranKeegan · 원본 1.7초 · 내려받기 297회, 별점 5.0 · CC0(자유 사용)\n찾은 말: key unlock lock",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/KieranKeegan/sounds/418847/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: lock_turn_right.wav",
+     "desc": "올린 사람 fractionalist · 원본 1.2초 · 내려받기 65회 · CC0(자유 사용)\n찾은 말: key turn lock",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/fractionalist/sounds/649108/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "tank_lid_open",
+   "group": "카메라 찾기·되감기",
+   "title": "[끼익] 탱크 뚜껑을 돌려 엶",
+   "text": "쓰는 곳: c-01\n파일: tank_lid_open.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: OBJCont_WhiskeyBottle01_InMotionAudio_FREESampleSunday.wav",
+     "desc": "올린 사람 InMotionAudio · 원본 3.0초 · 내려받기 78회, 별점 4.8 · CC0(자유 사용)\n찾은 말: lid unscrew",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/InMotionAudio/sounds/661379/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Coffee Jar Open.wav",
+     "desc": "올린 사람 PixaPexelAudio · 원본 1.8초 · 내려받기 143회 · CC0(자유 사용)\n찾은 말: jar open",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/PixaPexelAudio/sounds/674977/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Unscrew_Plastic_Container",
+     "desc": "올린 사람 Mediasaur · 원본 2.2초 · 내려받기 98회 · CC0(자유 사용)\n찾은 말: unscrew",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Mediasaur/sounds/788098/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "rewind_button",
+   "group": "카메라 찾기·되감기",
+   "title": "[딸깍] 되감기 단추",
+   "text": "쓰는 곳: c-03\n파일: rewind_button.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Camera Button_Depress_Near_mono.wav",
+     "desc": "올린 사람 _stubb · 원본 0.3초 · 내려받기 173회 · CC0(자유 사용)\n찾은 말: camera button click",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/_stubb/sounds/406618/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Foley_Object_Flashlight_Small_SingleButton_Mono.wav",
+     "desc": "올린 사람 Nox_Sound · 원본 0.6초 · 내려받기 443회, 별점 5.0 · CC0(자유 사용)\n찾은 말: small button click",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Nox_Sound/sounds/557509/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Camera Click 01.wav",
+     "desc": "올린 사람 Zerono1 · 원본 1.2초 · 내려받기 374회, 별점 4.9 · CC0(자유 사용)\n찾은 말: camera button click",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Zerono1/sounds/568135/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Button Clicking 8",
+     "desc": "올린 사람 Sheyvan · 원본 0.5초 · 내려받기 84회 · CC0(자유 사용)\n찾은 말: small button click",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Sheyvan/sounds/523256/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "rewind_crank",
+   "group": "카메라 찾기·되감기",
+   "title": "[사각, 사각] 손잡이 한 바퀴",
+   "text": "쓰는 곳: c-03\n파일: rewind_crank.wav  ·  한 번 나는 소리\n메모: 바퀴마다 한 번 재생",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Film camera closing and winding",
+     "desc": "올린 사람 Jesus2345 · 원본 3.3초 · 내려받기 897회, 별점 4.8 · CC0(자유 사용)\n찾은 말: winding film camera",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Jesus2345/sounds/689004/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: crank",
+     "desc": "올린 사람 MasterSuite · 원본 1.1초 · 내려받기 149회, 별점 3.7 · CC0(자유 사용)\n찾은 말: crank",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/MasterSuite/sounds/667389/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "rewind_done",
+   "group": "카메라 찾기·되감기",
+   "title": "[틱] 다 감김",
+   "text": "쓰는 곳: c-03\n파일: rewind_done.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: front tick.wav",
+     "desc": "올린 사람 Alexsani · 원본 0.5초 · 내려받기 2330회, 별점 4.5 · CC0(자유 사용)\n찾은 말: mechanical tick",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Alexsani/sounds/117280/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Click_9",
+     "desc": "올린 사람 SignatureSoundsOrg · 원본 0.5초 · 내려받기 497회, 별점 5.0 · CC0(자유 사용)\n찾은 말: mechanical tick",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/SignatureSoundsOrg/sounds/872341/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "rewind_stuck",
+   "group": "카메라 찾기·되감기",
+   "title": "[끼익] 단추 없이 돌려 걸림",
+   "text": "쓰는 곳: c-03\n파일: rewind_stuck.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: TubeSqueak09_NTG3.wav",
+     "desc": "올린 사람 uwesoundboiz · 원본 0.7초 · 내려받기 4443회, 별점 4.8 · CC0(자유 사용)\n찾은 말: squeak",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/uwesoundboiz/sounds/109831/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: The Big Squeak (20) Screwing 1",
+     "desc": "올린 사람 Fantozzi · 원본 2.0초 · 내려받기 232회 · CC0(자유 사용)\n찾은 말: squeak",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Fantozzi/sounds/214892/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "film_rip_in_camera",
+   "group": "카메라 찾기·되감기",
+   "title": "[찌직] 카메라 안에서 필름이 뜯김",
+   "text": "쓰는 곳: c-03\n파일: film_rip_in_camera.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: tearing of tape.wav",
+     "desc": "올린 사람 13GPanska_Langerova_Lucie · 원본 2.8초 · 내려받기 306회 · CC0(자유 사용)\n찾은 말: tape tear",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/13GPanska_Langerova_Lucie/sounds/378298/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: stock-plastic-tape-tearing-00.flac",
+     "desc": "올린 사람 pbimal · 원본 1.5초 · 내려받기 106회 · CC0(자유 사용)\n찾은 말: tape tear",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/pbimal/sounds/646771/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "camera_back_open",
+   "group": "카메라 찾기·되감기",
+   "title": "카메라 뒤 뚜껑 열림",
+   "text": "쓰는 곳: c-03 뒤\n파일: camera_back_open.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: lada_open.wav",
+     "desc": "올린 사람 Mihacappy · 원본 0.5초 · 내려받기 0회 · CC0(자유 사용)\n찾은 말: camera open",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Mihacappy/sounds/879642/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: pentax me - film wind - closed 02.wav",
+     "desc": "올린 사람 Anthousai · 원본 2.7초 · 내려받기 49회 · CC0(자유 사용)\n찾은 말: camera back",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Anthousai/sounds/337175/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "bottle_cap",
+   "group": "약 타기",
+   "title": "[딸깍] 병 뚜껑",
+   "text": "쓰는 곳: d-02 e-02\n파일: bottle_cap.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\d-02\\alt2_16.5s.jpg",
+     "caption": "d-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Soda Bottle First Crack, Screw",
+     "desc": "올린 사람 JumboSizedFish · 원본 0.5초 · 내려받기 32회 · CC0(자유 사용)\n찾은 말: bottle cap unscrew",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/JumboSizedFish/sounds/699684/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: twist off cap.wav",
+     "desc": "올린 사람 itinerantmonk108 · 원본 1.5초 · 내려받기 198회 · CC0(자유 사용)\n찾은 말: plastic bottle cap",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/itinerantmonk108/sounds/578872/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Small Bottle Cap Dropped.wav",
+     "desc": "올린 사람 PixaPexelAudio · 원본 1.0초 · 내려받기 151회, 별점 4.0 · CC0(자유 사용)\n찾은 말: plastic bottle cap",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/PixaPexelAudio/sounds/674983/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Plastic Falling 2",
+     "desc": "올린 사람 Xiko__ · 원본 1.1초 · 내려받기 221회, 별점 5.0 · CC0(자유 사용)\n찾은 말: plastic bottle cap",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Xiko__/sounds/566867/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "cough",
+   "group": "약 타기",
+   "title": "[콜록] 한 번",
+   "text": "쓰는 곳: k-05 l-04 h-01\n파일: cough.wav",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안_녹음\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Male cough",
+     "desc": "올린 사람 aldenroth2 · 원본 0.9초 · 내려받기 729회, 별점 4.8 · CC0(자유 사용)\n찾은 말: cough single",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/aldenroth2/sounds/272029/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: MaleCough.wav",
+     "desc": "올린 사람 Kragnour · 원본 0.8초 · 내려받기 252회 · CC0(자유 사용)\n찾은 말: male cough",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Kragnour/sounds/473867/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Male Cough [7]",
+     "desc": "올린 사람 SoundDesignForYou · 원본 1.6초 · 내려받기 142회, 별점 4.8 · CC0(자유 사용)\n찾은 말: male cough",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/SoundDesignForYou/sounds/646656/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Male Cough [4]",
+     "desc": "올린 사람 SoundDesignForYou · 원본 0.9초 · 내려받기 132회, 별점 2.3 · CC0(자유 사용)\n찾은 말: male cough",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/SoundDesignForYou/sounds/646653/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "cough_double",
+   "group": "약 타기",
+   "title": "[콜록, 콜록]",
+   "text": "쓰는 곳: d-02\n파일: cough_double.wav",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안_녹음\\..\\..\\design_review\\research\\시안_프레임\\d-02\\alt2_16.5s.jpg",
+     "caption": "d-02 시안 화면"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_double_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Strong Double Cough",
+     "desc": "올린 사람 qubodup · 원본 1.1초 · 내려받기 1273회, 별점 4.9 · CC0(자유 사용)\n찾은 말: cough twice",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_double_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/qubodup/sounds/743360/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: 20131113_Coughing_ZoomH2nXY.wav",
+     "desc": "올린 사람 Soundscape_Leuphana · 원본 2.1초 · 내려받기 151회 · CC0(자유 사용)\n찾은 말: coughing",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_double_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Soundscape_Leuphana/sounds/210010/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: 017_Toser-007.wav",
+     "desc": "올린 사람 aabbccddee123 · 원본 0.8초 · 내려받기 54회 · CC0(자유 사용)\n찾은 말: coughing",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_double_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/aabbccddee123/sounds/469450/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: cough.m4a",
+     "desc": "올린 사람 CoolBoy00 · 원본 2.8초 · 내려받기 145회, 별점 3.2 · CC0(자유 사용)\n찾은 말: coughing",
+     "html": "<audio controls preload=\"none\" src=\"snd/cough_double_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/CoolBoy00/sounds/459607/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "tank_lid_lock",
+   "group": "릴·탱크·타이머",
+   "title": "[철컥] 탱크 뚜껑 잠김",
+   "text": "쓰는 곳: e-01\n파일: tank_lid_lock.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Jar Closing.wav",
+     "desc": "올린 사람 sophiehall3535 · 원본 0.4초 · 내려받기 112회 · CC0(자유 사용)\n찾은 말: jar close",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/sophiehall3535/sounds/248032/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Close Lid on Metal Butter Box",
+     "desc": "올린 사람 Erbsland-Music · 원본 0.8초 · 내려받기 106회 · CC0(자유 사용)\n찾은 말: lid close",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Erbsland-Music/sounds/634121/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "reel_wind",
+   "group": "릴·탱크·타이머",
+   "title": "[드륵] 릴 감기 한 번",
+   "text": "쓰는 곳: e-01\n파일: reel_wind.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Angel Fly Fish Reel Fast Wind_1.wav",
+     "desc": "올린 사람 paulprit · 원본 2.3초 · 내려받기 220회, 별점 4.7 · CC0(자유 사용)\n찾은 말: winding",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/paulprit/sounds/507068/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Fake Tape Spool",
+     "desc": "올린 사람 Sassaby · 원본 1.1초 · 내려받기 9회 · CC0(자유 사용)\n찾은 말: spool",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Sassaby/sounds/859121/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "reel_kink",
+   "group": "릴·탱크·타이머",
+   "title": "[끽] 급하게 감아 꺾임",
+   "text": "쓰는 곳: e-01\n파일: reel_kink.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: plastic squeak5.wav",
+     "desc": "올린 사람 Reitanna · 원본 1.1초 · 내려받기 302회 · CC0(자유 사용)\n찾은 말: plastic squeak",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Reitanna/sounds/332688/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: plastic squeak8.wav",
+     "desc": "올린 사람 Reitanna · 원본 0.8초 · 내려받기 386회, 별점 4.7 · CC0(자유 사용)\n찾은 말: plastic squeak",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Reitanna/sounds/332672/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: plastic squeak.wav",
+     "desc": "올린 사람 Reitanna · 원본 1.2초 · 내려받기 323회, 별점 5.0 · CC0(자유 사용)\n찾은 말: plastic squeak",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Reitanna/sounds/332686/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: plastic squeak2.wav",
+     "desc": "올린 사람 Reitanna · 원본 1.2초 · 내려받기 337회, 별점 5.0 · CC0(자유 사용)\n찾은 말: plastic squeak",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Reitanna/sounds/332685/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "reel_end",
+   "group": "릴·탱크·타이머",
+   "title": "[드륵.. 탁] 끝까지 감김",
+   "text": "쓰는 곳: e-01\n파일: reel_end.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Fake Tape Spool",
+     "desc": "올린 사람 Sassaby · 원본 1.1초 · 내려받기 9회 · CC0(자유 사용)\n찾은 말: spool",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Sassaby/sounds/859121/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Insert key release locking pin then ratchet.wav",
+     "desc": "올린 사람 jameswrowles · 원본 0.9초 · 내려받기 151회, 별점 4.3 · CC0(자유 사용)\n찾은 말: ratchet",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/jameswrowles/sounds/437227/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "film_pull",
+   "group": "릴·탱크·타이머",
+   "title": "[사르륵] 필름을 뽑음",
+   "text": "쓰는 곳: e-01\n파일: film_pull.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: masking tape_pull and tear_short.wav",
+     "desc": "올린 사람 ekfink · 원본 1.7초 · 내려받기 113회 · CC0(자유 사용)\n찾은 말: tape pull",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ekfink/sounds/235501/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Stretch_Tape.mp3",
+     "desc": "올린 사람 schoman3 · 원본 1.1초 · 내려받기 166회 · CC0(자유 사용)\n찾은 말: tape pull",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/schoman3/sounds/507454/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: duct tape.WAV",
+     "desc": "올린 사람 cj_ascoli · 원본 2.4초 · 내려받기 350회 · CC0(자유 사용)\n찾은 말: tape pull",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/cj_ascoli/sounds/444366/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "timer_wind",
+   "group": "릴·탱크·타이머",
+   "title": "[드르륵] 타이머를 돌림",
+   "text": "쓰는 곳: e-02\n파일: timer_wind.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_wind_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Kitchen Timer",
+     "desc": "올린 사람 zharvill · 원본 2.6초 · 내려받기 223회 · CC0(자유 사용)\n찾은 말: kitchen timer",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_wind_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/zharvill/sounds/721826/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "timer_tick_loop",
+   "group": "릴·탱크·타이머",
+   "title": "[째깍, 째깍] 이어짐(4초 루프)",
+   "text": "쓰는 곳: e-02\n파일: timer_tick_loop.wav  ·  반복되는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: kitchen timer ticking",
+     "desc": "올린 사람 dawidwmika · 원본 10.5초 · 내려받기 1283회, 별점 4.4 · CC0(자유 사용)\n찾은 말: kitchen timer ticking",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/dawidwmika/sounds/372515/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: CLOCKTick_pomodoro timer ticking_Sauli.wav",
+     "desc": "올린 사람 Sauli · 원본 19.2초 · 내려받기 531회, 별점 4.5 · CC0(자유 사용)\n찾은 말: mechanical timer tick",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Sauli/sounds/642750/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Egg Timer, Ticking, Ringing",
+     "desc": "올린 사람 Kinoton · 원본 15.8초 · 내려받기 3770회, 별점 4.8 · CC0(자유 사용)\n찾은 말: kitchen timer ticking",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Kinoton/sounds/468081/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Broken Egg timer",
+     "desc": "올린 사람 Sadiquecat · 원본 8.6초 · 내려받기 178회, 별점 4.5 · CC0(자유 사용)\n찾은 말: kitchen timer ticking",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Sadiquecat/sounds/795492/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "timer_bell",
+   "group": "릴·탱크·타이머",
+   "title": "[땡] 타이머 종",
+   "text": "쓰는 곳: e-02\n파일: timer_bell.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Kitchen Timer Ring",
+     "desc": "올린 사람 Qvantor · 원본 2.5초 · 내려받기 2회 · CC0(자유 사용)\n찾은 말: kitchen timer bell",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Qvantor/sounds/882927/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Ding Effect.wav",
+     "desc": "올린 사람 JulesV4 · 원본 1.5초 · 내려받기 2110회, 별점 4.8 · CC0(자유 사용)\n찾은 말: timer ding",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/JulesV4/sounds/615949/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Bell, egg timer",
+     "desc": "올린 사람 knufds · 원본 2.0초 · 내려받기 623회, 별점 4.6 · CC0(자유 사용)\n찾은 말: kitchen timer bell",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/knufds/sounds/490326/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "pour_in",
+   "group": "릴·탱크·타이머",
+   "title": "[쪼르륵] 약을 붓는다",
+   "text": "쓰는 곳: e-02 d-02\n파일: pour_in.wav  ·  한 번 나는 소리\n메모: 물방울 소리가 전자음처럼 들릴 수 있음",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: pour 0",
+     "desc": "올린 사람 piotrkier · 원본 1.5초 · 내려받기 174회, 별점 4.3 · CC0(자유 사용)\n찾은 말: pour liquid",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/piotrkier/sounds/700151/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: pouring water in plastic container",
+     "desc": "올린 사람 MeanRaccoon · 원본 5.0초 · 내려받기 68회 · CC0(자유 사용)\n찾은 말: pouring water container",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/MeanRaccoon/sounds/816926/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: liquid-pour.mp3",
+     "desc": "올린 사람 shakala1 · 원본 2.4초 · 내려받기 1392회, 별점 4.5 · CC0(자유 사용)\n찾은 말: pour liquid",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/shakala1/sounds/116396/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Pouring Water Into Metal Pot or Kettle",
+     "desc": "올린 사람 ahriik · 원본 4.5초 · 내려받기 1245회, 별점 4.8 · CC0(자유 사용)\n찾은 말: pouring water container",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ahriik/sounds/585516/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "pour_out",
+   "group": "릴·탱크·타이머",
+   "title": "[쏴아] 약을 따라 낸다",
+   "text": "쓰는 곳: e-02\n파일: pour_out.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Pouring From Bottle 1",
+     "desc": "올린 사람 AardsReal · 원본 4.4초 · 내려받기 73회 · CC0(자유 사용)\n찾은 말: pour out liquid",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/AardsReal/sounds/845133/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Water Down the Drain_1-2.aif",
+     "desc": "올린 사람 lucaslara · 원본 5.2초 · 내려받기 118회 · CC0(자유 사용)\n찾은 말: pouring water sink",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/lucaslara/sounds/154438/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: pour_1",
+     "desc": "올린 사람 canberries4 · 원본 0.6초 · 내려받기 25회 · CC0(자유 사용)\n찾은 말: pour out liquid",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/canberries4/sounds/868106/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: filling_a_glass_with_water.flac",
+     "desc": "올린 사람 rthijs · 원본 4.3초 · 내려받기 302회, 별점 4.8 · CC0(자유 사용)\n찾은 말: pouring water sink",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/rthijs/sounds/614803/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "lightbox_ting",
+   "group": "라이트박스",
+   "title": "[팅] 필름을 라이트박스에 올림",
+   "text": "쓰는 곳: f-01\n파일: lightbox_ting.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\f-01\\alt1_18.4s.jpg",
+     "caption": "f-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Fingers nails on glass bottle - tap.wav",
+     "desc": "올린 사람 ValentinPetiteau · 원본 1.0초 · 내려받기 976회, 별점 4.9 · CC0(자유 사용)\n찾은 말: glass tap",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ValentinPetiteau/sounds/610392/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Glass Sound.wav",
+     "desc": "올린 사람 ilip33 · 원본 0.9초 · 내려받기 534회, 별점 4.9 · CC0(자유 사용)\n찾은 말: glass ting",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ilip33/sounds/593220/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: light_switch04",
+     "desc": "올린 사람 funkysandwich · 원본 0.3초 · 내려받기 4회 · CC0(자유 사용)\n찾은 말: light switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/funkysandwich/sounds/870283/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Glass Tap",
+     "desc": "올린 사람 alegemaate · 원본 2.8초 · 내려받기 234회, 별점 5.0 · CC0(자유 사용)\n찾은 말: glass tap",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/alegemaate/sounds/667275/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "filter_slot",
+   "group": "확대기·초점",
+   "title": "[달칵] 호박색 필터를 끼움",
+   "text": "쓰는 곳: g-02\n파일: filter_slot.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Click_9",
+     "desc": "올린 사람 SignatureSoundsOrg · 원본 0.5초 · 내려받기 497회, 별점 5.0 · CC0(자유 사용)\n찾은 말: plastic click",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/SignatureSoundsOrg/sounds/872341/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Slot in",
+     "desc": "올린 사람 KieranKeegan · 원본 1.3초 · 내려받기 99회 · CC0(자유 사용)\n찾은 말: insert plastic",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/KieranKeegan/sounds/418230/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "film_carrier",
+   "group": "확대기·초점",
+   "title": "[철컥] 필름을 확대기에 끼움",
+   "text": "쓰는 곳: g-02\n파일: film_carrier.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Metal Flick 3",
+     "desc": "올린 사람 WasabiWielder · 원본 1.0초 · 내려받기 496회, 별점 5.0 · CC0(자유 사용)\n찾은 말: metal click",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/WasabiWielder/sounds/323375/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: MetallicSlide10",
+     "desc": "올린 사람 falcospizaetus · 원본 2.0초 · 내려받기 75회 · CC0(자유 사용)\n찾은 말: metal slide",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/falcospizaetus/sounds/489621/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Click_2.wav",
+     "desc": "올린 사람 JonnyRuss01 · 원본 0.4초 · 내려받기 3417회, 별점 4.6 · CC0(자유 사용)\n찾은 말: metal click",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/JonnyRuss01/sounds/478196/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "focus_turn",
+   "group": "확대기·초점",
+   "title": "초점 손잡이를 돌리는 소리(돌릴 때마다 짧게)",
+   "text": "쓰는 곳: g-02\n파일: focus_turn.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: knob_1.wav",
+     "desc": "올린 사람 deleted_user_3137935 · 원본 0.5초 · 내려받기 154회, 별점 3.6 · CC0(자유 사용)\n찾은 말: knob",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/deleted_user_3137935/sounds/232763/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: door knob_1-2.aif",
+     "desc": "올린 사람 acrober · 원본 1.0초 · 내려받기 1485회, 별점 4.8 · CC0(자유 사용)\n찾은 말: knob turning",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/acrober/sounds/86130/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: knob.wav",
+     "desc": "올린 사람 Aquafeniz · 원본 0.4초 · 내려받기 141회 · CC0(자유 사용)\n찾은 말: knob",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Aquafeniz/sounds/468150/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "focus_click",
+   "group": "확대기·초점",
+   "title": "[딸깍] 초점 확정",
+   "text": "쓰는 곳: g-02\n파일: focus_click.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: click_on.wav",
+     "desc": "올린 사람 vibe_crc · 원본 0.5초 · 내려받기 475회, 별점 3.9 · CC0(자유 사용)\n찾은 말: knob click",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/vibe_crc/sounds/59877/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Click_2.wav",
+     "desc": "올린 사람 JonnyRuss01 · 원본 0.4초 · 내려받기 3417회, 별점 4.6 · CC0(자유 사용)\n찾은 말: click",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/JonnyRuss01/sounds/478196/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: click_sfx6.wav",
+     "desc": "올린 사람 blackstalian · 원본 1.5초 · 내려받기 1897회, 별점 4.7 · CC0(자유 사용)\n찾은 말: click",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/blackstalian/sounds/140512/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "enlarger_on",
+   "group": "확대기·초점",
+   "title": "[탁] 확대기 불",
+   "text": "쓰는 곳: g-02 h-02\n파일: enlarger_on.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Lamp Switch.wav",
+     "desc": "올린 사람 Kane53126 · 원본 0.3초 · 내려받기 1370회, 별점 4.1 · CC0(자유 사용)\n찾은 말: lamp switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Kane53126/sounds/257944/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Switch Flip #1",
+     "desc": "올린 사람 IanStarGem · 원본 1.0초 · 내려받기 3527회, 별점 4.7 · CC0(자유 사용)\n찾은 말: switch on",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/IanStarGem/sounds/278205/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: light_switch04",
+     "desc": "올린 사람 funkysandwich · 원본 0.3초 · 내려받기 4회 · CC0(자유 사용)\n찾은 말: light switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/funkysandwich/sounds/870283/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Desk lamp switch",
+     "desc": "올린 사람 jsbarrett · 원본 1.3초 · 내려받기 373회, 별점 4.9 · CC0(자유 사용)\n찾은 말: lamp switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/jsbarrett/sounds/395125/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "tray_slosh",
+   "group": "트레이·인화",
+   "title": "[찰랑] 한 번",
+   "text": "쓰는 곳: h-01\n파일: tray_slosh.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-01\\alt2_16.6s.jpg",
+     "caption": "h-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Bottle Slosh",
+     "desc": "올린 사람 alegemaate · 원본 0.7초 · 내려받기 423회, 별점 4.7 · CC0(자유 사용)\n찾은 말: liquid slosh",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/alegemaate/sounds/667272/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Bottle Slosh 2",
+     "desc": "올린 사람 alegemaate · 원본 1.1초 · 내려받기 345회, 별점 4.6 · CC0(자유 사용)\n찾은 말: liquid slosh",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/alegemaate/sounds/667273/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: container_slosh.wav",
+     "desc": "올린 사람 Mihacappy · 원본 2.6초 · 내려받기 2회 · CC0(자유 사용)\n찾은 말: liquid slosh",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Mihacappy/sounds/879626/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: liquid.wav",
+     "desc": "올린 사람 CaptainYulef · 원본 1.0초 · 내려받기 79회 · CC0(자유 사용)\n찾은 말: liquid slosh",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/CaptainYulef/sounds/641246/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "tray_slosh_loop",
+   "group": "트레이·인화",
+   "title": "[찰랑, 찰랑] 흔드는 동안(3.2초 루프, 0.8초마다)",
+   "text": "쓰는 곳: h-02 h-03\n파일: tray_slosh_loop.wav  ·  반복되는 소리\n메모: 스테레오. 흔드는 속도에 음량만 묶기",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-02\\alt4_31.3s.jpg",
+     "caption": "h-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Sloshing water jug",
+     "desc": "올린 사람 giddster · 원본 19.5초 · 내려받기 390회, 별점 4.3 · CC0(자유 사용)\n찾은 말: water sloshing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/giddster/sounds/414462/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Metal Water Bottle Sloshes",
+     "desc": "올린 사람 simeonradivoev · 원본 11.6초 · 내려받기 85회 · CC0(자유 사용)\n찾은 말: slosh water container",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/simeonradivoev/sounds/804497/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Water Sloshing",
+     "desc": "올린 사람 vmgraw · 원본 8.0초 · 내려받기 948회, 별점 3.3 · CC0(자유 사용)\n찾은 말: water sloshing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/vmgraw/sounds/235625/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Water Slosh in Metal Bottle - various.mp3",
+     "desc": "올린 사람 twinpix · 원본 15.6초 · 내려받기 540회, 별점 4.8 · CC0(자유 사용)\n찾은 말: slosh water container",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/twinpix/sounds/536953/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "tongs",
+   "group": "트레이·인화",
+   "title": "집게가 트레이에 닿음",
+   "text": "쓰는 곳: h-01\n파일: tongs.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-01\\alt2_16.6s.jpg",
+     "caption": "h-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Tongs.m4a",
+     "desc": "올린 사람 TiidWunduniik · 원본 2.0초 · 내려받기 152회 · CC0(자유 사용)\n찾은 말: tongs",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/TiidWunduniik/sounds/489530/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Pinzeta de Fideos Cocina 22.wav",
+     "desc": "올린 사람 DJ_SoMaR · 원본 1.8초 · 내려받기 36회 · CC0(자유 사용)\n찾은 말: kitchen tongs",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/DJ_SoMaR/sounds/531204/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "film_tear",
+   "group": "트레이·인화",
+   "title": "[필름이 찢어지는 소리]",
+   "text": "쓰는 곳: h-02 k-04\n파일: film_tear.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-02\\alt4_31.3s.jpg",
+     "caption": "h-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: tearing of tape.wav",
+     "desc": "올린 사람 13GPanska_Langerova_Lucie · 원본 2.8초 · 내려받기 306회 · CC0(자유 사용)\n찾은 말: tape tear",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/13GPanska_Langerova_Lucie/sounds/378298/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: stock-plastic-tape-tearing-00.flac",
+     "desc": "올린 사람 pbimal · 원본 1.5초 · 내려받기 106회 · CC0(자유 사용)\n찾은 말: tape tear",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/pbimal/sounds/646771/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "bolt_rattle",
+   "group": "트레이·인화",
+   "title": "기척이 있는 동안 빗장을 눌러도 덜그럭",
+   "text": "쓰는 곳: h-03\n파일: bolt_rattle.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: sheddoors6.wav",
+     "desc": "올린 사람 Mihacappy · 원본 2.7초 · 내려받기 14회 · CC0(자유 사용)\n찾은 말: latch rattle",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Mihacappy/sounds/876126/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Lock rattle 2.wav",
+     "desc": "올린 사람 deleted_user_2104797 · 원본 1.5초 · 내려받기 362회 · CC0(자유 사용)\n찾은 말: rattle lock",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/deleted_user_2104797/sounds/164650/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Door Locked",
+     "desc": "올린 사람 BenjaminNelan · 원본 0.6초 · 내려받기 14122회, 별점 4.7 · CC0(자유 사용)\n찾은 말: locked door handle",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/BenjaminNelan/sounds/321087/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "knock3",
+   "group": "트레이·인화",
+   "title": "[똑, 똑, 똑] 철문 너머 노크",
+   "text": "쓰는 곳: h-03\n파일: knock3.wav  ·  한 번 나는 소리\n메모: Sfx.PlayAt으로 문 위치에서",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Knock on door",
+     "desc": "올린 사람 jankooiker · 원본 0.8초 · 내려받기 2988회, 별점 4.8 · CC0(자유 사용)\n찾은 말: knock door three",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/jankooiker/sounds/237937/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Knock on door metal",
+     "desc": "올린 사람 MarcelWagner · 원본 2.9초 · 내려받기 219회, 별점 5.0 · CC0(자유 사용)\n찾은 말: knocking metal door",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/MarcelWagner/sounds/639658/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Knock_3.wav",
+     "desc": "올린 사람 deleted_user_2104797 · 원본 1.2초 · 내려받기 206회 · CC0(자유 사용)\n찾은 말: knock door three",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/deleted_user_2104797/sounds/144947/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Knocking on metal door",
+     "desc": "올린 사람 deleted_user_958643 · 원본 3.8초 · 내려받기 530회, 별점 3.0 · CC0(자유 사용)\n찾은 말: knocking metal door",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/deleted_user_958643/sounds/254981/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "knock2",
+   "group": "트레이·인화",
+   "title": "[똑, 똑]",
+   "text": "쓰는 곳: h-03\n파일: knock2.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: two door knock.m4a",
+     "desc": "올린 사람 melakoma · 원본 1.6초 · 내려받기 132회 · CC0(자유 사용)\n찾은 말: knock door two",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/melakoma/sounds/541271/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Door Knock - 42.wav",
+     "desc": "올린 사람 Ligidium · 원본 3.0초 · 내려받기 3165회, 별점 4.8 · CC0(자유 사용)\n찾은 말: door knock",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Ligidium/sounds/193873/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Nice, simple knock on door",
+     "desc": "올린 사람 ndhfilms · 원본 1.8초 · 내려받기 649회, 별점 4.0 · CC0(자유 사용)\n찾은 말: knock door two",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ndhfilms/sounds/243786/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Knocking on Wood Door (1)",
+     "desc": "올린 사람 Flem0527 · 원본 0.7초 · 내려받기 9560회, 별점 4.7 · CC0(자유 사용)\n찾은 말: door knock",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Flem0527/sounds/629987/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "steps_stairs_down",
+   "group": "트레이·인화",
+   "title": "발소리가 내려온다(문 밖, 다가옴)",
+   "text": "쓰는 곳: h-03\n파일: steps_stairs_down.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: FEETHmn_steps down the stairs_DOI_FCS2",
+     "desc": "올린 사람 danielaolivares25 · 원본 2.8초 · 내려받기 89회 · CC0(자유 사용)\n찾은 말: footsteps stairs down",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/danielaolivares25/sounds/826690/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: WALKING_DOWNSTAIRS_1-2.aif",
+     "desc": "올린 사람 mistorcaveman · 원본 3.6초 · 내려받기 1757회, 별점 4.9 · CC0(자유 사용)\n찾은 말: walking downstairs",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/mistorcaveman/sounds/154709/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Walking down the stairs.mp3",
+     "desc": "올린 사람 Caitlin_100 · 원본 7.2초 · 내려받기 938회, 별점 3.7 · CC0(자유 사용)\n찾은 말: footsteps stairs down",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Caitlin_100/sounds/365544/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Going downstairs passing a hand over a metal bar",
+     "desc": "올린 사람 xavimuse · 원본 6.6초 · 내려받기 525회, 별점 3.7 · CC0(자유 사용)\n찾은 말: walking downstairs",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/xavimuse/sounds/232833/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "steps_stairs_up",
+   "group": "트레이·인화",
+   "title": "발소리가 계단을 올라간다(멀어짐). j-03은 4초 뒤 멎음과 맞음",
+   "text": "쓰는 곳: h-03 j-03 j-06\n파일: steps_stairs_up.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Thumping/walking from upstairs",
+     "desc": "올린 사람 wlabarron · 원본 4.2초 · 내려받기 941회, 별점 4.0 · CC0(자유 사용)\n찾은 말: walking upstairs",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/wlabarron/sounds/451238/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Walk Up Stairs",
+     "desc": "올린 사람 qubodup · 원본 1.0초 · 내려받기 1261회, 별점 4.9 · CC0(자유 사용)\n찾은 말: footsteps stairs up",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/qubodup/sounds/442771/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "steps_above",
+   "group": "트레이·인화",
+   "title": "천장 너머 발소리",
+   "text": "쓰는 곳: h-03 앞\n파일: steps_above.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: sound 12 - walking upstairs.mp3",
+     "desc": "올린 사람 musicboy9000 · 원본 3.8초 · 내려받기 388회 · CC0(자유 사용)\n찾은 말: footsteps upstairs",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/musicboy9000/sounds/232824/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Thumping/walking from upstairs",
+     "desc": "올린 사람 wlabarron · 원본 4.2초 · 내려받기 941회, 별점 4.0 · CC0(자유 사용)\n찾은 말: walking upstairs floor",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/wlabarron/sounds/451238/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "pull_cord",
+   "group": "건조 줄·큰 불",
+   "title": "전구 줄 당김",
+   "text": "쓰는 곳: i-01\n파일: pull_cord.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\i-01\\alt6_00.4s.jpg",
+     "caption": "i-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: light bulb string pull switch.flac",
+     "desc": "올린 사람 kyles · 원본 1.6초 · 내려받기 377회, 별점 4.6 · CC0(자유 사용)\n찾은 말: pull switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/kyles/sounds/637662/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Desk Lamp - Chain Pull (Fast).wav",
+     "desc": "올린 사람 PhillipArthurSimmons · 원본 1.1초 · 내려받기 1038회, 별점 4.9 · CC0(자유 사용)\n찾은 말: lamp chain",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/PhillipArthurSimmons/sounds/541762/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: switch 11.wav",
+     "desc": "올린 사람 patchytherat · 원본 0.4초 · 내려받기 106회, 별점 5.0 · CC0(자유 사용)\n찾은 말: pull switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/patchytherat/sounds/531401/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Cord String Pull 3.wav",
+     "desc": "올린 사람 killianm97 · 원본 0.4초 · 내려받기 91회, 별점 4.8 · CC0(자유 사용)\n찾은 말: pull switch",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/killianm97/sounds/554238/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "photo_tear",
+   "group": "엔딩",
+   "title": "[사진이 찢어진다]",
+   "text": "쓰는 곳: j-01\n파일: photo_tear.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\j-01\\alt2_10.7s.jpg",
+     "caption": "j-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: TearingPaper11",
+     "desc": "올린 사람 falcospizaetus · 원본 1.0초 · 내려받기 227회 · CC0(자유 사용)\n찾은 말: paper tear",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/falcospizaetus/sounds/489968/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Paper Tear 3",
+     "desc": "올린 사람 adamdavidsmith · 원본 0.5초 · 내려받기 15회 · CC0(자유 사용)\n찾은 말: paper tear",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/adamdavidsmith/sounds/877171/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Paper Tear",
+     "desc": "올린 사람 adamdavidsmith · 원본 1.2초 · 내려받기 9회 · CC0(자유 사용)\n찾은 말: paper tear",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/adamdavidsmith/sounds/877174/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Paper Tear 2",
+     "desc": "올린 사람 adamdavidsmith · 원본 1.3초 · 내려받기 8회 · CC0(자유 사용)\n찾은 말: paper tear",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/adamdavidsmith/sounds/877170/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "door_unlock_open",
+   "group": "엔딩",
+   "title": "[철컥] 엔딩: 빗장이 풀리고 문이 열림",
+   "text": "쓰는 곳: j-02 j-03 j-06\n파일: door_unlock_open.wav  ·  한 번 나는 소리\n메모: 경첩 끼익이 인공적일 수 있음. 앞 0.6초만 써도 됨",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\j-02\\alt5_14.6s.jpg",
+     "caption": "j-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Door Unlocked",
+     "desc": "올린 사람 AudioWay · 원본 0.8초 · 내려받기 175회 · CC0(자유 사용)\n찾은 말: metal door unlock open",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/AudioWay/sounds/464294/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: door metal institutional int open separate latch left creak right.flac",
+     "desc": "올린 사람 kyles · 원본 2.6초 · 내려받기 226회, 별점 4.8 · CC0(자유 사용)\n찾은 말: door latch open creak",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/kyles/sounds/637478/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Door_handle_opening_creak.wav",
+     "desc": "올린 사람 bouncyballblue · 원본 2.1초 · 내려받기 939회, 별점 4.9 · CC0(자유 사용)\n찾은 말: metal door unlock open",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/bouncyballblue/sounds/547024/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Door Opening Creaking",
+     "desc": "올린 사람 dleverett · 원본 3.0초 · 내려받기 503회, 별점 4.8 · CC0(자유 사용)\n찾은 말: door latch open creak",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/dleverett/sounds/710510/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "newspaper",
+   "group": "엔딩",
+   "title": "신문 종이가 나옴",
+   "text": "쓰는 곳: j-03\n파일: newspaper.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\j-03\\alt3_03.6s.jpg",
+     "caption": "j-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: newspaper_open_point.wav",
+     "desc": "올린 사람 rambler52 · 원본 3.5초 · 내려받기 588회, 별점 5.0 · CC0(자유 사용)\n찾은 말: newspaper",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/rambler52/sounds/332112/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Paper drawn with rustle",
+     "desc": "올린 사람 Mafon2 · 원본 3.5초 · 내려받기 1456회, 별점 4.9 · CC0(자유 사용)\n찾은 말: newspaper unfold",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Mafon2/sounds/360646/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: tearing newspaper.wav",
+     "desc": "올린 사람 13GPanska_Langerova_Lucie · 원본 3.8초 · 내려받기 156회 · CC0(자유 사용)\n찾은 말: newspaper",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/13GPanska_Langerova_Lucie/sounds/378299/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Unfold a map",
+     "desc": "올린 사람 Breviceps · 원본 1.4초 · 내려받기 833회, 별점 4.5 · CC0(자유 사용)\n찾은 말: newspaper unfold",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Breviceps/sounds/447931/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "breath_loop_1",
+   "group": "취함·고치기",
+   "title": "숨소리 취함 1(4초 주기)",
+   "text": "쓰는 곳: k-01 e-02\n파일: breath_loop_1.wav  ·  반복되는 소리\n메모: 잡음으로 만든 숨이라 가까이 들으면 바람 같다",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: heavy_breathing_1.wav",
+     "desc": "올린 사람 ShaneF91 · 원본 7.5초 · 내려받기 2156회, 별점 2.9 · CC0(자유 사용)\n찾은 말: heavy breathing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ShaneF91/sounds/386573/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: supernatural breath",
+     "desc": "올린 사람 MoltenMustafa · 원본 28.1초 (앞 20초만) · 내려받기 1873회, 별점 4.7 · CC0(자유 사용)\n찾은 말: breathing slow loop",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/MoltenMustafa/sounds/327765/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: heavy breathing.wav",
+     "desc": "올린 사람 BehanSean · 원본 2.4초 · 내려받기 2163회, 별점 4.5 · CC0(자유 사용)\n찾은 말: heavy breathing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/BehanSean/sounds/422342/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: breathing_various_speeds.aif",
+     "desc": "올린 사람 amrita6 · 원본 26.0초 (앞 20초만) · 내려받기 104회 · CC0(자유 사용)\n찾은 말: breathing slow loop",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/amrita6/sounds/217523/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "breath_loop_2",
+   "group": "취함·고치기",
+   "title": "숨소리 취함 2(3초 주기)",
+   "text": "쓰는 곳: k-01 l-04\n파일: breath_loop_2.wav  ·  반복되는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: NERVOUS BREATHING.wav",
+     "desc": "올린 사람 ThatMisfit · 원본 15.3초 · 내려받기 2764회, 별점 4.2 · CC0(자유 사용)\n찾은 말: breathing nervous",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/ThatMisfit/sounds/388773/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Fear Breath",
+     "desc": "올린 사람 qubodup · 원본 20.7초 (앞 20초만) · 내려받기 595회, 별점 4.3 · CC0(자유 사용)\n찾은 말: anxious breathing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/qubodup/sounds/50938/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Fast breathing, struggle male",
+     "desc": "올린 사람 aslamshoev · 원본 10.5초 · 내려받기 2310회, 별점 2.1 · CC0(자유 사용)\n찾은 말: breathing nervous",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/aslamshoev/sounds/343412/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Heavy Breathing",
+     "desc": "올린 사람 jcdeegs123 · 원본 24.4초 (앞 20초만) · 내려받기 984회, 별점 4.2 · CC0(자유 사용)\n찾은 말: anxious breathing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/jcdeegs123/sounds/757113/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "breath_loop_3",
+   "group": "취함·고치기",
+   "title": "숨소리 취함 3(2.2초 주기, 떨림)",
+   "text": "쓰는 곳: k-01 k-03\n파일: breath_loop_3.wav  ·  반복되는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Shaky_Breaths.wav",
+     "desc": "올린 사람 drewsimko · 원본 6.5초 · 내려받기 1815회, 별점 4.3 · CC0(자유 사용)\n찾은 말: shaky breathing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/drewsimko/sounds/682884/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Woman breathing heavily - scared panic or sexual context 01",
+     "desc": "올린 사람 khenshom · 원본 17.5초 · 내려받기 6062회, 별점 4.2 · CC0(자유 사용)\n찾은 말: panic breathing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/khenshom/sounds/534473/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: heavy_breathing.wav",
+     "desc": "올린 사람 fuzzpapi · 원본 26.7초 (앞 20초만) · 내려받기 2716회, 별점 2.2 · CC0(자유 사용)\n찾은 말: panic breathing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/fuzzpapi/sounds/147337/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Woman panting and breathing heavily - scared panic or sexual context 02",
+     "desc": "올린 사람 khenshom · 원본 23.4초 (앞 20초만) · 내려받기 3603회, 별점 4.3 · CC0(자유 사용)\n찾은 말: panic breathing",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/khenshom/sounds/534474/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "breaker_on",
+   "group": "취함·고치기",
+   "title": "[탁] 차단기 '환'을 올림",
+   "text": "쓰는 곳: k-05\n파일: breaker_on.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Switch breaker",
+     "desc": "올린 사람 NguyenTranhMy67 · 원본 0.9초 · 내려받기 85회 · CC0(자유 사용)\n찾은 말: breaker",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/NguyenTranhMy67/sounds/819469/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Fuse Box (klick)",
+     "desc": "올린 사람 Syndicate12 · 원본 0.5초 · 내려받기 1688회, 별점 4.3 · CC0(자유 사용)\n찾은 말: fuse box",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Syndicate12/sounds/141581/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "fan_start",
+   "group": "취함·고치기",
+   "title": "고친 뒤 켜짐: 웅 하고 올라감",
+   "text": "쓰는 곳: k-05\n파일: fan_start.wav  ·  한 번 나는 소리\n메모: 1.3초쯤 fan_loop를 0.8초 페이드 인으로 겹치고 이 소리는 끝까지 둔다",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: ventstart.wav",
+     "desc": "올린 사람 Mihacappy · 원본 3.5초 · 내려받기 46회 · CC0(자유 사용)\n찾은 말: fan start up",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Mihacappy/sounds/828153/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Industrial Factory/Fans Loop",
+     "desc": "올린 사람 IanStarGem · 원본 6.7초 · 내려받기 5760회, 별점 4.7 · CC0(자유 사용)\n찾은 말: fan start up",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/IanStarGem/sounds/271096/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: AC start up fan only.flac",
+     "desc": "올린 사람 raygrote · 원본 6.0초 · 내려받기 181회 · CC0(자유 사용)\n찾은 말: fan start up",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/raygrote/sounds/189986/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Air conditioner start up",
+     "desc": "올린 사람 Jordy_soap · 원본 5.7초 · 내려받기 3회 · CC0(자유 사용)\n찾은 말: fan start up",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Jordy_soap/sounds/876477/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "fan_loop",
+   "group": "취함·고치기",
+   "title": "[웅—] 고르게 도는 환풍기(이어짐)",
+   "text": "쓰는 곳: k-05 이후\n파일: fan_loop.wav  ·  반복되는 소리\n메모: 스테레오",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Humming of a fan",
+     "desc": "올린 사람 edhutschek · 원본 16.2초 · 내려받기 904회, 별점 4.6 · CC0(자유 사용)\n찾은 말: ventilation fan hum",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/edhutschek/sounds/219247/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Fan looping.wav",
+     "desc": "올린 사람 jgxxx · 원본 23.8초 (앞 20초만) · 내려받기 262회 · CC0(자유 사용)\n찾은 말: ventilation fan hum",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/jgxxx/sounds/704393/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Squeeky fan resolution.wav",
+     "desc": "올린 사람 itinerantmonk108 · 원본 14.6초 · 내려받기 44회 · CC0(자유 사용)\n찾은 말: ventilation fan hum",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/itinerantmonk108/sounds/641620/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: fans pumping.wav",
+     "desc": "올린 사람 gecop · 원본 35.0초 (앞 20초만) · 내려받기 92회 · CC0(자유 사용)\n찾은 말: ventilation fan hum",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/gecop/sounds/545023/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "dust_fall",
+   "group": "취함·고치기",
+   "title": "[먼지가 쏟아진다] (뒤에 cough)",
+   "text": "쓰는 곳: k-05\n파일: dust_fall.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: sandfall1.wav",
+     "desc": "올린 사람 Wagna · 원본 3.8초 · 내려받기 1712회, 별점 3.0 · CC0(자유 사용)\n찾은 말: dust falling",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Wagna/sounds/326303/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Gravel Stone Dirt Debris Falling Small 1 12",
+     "desc": "올린 사람 Sheyvan · 원본 3.4초 · 내려받기 209회, 별점 5.0 · CC0(자유 사용)\n찾은 말: debris fall small",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Sheyvan/sounds/569745/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "tinnitus_loop",
+   "group": "취함·고치기",
+   "title": "귀 울림(이어짐, 취함 값에 음량을 묶음)",
+   "text": "쓰는 곳: k-01 k-04\n파일: tinnitus_loop.wav  ·  반복되는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: tinnitus.aif",
+     "desc": "올린 사람 tnturner · 원본 20.0초 · 내려받기 2628회, 별점 4.5 · CC0(자유 사용)\n찾은 말: tinnitus",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/tnturner/sounds/377208/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Tinnitus Drop",
+     "desc": "올린 사람 SoundBiterSFX · 원본 7.8초 · 내려받기 574회, 별점 4.8 · CC0(자유 사용)\n찾은 말: tinnitus",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/SoundBiterSFX/sounds/730961/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "ear_muffle",
+   "group": "취함·고치기",
+   "title": "[귀가 먹먹하게 울린다]",
+   "text": "쓰는 곳: k-01 a-03\n파일: ear_muffle.wav  ·  한 번 나는 소리\n메모: 작은 스피커에서는 저역이 안 들릴 수 있음",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ear_muffle_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: sea, underwater, dive, deep sea, dark, ambience_1.wav",
+     "desc": "올린 사람 FALL-E · 원본 5.4초 · 내려받기 157회, 별점 4.4 · CC0(자유 사용)\n찾은 말: underwater ambience",
+     "html": "<audio controls preload=\"none\" src=\"snd/ear_muffle_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/FALL-E/sounds/707005/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "paper_rustle",
+   "group": "취함·고치기",
+   "title": "[사락] 종이로 다가감",
+   "text": "쓰는 곳: l-02 d-03\n파일: paper_rustle.wav  ·  한 번 나는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\l-02\\alt10_10.8s.jpg",
+     "caption": "l-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Paper Rustle",
+     "desc": "올린 사람 BenjaminNelan · 원본 1.1초 · 내려받기 1897회, 별점 4.7 · CC0(자유 사용)\n찾은 말: paper rustle",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/BenjaminNelan/sounds/353125/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: 20 Cardboard Folding.mp3",
+     "desc": "올린 사람 Coral_Island_Studios · 원본 1.8초 · 내려받기 245회, 별점 5.0 · CC0(자유 사용)\n찾은 말: paper handling",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Coral_Island_Studios/sounds/459447/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: rustle.paper_Tear_9.aif",
+     "desc": "올린 사람 batchku · 원본 0.5초 · 내려받기 4317회, 별점 4.2 · CC0(자유 사용)\n찾은 말: paper rustle",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/batchku/sounds/10428/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Straightening Sheet of Paper",
+     "desc": "올린 사람 qubodup · 원본 0.7초 · 내려받기 30회 · CC0(자유 사용)\n찾은 말: paper handling",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/qubodup/sounds/873835/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  },
+  {
+   "id": "tinnitus",
+   "group": "취함·고치기",
+   "title": "[귀가 울린다] 한 번",
+   "text": "쓰는 곳: l-04 h-02\n파일: tinnitus.wav  ·  한 번 나는 소리\n메모: 순음이라 원래 인공적이어도 되는 소리",
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\l-04\\alt2_20.2s.jpg",
+     "caption": "l-04 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "2~5번은 Freesound의 CC0 녹음(누구나 출처 없이 써도 됨)",
+    "크기는 1번에 맞춰 두었고, 게임 안 크기는 따로 조절함",
+    "고른 녹음은 원본을 받아 길이·울림을 장면에 맞게 다듬어 넣음"
+   ],
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임 소리 (합성)",
+     "desc": "지금 들어간 소리. 코드로 만든 합성음입니다. 비교용.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "녹음: Low, Synthesized Ringing",
+     "desc": "올린 사람 IndyArts · 원본 2.3초 · 내려받기 56회 · CC0(자유 사용)\n찾은 말: tinnitus",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/IndyArts/sounds/777574/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 3,
+     "name": "녹음: Ear Ringing Long (Cuttable)",
+     "desc": "올린 사람 deleted_user_9482149 · 원본 3.4초 · 내려받기 1839회, 별점 4.4 · CC0(자유 사용)\n찾은 말: ear ringing",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/deleted_user_9482149/sounds/456697/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "녹음: Ear Ringing | Pain [High frequency warning]",
+     "desc": "올린 사람 GammaGool · 원본 2.5초 · 내려받기 948회, 별점 4.8 · CC0(자유 사용)\n찾은 말: ear ringing",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/GammaGool/sounds/758149/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "녹음: Sharp rising Sound one",
+     "desc": "올린 사람 Vendarro · 원본 1.9초 · 내려받기 3710회, 별점 4.7 · CC0(자유 사용)\n찾은 말: tinnitus",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Vendarro/sounds/346830/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+    }
+   ]
+  }
+ ],
+ "rev": 2,
+ "revnote": "지금 효과음 자체가 마음에 안 드신다고 해서, 합성음 변형 대신 실제 녹음(Freesound CC0)을 찾아 왔어요."
+}
