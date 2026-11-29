@@ -364,13 +364,28 @@ public class GameFlow : MonoBehaviour
     // the three menu lines. 'Start': a red cast for 0.4 s, then down to black in 1.2 s (no shutter sound).
     float titleShownAt = float.MaxValue; bool starting3;
     float TitleT => Time.unscaledTime - titleShownAt;
-    public float TitleMenuAlpha => !UseFlow3 ? 1f : starting3 ? 0f : Mathf.Clamp01((TitleT - 5.0f) / 0.8f);
+    // 2026-11-30 (user: "타이틀 선택했을 때 색감도 다름"): the 시안 lays its red (#ff3020, 0.5) with CSS multiply over
+    // the night's blue cast, so the room turns a dim brown-red and stays readable (menu included) until the black.
+    // A half-transparent red drawn over the screen washed it flat red instead. Measured on alt1_08.0s -> 10.3s the
+    // mean colour goes R x2.15, G x0.98, B x0.65 on screen: a colour-filter multiply in post, ramped like the tint.
+    // The filter works before tonemapping, so its numbers were fitted on the title screen until the shown mean
+    // matched those ratios (2.15/0.98/0.65 as the filter itself gave R x6, G x0.4: a flat red).
+    public float TitleMenuAlpha => !UseFlow3 ? 1f : starting3 ? 1f - fadeBlack : Mathf.Clamp01((TitleT - 5.0f) / 0.8f);
     IEnumerator Start3()
     {
         starting3 = true;
-        for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 0.4f) { startRed = 0.5f * t; yield return null; }
-        for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 1.2f) { fadeBlack = t; startRed = 0.5f * (1 - t); yield return null; }
+        var vgo = new GameObject("StartTint");
+        var vol = vgo.AddComponent<UnityEngine.Rendering.Volume>();
+        vol.isGlobal = true; vol.priority = 100f; vol.weight = 0f;
+        var prof = ScriptableObject.CreateInstance<UnityEngine.Rendering.VolumeProfile>();
+        var ca = prof.Add<UnityEngine.Rendering.HighDefinition.ColorAdjustments>(true);
+        ca.colorFilter.Override(new Color(1.25f, 1.02f, 0.84f));
+        vol.sharedProfile = prof;
+        for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 0.4f) { vol.weight = t; yield return null; }
+        vol.weight = 1f;
+        for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 1.2f) { fadeBlack = t; yield return null; }
         fadeBlack = 1f; startRed = 0f; starting3 = false;
+        Destroy(vgo); Destroy(prof);
         titleOpen = false;
         if (titleRig != null) Destroy(titleRig);
         foreach (var n in TitleOff) SetRigLight(n, true);
