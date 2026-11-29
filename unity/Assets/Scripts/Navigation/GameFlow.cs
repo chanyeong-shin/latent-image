@@ -439,7 +439,7 @@ public class GameFlow : MonoBehaviour
                 TitleLight(LightType.Point, new Vector3(-1.2f, 1.6f, -0.6f), new Color(0.42f, 0.66f, 0.72f), 90f, null, 0f, 3f, false);
                 break;
             default:
-                walker.PlaceAndLook(new Vector3(0.6f, 0f, 1.6f), new Vector3(-0.96f, 1.05f, -2.92f));
+                walker.PlaceAndLook(TitleFrames[0].feet, TitleFrames[0].look);
                 StartCoroutine(TitleShots());
                 // a faint cold night fill. (The cold light under the door spreading on the floor is gone: 2026-11-24
                 // v0.5 playtest found light under the door odd, and in the game it is gone too.)
@@ -452,12 +452,13 @@ public class GameFlow : MonoBehaviour
     // plain title the camera keeps taking pictures of the room. Each "찰칵" is the SLR's mirror blackout (the
     // finder goes black for a moment; the game's own empty shutter in act 3 C uses the same 0.08 s) and the next
     // frame is another framing of the room; between shots the hand holding the camera sways a little.
+    // 2026-11-30 (user: "타이틀 뒷배경이 레퍼런스와 구도가 다름"): the a-01 시안 1 the user picked is one fixed
+    // framing taken from the door side (audit 86_shot_bulb_on): the armchair low in the left third, the large-format
+    // camera on its tripod just right of centre, the flat file and the sink counter on the right, the drying line
+    // across the top. The old four-framing cycle (door, planning wall, enlarger, armchair) is gone; only the sway stays.
     static readonly (Vector3 feet, Vector3 look)[] TitleFrames =
     {
-        (new Vector3(0.6f, 0f, 1.6f), new Vector3(-0.96f, 1.05f, -2.92f)),   // the door (the original title)
-        (new Vector3(0.9f, 0f, 0.2f), new Vector3(-2.2f, 1.55f, -1.0f)),     // the planning wall
-        (new Vector3(-0.6f, 0f, 0.6f), new Vector3(2.2f, 1.1f, -1.6f)),      // enlarger and sink
-        (new Vector3(0.7f, 0f, -0.6f), new Vector3(-1.7f, 0.7f, 2.3f)),      // the armchair corner
+        (new Vector3(-0.15f, 0f, -1.3f), new Vector3(-0.15f, 0.75f, 2.6f)),   // the camera clear of the menu words, right of them
     };
     IEnumerator TitleShots()
     {
