@@ -365,6 +365,10 @@ public static class SetupFreeWalk
                 }
         }
 
+        // 3판 (BuildDarkroomScene.Room3): the old carry-and-use puzzles, the bare mirror and the wall projection
+        // belong to the 2판 story and are not built; Flow3 + Room3 drive the new props directly.
+        if (!BuildDarkroomScene.Room3)
+        {
         // --- carry-and-use puzzles (Assets/Room/puzzles.json) ---
         var pz = JsonUtility.FromJson<PuzzleData>(File.ReadAllText(PuzzlePath));
         foreach (var n in new[] { "P04_key_2", "FILM_cut_pieces", "TOOL_knife", "PRINT_surfacing", "NEG_three_frames", "PROJ_family", "MIRROR_bare", "OUTSIDE_stairs" })
@@ -424,12 +428,17 @@ public static class SetupFreeWalk
         }
 
         CreateBareMirror(room);
+        }
         CreateOutside(room.transform);
+        if (!BuildDarkroomScene.Room3)
+        {
 
         // wall projection for choice 3 B (enlarger -> north wall): the old family photo
         var proj = CreateCard(room.transform, "PROJ_family", "Story/projection_family", 1.3f, 0.86f, false);
         proj.transform.position = new Vector3(1.35f, 1.75f, -2.985f);
         proj.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
+
+        }
 
         // --- player: walks from the middle of the room, facing the steel door ---
         var sp = data.spawn.First(s => s.id == "S06_centre");

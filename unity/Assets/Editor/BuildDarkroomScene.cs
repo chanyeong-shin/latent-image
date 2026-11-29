@@ -14,7 +14,10 @@ using UnityEngine.Rendering.HighDefinition;
 
 public static class BuildDarkroomScene
 {
-    const string RoomAsset = "Assets/Room/room_layout.glb";
+    // The one switch between the two rooms (2026-11-29). 3판: the room re-exported for the new story
+    // (models/room/3판_노드표.md). The old room is "Assets/Room/room_layout.glb" (kept; scene backup in unity/SceneBackups).
+    public const string RoomAsset = "Assets/Room/room_layout_3판.glb";
+    public static bool Room3 => RoomAsset.Contains("3판");
     const string ScenePath = "Assets/Scenes/Darkroom.unity";
     public static float WattToLumen = 12f;   // Blender light watts -> HDRP lumens
     public static float ExposureEV = 4.2f;   // fixed exposure (EV100), matched to the Blender act-1 render
@@ -61,12 +64,13 @@ public static class BuildDarkroomScene
         Transform Act(string n) { var t = new GameObject(n).transform; t.SetParent(root, false); return t; }
         var a0 = Act("Act0_Darkness");
         AddLight(a0, "Timer", LightType.Point, B(-2.0f, 0.82f, 1.05f), "#3CFF7A", 0.6f);
-        AddLight(a0, "Keypad", LightType.Point, B(1.3f, 2.9f, 1.4f), "#3CFF7A", 2.5f);
+        if (!Room3) AddLight(a0, "Keypad", LightType.Point, B(1.3f, 2.9f, 1.4f), "#3CFF7A", 2.5f);   // the keypad is gone in 3판
         AddLight(a0, "InUseLamp", LightType.Point, B(0.6f, 2.85f, 2.2f), "#FF2A1A", 2f);
         // 2026-11-23 audit: the opening was pitch black, nothing to click could be seen.
         // Glow of the timer lock's luminous dial by the door, the safelight's pilot LED, and a faint cold spill
         // under the steel door: just enough to read the door wall and find the three switches.
-        AddLight(a0, "LockDialGlow", LightType.Point, B(0.95f, 2.75f, 1.27f), "#3CFF7A", 0.5f, null, 60f, 0.4f, 0.04f);
+        // 3판: the timer lock is gone (N05 bolt has its own luminous dot), so no LockDialGlow / LockNook
+        if (!Room3) AddLight(a0, "LockDialGlow", LightType.Point, B(0.95f, 2.75f, 1.27f), "#3CFF7A", 0.5f, null, 60f, 0.4f, 0.04f);
         AddLight(a0, "SafelightPilot", LightType.Point, B(-2.1f, 0f, 1.92f), "#FF3020", 1.5f, null, 60f, 0.4f, 0.02f);
         AddLight(a0, "DoorSill", LightType.Spot, B(0.6f, 3.05f, 0.03f), "#8FB4C8", 18f, B(0.6f, 1.8f, 0f), 70f, 0.6f);
         var a1 = Act("Act1_Red");
@@ -93,7 +97,21 @@ public static class BuildDarkroomScene
         AddLight(a4, "TealFill", LightType.Point, B(0.6f, 2.8f, 2.2f), "#6BA8B8", 40f, null, 60f, 0.4f, 0.6f);
         AddLight(a4, "Bulb", LightType.Point, B(0f, 0f, 2.1f), "#FFF4E0", 5f);
         Fixes20261124(a0, a1, a2, a3a, a3b, a4);
-        Fixes20261124b(a0);
+        if (!Room3) Fixes20261124b(a0);
+        if (Room3)
+        {
+            // 3판 has no green act (the amber filter is the only change of safelight) and no planning wall
+            Object.DestroyImmediate(a3a.gameObject);
+            var graze = a1.Find("BoardGraze"); if (graze != null) Object.DestroyImmediate(graze.gameObject);
+            // e-01 is complete darkness: the timer's luminous dial is a faint point on its own face (it flooded the
+            // wash tray green)
+            var timer = a0.Find("Timer");
+            if (timer != null) { timer.position = new Vector3(2.04f, 1.0f, -0.62f); var l = timer.GetComponent<Light>(); l.intensity = 0.35f; l.range = 0.16f; }
+            // amber: the white trays and the print in them sit right under the safelight and burnt out, the picture
+            // coming up could not be seen. The spot is weaker, the room's bounce a little stronger.
+            var amb = a2.Find("Safelight"); if (amb != null) amb.GetComponent<Light>().intensity = 62f * WattToLumen;
+            var bounce = a2.Find("AmberBounce"); if (bounce != null) bounce.GetComponent<Light>().intensity = 30f * WattToLumen;
+        }
         foreach (Transform t in root) t.gameObject.SetActive(t.name == "Act1_Red");
     }
 

@@ -93,7 +93,8 @@ public static class ApplyFixes20261124
         // --- print tongs: coloured rubber tips matching the mother's process chart (D-11: developer red, stop yellow,
         // fix blue). They were three identical steel tongs, so the colour puzzle could not exist.
         var tipColours = new[] { new Color(0.75f, 0.08f, 0.06f), new Color(0.85f, 0.66f, 0.05f), new Color(0.1f, 0.25f, 0.75f) };
-        for (int i = 0; i < 3; i++)
+        // 3판: the rebuilt tongs carry their own coloured tips (material P10_tip_N)
+        for (int i = 0; i < 3 && !BuildDarkroomScene.Room3; i++)
         {
             var tg = Find(room, "P10_tongs_" + i);
             if (tg == null) continue;
