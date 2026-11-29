@@ -122,7 +122,7 @@ def main():
         sheet = Image.new('RGB', (W, max(H, 160)), (16, 16, 18)); d = ImageDraw.Draw(sheet)
         d.text((10, 8), '%s  %s' % (step, title), fill=(255, 236, 190), font=f_h)
         d.text((10, 40), '왼쪽: 시안 프레임 (시안_프레임/%s)' % step, fill=(240, 210, 130), font=f_s)
-        d.text((20 + cw, 40), '오른쪽: 같은 순간의 게임 캡처 (flow3_v5)', fill=(240, 210, 130), font=f_s)
+        d.text((20 + cw, 40), '오른쪽: 같은 순간의 게임 캡처 (flow3_v6)', fill=(240, 210, 130), font=f_s)
         y = 62
         for f, g, why in rows:
             sheet.paste(Image.open(f).convert('RGB').resize((cw, ch)), (10, y))

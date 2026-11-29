@@ -429,6 +429,59 @@ public class Flow3 : MonoBehaviour
     // the sounds that go on, from the state of the night (so a rewind, a dev start and the pause all come out right)
     bool radioOn, hushed, timerOn, fanJustFixed; float fanLoopAt = -1f;
     public static float TitleMusicVol = 0.45f;
+
+    // 2026-11-30 대조(차이_목록 G1·G2): the 시안 red room is dark with only the work surface glowing red and the walls
+    // and corners falling to black (mean R 45~65 against the game's 90~117); its amber is a hazy sepia-khaki with dark
+    // edges, not a clean orange. A grade per light rig in post: darker, a little less saturated, heavier vignette
+    // (amber also pulled toward khaki). Weights follow the rig so a change of light carries its grade.
+    // Fitted in the game on the b-03 framing (-0.35,1.5,0.35 -> 2.2,1.45,0.95), mean colour against the 시안 frames:
+    // red  72,9,8 -> 45,5,4 at -0.25 EV (시안 b-03 alt5_10.6s 49,8,8); -0.1 so the tank close-up (e-02, 시안 65) is not too dark
+    // amber 76,34,5 -> 49,27,14 (시안 d-01 alt1_05.0s 57,34,14: G/R .6, B/R .25)
+    public static float RedEv = -0.1f, RedSat = 0f, RedContrast = 12f, RedVig = 0.45f;
+    public static float AmberEv = 0.45f, AmberSat = -35f, AmberContrast = 6f, AmberVig = 0.45f;
+    public static Color AmberFilter = new Color(1f, 1f, 0.85f);
+    // the bare bulb (i-01, j-01, j-02, j-06): the 시안 frames differ (i-01 alt1_14.5s a bright cream wall, 118,99,75;
+    // j-01 and j-02 a dark brown one, ~60,52,43); the game sat at ~117,101,76 everywhere. A milder darkening between the two
+    // the game at ~117,101,76 (an evenly lit beige wall). Same treatment, toward a dark warm brown
+    public static float BulbEv = -0.45f, BulbSat = -10f, BulbContrast = 8f, BulbVig = 0.45f;
+    UnityEngine.Rendering.Volume gradeRed, gradeAmber, gradeBulb;
+    UnityEngine.Rendering.Volume MakeGrade(string name)
+    {
+        var go = new GameObject(name);
+        var v = go.AddComponent<UnityEngine.Rendering.Volume>();
+        v.isGlobal = true; v.priority = 50f; v.weight = 0f;
+        var p = ScriptableObject.CreateInstance<UnityEngine.Rendering.VolumeProfile>();
+        p.Add<UnityEngine.Rendering.HighDefinition.ColorAdjustments>(false);    // only what SetGrade sets is overridden
+        p.Add<UnityEngine.Rendering.HighDefinition.Vignette>(false);
+        v.sharedProfile = p;
+        return v;
+    }
+    void SetGrade(UnityEngine.Rendering.Volume v, float ev, float sat, float con, float vig, Color filter)
+    {
+        UnityEngine.Rendering.HighDefinition.ColorAdjustments ca; UnityEngine.Rendering.HighDefinition.Vignette vg;
+        if (v.sharedProfile.TryGet(out ca))
+        {
+            ca.postExposure.Override(ev); ca.contrast.Override(con);
+            if (sat != 0f) ca.saturation.Override(sat);
+            if (filter != Color.white) ca.colorFilter.Override(filter);
+        }
+        if (v.sharedProfile.TryGet(out vg)) { vg.intensity.Override(vig); vg.smoothness.Override(0.45f); vg.color.Override(Color.black); }
+    }
+    void Grade()
+    {
+        if (gradeRed == null) gradeRed = MakeGrade("GradeRed");
+        if (gradeAmber == null) gradeAmber = MakeGrade("GradeAmber");
+        SetGrade(gradeRed, RedEv, RedSat, RedContrast, RedVig, Color.white);
+        SetGrade(gradeAmber, AmberEv, AmberSat, AmberContrast, AmberVig, AmberFilter);
+        if (gradeBulb == null) gradeBulb = MakeGrade("GradeBulb");
+        SetGrade(gradeBulb, BulbEv, BulbSat, BulbContrast, BulbVig, Color.white);
+        bool on = running && !flow.TitleMusicOn;
+        string rig = ActRig.Current;
+        float k = Time.unscaledDeltaTime / 0.6f;
+        gradeRed.weight = Mathf.MoveTowards(gradeRed.weight, on && rig == "Act1_Red" ? 1f : 0f, k);
+        gradeAmber.weight = Mathf.MoveTowards(gradeAmber.weight, on && rig == "Act2_Amber" ? 1f : 0f, k);
+        gradeBulb.weight = Mathf.MoveTowards(gradeBulb.weight, on && rig == "Act3b_Bulb" ? 1f : 0f, k);
+    }
     void Loops()
     {
         Sfx.Tick(Time.deltaTime);
@@ -447,6 +500,7 @@ public class Flow3 : MonoBehaviour
         Sfx.Loop("radio_upstairs_loop", radioOn && running ? 0.22f : 0f, radioOn ? 0.6f : 0.03f);      // the slam cuts it dead
         // 2026-11-30 (user: "노래는 타이틀에만 나오게"): the piano (YuE2, 피아노 배경음 2판 타이틀 C) plays only while the
         // title is up; 'start' takes it down with the red cast and the black (1.2 s)
+        Grade();
         bool title = flow.TitleMusicOn;
         Sfx.Loop("bgm_title", title ? TitleMusicVol : 0f, title ? 2.5f : 1.2f);
     }

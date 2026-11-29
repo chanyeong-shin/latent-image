@@ -129,18 +129,24 @@ public class GameMenu : MonoBehaviour
     static Vector2 Ptr => PlayInput.Scripted ? PlayInput.GuiPointer : Event.current.mousePosition;      // the scripted player points too
     public void OpenSettings() { page = Page.Settings; }
     float menuAlpha = 1f;
-    int hoverNow = -1, activeRow = -1;
+    int hoverNow = -1, activeRow = -1, litRow = 0;
+    Page litPage;
     bool doorPreview;
     bool MenuItem(Rect r, string text, int idx, float size = 0f)
     {
         bool over = r.Contains(Ptr);
         if (over && Event.current.type == EventType.Repaint) { hover = idx; hoverNow = idx; }
+        // 2026-11-30 대조 a-01: in the 시안 one row is always the chosen one (bright, with the dot), '게임 시작' first,
+        // and the pair moves with the pointer. Lit only under the pointer, the menu had no current row at all
+        if (over) litRow = idx;
+        if (page != litPage) { litPage = page; litRow = 0; }
+        bool lit = over || idx == litRow;
         var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(size > 0f ? size : Screen.height / 32f) };
         // 2026-11-28 (user: "타이틀 화면 너무 대충 만든 느낌.. - 글씨 - 이게 문제"): no dashes. The item under the pointer
         // brightens and a small amber dot - the safelight's colour - stands to its left
-        GUI.color = over ? new Color(1f, 0.96f, 0.9f, menuAlpha) : new Color(1, 1, 1, 0.5f * menuAlpha);
+        GUI.color = lit ? new Color(1f, 0.96f, 0.9f, menuAlpha) : new Color(1, 1, 1, 0.5f * menuAlpha);
         GUI.Label(r, text, st);
-        if (over)
+        if (lit)
         {
             float tw = st.CalcSize(new GUIContent(text)).x, dot = st.fontSize * 0.32f;
             GUI.color = new Color(1f, 0.7f, 0.28f, 0.95f * menuAlpha);

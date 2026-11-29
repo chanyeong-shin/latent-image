@@ -382,11 +382,14 @@ public class GameFlow : MonoBehaviour
         var ca = prof.Add<UnityEngine.Rendering.HighDefinition.ColorAdjustments>(true);
         ca.colorFilter.Override(new Color(1.25f, 1.02f, 0.84f));
         vol.sharedProfile = prof;
-        for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 0.4f) { vol.weight = t; yield return null; }
-        vol.weight = 1f;
+        // 2026-11-30 대조: in the v6 runs this volume outlived the start (weight 1, the whole night tinted and its
+        // exposure/saturation pinned to 0 over every other grade). Whatever cut the coroutine short, it cannot stay now
+        Destroy(vgo, 1.9f);
+        for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 0.4f) { if (vol == null) break; vol.weight = t; yield return null; }
+        if (vol != null) vol.weight = 1f;
         for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 1.2f) { fadeBlack = t; yield return null; }
         fadeBlack = 1f; startRed = 0f; starting3 = false;
-        Destroy(vgo); Destroy(prof);
+        if (vgo != null) Destroy(vgo);
         titleOpen = false;
         if (titleRig != null) Destroy(titleRig);
         foreach (var n in TitleOff) SetRigLight(n, true);
@@ -1752,7 +1755,9 @@ public class GameFlow : MonoBehaviour
         bool inspecting = insp != null && insp.Current != null;
         DrawObjective(W, H);
         // with a puzzle panel up the line goes under the panel (2026-11-24: it ran over the foot of the wide panels)
-        float monoY = MiniPuzzles.Open ? H * 0.875f : inspecting ? H * 0.855f : H * 0.735f;
+        // 2026-11-30 대조 G5: the 시안 lines sit low (about 88~90% of its frame) on a dark box that only hugs the words;
+        // here they were at 73.5% on a band 90% of the screen wide, over the middle of the scene
+        float monoY = MiniPuzzles.Open ? H * 0.875f : inspecting ? H * 0.855f : H * 0.84f;
         if (monoAlpha > 0.01f && !string.IsNullOrEmpty(monoLine) && !negOpen && endingAlpha <= 0)
         {
             // long lines (the hints) wrap onto a second line inside a box tall enough for two (2026-11-24 playtest:
@@ -1783,7 +1788,8 @@ public class GameFlow : MonoBehaviour
             if (band)
             {
                 GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
-                GUI.DrawTexture(new Rect(W * 0.05f, monoY - H * 0.012f, W * 0.9f, th + H * 0.024f), subBand);
+                float bw = Mathf.Min(W * 0.9f, ms.CalcSize(new GUIContent(shadowLine)).x + H * 0.16f);
+                GUI.DrawTexture(new Rect((W - bw) / 2f, monoY - H * 0.012f, bw, th + H * 0.024f), subBand);
             }
             GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
             GUI.Label(new Rect(W * 0.1f + 2, monoY + 2, W * 0.8f, H * 0.12f), shadowLine, ms);
@@ -1803,7 +1809,7 @@ public class GameFlow : MonoBehaviour
             GUI.color = ink;
             GUI.Label(new Rect(W * 0.1f, monoY, W * 0.8f, H * 0.12f), shownLine, new GUIStyle(ms) { richText = true });
         }
-        float y = MiniPuzzles.Open ? H * 0.94f : inspecting ? H * 0.915f : H * 0.845f;
+        float y = MiniPuzzles.Open ? H * 0.94f : H * 0.915f;     // under the line (it moved down to 84%, 2026-11-30)
         small.wordWrap = true;
         small.fontSize = (int)(H / 38);
         // 2026-11-25 audit A: two captions close together (a cassette, then the tank) ran off the foot of the screen in
