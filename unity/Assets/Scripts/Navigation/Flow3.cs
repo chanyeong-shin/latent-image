@@ -524,7 +524,7 @@ public class Flow3 : MonoBehaviour
     // j-06 / j-01: the moment the door is opened (15-10)
     string DecideAtDoor()
     {
-        bool stay = !Has("film_torn") || (Has("fan_fixed") && intox < ForkThreshold);
+        bool stay = !Has("film_torn") || Has("fan_fixed");   // 사용자 결정(2026-11-29): 찢은 뒤 환풍기를 고쳤으면 기다릴 필요 없이 그대로 살기. 맑아지는 것은 화면 연출일 뿐
         Debug.Log($"Flow3: DOOR torn {Has("film_torn")} fan fixed {Has("fan_fixed")} intox {intox:0.00} -> {(stay ? "stay" : "murder")}");
         return stay ? "j-06#2" : "j-01";
     }
