@@ -1630,15 +1630,13 @@ public class GameFlow : MonoBehaviour
                 // 2026-11-26: back to the plain words in the game's own font (no print, no handwriting)
                 {
                     // 2026-11-28 (user: "타이틀 화면 너무 대충 만든 느낌"): the two words spaced out like a print's
-                    // caption, a thin amber rule between them, the sub-title smaller and lighter
+                    // caption, the sub-title smaller and lighter (2026-11-29, user: the thin amber rule under the title is gone)
                     var t1 = new GUIStyle(big) { fontSize = (int)(H / 11), fontStyle = FontStyle.Normal };
                     var t2 = new GUIStyle(mid) { fontSize = (int)(H / 34) };
                     GUI.color = new Color(0, 0, 0, 0.55f);
                     GUI.Label(new Rect(3, H * 0.29f + 3, W, H * 0.13f), "잠   상", t1);
                     GUI.color = new Color(0.97f, 0.94f, 0.88f, 0.95f);
                     GUI.Label(new Rect(0, H * 0.29f, W, H * 0.13f), "잠   상", t1);
-                    GUI.color = new Color(1f, 0.62f, 0.22f, 0.8f);
-                    GUI.DrawTexture(new Rect(W / 2f - H * 0.06f, H * 0.432f, H * 0.12f, Mathf.Max(1f, H * 0.002f)), Texture2D.whiteTexture);
                     GUI.color = new Color(0.9f, 0.87f, 0.82f, 0.75f);
                     GUI.Label(new Rect(0, H * 0.445f, W, H * 0.05f), "닫 힌  방 의  기 억", t2);
                     GUI.color = Color.white;

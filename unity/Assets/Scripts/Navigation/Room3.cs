@@ -164,7 +164,7 @@ public class Room3 : MonoBehaviour
     public void Sync()
     {
         StopAllCoroutines();
-        held = false; busyFan = false; rockAmp = 0f; lineTint = 1f; knobAngle = 0f; reelAngle = 0f; lampOn = false; lampK = 0f; coverDown = false;
+        held = false; busyFan = false; rockAmp = 0f; lineTint = 1f; facePrints = false; faceK = 0f; knobAngle = 0f; reelAngle = 0f; lampOn = false; lampK = 0f; coverDown = false;
         if (handLight != null) handLight.enabled = false;
         foreach (var kv in rest)
         {
@@ -976,6 +976,8 @@ public class Room3 : MonoBehaviour
             if (b == null) b = r.bounds; else { var x = b.Value; x.Encapsulate(r.bounds); b = x; }
         }
         if (b == null) yield break;
+        // looked at like a paper read up close: the haze round the bare bulb washed the nearest print out to grey
+        readExtra = null; facePrints = true;
         Vector3 c = b.Value.center, feet = new Vector3(c.x, 0f, c.z + (b.Value.size.x > 0.5f ? 0.8f : 0.6f));     // close: a print is only 18 cm wide
         var eye = insp.cam.transform;
         Vector3 p0 = walker.transform.position, l0 = eye.position + eye.forward * 1.2f;
@@ -1059,11 +1061,12 @@ public class Room3 : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ every frame
-    public static float[] LineUnderBulb = { 0.3f, 0.2f, 0.035f };     // the third print hangs 30 cm from the bulb's axis
+    bool facePrints;
+    public static float[] LineUnderBulb = { 0.3f, 0.2f, 0.09f };     // the third print hangs 30 cm from the bulb's axis
     float lineTint = 1f;
     float rockAmp, rockPhase; Hotspot readHot; Transform readExtra; float readK;
     readonly List<(Renderer r, int i)> readSlots = new List<(Renderer, int)>();
-    Transform readExtraOn;
+    Transform readExtraOn; float faceK;
 
     void Update()
     {
@@ -1103,15 +1106,20 @@ public class Room3 : MonoBehaviour
         // prints on the line hang 60 cm from the bare bulb: under it they burnt out to white. Their paper reads darker
         // while the bulb is on (the eye's own adjustment, done here per print).
         float want = Has("bulb_on") ? 0f : 1f;
-        if (!Mathf.Approximately(want, lineTint))
+        float wantFace = facePrints ? 1f : 0f;
+        if (!Mathf.Approximately(want, lineTint) || !Mathf.Approximately(wantFace, faceK))
         {
             lineTint = Mathf.MoveTowards(lineTint, want, Time.deltaTime * 2f);
+            faceK = Mathf.MoveTowards(faceK, wantFace, Time.deltaTime * 1.2f);
             for (int k = 0; k < 3; k++)
             {
                 var lp = T("N13_print_line_" + k + "__hidden"); var lr = lp != null ? lp.GetComponent<Renderer>() : null;
                 if (lr == null) continue;
-                float v = Mathf.Lerp(LineUnderBulb[k], 1f, lineTint);
-                lr.GetPropertyBlock(mpb); mpb.SetColor("_BaseColor", new Color(v, v, v, 1f)); lr.SetPropertyBlock(mpb); mpb.Clear();
+                float v = Mathf.Lerp(Mathf.Lerp(LineUnderBulb[k], 1f, lineTint), ReadBase, faceK);
+                lr.GetPropertyBlock(mpb);
+                mpb.SetColor("_BaseColor", new Color(v, v, v, 1f)); mpb.SetFloat("_Smoothness", 0.02f);
+                mpb.SetColor("_EmissiveColor", Color.white * ReadGlow * 0.8f * faceK);
+                lr.SetPropertyBlock(mpb); mpb.Clear();
             }
         }
         lampK = Mathf.MoveTowards(lampK, lampOn ? 1f : 0f, Time.deltaTime * 4f);
@@ -1131,6 +1139,7 @@ public class Room3 : MonoBehaviour
             var rs = new List<Renderer>();
             if (cur != null) foreach (var part in FindObjectsByType<HotspotPart>(FindObjectsSortMode.None)) if (part.owner == cur) { var r = part.GetComponent<Renderer>(); if (r != null) rs.Add(r); }
             if (readExtra != null) { var r = readExtra.GetComponent<Renderer>(); if (r != null) rs.Add(r); }
+
             foreach (var r in rs)
             {
                 var ms = r.sharedMaterials;
