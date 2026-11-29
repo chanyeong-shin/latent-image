@@ -1,0 +1,394 @@
+using System.Collections;
+using System.Collections.Generic;
+using System.IO;
+using System.Linq;
+using UnityEngine;
+
+// Dev (2026-11-29): a scripted player for the 3판 flow (Flow3 + steps3.json). It plays through the player's own
+// inputs (PlayInput: it stands where the dot really lands on the thing, presses the left button, holds and moves the
+// mouse for the four hand movements), takes a Game-view picture at every act, and writes what was said to log.tsv.
+// Pictures and log: Assets/Screenshots/flow3/<run>/NN_<step>_<what>.png
+//
+//   Flow3Play.Run("A", "title; start; auto end")            play mode must be on; commands separated by ';'
+//   Flow3Play.Busy / Flow3Play.Status                       still playing? / the last lines of the log
+// Commands:
+//   title                 wait for the title, take a picture
+//   start                 the title's start (GameFlow.StartGame)
+//   auto KEY              do whatever each act waits for until step KEY begins ("end": until an ending reloads the scene)
+//   click ID              stand, aim, press on a thing            clicks ID N: N times, 1.5 s apart
+//   fixfan                the real k-05 route: vent, vent (dust cover), breaker
+//   wait S / shot NAME / esc / key F9 / scale X (Time.timeScale) / skipintro (a click during the stairs)
+//   below V               wait until the intoxication is under V
+//   opt NAME              crank=nobutton | wind=fast | focus=miss | noprint (ignore the option) for the next gestures
+public class Flow3Play : MonoBehaviour
+{
+    static Flow3Play inst;
+    public static bool Busy => inst != null && inst.busy;
+    public static string Status => inst == null ? "not started" : string.Join("\n", inst.log.Skip(Mathf.Max(0, inst.log.Count - 25)));
+    const string StatusFile = "Temp/flow3play_status.txt";
+
+    bool busy;
+    string dir, run;
+    int shotN;
+    float t0;
+    readonly List<string> log = new List<string>();
+    readonly HashSet<string> opts = new HashSet<string>();
+    InspectController insp; PlayerWalker walker; GameFlow flow; GameMenu menu;
+    Flow3 F => Flow3.Instance;
+
+    public static string Run(string runName, string script)
+    {
+        if (!Application.isPlaying) return "enter play mode first";
+        if (inst == null)
+        {
+            inst = new GameObject("Flow3Play").AddComponent<Flow3Play>();
+            DontDestroyOnLoad(inst.gameObject);
+        }
+        if (inst.busy) return "busy";
+        Application.runInBackground = true;
+        PlayInput.Scripted = true;
+        if (inst.run != runName) { inst.run = runName; inst.shotN = 0; inst.log.Clear(); inst.t0 = Time.realtimeSinceStartup; }
+        inst.dir = "Assets/Screenshots/flow3/" + runName;
+        Directory.CreateDirectory(inst.dir);
+        inst.StartCoroutine(inst.Play(script));
+        return "started " + runName;
+    }
+
+    bool Grab()
+    {
+        var p = GameObject.Find("Player");
+        if (p == null) return false;
+        insp = p.GetComponent<InspectController>(); walker = p.GetComponent<PlayerWalker>(); flow = p.GetComponent<GameFlow>(); menu = p.GetComponent<GameMenu>();
+        return insp != null;
+    }
+
+    void Note(string kind, string text)
+    {
+        string step = F != null && F.Running ? (F.TopKey != "" ? F.TopKey : F.StepKey) + "/" + F.ActIndex : "-";
+        string l = $"{Time.realtimeSinceStartup - t0:0.0}\t{step}\t{(F != null ? F.Intox.ToString("0.00") : "")}\t{kind}\t{text}";
+        log.Add(l);
+        File.AppendAllText(Path.Combine(dir, "log.tsv"), l + "\n");
+    }
+
+    IEnumerator Play(string script)
+    {
+        busy = true;
+        File.WriteAllText(StatusFile, "BUSY " + run);
+        foreach (var raw in script.Split(';'))
+        {
+            var c = raw.Trim().Split(new[] { ' ' }, System.StringSplitOptions.RemoveEmptyEntries);
+            if (c.Length == 0) continue;
+            if (insp == null) { for (int i = 0; i < 600 && !Grab(); i++) yield return null; }
+            Note("cmd", raw.Trim());
+            switch (c[0])
+            {
+                case "title":
+                    for (float t = 0; t < 20f && (flow == null || !flow.TitleOpen); t += Time.unscaledDeltaTime) { if (flow == null) Grab(); yield return null; }
+                    yield return new WaitForSecondsRealtime(3f);
+                    Note("state", "title open " + (flow != null && flow.TitleOpen) + ", remembered ending '" + Flow3.LastEnding + "'");
+                    yield return Shot("title");
+                    break;
+                case "start": flow.StartGame(); yield return null; break;
+                case "auto": yield return Auto(c.Length > 1 ? c[1] : "end"); break;
+                case "click": yield return Click(c[1], true); break;
+                case "clicks":
+                    for (int i = 0; i < int.Parse(c[2]); i++) { yield return Click(c[1], true); yield return new WaitForSeconds(1.5f); yield return Shot("after_" + c[1] + "_" + (i + 1)); }
+                    break;
+                case "fixfan":
+                    yield return Click("R11_vent", true);
+                    yield return new WaitForSeconds(2.5f); yield return Shot("fan_note");
+                    yield return Quiet(14f);
+                    yield return Click("R11_vent", true);
+                    yield return new WaitForSeconds(1.2f); yield return Shot("fan_cover");
+                    yield return Quiet(8f);
+                    yield return Click("F15_in_use_lamp", true);
+                    yield return new WaitForSeconds(2.5f); yield return Shot("fan_on");
+                    yield return Quiet(12f);
+                    Note("state", "fan_fixed " + GameState.Has("fan_fixed"));
+                    break;
+                case "wait": yield return new WaitForSeconds(float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture)); break;
+                case "shot": yield return Shot(c[1]); break;
+                case "esc": PlayInput.PressEscape(); yield return null; yield return null; Note("state", "menu paused " + (menu != null && menu.Paused)); break;
+                case "key": PlayInput.PressKey((KeyCode)System.Enum.Parse(typeof(KeyCode), c[1])); yield return null; yield return null; break;
+                case "scale": Time.timeScale = float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture); break;
+                case "skipintro":
+                    for (float t = 0; t < 60f && F.TopKey != "a-05"; t += Time.deltaTime) yield return null;
+                    yield return new WaitForSeconds(2.5f);
+                    yield return Shot("intro_stairs");
+                    PlayInput.Press(0); yield return null; yield return null;
+                    Note("state", "clicked during the stairs");
+                    break;
+                case "below":
+                    {
+                        float v = float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture);
+                        for (float t = 0; t < 900f && F.Intox >= v; t += Time.deltaTime) yield return null;
+                        Note("state", "intox now " + F.Intox.ToString("0.00"));
+                    }
+                    break;
+                case "opt": opts.Add(c[1]); break;
+                default: Note("ERR", "unknown command " + c[0]); break;
+            }
+        }
+        PlayInput.Hold(false);
+        Note("cmd", "DONE");
+        File.WriteAllText(StatusFile, "DONE " + run);
+        busy = false;
+    }
+
+    // ------------------------------------------------------------------ what is said (for the log)
+    static readonly System.Reflection.BindingFlags NP = System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance;
+    string lastMono = "", lastObj = "", lastStep = "";
+    int lastNews; float saidAt, lastSay; bool sayDue, autoOn;
+    readonly HashSet<string> capsSeen = new HashSet<string>();
+    readonly HashSet<object> voicesSeen = new HashSet<object>();
+    void Update()
+    {
+        if (!busy || flow == null || F == null) return;
+        var monoF = typeof(GameFlow).GetField("monoLine", NP); var untilF = typeof(GameFlow).GetField("monoUntil", NP);
+        var kindF = typeof(GameFlow).GetField("monoKind", NP); var whoF = typeof(GameFlow).GetField("monoWho", NP);
+        if (monoF.GetValue(flow) is string ml && !string.IsNullOrEmpty(ml) && (float)untilF.GetValue(flow) > Time.time && ml + untilF.GetValue(flow) != lastMono)
+        { lastMono = ml + untilF.GetValue(flow); saidAt = Time.time; sayDue = true; Note("line:" + kindF.GetValue(flow) + (whoF.GetValue(flow) is string w && w != null ? ":" + w : ""), ml); }
+        if (typeof(GameFlow).GetField("captions", NP).GetValue(flow) is IEnumerable caps)
+            foreach (var c in caps)
+            {
+                var t = c.GetType().GetField("Item1").GetValue(c) as string; var u = c.GetType().GetField("Item2").GetValue(c);
+                if (!string.IsNullOrEmpty(t) && capsSeen.Add(t + "@" + u)) Note("caption", t);
+            }
+        if (typeof(Flow3).GetField("voices", NP).GetValue(F) is IEnumerable vs)
+            foreach (var v in vs) if (voicesSeen.Add(v)) { saidAt = Time.time; sayDue = true; Note("voice", v.GetType().GetField("text").GetValue(v) as string); }
+        if ((F.Objective ?? "") != lastObj) { lastObj = F.Objective ?? ""; Note("objective", lastObj); }
+        if (F.NewsCount != lastNews) { lastNews = F.NewsCount; saidAt = Time.time; sayDue = true; Note("news", "lines " + lastNews); }
+        if (sayDue && autoOn && Time.time - saidAt > 0.9f && Time.time - lastSay > 1.6f) { sayDue = false; lastSay = Time.time; StartCoroutine(Shot("say")); }
+        if (F.StepKey != lastStep) { lastStep = F.StepKey; Note("STEP", lastStep); }
+    }
+
+    // ------------------------------------------------------------------ pictures
+    IEnumerator Shot(string what)
+    {
+        string step = F != null && F.Running ? (F.TopKey != "" ? F.TopKey : F.StepKey) : "x";
+        string file = $"{++shotN:000}_{step.Replace('#', 'p')}_{what}.png";
+        yield return new WaitForEndOfFrame();
+        ScreenCapture.CaptureScreenshot(Path.Combine(dir, file));
+        yield return null;
+        Note("shot", file);
+    }
+
+    // wait until nothing is being said (or `max` seconds)
+    IEnumerator Quiet(float max)
+    {
+        for (float t = 0; t < max && flow != null && (flow.LineBusy || (F != null && F.ExtraBusy && F.WaitTarget == "")); t += Time.deltaTime) yield return null;
+    }
+
+    // ------------------------------------------------------------------ standing and aiming (as PlaythroughAudit does)
+    static Hotspot Hot(string id) => FindObjectsByType<Hotspot>(FindObjectsSortMode.None).FirstOrDefault(h => h.id == id);
+
+    bool FindStand(Hotspot h, out Vector3 feet, out Vector3 look, out float dist)
+    {
+        feet = look = Vector3.zero; dist = 0;
+        var b = h.bounds;
+        var parts = FindObjectsByType<HotspotPart>(FindObjectsSortMode.None).Where(q => q.owner == h).ToList();
+        var rs = parts.Select(q => q.GetComponent<Renderer>()).Where(r => r != null).ToList();
+        if (rs.Count > 0) { b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds); }
+        else { var cs = parts.Select(q => q.GetComponent<Collider>()).Where(c => c != null && c.enabled).ToList(); if (cs.Count > 0) { b = cs[0].bounds; foreach (var c in cs) b.Encapsulate(c.bounds); } }
+        var cc = walker.GetComponent<CharacterController>();
+        bool was = cc.enabled; cc.enabled = false;
+        Physics.SyncTransforms();
+        float eyeH = walker.head.localPosition.y, best = float.MaxValue, maxUp = Mathf.Sin(walker.pitchLimit * Mathf.Deg2Rad);
+        var targets = new[] { b.center, b.center + Vector3.up * b.extents.y * 0.5f, b.center - Vector3.up * b.extents.y * 0.4f };
+        var reach = Walkable();
+        for (float x = -2.0f; x <= 2.0f; x += 0.1f)
+            for (float z = -2.8f; z <= 2.8f; z += 0.1f)
+            {
+                var f = new Vector3(x, 0, z);
+                if (!reach.Contains((Mathf.RoundToInt(x * 10), Mathf.RoundToInt(z * 10)))) continue;
+                var eye = f + Vector3.up * eyeH;
+                foreach (var t in targets)
+                {
+                    var d = t - eye;
+                    if (d.magnitude > insp.reach - 0.1f || Mathf.Abs(d.normalized.y) > maxUp) continue;
+                    if (InspectController.Aim(new Ray(eye, d.normalized), insp.reach) != h) continue;
+                    float score = Mathf.Abs(d.magnitude - 1.2f) + Mathf.Max(0, Mathf.Abs(d.normalized.y) - 0.85f) * 3f;
+                    if (score < best) { best = score; feet = f; look = t; dist = d.magnitude; }
+                }
+            }
+        cc.enabled = was;
+        return best < float.MaxValue;
+    }
+
+    // floor cells (10 cm) the body fits on and can walk to from where the game puts him after the door is shut
+    HashSet<(int, int)> Walkable()
+    {
+        bool Free(int i, int k)
+        {
+            var f = new Vector3(i / 10f, 0, k / 10f);
+            return !Physics.CheckCapsule(f + Vector3.up * 0.43f, f + Vector3.up * 1.48f, 0.22f, ~0, QueryTriggerInteraction.Ignore);
+        }
+        var seen = new HashSet<(int, int)>();
+        var q = new Queue<(int, int)>();
+        foreach (var s0 in new[] { (-6, -16), (0, 5), (0, 10), (0, -10) }) if (Free(s0.Item1, s0.Item2)) { q.Enqueue(s0); seen.Add(s0); break; }
+        while (q.Count > 0)
+        {
+            var c = q.Dequeue();
+            foreach (var d in new[] { (1, 0), (-1, 0), (0, 1), (0, -1) })
+            {
+                var n = (c.Item1 + d.Item1, c.Item2 + d.Item2);
+                if (n.Item1 < -22 || n.Item1 > 22 || n.Item2 < -29 || n.Item2 > 29 || seen.Contains(n) || !Free(n.Item1, n.Item2)) continue;
+                seen.Add(n); q.Enqueue(n);
+            }
+        }
+        return seen;
+    }
+    public static int WalkableCells() { if (inst == null || inst.walker == null) return -1; var cc = inst.walker.GetComponent<CharacterController>(); bool was = cc.enabled; cc.enabled = false; Physics.SyncTransforms(); int n = inst.Walkable().Count; cc.enabled = was; return n; }
+
+    // stand, aim, (picture), press. Returns through `clicked`.
+    bool clicked;
+    IEnumerator Click(string id, bool shot)
+    {
+        clicked = false;
+        if (insp.Current != null) { PlayInput.Press(0); yield return null; yield return null; for (int i = 0; i < 300 && (insp.Busy || insp.Current != null); i++) yield return null; }
+        for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled); i++) yield return null;
+        var h = Hot(id);
+        if (h == null) { Note("FAIL", "no hotspot " + id); yield break; }
+        if (!FindStand(h, out var feet, out var look, out var dist)) { Note("FAIL", "no standing spot from which " + id + " can be aimed at"); yield return Shot("nostand_" + id); yield break; }
+        walker.PlaceAndLook(feet, look);
+        yield return null; yield return null;
+        walker.PlaceAndLook(walker.transform.position, look);
+        yield return null; yield return null; yield return null;
+        string aimed = insp.Aimed != null ? insp.Aimed.id : "none";
+        string label = insp.Aimed != null && F != null ? F.LabelFor(insp.Aimed) : null;
+        Note("aim", $"{id} from ({feet.x:0.0},{feet.z:0.0}) dist {dist:0.00} pitch {-Mathf.Asin((look - (feet + Vector3.up * walker.head.localPosition.y)).normalized.y) * Mathf.Rad2Deg:0} -> aimed {aimed} label '{label}' action {(F != null && insp.Aimed != null && F.ActionFor(insp.Aimed) != null)}");
+        if (insp.Aimed != h) { Note("FAIL", "aim mismatch " + id + " -> " + aimed); yield return Shot("aimfail_" + id); yield break; }
+        if (shot) { yield return new WaitForSeconds(0.35f); yield return Shot("aim_" + id); }
+        PlayInput.Press(0);
+        yield return null; yield return null;
+        clicked = true;
+    }
+
+    // ------------------------------------------------------------------ playing by the table
+    Vector3? waitFrom; float waitYaw, waitBegan;
+    IEnumerator Auto(string until)
+    {
+        float lastShot = Time.time, stuck = Time.time;
+        autoOn = true;
+        string lastSig = "";
+        int tries = 0;
+        while (true)
+        {
+            if (F == null || insp == null) { Grab(); yield return null; if (until == "end" && flow != null && flow.TitleOpen) break; continue; }
+            if (until == "end" ? (!F.Running && flow.TitleOpen) : F.StepKey == until) break;
+            if (!F.Running) { yield return null; continue; }
+            string sig = F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow;
+            if (sig != lastSig) { lastSig = sig; stuck = Time.time; tries = 0; }
+            string tgt = F.WaitTarget;
+            bool canAct = tgt != "" && !F.Holding && !F.GestureOn && !insp.Busy && insp.enabled && (menu == null || !menu.Paused);
+            if (!canAct)
+            {
+                // timers and the stairs: a picture every few seconds (lines get theirs a second after they come up)
+                if (Time.time - lastShot > (F.WaitHow == "wait" ? 9f : 3f) && (F.WaitHow == "wait" || F.WaitHow == "intro"))
+                { lastShot = Time.time; yield return Shot(F.WaitHow == "wait" ? "timer" : "stairs"); }
+                // while a timer runs the room is his: walk and look about (and say where he got to)
+                if (F.WaitHow == "wait")
+                {
+                    if (waitFrom == null) { waitFrom = walker.transform.position; waitYaw = walker.transform.eulerAngles.y; waitBegan = Time.time; Note("timer", $"began, control walker {walker.enabled} insp {insp.enabled}"); }
+                    float ph = (Time.time - waitBegan) % 6f;
+                    PlayInput.Set(ph < 3f ? 0.4f : -0.4f, 0, 0, ph < 1.5f ? 1f : ph < 3f ? 0f : ph < 4.5f ? -1f : 0f);
+                }
+                if (F.WaitHow != "wait" && waitFrom != null)
+                {
+                    Note("timer", $"ended after {Time.time - waitBegan:0.0} s; walked {Vector3.Distance(waitFrom.Value, walker.transform.position):0.00} m from start, turned {Mathf.DeltaAngle(waitYaw, walker.transform.eulerAngles.y):0} deg at the end");
+                    waitFrom = null;
+                }
+                if (Time.time - stuck > 150f) { Note("FAIL", "nothing happened for 150 s at " + sig); yield return Shot("stuck"); break; }
+                yield return null;
+                continue;
+            }
+            if (waitFrom != null) { Note("timer", $"ended after {Time.time - waitBegan:0.0} s; walked {Vector3.Distance(waitFrom.Value, walker.transform.position):0.00} m from start"); waitFrom = null; }
+            // a person reads the line first, then acts when the objective is up
+            for (float t = 0; t < 25f && F != null && F.Running && !F.PromptDone && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow == sig; t += Time.deltaTime) yield return null;
+            yield return Quiet(20f);
+            yield return new WaitForSeconds(0.8f);
+            if (F == null || !F.Running || F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow != sig) continue;
+            string how = F.WaitHow;
+            yield return Click(tgt, true);
+            lastShot = Time.time;
+            if (!clicked)
+            {
+                if (++tries >= 2) { Note("FAIL", "could not click " + tgt + " -> F7"); PlayInput.PressKey(KeyCode.F6); yield return null; yield return null; PlayInput.PressKey(KeyCode.F7); yield return null; yield return null; }
+                continue;
+            }
+            if (how != "click")
+            {
+                yield return null;
+                if (!F.GestureOn) { Note("FAIL", "gesture did not begin on " + tgt); if (++tries >= 3) break; continue; }
+                yield return Gesture(how);
+            }
+            for (int i = 0; i < 90 && F != null && F.Running && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow == sig; i++) yield return null;
+            if (F != null && F.Running && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow == sig && ++tries >= 3) { Note("FAIL", "click on " + tgt + " did nothing"); yield return Shot("noeffect"); break; }
+            yield return new WaitForSeconds(1.0f);
+            if (F != null && F.Running) { yield return Shot("did_" + tgt); lastShot = Time.time; }
+        }
+        autoOn = false;
+        Note("state", "auto reached " + until + (F != null ? " at " + F.StepKey : ""));
+    }
+
+    // the hand movements with mouse deltas a person makes (axis units: about 0.1 per pixel, 60 frames a second)
+    IEnumerator Gesture(string how)
+    {
+        float began = Time.time; int frames = 0; float units = 0;
+        // a hand speed in pixels a second -> this frame's axis value (0.1 per pixel), whatever the frame rate
+        void Move(float pxPerSecX, float pxPerSecY) { float dx = pxPerSecX * 0.1f * Time.deltaTime, dy = pxPerSecY * 0.1f * Time.deltaTime; PlayInput.Set(dx, dy, 0, 0); units += Mathf.Abs(dx) + Mathf.Abs(dy); frames++; }
+        PlayInput.Hold(true);
+        if (how == "rock" || how == "wind")
+        {
+            // rock: an easy sway, 30 cm of mouse each way twice a second. wind: the same, slower (or "wind=fast": 5 turns a second first)
+            float half = how == "rock" ? 0.3f : 0.35f, speed = how == "rock" ? 700f : 500f, next = 0; int dir = 1; bool shot = false;
+            bool fast = how == "wind" && opts.Remove("wind=fast");
+            while (F != null && F.GestureOn && Time.time - began < 60f)
+            {
+                float h = fast && Time.time - began < 2f ? 0.12f : half;
+                if (Time.time >= next) { dir = -dir; next = Time.time + h; }
+                Move(dir * speed, 0);
+                if (!shot && F.GestureProgress > 0.5f) { shot = true; yield return Shot("gesture_" + how); }
+                yield return null;
+            }
+        }
+        else if (how == "crank")
+        {
+            bool noButton = opts.Remove("crank=nobutton"); bool shot = false;
+            if (!noButton) for (float t = 0; t < 0.25f; t += Time.deltaTime) { Move(0, -400f); yield return null; }      // 100 px down: the button underneath
+            while (F != null && F.GestureOn && Time.time - began < 60f)
+            {
+                Move(600f, 0);
+                if (!shot && F.GestureProgress > 0.5f) { shot = true; yield return Shot("gesture_crank"); }
+                yield return null;
+            }
+        }
+        else if (how == "focus")
+        {
+            if (opts.Remove("focus=miss"))        // a press without turning first: "아직 흐리다"
+            {
+                PlayInput.Hold(false); yield return new WaitForSeconds(0.5f);
+                PlayInput.Hold(true); yield return null; yield return null; yield return null; PlayInput.Hold(false);
+                yield return new WaitForSeconds(1.5f); yield return Shot("focus_miss");
+                yield return Quiet(6f);
+                PlayInput.Hold(true);
+            }
+            float bestP = 0f;
+            for (int i = 0; i < 600 && F != null && F.GestureOn; i++)
+            {
+                float p = F.GestureProgress;
+                if (p < bestP - 0.001f) break;            // it began to blur again: a person stops here
+                bestP = p;
+                Move(250f, 0); yield return null;
+            }
+            PlayInput.Hold(false);
+            Note("gesture", $"focus sharpness {F.GestureProgress:0.00} after {units:0.0} units");
+            yield return new WaitForSeconds(0.5f);
+            yield return Shot("gesture_focus");
+            PlayInput.Hold(true); yield return null; yield return null; yield return null; PlayInput.Hold(false);   // a press without dragging: confirm
+            for (int i = 0; i < 30 && F != null && F.GestureOn; i++) yield return null;
+        }
+        PlayInput.Hold(false);
+        Note("gesture", $"{how} {(F != null && F.GestureOn ? "NOT finished" : "finished")} in {Time.time - began:0.0} s, {frames} frames, {units:0} axis units (~{units * 10:0} px)");
+    }
+}

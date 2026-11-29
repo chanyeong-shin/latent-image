@@ -62,6 +62,10 @@ public class GameMenu : MonoBehaviour
         if (Paused) { if (page == Page.Settings) page = Page.Main; else Resume(); return; }
         // Esc leaves an inspect view first (InspectController); only while walking freely does it pause
         if (insp.enabled && insp.Current == null && !insp.Busy && !flow.OverlayUp) Pause();
+        // 3판 (2026-11-29 first run): Flow3 holds the controls for up to 40 s at a time (prologue on black, the film
+        // on the light box, the fork, the endings) and Esc did nothing there. The menu opens in a held moment too;
+        // time stands still under it and Flow3 takes the controls back when it closes (Flow3.LateUpdate).
+        else if (GameFlow.UseFlow3 && Flow3.Instance != null && Flow3.Instance.Holding && insp.Current == null && !insp.Busy) Pause();
     }
 
     void Pause()

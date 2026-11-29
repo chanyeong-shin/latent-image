@@ -78,7 +78,7 @@ public class Flow3 : MonoBehaviour
     public static string KeyOf(Step s) => s.part > 1 ? s.id + "#" + s.part : s.id;
 
     // ------------------------------------------------------------------ state
-    class Ctx { public Step step; public Act act; public bool done, late; public int skip, nudge; public float began, deadline; public IFlowGesture gesture; }
+    class Ctx { public Step step; public Act act; public bool done, late, prompted; public int skip, nudge; public float began, deadline; public IFlowGesture gesture; }
     class Snapshot { public List<string> flags; public float intox; public int levelSeen; public bool k03Done, lvl3Said; }
     class Voice { public string text, pos; public float until; public int slot; }
 
@@ -90,10 +90,18 @@ public class Flow3 : MonoBehaviour
     readonly List<string> news = new List<string>();
     Snapshot snap;
     int stepIdx, levelSeen, wrongStreak, voiceSlot;
-    float intox, lateFixFactor = 1f, lastTickCaption, paperUntil, gazeSince;
+    float intox, lateFixFactor = 1f, paperUntil, gazeSince;
+    readonly Dictionary<string, float> lastEv = new Dictionary<string, float>();
+    bool devSkipWait;
     string jump, objective, gazeId;
-    bool running, inEnding, holding, abort, extraBusy, objectiveOff, k03Done, lvl3Said, twistFlip, hurrySaid, focusing;
+    bool running, inEnding, holding, abort, objectiveOff, k03Done, lvl3Said, twistFlip, hurrySaid, focusing;
     Paper timedPaper;
+    // extras that are playing now. 2026-11-29 first run: this was one flag, and while one extra's lines were up (the
+    // vent's note takes 11 s) every other click on an extra was dropped without a sound: the second press on the
+    // vent and the breaker did nothing. Now only the same extra cannot start twice at once.
+    readonly HashSet<string> extrasOn = new HashSet<string>();
+    bool extraBusy => extrasOn.Count > 0;
+    public bool PaperUp => Time.time < paperUntil && timedPaper != null;     // a glanced paper is on screen (the aim mark steps aside)
     static Font pen;
 
     // real props can replace these later (a tray that is really rocked, a knob that is really turned)
@@ -103,6 +111,21 @@ public class Flow3 : MonoBehaviour
     public int Level => Mathf.Clamp(Mathf.FloorToInt(intox), 0, 3);
     public bool Drunk => intox >= ForkThreshold;
     public string StepKey => running && stepIdx < table.steps.Length ? KeyOf(table.steps[stepIdx]) : "";
+
+    // ---- read-only view for the scripted player (Dev/Flow3Play): what the flow is waiting for right now
+    public bool Running => running;
+    public bool Holding => holding;
+    public bool ExtraBusy => extraBusy;
+    public string TopKey => Top != null ? KeyOf(Top.step) : "";
+    public int ActIndex => Top != null && Top.act != null && Top.step.acts != null ? Array.IndexOf(Top.step.acts, Top.act) : -1;
+    public string WaitHow => Top != null && Top.act != null && !Top.done ? Top.act.how : "";
+    public string WaitTarget => Top != null && Top.act != null && !Top.done && IsInput(Top.act.how) ? TargetOf(Top.act) : "";
+    public bool GestureOn => Top != null && Top.gesture != null;
+    public float GestureProgress => Top != null && Top.gesture != null ? Top.gesture.Progress : 0f;
+    public string Objective => objective;
+    public bool PromptDone => Top != null && Top.prompted;      // the lines before the act are over, the objective is up
+    public int VoiceCount => voices.Count;
+    public int NewsCount => news.Count;
 
     static bool Has(string f) => GameState.Has(f);
     static bool Empty(string s) => string.IsNullOrEmpty(s);
@@ -253,7 +276,7 @@ public class Flow3 : MonoBehaviour
         var acts = s.acts ?? new Act[0];
         for (int i = 0; i < acts.Length && !abort; i++)
         {
-            c.act = acts[i]; c.done = false; c.late = false; c.skip = 0; c.nudge = 0; c.gesture = null;
+            c.act = acts[i]; c.done = false; c.late = false; c.prompted = false; c.skip = 0; c.nudge = 0; c.gesture = null;
             yield return RunAct(c);
             if (c.skip > 1) i += c.skip - 1;       // a wrong move that still went on (skipped the stop bath)
         }
@@ -303,7 +326,8 @@ public class Flow3 : MonoBehaviour
         {
             SetObjective(obj);
             float dur = a.arg * (DevFast ? 0.1f : 1f), nextTick = 0f; bool mid = false;
-            for (float t = 0; t < dur && !abort; t += Time.deltaTime)
+            devSkipWait = false;
+            for (float t = 0; t < dur && !abort && !devSkipWait; t += Time.deltaTime)
             {
                 if (t >= nextTick) { nextTick += 1f; Sfx.Play("tick", 0.18f); }
                 if (!mid && t > dur * 0.5f) { mid = true; StartCoroutine(Play(a.mid)); }
@@ -315,7 +339,9 @@ public class Flow3 : MonoBehaviour
         else                            // "auto": nothing to do, the lines and effects go by
         {
             if (!Empty(a.fx)) yield return Fx(a.fx);
-            if (objective != obj) SetObjective(obj);
+            // an act with nothing to say (only a decision, like after_bulb) leaves the objective as it is: the step's
+            // own objective came back for a moment after "큰 불 켜기" was done
+            if (objective != obj && (a.before != null || a.after != null)) SetObjective(obj);
             yield return Play(a.before);
             GameState.Set(a.flag);
             yield return Play(a.after);
@@ -329,16 +355,21 @@ public class Flow3 : MonoBehaviour
         if (objective != obj) SetObjective(null);
         yield return Play(before);
         SetObjective(obj);
+        c.prompted = true;
     }
 
     void SetObjective(string o) { objective = o; }
 
     // ------------------------------------------------------------------ lines
-    bool Pass(Line l)
+    // `drunk`: which of the two sets of route lines this run of lines uses. It is read once when the lines begin
+    // (Play): in run A the value crossed 2.0 in the middle of the knock (h-03, 1.99 -> 2.03) and a line of the
+    // clear set could have been followed by lines of the drunk set.
+    bool Pass(Line l) => Pass(l, Drunk);
+    bool Pass(Line l, bool drunk)
     {
         if (!All(l.has, true) || !All(l.lacks, false)) return false;
-        if (l.route == "clear" && Drunk) return false;
-        if (l.route == "drunk" && !Drunk) return false;
+        if (l.route == "clear" && drunk) return false;
+        if (l.route == "drunk" && !drunk) return false;
         if (Level < l.min) return false;
         if (l.below > 0 && Level >= l.below) return false;
         return true;
@@ -349,10 +380,11 @@ public class Flow3 : MonoBehaviour
     IEnumerator Play(Line[] lines)
     {
         if (lines == null) yield break;
+        bool drunk = Drunk;
         foreach (var l in lines)
         {
             if (abort) yield break;
-            if (!Pass(l)) continue;
+            if (!Pass(l, drunk)) continue;
             for (float t = 0; t < l.w && !abort; t += Time.deltaTime) yield return null;
             if (abort) yield break;
             if (!Empty(l.sfx)) Sfx.Play(l.sfx, l.vol > 0 ? l.vol : 1f);
@@ -516,7 +548,21 @@ public class Flow3 : MonoBehaviour
         if (seal != null) seal.gameObject.SetActive(false);
         if (leaf == null) yield break;
         float a0 = leaf.localEulerAngles.y;
-        for (float t = 0; t < 1; t += Time.deltaTime / 1.2f) { leaf.localRotation = Quaternion.Euler(0f, Mathf.LerpAngle(a0, 60f, Mathf.SmoothStep(0, 1, t)), 0f); yield return null; }
+        // 2026-11-29 first run (j-06): he stands at the latch when it opens, the leaf swung into his face and filled
+        // the screen. While it opens he steps back to where the intro left him, facing the doorway and the stairs.
+        var cam = insp.cam.transform;
+        Vector3 p0 = walker.transform.position, p1 = new Vector3(-0.6f, 0f, -1.65f);
+        Vector3 l0 = cam.position + cam.forward * 1.5f, l1 = new Vector3(-0.6f, 1.4f, -3f);
+        bool step = holding && insp.Current == null;
+        for (float t = 0; t < 1; t += Time.deltaTime / 1.2f)
+        {
+            float e = Mathf.SmoothStep(0, 1, t);
+            leaf.localRotation = Quaternion.Euler(0f, Mathf.LerpAngle(a0, 60f, e), 0f);
+            if (step) walker.PlaceAndLook(Vector3.Lerp(p0, p1, e), Vector3.Lerp(l0, l1, e));
+            yield return null;
+        }
+        leaf.localRotation = Quaternion.Euler(0f, 60f, 0f);
+        if (step) walker.PlaceAndLook(p1, l1);
     }
 
     // turn the head to a room object, or (node == null) let it drop by `down` metres at one metre ahead
@@ -591,14 +637,15 @@ public class Flow3 : MonoBehaviour
         }
         var e = table.extras.FirstOrDefault(x => x.gaze <= 0 && Match(x.target, h.id) && Ok(x));
         if (e == null) return !CanInspect(h);
-        if (!extraBusy) StartCoroutine(RunExtra(e));
+        if (!extrasOn.Contains(e.id) && (Empty(e.call) || !extraBusy)) StartCoroutine(RunExtra(e));
         return !CanInspect(h);
     }
 
     // things outside the step order: fixing the fan (k-05), the locked door, printing the other two frames
     IEnumerator RunExtra(Extra e)
     {
-        extraBusy = true;
+        extrasOn.Add(e.id);
+        if (Empty(e.fx) || !e.fx.Contains("paper:")) paperUntil = 0f;      // the next thing is touched: the glanced paper goes
         GameState.Set(e.flag);
         if (!Empty(e.fx)) yield return Fx(e.fx);
         yield return Play(e.lines);
@@ -609,7 +656,7 @@ public class Flow3 : MonoBehaviour
             yield return RunStep(table.steps[i]);
             SetObjective(was);
         }
-        extraBusy = false;
+        extrasOn.Remove(e.id);
     }
 
     // l-04: no word says "wrong". The body answers; three in a row in one step and the step is rewound.
@@ -646,7 +693,7 @@ public class Flow3 : MonoBehaviour
     IEnumerator Rewind(Step s)
     {
         Debug.Log("Flow3: REWIND to the start of " + KeyOf(s));
-        stack.Clear(); voices.Clear(); extraBusy = false; focusing = false;
+        stack.Clear(); voices.Clear(); extrasOn.Clear(); focusing = false;
         flow.ClearLines3();
         foreach (var l in GroupOf("l-04", "rewind")) if (l.k == "sound") flow.Caption(l.t, l.sec > 0 ? l.sec : 2f);
         Hold(true);
@@ -687,7 +734,11 @@ public class Flow3 : MonoBehaviour
         if (!Empty(evs))
             foreach (var ev in evs.Split(','))
             {
-                if (ev == "tick") { if (Time.time < lastTickCaption + 0.9f) continue; lastTickCaption = Time.time; }
+                // each kind of answer at most once in a while: a quick hand made sixteen [끽] in two seconds and the
+                // same thought was queued sixteen times (run B, e-01)
+                float gap = ev == "tick" ? 0.9f : 2.5f;
+                if (lastEv.TryGetValue(ev, out var last) && Time.time < last + gap) continue;
+                lastEv[ev] = Time.time;
                 StartCoroutine(Play(GroupOf(c.step, "ev_" + ev)));
             }
         if (!c.gesture.Done) return;
@@ -774,6 +825,9 @@ public class Flow3 : MonoBehaviour
             st.fontSize = (int)(H / (v.pos == "center2" ? 16f : v.pos == "center" ? 24f : 36f));
             float jx = Mathf.Sin(Time.time * 23f + v.slot * 1.7f) * H * 0.0018f, jy = Mathf.Cos(Time.time * 19f + v.slot) * H * 0.0018f;
             var r = new Rect(p.x * W - W * 0.25f + jx, p.y * H - H * 0.04f + jy, W * 0.5f, H * 0.08f);
+            // a dark edge all round: under the big light the pale words were lost on the bright wall (run A, j-01)
+            GUI.color = new Color(0, 0, 0, 0.6f);
+            for (int o = 0; o < 4; o++) GUI.Label(new Rect(r.x + (o < 2 ? -1.5f : 1.5f), r.y + (o % 2 == 0 ? -1.5f : 1.5f), r.width, r.height), v.text, st);
             GUI.color = new Color(0, 0, 0, 0.7f);
             GUI.Label(new Rect(r.x + 2, r.y + 2, r.width, r.height), v.text, st);
             GUI.color = new Color(0.8f, 0.86f, 0.93f, v.pos != null && v.pos.StartsWith("center") ? 1f : 0.82f);
@@ -800,7 +854,7 @@ public class Flow3 : MonoBehaviour
         switch (v.pos)
         {
             case "right": return new Vector2(0.86f, 0.42f + (v.slot % 3) * 0.08f);
-            case "left": return new Vector2(0.14f, 0.5f);
+            case "left": return new Vector2(0.14f, 0.64f);      // not 0.5: Corners[5] is there (the fork: two voices on top of each other)
             case "center": return new Vector2(0.5f, 0.42f);
             case "center2": return new Vector2(0.5f, 0.5f);
             case "near": return new Vector2(0.72f, 0.66f);      // beside his own line (j-01: the voice ends his sentences)
@@ -816,7 +870,12 @@ public class Flow3 : MonoBehaviour
         var hs = lines.Select(l => st.CalcHeight(new GUIContent(l.text), w) + H * 0.008f).ToList();
         foreach (var h in hs) total += h;
         float y = Mathf.Max(H * 0.06f, (H * 0.8f - total) / 2f);
-        SoftUI.Shade(new Rect(x, y, w, total), 0.78f, H * 0.05f);
+        // a dark plate that really covers what is behind: the old chart's own writing showed through the words
+        // (run B, d-04). Until the papers have their own pictures.
+        float pad = H * 0.045f;
+        var plate = new Rect(x - pad, y - pad, w + pad * 2f, total + pad * 2f);
+        SoftUI.Shade(plate, 0.9f, H * 0.03f);
+        SoftUI.Shade(plate, 0.8f, H * 0.03f);
         for (int i = 0; i < lines.Count; i++)
         {
             GUI.color = lines[i].red ? new Color(0.98f, 0.5f, 0.42f, 0.98f) : new Color(0.95f, 0.9f, 0.78f, 0.98f);
@@ -910,6 +969,7 @@ public class Flow3 : MonoBehaviour
         if (PlayInput.GetKeyDown(KeyCode.F6)) DevHud = !DevHud;
         if (!DevHud) return;
         var c = Top;
+        if (PlayInput.GetKeyDown(KeyCode.F7) && c != null && c.act.how == "wait") devSkipWait = true;      // the timer rings now
         if (PlayInput.GetKeyDown(KeyCode.F7) && c != null && IsInput(c.act.how))      // finish what the step waits for
         {
             if (c.gesture != null) { c.gesture = null; focusing = false; Hold(false); }
@@ -928,17 +988,24 @@ public class Flow3 : MonoBehaviour
 public class RockGesture : IFlowGesture
 {
     public const float SecondsForAll = 8f;        // arg 1 = this long of rocking; arg 0.6 = 60 % of it
-    float need, done; int dir;
+    // 2026-11-29 (first real run): a mouse reports whole pixels 125-1000 times a second and the game draws 60-170
+    // frames, so many frames of a moving hand carry no movement at all. "Moving" therefore lasts Coast seconds after
+    // the last pixel, and a turn of the hand is counted only after Swing units (2 cm) back from the far point.
+    public const float Coast = 0.12f, Swing = 2f;
+    float need, done, still, pos, far; int dir;
     public float Progress => need <= 0 ? 1f : Mathf.Clamp01(done / need);
     public bool Done => done >= need;
-    public void Begin(float arg) { need = Mathf.Max(0.1f, arg) * SecondsForAll; done = 0; dir = 0; }
+    public void Begin(float arg) { need = Mathf.Max(0.1f, arg) * SecondsForAll; done = 0; dir = 0; still = 1f; pos = far = 0; }
     public string Tick(float dx, float dy, bool held, float dt)
     {
-        if (!held || Mathf.Abs(dx) < 0.02f) return null;       // stop and it stops (no penalty)
+        still = Mathf.Abs(dx) >= 0.02f ? 0f : still + dt;
+        if (!held || still > Coast) return null;               // stop and it stops (no penalty)
         done += dt;
-        int d = dx > 0 ? 1 : -1;
-        if (d == dir) return null;
-        dir = d;
+        pos += dx;
+        if (dir == 0) { dir = dx > 0 ? 1 : -1; far = pos; return "tick"; }
+        if (dir > 0) far = Mathf.Max(far, pos); else far = Mathf.Min(far, pos);
+        if ((far - pos) * dir < Swing) return null;
+        dir = -dir; far = pos;
         return "tick";                                         // the liquid laps at each turn of the hand
     }
 }
@@ -946,20 +1013,26 @@ public class RockGesture : IFlowGesture
 // the film wound onto the reel in the dark: one notch for each change of direction; too quick and the film kinks
 public class WindGesture : IFlowGesture
 {
-    public const float MinTravel = 0.6f, MinInterval = 0.22f;
-    int need, count, dir; float travel, sinceNotch;
+    // 2026-11-29 (first real run): the turn was read from the sign of one frame's movement with 0.6 units (6 pixels)
+    // of travel, so one pixel of hand tremor counted as a notch or a kink. Now the hand's place is followed: a turn
+    // is a move back by Back units (1 cm) from the far point, and it is a notch only if the stroke before it was
+    // MinStroke units (3 cm) long. Two notches closer than MinInterval: too quick, the film kinks.
+    public const float MinStroke = 3f, Back = 1f, MinInterval = 0.22f;
+    int need, count, dir; float pos, far, from, sinceNotch;
     public float Progress => need <= 0 ? 1f : Mathf.Clamp01((float)count / need);
     public bool Done => count >= need;
-    public void Begin(float arg) { need = Mathf.Max(1, Mathf.RoundToInt(arg)); count = 0; dir = 0; travel = 0; sinceNotch = 1f; }
+    public void Begin(float arg) { need = Mathf.Max(1, Mathf.RoundToInt(arg)); count = 0; dir = 0; pos = far = from = 0; sinceNotch = 1f; }
     public string Tick(float dx, float dy, bool held, float dt)
     {
         sinceNotch += dt;
         if (!held || Mathf.Abs(dx) < 0.02f) return null;
-        int d = dx > 0 ? 1 : -1;
-        if (d == dir) { travel += Mathf.Abs(dx); return null; }
-        bool farEnough = travel >= MinTravel || dir == 0;
-        dir = d; travel = Mathf.Abs(dx);
-        if (!farEnough) return null;
+        pos += dx;
+        if (dir == 0) { dir = dx > 0 ? 1 : -1; from = far = pos - dx; }
+        if (dir > 0) far = Mathf.Max(far, pos); else far = Mathf.Min(far, pos);
+        if ((far - pos) * dir < Back) return null;             // still going the same way (or only trembling)
+        bool longEnough = Mathf.Abs(far - from) >= MinStroke;
+        dir = -dir; from = far; far = pos;
+        if (!longEnough) return null;
         if (sinceNotch < MinInterval) { sinceNotch = 0f; return "kink"; }
         sinceNotch = 0f; count++;
         return "tick";

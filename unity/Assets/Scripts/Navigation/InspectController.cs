@@ -410,6 +410,7 @@ public class InspectController : MonoBehaviour
         var style = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = Mathf.Max(14, Screen.height / 40), wordWrap = false, clipping = TextClipping.Overflow };
         float lh = style.fontSize * 1.9f, lw = Screen.width * 0.9f;
         if (Busy) return;
+        if (GameFlow.UseFlow3 && Flow3.Instance != null && Flow3.Instance.PaperUp) return;   // a glanced paper's words are up: no mark or name under them
         var flow = GetComponent<GameFlow>();
         if (flow != null && flow.OverlayUp) return;   // no hints over act transitions, date cards and endings
         var act = ActionFor(Aimed, out _, out _, out _);
