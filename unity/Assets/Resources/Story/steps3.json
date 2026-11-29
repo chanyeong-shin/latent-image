@@ -159,7 +159,7 @@
       "id": "c-01", "title": "잠긴 서랍 → 안전등이 깜빡이고 엄마 목소리 → 탱크(열쇠가 빛난다) → 서랍 안을 내려다본다", "objective": "그날의 카메라 찾기",
       "acts": [
         { "how": "click", "target": "F02_desk", "hold": true, "fx": "shot:-1.0/0.78/-0.97:-1.87/0.56/-0.97:38:0.5,r:drawer_locked",
-          "before": [ { "k": "thought", "t": "그날 카메라는 책상 서랍에 넣어 뒀다.", "key": "c-01-r1-th1", "w": 0.4, "fx": "glow:F02_desk__drawer:22:7" } ],
+          "before": [ { "k": "thought", "t": "그날 카메라는.. 책상 서랍 안에 있었지.", "key": "c-01-r1-th1", "w": 0.4, "fx": "glow:F02_desk__drawer:22:7" } ],
           "after": [
             { "k": "sound", "t": "[덜컥]", "key": "c-01-r1-lock", "sfx": "drawer_locked", "vol": 0.55, "sec": 1.5 },
             { "k": "thought", "t": "서랍이 잠겨 있다.", "key": "c-01-r1-th2" },
@@ -171,14 +171,14 @@
         { "how": "click", "target": "P12_dev_tank", "hold": true, "fx": "shot:1.72/1.3/-0.88:2.13/0.97/-0.88:30:0.5,glow:P12_dev_tank:1.5:3,r:tank_key", "flag": "key_taken",
           "after": [
             { "k": "sound", "t": "[끼익]", "key": "c-01-r1-lid", "sfx": "tank_lid_open,key_pickup@1.0", "vol": 0.45, "sec": 1.6 },
-            { "k": "mono", "t": "내가 넣어 놓고, 5년을 모른 척했어.", "key": "c-01-r1-s1", "w": 1 }
+            { "k": "mono", "t": "열쇠가.. 정말 여기 있었네.", "key": "c-01-r1-s1", "w": 1 }
           ]
         },
         { "how": "click", "target": "F02_desk", "flag": "desk_drawer_open", "hold": true, "fx": "r:drawer_open",
           "note": "열쇠를 든 채 서랍을 누른다: 열리고 시점이 서랍 안을 내려다본다. 천에 싸인 카메라와 호박색 필터",
           "after": [
             { "k": "sound", "t": "[철컥, 드르륵]", "key": "c-01-r1-open", "sfx": "key_unlock,drawer_open@0.6", "vol": 0.5, "fx": "look:N07_camera_cloth,shot:-1.0/1.25/-0.97:-1.47/0.55/-0.97:40:0.9", "sec": 2 },
-            { "k": "mono", "t": "그날 넣어 두고.. 한 번도 안 열었어.", "key": "c-01-r1-s2", "w": 1.2 }
+            { "k": "mono", "t": "그날 그대로.. 여기 있었구나.", "key": "c-01-r1-s2", "w": 1.2 }
           ]
         },
         { "how": "click", "target": "N07_camera_cloth", "flag": "cloth_off", "fx": "r:cloth_off",
