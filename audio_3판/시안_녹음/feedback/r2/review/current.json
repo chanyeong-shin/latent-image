@@ -1,0 +1,1105 @@
+{
+  "build": "",
+  "format": "mockup-review/1",
+  "id": "jamsang-sfx",
+  "items": [
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "프랑스어 낭독 (옛 라디오 처리)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "radio_upstairs_loop",
+      "title": "위층의 먹먹한 라디오(이어짐). 문이 닫히면 뚝 끊는다(파일 없이 정지)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Dropping a spoon in a bowl",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "dinner_spoon_bowl",
+      "title": "[수저가 그릇에 닿는다]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Glass_Lid_001.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "glass_down",
+      "title": "[잔을 내려놓는 소리]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Kids chair against floor_less drag.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "chair_drag",
+      "title": "의자 끄는 소리(17.4초, 자막 없음)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Sigh_5_Male",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "breath_out",
+      "title": "[숨을 내쉰다]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "지금 게임 소리 (합성)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "ui_blip",
+      "title": "음량 조절 띡"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: door iron.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "door_open_heavy",
+      "title": "[무거운 철문이 열리는 소리]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: footsteps - wood stairs 03.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "steps_stairs_self",
+      "title": "도윤이 계단을 내려감(가까움)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Pentax K1000 Camera Shutter.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "shutter",
+      "title": "[찰칵]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 5,
+          "name": "녹음: door close",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "door_thud",
+      "title": "[툭] 문이 제 무게로 닫혀 오다 멈춤"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Fluorescent Light Flicker On",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "lamp_buzz_on",
+      "title": "'사용 중' 등이 두 번 깜박이고 켜지는 지잉"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Relay and loud click",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "lamp_tick",
+      "title": "[틱] 등이 0.3초 켜졌다 꺼짐"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 5,
+          "name": "녹음: Switch - 7.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "switch_click",
+      "title": "[딸깍] 스위치 공용"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Extractor fan turn on.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "fan_rattle_stop",
+      "title": "[덜덜덜덜] 2초 -> 느려져 멎음(2.0~2.9초)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 5,
+          "name": "녹음: Circuit Breaker 1 SP.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "breaker_trip",
+      "title": "[탁] 차단기 떨어짐"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: Lock - strong door",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "bolt_lock",
+      "title": "[철컥] 빗장을 잠금"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: door metal big heavy close kinda slam thud echo offmic.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "door_slam",
+      "title": "쾅: 철문을 닫음(라디오 뚝)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: drawer handle tried.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "drawer_locked",
+      "title": "[덜컥] 잠긴 서랍"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 5,
+          "name": "녹음: Sliding Squeaking Drawer Soft Opening",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "drawer_open",
+      "title": "[드르륵] 서랍 열림"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Picking Up Keys",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "key_pickup",
+      "title": "탱크 안 열쇠를 집음(짤랑)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Unlocking Door with Key.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "key_unlock",
+      "title": "[철컥] 열쇠를 꽂고 돌림(뒤에 drawer_open)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: OBJCont_WhiskeyBottle01_InMotionAudio_FREESampleSunday.wav",
+          "picked": true
+        },
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Coffee Jar Open.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "tank_lid_open",
+      "title": "[끼익] 탱크 뚜껑을 돌려 엶"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Camera Button_Depress_Near_mono.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "rewind_button",
+      "title": "[딸깍] 되감기 단추"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "지금 게임 소리 (합성)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "rewind_crank",
+      "title": "[사각, 사각] 손잡이 한 바퀴"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: front tick.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "rewind_done",
+      "title": "[틱] 다 감김"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: TubeSqueak09_NTG3.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "rewind_stuck",
+      "title": "[끼익] 단추 없이 돌려 걸림"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: tearing of tape.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "film_rip_in_camera",
+      "title": "[찌직] 카메라 안에서 필름이 뜯김"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: pentax me - film wind - closed 02.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "camera_back_open",
+      "title": "카메라 뒤 뚜껑 열림"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: Small Bottle Cap Dropped.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "bottle_cap",
+      "title": "[딸깍] 병 뚜껑"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: Male Cough [7]",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "cough",
+      "title": "[콜록] 한 번"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Strong Double Cough",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "cough_double",
+      "title": "[콜록, 콜록]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Jar Closing.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "tank_lid_lock",
+      "title": "[철컥] 탱크 뚜껑 잠김"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Angel Fly Fish Reel Fast Wind_1.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "reel_wind",
+      "title": "[드륵] 릴 감기 한 번"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: plastic squeak8.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "reel_kink",
+      "title": "[끽] 급하게 감아 꺾임"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Insert key release locking pin then ratchet.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "reel_end",
+      "title": "[드륵.. 탁] 끝까지 감김"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: masking tape_pull and tear_short.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "film_pull",
+      "title": "[사르륵] 필름을 뽑음"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Kitchen Timer",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "timer_wind",
+      "title": "[드르륵] 타이머를 돌림"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: kitchen timer ticking",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "timer_tick_loop",
+      "title": "[째깍, 째깍] 이어짐(4초 루프)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Ding Effect.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "timer_bell",
+      "title": "[땡] 타이머 종"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: liquid-pour.mp3",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "pour_in",
+      "title": "[쪼르륵] 약을 붓는다"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: pour_1",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "pour_out",
+      "title": "[쏴아] 약을 따라 낸다"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Fingers nails on glass bottle - tap.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "lightbox_ting",
+      "title": "[팅] 필름을 라이트박스에 올림"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Slot in",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "filter_slot",
+      "title": "[달칵] 호박색 필터를 끼움"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Metal Flick 3",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "film_carrier",
+      "title": "[철컥] 필름을 확대기에 끼움"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: knob_1.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "focus_turn",
+      "title": "초점 손잡이를 돌리는 소리(돌릴 때마다 짧게)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Click_2.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "focus_click",
+      "title": "[딸깍] 초점 확정"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: light_switch04",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "enlarger_on",
+      "title": "[탁] 확대기 불"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Bottle Slosh",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "tray_slosh",
+      "title": "[찰랑] 한 번"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Metal Water Bottle Sloshes",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "tray_slosh_loop",
+      "title": "[찰랑, 찰랑] 흔드는 동안(3.2초 루프, 0.8초마다)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "지금 게임 소리 (합성)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "tongs",
+      "title": "집게가 트레이에 닿음"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "지금 게임 소리 (합성)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "film_tear",
+      "title": "[필름이 찢어지는 소리]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: Door Locked",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "bolt_rattle",
+      "title": "기척이 있는 동안 빗장을 눌러도 덜그럭"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Knock on door",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "knock3",
+      "title": "[똑, 똑, 똑] 철문 너머 노크"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 5,
+          "name": "녹음: Knocking on Wood Door (1)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "knock2",
+      "title": "[똑, 똑]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: WALKING_DOWNSTAIRS_1-2.aif",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "steps_stairs_down",
+      "title": "발소리가 내려온다(문 밖, 다가옴)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Thumping/walking from upstairs",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "steps_stairs_up",
+      "title": "발소리가 계단을 올라간다(멀어짐). j-03은 4초 뒤 멎음과 맞음"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: sound 12 - walking upstairs.mp3",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "steps_above",
+      "title": "천장 너머 발소리"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: light bulb string pull switch.flac",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "pull_cord",
+      "title": "전구 줄 당김"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: Paper Tear",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "photo_tear",
+      "title": "[사진이 찢어진다]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: door metal institutional int open separate latch left creak right.flac",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "door_unlock_open",
+      "title": "[철컥] 엔딩: 빗장이 풀리고 문이 열림"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: newspaper_open_point.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "newspaper",
+      "title": "신문 종이가 나옴"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 4,
+          "name": "녹음: heavy breathing.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "breath_loop_1",
+      "title": "숨소리 취함 1(4초 주기)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 5,
+          "name": "녹음: Heavy Breathing",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "breath_loop_2",
+      "title": "숨소리 취함 2(3초 주기)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Shaky_Breaths.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "breath_loop_3",
+      "title": "숨소리 취함 3(2.2초 주기, 떨림)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Fuse Box (klick)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "breaker_on",
+      "title": "[탁] 차단기 '환'을 올림"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 5,
+          "name": "녹음: Air conditioner start up",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "fan_start",
+      "title": "고친 뒤 켜짐: 웅 하고 올라감"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "녹음: Fan looping.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "fan_loop",
+      "title": "[웅—] 고르게 도는 환풍기(이어짐)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: sandfall1.wav",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "dust_fall",
+      "title": "[먼지가 쏟아진다] (뒤에 cough)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "지금 게임 소리 (합성)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "tinnitus_loop",
+      "title": "귀 울림(이어짐, 취함 값에 음량을 묶음)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "지금 게임 소리 (합성)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "ear_muffle",
+      "title": "[귀가 먹먹하게 울린다]"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "녹음: Paper Rustle",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "paper_rustle",
+      "title": "[사락] 종이로 다가감"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "지금 게임 소리 (합성)",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "tinnitus",
+      "title": "[귀가 울린다] 한 번"
+    }
+  ],
+  "lines": [],
+  "lrev": {},
+  "mt": {
+    "bolt_lock": "2026-11-29T20:38:33.566Z",
+    "bolt_rattle": "2026-11-29T20:50:39.225Z",
+    "bottle_cap": "2026-11-29T20:43:09.033Z",
+    "breaker_on": "2026-11-29T20:55:29.639Z",
+    "breaker_trip": "2026-11-29T20:38:20.336Z",
+    "breath_loop_1": "2026-11-29T20:54:12.777Z",
+    "breath_loop_2": "2026-11-29T20:54:44.596Z",
+    "breath_loop_3": "2026-11-29T20:55:11.023Z",
+    "breath_out": "2026-11-29T20:34:38.081Z",
+    "camera_back_open": "2026-11-29T20:42:51.861Z",
+    "chair_drag": "2026-11-29T20:34:16.549Z",
+    "cough": "2026-11-29T20:43:26.274Z",
+    "cough_double": "2026-11-29T20:43:37.029Z",
+    "dinner_spoon_bowl": "2026-11-29T20:33:07.851Z",
+    "door_open_heavy": "2026-11-29T20:35:27.599Z",
+    "door_slam": "2026-11-29T20:38:48.731Z",
+    "door_thud": "2026-11-29T20:36:22.570Z",
+    "door_unlock_open": "2026-11-29T20:53:12.674Z",
+    "drawer_locked": "2026-11-29T20:39:11.938Z",
+    "drawer_open": "2026-11-29T20:39:30.568Z",
+    "dust_fall": "2026-11-29T20:56:15.865Z",
+    "ear_muffle": "2026-11-29T20:57:21.234Z",
+    "enlarger_on": "2026-11-29T20:48:36.414Z",
+    "fan_loop": "2026-11-29T20:56:03.510Z",
+    "fan_rattle_stop": "2026-11-29T20:37:44.556Z",
+    "fan_start": "2026-11-29T20:55:47.570Z",
+    "film_carrier": "2026-11-29T20:47:50.497Z",
+    "film_pull": "2026-11-29T20:45:08.007Z",
+    "film_rip_in_camera": "2026-11-29T20:42:32.952Z",
+    "film_tear": "2026-11-29T20:49:48.929Z",
+    "filter_slot": "2026-11-29T20:47:39.331Z",
+    "focus_click": "2026-11-29T20:48:17.889Z",
+    "focus_turn": "2026-11-29T20:48:03.548Z",
+    "glass_down": "2026-11-29T20:33:39.789Z",
+    "key_pickup": "2026-11-29T20:39:51.281Z",
+    "key_unlock": "2026-11-29T20:40:05.161Z",
+    "knock2": "2026-11-29T20:51:16.842Z",
+    "knock3": "2026-11-29T20:51:31.564Z",
+    "lamp_buzz_on": "2026-11-29T20:36:41.918Z",
+    "lamp_tick": "2026-11-29T20:36:56.530Z",
+    "lightbox_ting": "2026-11-29T20:47:28.997Z",
+    "newspaper": "2026-11-29T20:53:34.390Z",
+    "paper_rustle": "2026-11-29T20:57:36.005Z",
+    "photo_tear": "2026-11-29T20:52:56.716Z",
+    "pour_in": "2026-11-29T20:46:23.854Z",
+    "pour_out": "2026-11-29T20:47:02.187Z",
+    "pull_cord": "2026-11-29T20:52:33.165Z",
+    "radio_upstairs_loop": "2026-11-29T21:16:05.750Z",
+    "reel_end": "2026-11-29T20:44:42.117Z",
+    "reel_kink": "2026-11-29T20:44:30.296Z",
+    "reel_wind": "2026-11-29T20:44:02.136Z",
+    "rewind_button": "2026-11-29T20:41:37.173Z",
+    "rewind_crank": "2026-11-29T20:41:56.092Z",
+    "rewind_done": "2026-11-29T20:42:10.225Z",
+    "rewind_stuck": "2026-11-29T20:42:21.808Z",
+    "shutter": "2026-11-29T20:36:04.987Z",
+    "steps_above": "2026-11-29T20:52:26.707Z",
+    "steps_stairs_down": "2026-11-29T20:51:49.428Z",
+    "steps_stairs_self": "2026-11-29T20:35:44.471Z",
+    "steps_stairs_up": "2026-11-29T20:52:05.984Z",
+    "switch_click": "2026-11-29T20:37:13.922Z",
+    "tank_lid_lock": "2026-11-29T20:43:51.039Z",
+    "tank_lid_open": "2026-11-29T20:40:27.389Z",
+    "timer_bell": "2026-11-29T20:46:09.859Z",
+    "timer_tick_loop": "2026-11-29T20:45:47.093Z",
+    "timer_wind": "2026-11-29T20:45:22.789Z",
+    "tinnitus": "2026-11-29T20:57:51.504Z",
+    "tinnitus_loop": "2026-11-29T20:57:13.957Z",
+    "tongs": "2026-11-29T20:49:23.239Z",
+    "tray_slosh": "2026-11-29T20:48:50.673Z",
+    "tray_slosh_loop": "2026-11-29T20:49:03.806Z",
+    "ui_blip": "2026-11-29T20:34:51.768Z"
+  },
+  "note": "items = only items with a pick/comment/answer; lines = only edited or dropped lines",
+  "picked": 72,
+  "rev": {
+    "radio_upstairs_loop": 2
+  },
+  "savedAt": "2026-11-29T21:16:13.757Z",
+  "title": "잠상 효과음: 실제 녹음 후보",
+  "total": 72
+}
