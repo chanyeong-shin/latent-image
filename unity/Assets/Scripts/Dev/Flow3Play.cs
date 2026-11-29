@@ -7,7 +7,7 @@ using UnityEngine;
 // Dev (2026-11-29): a scripted player for the 3판 flow (Flow3 + steps3.json). It plays through the player's own
 // inputs (PlayInput: it stands where the dot really lands on the thing, presses the left button, holds and moves the
 // mouse for the four hand movements), takes a Game-view picture at every act, and writes what was said to log.tsv.
-// Pictures and log: Assets/Screenshots/flow3/<run>/NN_<step>_<what>.png
+// Pictures and log: Assets/Screenshots/flow3_v2/<run>/NN_<step>_<what>.png  (flow3/ holds the first runs on the old room)
 //
 //   Flow3Play.Run("A", "title; start; auto end")            play mode must be on; commands separated by ';'
 //   Flow3Play.Busy / Flow3Play.Status                       still playing? / the last lines of the log
@@ -16,7 +16,8 @@ using UnityEngine;
 //   start                 the title's start (GameFlow.StartGame)
 //   auto KEY              do whatever each act waits for until step KEY begins ("end": until an ending reloads the scene)
 //   click ID              stand, aim, press on a thing            clicks ID N: N times, 1.5 s apart
-//   fixfan                the real k-05 route: vent, vent (dust cover), breaker
+//   fixfan                the real k-05 route: the dead switch (mother's note comes up), the dust cover, the breaker
+//                         box (its door), the lever.   fixfan early: the lever before the cover first (it falls again)
 //   wait S / shot NAME / esc / key F9 / scale X (Time.timeScale) / skipintro (a click during the stairs)
 //   below V               wait until the intoxication is under V
 //   opt NAME              crank=nobutton | wind=fast | focus=miss | noprint (ignore the option) for the next gestures
@@ -48,7 +49,7 @@ public class Flow3Play : MonoBehaviour
         Application.runInBackground = true;
         PlayInput.Scripted = true;
         if (inst.run != runName) { inst.run = runName; inst.shotN = 0; inst.log.Clear(); inst.t0 = Time.realtimeSinceStartup; }
-        inst.dir = "Assets/Screenshots/flow3/" + runName;
+        inst.dir = "Assets/Screenshots/flow3_v2/" + runName;
         Directory.CreateDirectory(inst.dir);
         inst.StartCoroutine(inst.Play(script));
         return "started " + runName;
@@ -95,17 +96,42 @@ public class Flow3Play : MonoBehaviour
                     for (int i = 0; i < int.Parse(c[2]); i++) { yield return Click(c[1], true); yield return new WaitForSeconds(1.5f); yield return Shot("after_" + c[1] + "_" + (i + 1)); }
                     break;
                 case "fixfan":
-                    yield return Click("R11_vent", true);
-                    yield return new WaitForSeconds(2.5f); yield return Shot("fan_note");
+                    yield return Click("N03_fan_switch", true);
+                    yield return new WaitForSeconds(3.2f); yield return Shot("fan_note");
                     yield return Quiet(14f);
-                    yield return Click("R11_vent", true);
-                    yield return new WaitForSeconds(1.2f); yield return Shot("fan_cover");
+                    if (c.Length > 1 && c[1] == "early")       // the wrong order: box, lever (falls again), then the cover
+                    {
+                        yield return Click("N04_breaker_box", true);
+                        yield return new WaitForSeconds(1.2f); yield return Shot("breaker_open");
+                        yield return Click("N04_breaker_box", true);
+                        yield return new WaitForSeconds(2.2f); yield return Shot("breaker_fails");
+                        yield return Quiet(12f);
+                    }
+                    yield return Click("N02_fan_cover", true);
+                    yield return new WaitForSeconds(0.6f); yield return Shot("fan_cover_dust");
+                    yield return new WaitForSeconds(1.6f); yield return Shot("fan_cover_off");
                     yield return Quiet(8f);
-                    yield return Click("F15_in_use_lamp", true);
-                    yield return new WaitForSeconds(2.5f); yield return Shot("fan_on");
+                    if (!GameState.Has("breaker_open"))
+                    {
+                        yield return Click("N04_breaker_box", true);
+                        yield return new WaitForSeconds(1.2f); yield return Shot("breaker_open");
+                    }
+                    yield return Click("N04_breaker_box", true);
+                    yield return new WaitForSeconds(2.5f); yield return Shot("breaker_up");
+                    yield return LookAt("N01_fan", 1.3f);
+                    yield return new WaitForSeconds(0.8f); yield return Shot("fan_turning");
                     yield return Quiet(12f);
                     Note("state", "fan_fixed " + GameState.Has("fan_fixed"));
                     break;
+                case "look": yield return LookAt(c[1], c.Length > 2 ? float.Parse(c[2], System.Globalization.CultureInfo.InvariantCulture) : 1.2f); yield return Shot("look_" + c[1]); break;
+                case "closeup":       // closeup NAME px,py,pz tx,ty,tz [fov]: a still from a camera of its own (no UI)
+                    Room3Shots.Shoot(dir + "/closeups", $"{++shotN:000}_{c[1]}|{c[2]}|{c[3]}|{(c.Length > 4 ? c[4] : "40")}");
+                    Note("shot", "closeups/" + c[1]);
+                    break;
+                case "watch":         // watch NAME px,py,pz tx,ty,tz [fov]: that still every 0.6 s until "unwatch"
+                    watchView = $"|{c[2]}|{c[3]}|{(c.Length > 4 ? c[4] : "40")}"; watchName = c[1]; watchNext = 0f;
+                    break;
+                case "unwatch": watchView = null; break;
                 case "wait": yield return new WaitForSeconds(float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture)); break;
                 case "shot": yield return Shot(c[1]); break;
                 case "esc": PlayInput.PressEscape(); yield return null; yield return null; Note("state", "menu paused " + (menu != null && menu.Paused)); break;
@@ -141,6 +167,14 @@ public class Flow3Play : MonoBehaviour
     int lastNews; float saidAt, lastSay; bool sayDue, autoOn;
     readonly HashSet<string> capsSeen = new HashSet<string>();
     readonly HashSet<object> voicesSeen = new HashSet<object>();
+    string watchView, watchName; float watchNext; int watchN;
+    void LateUpdate()
+    {
+        if (!busy || watchView == null || Time.time < watchNext) return;
+        watchNext = Time.time + 0.6f;
+        Room3Shots.Shoot(dir + "/watch", $"{watchName}_{++watchN:000}{watchView}", 640, 360, 1);
+    }
+
     void Update()
     {
         if (!busy || flow == null || F == null) return;
@@ -239,6 +273,28 @@ public class Flow3Play : MonoBehaviour
         return seen;
     }
     public static int WalkableCells() { if (inst == null || inst.walker == null) return -1; var cc = inst.walker.GetComponent<CharacterController>(); bool was = cc.enabled; cc.enabled = false; Physics.SyncTransforms(); int n = inst.Walkable().Count; cc.enabled = was; return n; }
+
+    // stand `dist` metres from a room node on the side of the middle of the room and look at it (no click)
+    IEnumerator LookAt(string node, float dist)
+    {
+        for (int i = 0; i < 600 && (insp.Busy || !walker.enabled); i++) yield return null;
+        var t = GameFlow.RoomNode(node);
+        var rs = t != null ? t.GetComponentsInChildren<Renderer>() : new Renderer[0];
+        if (rs.Length == 0) { Note("FAIL", "look: no node " + node); yield break; }
+        var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+        var dir = new Vector3(-b.center.x, 0f, -b.center.z).normalized;
+        var feet = new Vector3(b.center.x, 0f, b.center.z) + dir * dist;
+        var cc = walker.GetComponent<CharacterController>(); bool was = cc.enabled; cc.enabled = false;
+        Physics.SyncTransforms();
+        var reach = Walkable();
+        cc.enabled = was;
+        (int, int) best = (0, 0); float bd = float.MaxValue;
+        foreach (var cell in reach) { float d = (new Vector3(cell.Item1 / 10f, 0, cell.Item2 / 10f) - feet).sqrMagnitude; if (d < bd) { bd = d; best = cell; } }
+        walker.PlaceAndLook(new Vector3(best.Item1 / 10f, 0f, best.Item2 / 10f), b.center);
+        yield return null; yield return null;
+        walker.PlaceAndLook(walker.transform.position, b.center);
+        yield return null; yield return null;
+    }
 
     // stand, aim, (picture), press. Returns through `clicked`.
     bool clicked;
