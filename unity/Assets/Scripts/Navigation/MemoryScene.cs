@@ -273,6 +273,7 @@ public class MemoryScene : MonoBehaviour
     float a2At = -1f;
     void OnFlag(string f)
     {
+        if (GameFlow.UseFlow3) return;   // 3판: the old memories do not start by themselves (Flow3 runs the story)
         // A-2: looking at the photo from under the door. His two lines first, then the memory
         if (f == "look:PHOTO_mother" && GameState.Has("photo_returned") && !GameState.Has("mem_a2") && a2At < 0f)
         {
@@ -295,7 +296,7 @@ public class MemoryScene : MonoBehaviour
 
     void Update()
     {
-        if (Playing || flow == null) return;
+        if (Playing || flow == null || GameFlow.UseFlow3) return;
         if (a2At > 0f && Time.time > a2At && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp) { a2At = -1f; StartCoroutine(Play("a2", false)); }
         foreach (var kv in due)
             if (Time.time > kv.Value && !insp.Busy && !MiniPuzzles.Open && !flow.OverlayUp)

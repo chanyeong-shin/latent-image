@@ -109,6 +109,8 @@ public class InspectController : MonoBehaviour
             if (PlayInput.GetMouseButtonDown(1) || PlayInput.GetKeyDown(KeyCode.Escape)) Leave();
             return;
         }
+        // 3판 l-02: any click steps back from a close look, and nothing else is used from inside it
+        if (GameFlow.UseFlow3 && PlayInput.GetMouseButtonDown(0)) { Leave(); return; }
         // limited look inside the framed view
         yawOff = Mathf.Clamp(yawOff + PlayInput.GetAxis("Mouse X") * lookSensitivity, -Current.yawLimit, Current.yawLimit);
         pitchOff = Mathf.Clamp(pitchOff - PlayInput.GetAxis("Mouse Y") * lookSensitivity, -Current.pitchLimit, Current.pitchLimit);
@@ -124,6 +126,8 @@ public class InspectController : MonoBehaviour
     {
         target = null; use = null; pick = null;
         if (a == null) return null;
+        // 3판: the old carry-and-use rules (puzzles.json) do not answer; Flow3 says what can be touched now
+        if (GameFlow.UseFlow3) return Flow3.Instance != null ? Flow3.Instance.ActionFor(a) : null;
         target = a.GetComponent<UseTarget>();
         if (Held != null)
         {
@@ -173,6 +177,15 @@ public class InspectController : MonoBehaviour
 
     public void Click(Hotspot a)
     {
+        if (GameFlow.UseFlow3)
+        {
+            // 3판: every click goes to the step table first. What it does not take can still be read up close
+            // (the papers Flow3 knows); nothing of the old story answers.
+            var f3 = Flow3.Instance;
+            if (a == null || f3 == null || f3.OnClick(a)) return;
+            if (enabled && !Busy && f3.CanInspect(a)) Inspect(a);
+            return;
+        }
         if (ActionFor(a, out var target, out var use, out var pick) == null)
         {
             // a carried thing that does nothing here: say so (blind agent playtest: silence taught nothing)
@@ -403,15 +416,20 @@ public class InspectController : MonoBehaviour
         // carrying something: no hint about where it fits (it is a puzzle, user 2026-11-22). Every object shows
         // just its name, the same way, whether the held item works on it or not; only clicking tells.
         if (Held != null && Aimed != null) act = "";
+        // 3판: names come from the step table (the bolt, the fan switch ...); things the new story does not use have
+        // no name and no frame at all
+        string label3 = GameFlow.UseFlow3 && Aimed != null && Flow3.Instance != null ? Flow3.Instance.LabelFor(Aimed) : null;
+        bool named = Aimed != null && (!GameFlow.UseFlow3 || label3 != null);
         if (Current == null || (Aimed != null && Aimed != Current))
         {
             GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.35f);
             if (Current == null) GUI.DrawTexture(new Rect(c.x - 2, c.y - 2, 4, 4), Texture2D.whiteTexture);
-            Rect? frame = Aimed != null && Current == null ? DrawFocusFrame(Aimed, act != null) : null;
-            if (Aimed != null)
+            Rect? frame = named && Current == null ? DrawFocusFrame(Aimed, act != null) : null;
+            if (named)
             {
                 // the name, and the verb only when it is not just looking (2026-11-24: no "[좌클릭]", fewer words)
-                string text = !string.IsNullOrEmpty(act) && act != "살펴보기" ? Aimed.label + "  <color=#ffb84d>" + act + "</color>" : Aimed.label;
+                string name = label3 ?? Aimed.label;
+                string text = !string.IsNullOrEmpty(act) && act != "살펴보기" ? name + "  <color=#ffb84d>" + act + "</color>" : name;
                 // second pass against the HUD draft (hud_cmp1.jpg): plain words over a lit tray could not be read.
                 // The tag is a dark chip under the focus frame now, an amber bar at its edge.
                 var cs = new GUIStyle(style) { richText = true };
@@ -430,6 +448,7 @@ public class InspectController : MonoBehaviour
             }
         }
         GUI.color = new Color(1f, 1f, 1f, 0.55f);
+        if (GameFlow.UseFlow3) { GUI.color = Color.white; return; }   // 3판: no words about how to operate anything
         if (Current != null && inspectCount <= 3) GUI.Label(new Rect(c.x - lw / 2, Screen.height - lh * 1.4f, lw, lh), "우클릭: 돌아가기", style);   // the first few times only
         else if (Held != null) DrawHeldChip(style);
     }

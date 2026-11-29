@@ -1,0 +1,1034 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEngine;
+
+// 3판 「그리운 밤」의 흐름 (2026-11-29, 적용_계획 0단계 + 2단계: 글과 깃발만으로 끝까지 이어지는 뼈대).
+// What happens, in what order and with which words is data: Resources/Story/steps3.json (steps -> acts -> lines).
+// This script only runs that table: it waits for the click / gesture / time an act asks for, shows its lines through
+// GameFlow's existing drawing (thought, spoken line, named voice, caption, objective), keeps the intoxication value,
+// decides the fork and the three endings, rewinds a step after three wrong actions in a row, and remembers the ending.
+// GameFlow.UseFlow3 switches between this and the old 2판 flow; unity/적용_메모_3판.md explains the table.
+public interface IFlowGesture
+{
+    void Begin(float arg);
+    // dx, dy: pointer movement of this frame, held: the left button is down. Returns event names ("tick", "kink",
+    // "button", "jam", "tear", "no"; several joined by ','), or null. A real prop can drive the same interface later.
+    string Tick(float dx, float dy, bool held, float dt);
+    float Progress { get; }     // 0..1 (focus: how sharp the picture is)
+    bool Done { get; }
+}
+
+public class Flow3 : MonoBehaviour
+{
+    // ================================================================================================
+    // 취함 수치 (한곳에서 고친다). 값 0..3, 화면에는 보이지 않는다.
+    //  - 환풍기가 멈춘 채(b-04에서 차단기가 떨어진 뒤, k-05로 고치기 전)로는 시간과 단계에 따라 오른다.
+    //    b-04부터 갈림길(h-02) 앞까지 15단계가 끝날 때마다 StepBump 0.13 = 1.95, 여기에 흐른 시간 x RisePerSecond
+    //    (아무리 빨라도 타이머 70초를 포함해 4분쯤 = 0.36)이 더해져, 환풍기를 한 번도 고치지 않으면 갈림길에서
+    //    2.0을 넘는다 = 첫 판은 대개 살해 엔딩. 느긋하게 10분 걸리면 2.85쯤.
+    //  - 실수는 단계표의 wrong.intox 만큼 더 오른다(트레이 순서 건너뛰기 0.35).
+    //  - 환풍기를 고치면 더 오르지 않고 FallPerSecond 로 내려간다(2.3 -> 2.0 에 약 40초, 3 -> 0 에 6분쯤).
+    //    이미 많이 취한 채(2 이상) 고쳤으면 절반 속도로 내려간다.
+    public const float ForkThreshold = 2.0f;     // 갈림길과 문을 여는 순간, 이 값 이상이면 '취했다'
+    public const float RisePerSecond = 0.0015f;
+    public const float StepBump = 0.13f;
+    public const float FallPerSecond = 0.008f;
+    public const float LateFixFallFactor = 0.5f;
+    public const float MaxIntox = 3f;
+    public const int WrongsToRewind = 3;          // 같은 단계에서 이어서 틀린 횟수 (l-04)
+    public const float NudgeGlowAt = 45f, NudgeThoughtAt = 75f;   // 막혔을 때 (l-03)
+    // ================================================================================================
+
+    public const string EndingKey = "flow3_last_ending";          // PlayerPrefs: "", "murder", "hope", "stay"
+    public static Flow3 Instance { get; private set; }
+    public static string LastEnding => PlayerPrefs.GetString(EndingKey, "");
+    public static void ForgetEnding() { PlayerPrefs.DeleteKey(EndingKey); Debug.Log("Flow3: ending memory cleared (처음부터)"); }
+
+    // ---- dev shortcut for remote checks (적용_메모_3판.md "원격 확인"): start at any step, forced state.
+    // Set these statics from a dev script before the scene loads, or pass on the command line
+    //   -flow3step h-02#3 -flow3intox 2.4 -flow3route clear|clear3|torn -flow3fast -flow3hud
+    // or set PlayerPrefs "flow3_dev_step" / "flow3_dev_intox" / "flow3_dev_route" (read once, then deleted).
+    public static string DevStart = "";      // step key: "b-01", "h-02#3", "j-02" ...
+    public static float DevIntox = -1f;      // < 0: leave as it comes
+    public static string DevRoute = "";      // after the fork: clear (one print), clear3 (three prints), torn
+    public static bool DevFast;              // timers ten times faster
+    public static bool DevHud;               // one line of state at the top right (F6 in the editor)
+    static bool devRead;
+
+    // ------------------------------------------------------------------ table (JsonUtility)
+    [Serializable] public class Line { public string k, t, key, sfx, fx, has, lacks, route, pos; public float w, sec, vol; public int min, below; }
+    [Serializable] public class Wrong { public string target; public bool free; public float intox; public int skip; public Line[] lines; }
+    [Serializable] public class Act
+    {
+        public string how, target, alt, objective, fx, flag, lateFlag, note;
+        public float arg, within; public bool hold;
+        public Line[] before, mid, after; public Wrong[] wrong;
+    }
+    [Serializable] public class Group { public string name; public Line[] lines; }
+    [Serializable] public class Step { public string id, title, objective, ending; public int part; public bool sub; public Act[] acts; public Group[] groups; }
+    [Serializable] public class Extra { public string id, target, needs, lacks, flag, fx, call, note; public bool repeat; public float gaze; public Line[] lines; }
+    [Serializable] public class PaperLine { public string t, key; public bool red; }
+    [Serializable] public class Paper { public string id, target, real; public PaperLine[] lines; }
+    [Serializable] public class Label { public string id, label, needs, real; }
+    [Serializable] public class Table { public string version, note; public Label[] labels; public string[] hide; public Step[] steps; public Extra[] extras; public Step[] rules; public Paper[] papers; }
+
+    [NonSerialized] public Table table;
+    public static string KeyOf(Step s) => s.part > 1 ? s.id + "#" + s.part : s.id;
+
+    // ------------------------------------------------------------------ state
+    class Ctx { public Step step; public Act act; public bool done, late; public int skip, nudge; public float began, deadline; public IFlowGesture gesture; }
+    class Snapshot { public List<string> flags; public float intox; public int levelSeen; public bool k03Done, lvl3Said; }
+    class Voice { public string text, pos; public float until; public int slot; }
+
+    GameFlow flow; InspectController insp; PlayerWalker walker; GameMenu menu;
+    readonly List<Ctx> stack = new List<Ctx>();
+    Ctx Top => stack.Count > 0 ? stack[stack.Count - 1] : null;
+    readonly HashSet<string> hotIds = new HashSet<string>();
+    readonly List<Voice> voices = new List<Voice>();
+    readonly List<string> news = new List<string>();
+    Snapshot snap;
+    int stepIdx, levelSeen, wrongStreak, voiceSlot;
+    float intox, lateFixFactor = 1f, lastTickCaption, paperUntil, gazeSince;
+    string jump, objective, gazeId;
+    bool running, inEnding, holding, abort, extraBusy, objectiveOff, k03Done, lvl3Said, twistFlip, hurrySaid, focusing;
+    Paper timedPaper;
+    static Font pen;
+
+    // real props can replace these later (a tray that is really rocked, a knob that is really turned)
+    [NonSerialized] public IFlowGesture RockDriver = new RockGesture(), WindDriver = new WindGesture(), CrankDriver = new CrankGesture(), FocusDriver = new FocusGesture();
+
+    public float Intox => intox;
+    public int Level => Mathf.Clamp(Mathf.FloorToInt(intox), 0, 3);
+    public bool Drunk => intox >= ForkThreshold;
+    public string StepKey => running && stepIdx < table.steps.Length ? KeyOf(table.steps[stepIdx]) : "";
+
+    static bool Has(string f) => GameState.Has(f);
+    static bool Empty(string s) => string.IsNullOrEmpty(s);
+    static bool Match(string pattern, string id) =>
+        !Empty(pattern) && (pattern == id || (pattern.EndsWith("*") && id.StartsWith(pattern.Substring(0, pattern.Length - 1))));
+    static bool All(string list, bool want)   // "a,b": every flag set (want) / none set (!want)
+    {
+        if (Empty(list)) return true;
+        foreach (var f in list.Split(',')) if (GameState.Has(f.Trim()) != want) return false;
+        return true;
+    }
+
+    // ------------------------------------------------------------------ set-up
+    void Awake()
+    {
+        Instance = this;
+        flow = GetComponent<GameFlow>(); insp = GetComponent<InspectController>(); walker = GetComponent<PlayerWalker>(); menu = GetComponent<GameMenu>();
+        var ta = Resources.Load<TextAsset>("Story/steps3");
+        table = ta != null ? JsonUtility.FromJson<Table>(ta.text) : new Table();
+        if (ta == null) Debug.LogError("Flow3: Resources/Story/steps3.json not found");
+        table.steps = table.steps ?? new Step[0]; table.extras = table.extras ?? new Extra[0]; table.rules = table.rules ?? new Step[0];
+        table.papers = table.papers ?? new Paper[0]; table.labels = table.labels ?? new Label[0]; table.hide = table.hide ?? new string[0];
+        ReadDevSwitches();
+    }
+
+    void Start()
+    {
+        MakeClickable("R11_vent");            // the wall vent stands in for the fan switch and its dust cover
+        foreach (var h in FindObjectsByType<Hotspot>(FindObjectsInactive.Include, FindObjectsSortMode.None)) hotIds.Add(h.id);
+        HideOldProps();
+        var cam = GameFlow.PickableOf("P18_film_camera");      // the camera of that day waits in the locked drawer (c-01)
+        if (cam != null) cam.SetVisible(false);
+        foreach (var s in table.steps)
+            foreach (var a in s.acts ?? new Act[0])
+                if (!Empty(a.target) && !hotIds.Contains(a.target))
+                    Debug.LogWarning($"Flow3: step {KeyOf(s)} target {a.target} is not in the scene" + (Empty(a.alt) ? "" : $" -> {a.alt}"));
+        if (!Empty(DevStart)) StartCoroutine(DevAutoStart());
+    }
+
+    // 다 쓰지 않는 옛 이야기 소품 (steps3.json "hide", 적용_계획 X01~X14): 지우지 않고 실행 때 숨긴다.
+    void HideOldProps()
+    {
+        var room = GameObject.Find("Room");
+        if (room == null) return;
+        int n = 0;
+        foreach (var t in room.GetComponentsInChildren<Transform>(true))
+        {
+            if (!table.hide.Any(p => Match(p, t.name))) continue;
+            foreach (var r in t.GetComponentsInChildren<Renderer>(true)) r.enabled = false;
+            foreach (var c in t.GetComponentsInChildren<Collider>(true)) c.enabled = false;
+            foreach (var l in t.GetComponentsInChildren<Light>(true)) l.enabled = false;
+            var body = GameObject.Find("COL_" + t.name);        // the box that stopped the walker at this thing
+            if (body != null) body.SetActive(false);
+            n++;
+        }
+        foreach (var p in FindObjectsByType<Pickable>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+            if (table.hide.Any(x => Match(x, p.id))) p.SetVisible(false);
+        Debug.Log($"Flow3: {n} old-story objects hidden");
+    }
+
+    // an existing room object that had no click box (the vent): an invisible box on the Hotspot layer around it
+    void MakeClickable(string node)
+    {
+        if (FindObjectsByType<Hotspot>(FindObjectsInactive.Include, FindObjectsSortMode.None).Any(h => h.id == node)) return;
+        var t = GameFlow.RoomNode(node);
+        var rs = t != null ? t.GetComponentsInChildren<Renderer>(true) : new Renderer[0];
+        if (rs.Length == 0) { Debug.LogWarning("Flow3: no room object " + node + " to make clickable"); return; }
+        var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+        var root = GameObject.Find("Hotspots");
+        var go = new GameObject("HOT_" + node);
+        if (root != null) go.transform.SetParent(root.transform, false);
+        go.transform.position = b.center;
+        var hs = go.AddComponent<Hotspot>();
+        hs.id = node; hs.label = node; hs.bounds = b; hs.hasInspect = false;
+        var box = new GameObject("ClickBox");
+        box.transform.SetParent(go.transform, false);
+        int layer = LayerMask.NameToLayer("Hotspot");
+        if (layer >= 0) box.layer = layer;
+        box.AddComponent<BoxCollider>().size = b.size + Vector3.one * 0.06f;
+        box.AddComponent<HotspotPart>().owner = hs;
+    }
+
+    // ------------------------------------------------------------------ title / ending memory
+    // j-05: the title room after an ending. The three dressings need props that do not exist yet (N11, N14, N16),
+    // so for now the state is only read and logged here; dress the room in this method when they are in.
+    public void OnTitle()
+    {
+        string e = LastEnding;
+        string state = e == "murder" ? "바닥에 찢어진 세 장" : e == "hope" ? "벽의 액자 + 아침빛" : "변화 없음";
+        Debug.Log($"Flow3 title: last ending '{e}' -> 타이틀 방 상태: {state} (자리만 잡아 둠)");
+    }
+
+    IEnumerator Finish(string ending)
+    {
+        PlayerPrefs.SetString(EndingKey, ending);
+        PlayerPrefs.Save();
+        Debug.Log("Flow3: ending " + ending);
+        flow.FadeBlack = 1f;
+        yield return new WaitForSeconds(1.5f);
+        running = false;
+        GameState.Clear();
+        UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+    }
+
+    // ------------------------------------------------------------------ the run
+    public void Begin()
+    {
+        if (running) return;
+        Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
+        StartCoroutine(Run());
+    }
+
+    IEnumerator Run()
+    {
+        running = true;
+        stepIdx = Mathf.Max(0, IndexOf(DevStart));
+        if (stepIdx > 0) FastForward(stepIdx);
+        DevStart = "";
+        while (stepIdx < table.steps.Length)
+        {
+            var s = table.steps[stepIdx];
+            if (s.sub) { stepIdx++; continue; }
+            inEnding = !Empty(s.ending) || s.id == "j-01";
+            Capture();
+            jump = null; wrongStreak = 0; hurrySaid = false; abort = false;
+            Debug.Log($"Flow3: step {KeyOf(s)} ({s.title})  intox {intox:0.00}");
+            yield return RunStep(s);
+            if (abort) { yield return Rewind(s); continue; }
+            if (!Empty(s.ending)) { yield return Finish(s.ending); yield break; }
+            if (Has("fan_tripped") && !Has("fan_fixed") && !inEnding) AddIntox(StepBump);
+            stepIdx = jump != null ? Mathf.Max(0, IndexOf(jump)) : stepIdx + 1;
+        }
+        running = false;
+    }
+
+    int IndexOf(string key)
+    {
+        if (Empty(key)) return -1;
+        for (int i = 0; i < table.steps.Length; i++) if (KeyOf(table.steps[i]) == key) return i;
+        Debug.LogWarning("Flow3: no step " + key);
+        return -1;
+    }
+
+    IEnumerator RunStep(Step s)
+    {
+        var c = new Ctx { step = s };
+        stack.Add(c);
+        var acts = s.acts ?? new Act[0];
+        for (int i = 0; i < acts.Length && !abort; i++)
+        {
+            c.act = acts[i]; c.done = false; c.late = false; c.skip = 0; c.nudge = 0; c.gesture = null;
+            yield return RunAct(c);
+            if (c.skip > 1) i += c.skip - 1;       // a wrong move that still went on (skipped the stop bath)
+        }
+        stack.Remove(c);
+    }
+
+    static bool IsInput(string how) => how == "click" || how == "rock" || how == "wind" || how == "crank" || how == "focus";
+    string TargetOf(Act a) => !Empty(a.target) && !hotIds.Contains(a.target) && !Empty(a.alt) ? a.alt : a.target;
+
+    IEnumerator RunAct(Ctx c)
+    {
+        var a = c.act;
+        string obj = !Empty(a.objective) ? a.objective : c.step.objective;
+        objectiveOff = false;
+        if (a.hold && !IsInput(a.how)) Hold(true);        // an act that waits for a click holds only after it
+        if (IsInput(a.how))
+        {
+            var pre = StartCoroutine(Prompt(c, a.before, obj));
+            c.began = Time.time;
+            c.deadline = a.within > 0 ? Time.time + a.within : 0f;
+            while (!c.done && !abort)
+            {
+                if (c.deadline > 0 && Time.time > c.deadline && !c.late) { c.late = true; GameState.Set(a.lateFlag); }
+                if (c.gesture != null) GestureTick(c); else Nudge(c);
+                yield return null;
+            }
+            StopCoroutine(pre);
+            flow.DropQueued3();
+            if (!abort)
+            {
+                if (a.hold) Hold(true);
+                wrongStreak = 0;
+                if (!Empty(a.fx)) yield return Fx(a.fx);
+                GameState.Set(a.flag);
+                yield return Play(a.after);
+            }
+        }
+        else if (a.how == "intro")
+        {
+            var caps = (a.before ?? new Line[0]).Select(l => l.t).ToArray();
+            for (int i = 0; i < 3; i++) flow.IntroCaptions3[i] = i < caps.Length ? caps[i] : null;
+            SetObjective(null);
+            yield return flow.Intro3();
+            Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
+        }
+        else if (a.how == "wait")       // real time passes; the player walks about (e-02: developer 40 s, fixer 30 s)
+        {
+            SetObjective(obj);
+            float dur = a.arg * (DevFast ? 0.1f : 1f), nextTick = 0f; bool mid = false;
+            for (float t = 0; t < dur && !abort; t += Time.deltaTime)
+            {
+                if (t >= nextTick) { nextTick += 1f; Sfx.Play("tick", 0.18f); }
+                if (!mid && t > dur * 0.5f) { mid = true; StartCoroutine(Play(a.mid)); }
+                yield return null;
+            }
+            GameState.Set(a.flag);
+            yield return Play(a.after);
+        }
+        else                            // "auto": nothing to do, the lines and effects go by
+        {
+            if (!Empty(a.fx)) yield return Fx(a.fx);
+            if (objective != obj) SetObjective(obj);
+            yield return Play(a.before);
+            GameState.Set(a.flag);
+            yield return Play(a.after);
+        }
+        if (a.hold) Hold(false);
+    }
+
+    // the thought first, then the objective at the top left (l-01: one line of words at a time)
+    IEnumerator Prompt(Ctx c, Line[] before, string obj)
+    {
+        if (objective != obj) SetObjective(null);
+        yield return Play(before);
+        SetObjective(obj);
+    }
+
+    void SetObjective(string o) { objective = o; }
+
+    // ------------------------------------------------------------------ lines
+    bool Pass(Line l)
+    {
+        if (!All(l.has, true) || !All(l.lacks, false)) return false;
+        if (l.route == "clear" && Drunk) return false;
+        if (l.route == "drunk" && !Drunk) return false;
+        if (Level < l.min) return false;
+        if (l.below > 0 && Level >= l.below) return false;
+        return true;
+    }
+
+    static bool Queued(string k) => k == "thought" || k == "mono" || k == "mom" || k == "dad" || k == "paper";
+
+    IEnumerator Play(Line[] lines)
+    {
+        if (lines == null) yield break;
+        foreach (var l in lines)
+        {
+            if (abort) yield break;
+            if (!Pass(l)) continue;
+            for (float t = 0; t < l.w && !abort; t += Time.deltaTime) yield return null;
+            if (abort) yield break;
+            if (!Empty(l.sfx)) Sfx.Play(l.sfx, l.vol > 0 ? l.vol : 1f);
+            if (!Empty(l.fx)) yield return Fx(l.fx);
+            Show(l);
+            if (Queued(l.k)) while (flow.LineBusy && !abort) yield return null;
+        }
+    }
+
+    void Show(Line l)
+    {
+        switch (l.k)
+        {
+            case "thought":
+                float sec = l.sec;
+                bool plain = l.t != "..." && !inEnding && Top != null && !Top.act.hold;
+                // k-02 (취했을 때 꼬이는 생각, 기본안 2): at 3 a twisted thought passes for half a second before the
+                // real one; at 2 the thoughts are shorter and "서둘러야 한다." follows once in a step
+                if (plain && Level >= 3)
+                {
+                    twistFlip = !twistFlip;
+                    foreach (var x in GroupOf("k-02", twistFlip ? "twist_a" : "twist_b")) flow.Line3(GameFlow.LineKind.Thought, x.t, null, x.sec);
+                    if (!lvl3Said) { lvl3Said = true; StartCoroutine(Later(6f, GroupOf("k-02", "lvl3_once"))); }
+                }
+                if (plain && Level >= 2 && sec <= 0) sec = 1.8f;
+                flow.Line3(GameFlow.LineKind.Thought, l.t, null, sec);
+                if (plain && Level == 2 && !hurrySaid) { hurrySaid = true; foreach (var x in GroupOf("k-02", "lvl2")) flow.Line3(GameFlow.LineKind.Thought, x.t, null, x.sec); }
+                break;
+            case "mono": flow.Line3(GameFlow.LineKind.Mono, l.t, null, l.sec); break;
+            case "mom": flow.Line3(GameFlow.LineKind.Named, l.t, "엄마", l.sec); break;
+            case "dad": flow.Line3(GameFlow.LineKind.Named, l.t, "아빠", l.sec); break;
+            case "paper": flow.Line3(GameFlow.LineKind.Paper, l.t, null, l.sec); break;
+            case "sound": flow.Caption(l.t, l.sec > 0 ? l.sec : 3f); break;
+            case "voice": voices.Add(new Voice { text = l.t, pos = l.pos, slot = voiceSlot++, until = l.sec < 0 ? float.MaxValue : Time.time + (l.sec > 0 ? l.sec : 2f) }); break;
+            case "news": news.Add(l.t); break;
+            case "todo": Debug.Log("Flow3: " + l.t); break;
+        }
+    }
+
+    IEnumerator Later(float seconds, Line[] lines)
+    {
+        yield return new WaitForSeconds(seconds);
+        if (!inEnding) yield return Play(lines);
+    }
+
+    Line[] GroupOf(Step s, string name)
+    {
+        var g = s != null && s.groups != null ? s.groups.FirstOrDefault(x => x.name == name) : null;
+        return g != null && g.lines != null ? g.lines : new Line[0];
+    }
+    Line[] GroupOf(string ruleId, string name) => GroupOf(table.rules.FirstOrDefault(r => r.id == ruleId), name);
+
+    // ------------------------------------------------------------------ effects named in the table
+    IEnumerator Fx(string all)
+    {
+        foreach (var raw in all.Split(','))
+        {
+            var fx = raw.Trim();
+            string arg = fx.Contains(":") ? fx.Substring(fx.IndexOf(':') + 1) : "";
+            switch (fx.Split(':')[0])
+            {
+                case "black": yield return Fade(v => flow.FadeBlack = v, flow.FadeBlack, 1f, 0.6f); break;
+                case "unblack": yield return Fade(v => flow.FadeBlack = v, flow.FadeBlack, 0f, 0.8f); break;
+                case "flash": StartCoroutine(Fade(v => flow.FlashWhite = v, 1f, 0f, 0.9f)); break;
+                case "blink": StartCoroutine(Blink()); break;
+                case "dip":       // the film dries on the line: the room goes dark once and comes back
+                    yield return Fade(v => flow.FadeBlack = v, 0f, 1f, 0.8f);
+                    yield return new WaitForSeconds(1.2f);
+                    yield return Fade(v => flow.FadeBlack = v, 1f, 0f, 0.8f);
+                    break;
+                case "shake": flow.Shake(0.35f); break;
+                case "objective_off": objectiveOff = true; break;
+                case "voices_clear": voices.Clear(); break;
+                case "flag": GameState.Set(arg); break;
+                case "unflag": GameState.Unset(arg); break;
+                case "glow": flow.GlowOn(arg, new Color(1f, 0.86f, 0.62f), 60f, 3.5f); break;
+                case "look": LookAt(arg, 0f); break;
+                case "head_sag": LookAt(null, 0.45f); break;
+                case "head_down": LookAt(null, 1.5f); break;
+                case "paper": timedPaper = table.papers.FirstOrDefault(p => p.id == arg); paperUntil = Time.time + 8f; break;
+                case "door_shut":
+                    SetObjective(null);
+                    GameState.Set("door_shut");
+                    yield return flow.ShutDoor3();
+                    flow.Switches3();
+                    break;
+                case "door_open": StartCoroutine(OpenDoor()); break;
+                case "lamp_on": case "safelight_on": case "amber": case "bulb": case "lights_off": case "lights_on": case "fan_trip": case "fan_on": case "camera_show":
+                    StateFx(fx); break;
+                case "fork":      // 15-8: the road is set by how drunk he is at this moment
+                    GameState.Set(Drunk ? "fork_drunk" : "fork_clear");
+                    Debug.Log($"Flow3: FORK intox {intox:0.00} -> {(Drunk ? "drunk (the two frames are torn)" : "clear")}");
+                    break;
+                case "after_bulb": if (Has("printed3")) jump = "j-02"; break;
+                case "decide": jump = DecideAtDoor(); break;
+                default: Debug.LogWarning("Flow3: unknown fx " + fx); break;
+            }
+        }
+    }
+
+    // effects that are only a change of state: also replayed at once when a dev start skips over them
+    void StateFx(string fx)
+    {
+        switch (fx)
+        {
+            case "door_shut": GameState.Set("door_shut"); break;
+            case "lamp_on": GameState.Set("lamp_on"); break;
+            case "safelight_on": GameState.Set("safelight_on"); break;
+            case "amber": GameState.Set("filter_amber"); break;
+            case "bulb": GameState.Set("bulb_on"); break;
+            case "lights_off": GameState.Set("lights_off"); break;
+            case "lights_on": GameState.Unset("lights_off"); break;
+            case "fan_trip": GameState.Set("fan_tripped"); break;      // from here the air gets worse
+            case "fan_on":
+                GameState.Set("fan_fixed");
+                lateFixFactor = intox >= ForkThreshold ? LateFixFallFactor : 1f;
+                Sfx.RoomTone(true);
+                break;
+            case "camera_show": { var p = GameFlow.PickableOf("P18_film_camera"); if (p != null) p.SetVisible(true); } break;
+            default: return;
+        }
+        ApplyLights();
+    }
+
+    // the light the flags ask for (also after a rewind and a dev start)
+    void ApplyLights()
+    {
+        if (!Has("door_shut")) return;        // the stairs and the open door are the intro's
+        string rig = Has("bulb_on") ? "Act3b_Bulb" : Has("lights_off") ? "Act0_Darkness" : Has("filter_amber") ? "Act2_Amber" : Has("safelight_on") ? "Act1_Red" : "Act0_Darkness";
+        if (ActRig.Current != rig) ActRig.Set(rig);
+        flow.Switches3();
+        bool lamp = Has("lamp_on") && !Has("lights_off");     // e-01: the lamp over the door goes out with the safelight
+        flow.Lamp(lamp);
+        if (!lamp) GameFlow.RigLight("InUseLamp", false);
+    }
+
+    // j-06 / j-01: the moment the door is opened (15-10)
+    string DecideAtDoor()
+    {
+        bool stay = !Has("film_torn") || (Has("fan_fixed") && intox < ForkThreshold);
+        Debug.Log($"Flow3: DOOR torn {Has("film_torn")} fan fixed {Has("fan_fixed")} intox {intox:0.00} -> {(stay ? "stay" : "murder")}");
+        return stay ? "j-06#2" : "j-01";
+    }
+
+    static IEnumerator Fade(Action<float> set, float a, float b, float sec)
+    {
+        for (float t = 0; t < 1; t += Time.deltaTime / sec) { set(Mathf.Lerp(a, b, t)); yield return null; }
+        set(b);
+    }
+
+    IEnumerator Blink()
+    {
+        flow.FadeBlack = 1f;
+        yield return new WaitForSeconds(0.3f);
+        flow.FadeBlack = 0f;
+    }
+
+    IEnumerator OpenDoor()
+    {
+        var leaf = GameFlow.RoomNode("R04_door_leaf"); var seal = GameFlow.RoomNode("R04_door_seal");
+        if (seal != null) seal.gameObject.SetActive(false);
+        if (leaf == null) yield break;
+        float a0 = leaf.localEulerAngles.y;
+        for (float t = 0; t < 1; t += Time.deltaTime / 1.2f) { leaf.localRotation = Quaternion.Euler(0f, Mathf.LerpAngle(a0, 60f, Mathf.SmoothStep(0, 1, t)), 0f); yield return null; }
+    }
+
+    // turn the head to a room object, or (node == null) let it drop by `down` metres at one metre ahead
+    void LookAt(string node, float down)
+    {
+        if (insp.Current != null) return;      // reading something up close: the view stays
+        var cam = insp.cam.transform;
+        Vector3 target;
+        if (node != null)
+        {
+            var t = GameFlow.RoomNode(node);
+            var r = t != null ? t.GetComponentInChildren<Renderer>() : null;
+            if (r == null) return;
+            target = r.bounds.center;
+        }
+        else
+        {
+            var flat = Vector3.ProjectOnPlane(cam.forward, Vector3.up);
+            if (flat.sqrMagnitude < 0.01f) flat = walker.transform.forward;
+            target = cam.position + flat.normalized - Vector3.up * down;
+        }
+        flow.TurnHead(target, 0.8f);
+    }
+
+    void Hold(bool on)
+    {
+        holding = on;
+        insp.enabled = !on;
+        walker.enabled = !on && insp.Current == null;
+    }
+
+    // ------------------------------------------------------------------ clicks (from InspectController)
+    public string LabelFor(Hotspot h)
+    {
+        if (h == null || !running) return null;
+        var l = table.labels.FirstOrDefault(x => x.id == h.id);
+        return l != null && All(l.needs, true) ? l.label : null;
+    }
+
+    // "" when a click on it does something now (it is framed in amber), null when not
+    public string ActionFor(Hotspot h)
+    {
+        if (h == null || !running || holding || LabelFor(h) == null) return null;
+        var c = Top;
+        if (c != null && c.act != null && IsInput(c.act.how) && !c.done && c.gesture == null)
+        {
+            if (h.id == TargetOf(c.act)) return "";
+            if (c.act.wrong != null && c.act.wrong.Any(w => Match(w.target, h.id))) return "";
+        }
+        if (table.extras.Any(e => e.gaze <= 0 && Match(e.target, h.id) && Ok(e))) return "";
+        return CanInspect(h) ? "" : null;
+    }
+
+    public bool CanInspect(Hotspot h) => h != null && h.hasInspect && table.papers.Any(p => p.target == h.id);
+
+    bool Ok(Extra e) => All(e.needs, true) && All(e.lacks, false);
+
+    // true: taken (InspectController does nothing more). false: it may still open a close look.
+    public bool OnClick(Hotspot h)
+    {
+        if (!running || h == null || holding) return true;
+        var c = Top;
+        if (c != null && c.act != null && IsInput(c.act.how) && !c.done && c.gesture == null)
+        {
+            if (h.id == TargetOf(c.act))
+            {
+                if (c.act.how == "click") c.done = true; else BeginGesture(c);
+                return true;
+            }
+            var w = c.act.wrong != null ? c.act.wrong.FirstOrDefault(x => Match(x.target, h.id)) : null;
+            if (w != null) { StartCoroutine(Mistake(c, w)); return true; }
+        }
+        var e = table.extras.FirstOrDefault(x => x.gaze <= 0 && Match(x.target, h.id) && Ok(x));
+        if (e == null) return !CanInspect(h);
+        if (!extraBusy) StartCoroutine(RunExtra(e));
+        return !CanInspect(h);
+    }
+
+    // things outside the step order: fixing the fan (k-05), the locked door, printing the other two frames
+    IEnumerator RunExtra(Extra e)
+    {
+        extraBusy = true;
+        GameState.Set(e.flag);
+        if (!Empty(e.fx)) yield return Fx(e.fx);
+        yield return Play(e.lines);
+        int i = IndexOf(e.call);
+        if (i >= 0 && !abort)
+        {
+            string was = objective;
+            yield return RunStep(table.steps[i]);
+            SetObjective(was);
+        }
+        extraBusy = false;
+    }
+
+    // l-04: no word says "wrong". The body answers; three in a row in one step and the step is rewound.
+    IEnumerator Mistake(Ctx c, Wrong w)
+    {
+        if (!w.free)
+        {
+            wrongStreak++;
+            AddIntox(w.intox);
+            Debug.Log($"Flow3: wrong action {wrongStreak} in {KeyOf(c.step)} (+{w.intox} intox)");
+            if (wrongStreak >= WrongsToRewind && w.skip == 0) { abort = true; yield break; }
+        }
+        yield return Play(w.lines);
+        if (!w.free)
+        {
+            if (w.lines == null || w.lines.Length == 0) yield return Play(GroupOf("l-04", "m1"));
+            if (wrongStreak == 2) yield return Play(GroupOf("l-04", "m2"));
+            yield return Play(GroupOf("l-04", "drunk"));
+            if (Level >= 2 && !k03Done) { k03Done = true; yield return Play(GroupOf("k-03", "first_mistake")); }
+        }
+        if (w.skip > 0 && !abort) { c.skip = w.skip; c.done = true; }
+    }
+
+    // the step's material is gone (all paper spoilt, the mixed chemicals poured away, the film saw light):
+    // call this from the prop logic when it exists; the step is rewound like after three wrong actions
+    public void MaterialGone() { if (running && !inEnding) abort = true; }
+
+    // ------------------------------------------------------------------ rewind (l-04, no game over)
+    void Capture()
+    {
+        snap = new Snapshot { flags = new List<string>(GameState.All), intox = intox, levelSeen = levelSeen, k03Done = k03Done, lvl3Said = lvl3Said };
+    }
+
+    IEnumerator Rewind(Step s)
+    {
+        Debug.Log("Flow3: REWIND to the start of " + KeyOf(s));
+        stack.Clear(); voices.Clear(); extraBusy = false; focusing = false;
+        flow.ClearLines3();
+        foreach (var l in GroupOf("l-04", "rewind")) if (l.k == "sound") flow.Caption(l.t, l.sec > 0 ? l.sec : 2f);
+        Hold(true);
+        yield return new WaitForSeconds(1.2f);
+        yield return Fade(v => flow.FlashWhite = v, 0f, 1f, 1.2f);      // the room bleaches like paper before the developer
+        GameState.Clear();
+        foreach (var f in snap.flags) GameState.Set(f);
+        intox = snap.intox; levelSeen = snap.levelSeen; k03Done = snap.k03Done; lvl3Said = snap.lvl3Said;
+        ApplyLights();
+        RestoreObjects(snap);
+        abort = false;
+        yield return new WaitForSeconds(0.4f);
+        yield return Fade(v => flow.FlashWhite = v, 1f, 0f, 2.6f);      // and comes up again, as it was when the step began
+        Hold(false);
+    }
+
+    // TODO(물건 상태 복원): when trays, bottles, paper and tongs have real state (ChemState), put them back here to
+    // what they were at Capture(). For now only what the flags decide is restored.
+    void RestoreObjects(Snapshot s)
+    {
+        var cam = GameFlow.PickableOf("P18_film_camera");
+        if (cam != null) cam.SetVisible(s.flags.Contains("desk_drawer_open"));
+    }
+
+    // ------------------------------------------------------------------ gestures (누른 채 좌우)
+    void BeginGesture(Ctx c)
+    {
+        c.gesture = c.act.how == "rock" ? RockDriver : c.act.how == "wind" ? WindDriver : c.act.how == "crank" ? CrankDriver : FocusDriver;
+        c.gesture.Begin(c.act.arg);
+        focusing = c.act.how == "focus";
+        Hold(true);
+        StartCoroutine(Play(GroupOf(c.step, "ev_start")));
+    }
+
+    void GestureTick(Ctx c)
+    {
+        string evs = c.gesture.Tick(PlayInput.GetAxis("Mouse X"), PlayInput.GetAxis("Mouse Y"), PlayInput.GetMouseButton(0), Time.deltaTime);
+        if (!Empty(evs))
+            foreach (var ev in evs.Split(','))
+            {
+                if (ev == "tick") { if (Time.time < lastTickCaption + 0.9f) continue; lastTickCaption = Time.time; }
+                StartCoroutine(Play(GroupOf(c.step, "ev_" + ev)));
+            }
+        if (!c.gesture.Done) return;
+        StartCoroutine(Play(GroupOf(c.step, "ev_done")));
+        c.gesture = null; focusing = false;
+        Hold(false);
+        c.done = true;
+    }
+
+    // ------------------------------------------------------------------ stuck (l-03)
+    void Nudge(Ctx c)
+    {
+        if (holding || (menu != null && menu.Paused) || insp.Current != null) { c.began += Time.deltaTime; return; }
+        float t = Time.time - c.began;
+        if (c.nudge == 0 && t > NudgeGlowAt) { c.nudge = 1; flow.GlowOn(TargetOf(c.act), new Color(1f, 0.72f, 0.42f), 40f, 8f); }
+        if (c.nudge == 1 && t > NudgeThoughtAt)
+        {
+            c.nudge = 0; c.began = Time.time;
+            var th = LastThought(c.act.before) ?? FirstThought(c.step);
+            if (th != null) flow.Line3(GameFlow.LineKind.Thought, th.t);
+        }
+    }
+    Line LastThought(Line[] ls) => ls == null ? null : ls.LastOrDefault(l => l.k == "thought" && Pass(l));
+    Line FirstThought(Step s) => (s.acts ?? new Act[0]).SelectMany(a => a.before ?? new Line[0]).FirstOrDefault(l => l.k == "thought" && Pass(l));
+
+    // ------------------------------------------------------------------ every frame
+    void AddIntox(float v) { intox = Mathf.Clamp(intox + v, 0f, MaxIntox); }
+
+    void Update()
+    {
+        if (!running) return;
+        flow.Objective3 = objectiveOff || inEnding ? null : objective;
+        if (!inEnding && Has("fan_tripped"))
+            AddIntox(Has("fan_fixed") ? -FallPerSecond * lateFixFactor * Time.deltaTime : RisePerSecond * Time.deltaTime);
+        // k-01: each stage says itself once, the first time it is reached
+        if (!inEnding && Level > levelSeen)
+        {
+            levelSeen = Level;
+            Debug.Log($"Flow3: intoxication stage {levelSeen} ({intox:0.00}) at {StepKey}");
+            StartCoroutine(Play(GroupOf("k-01", "lvl" + levelSeen)));
+            if (levelSeen == 3 && !Has("fork_clear") && !Has("fork_drunk")) StartCoroutine(Later(4f, GroupOf(table.steps.FirstOrDefault(s => s.id == "d-01"), "recall3")));
+        }
+        // the screen: darker at the edges from stage 2 (the doubled picture of k-01 comes with the art pass);
+        // while focusing, the edges open as the picture gets sharp
+        float vig = Level >= 3 ? 0.34f : Level >= 2 ? 0.24f : 0f;
+        var top = Top;
+        if (focusing && top != null && top.gesture != null) vig = Mathf.Max(vig, (1f - top.gesture.Progress) * 0.5f);
+        flow.Vignette = inEnding ? 0f : Mathf.MoveTowards(flow.Vignette, vig, Time.deltaTime * 0.6f);
+        voices.RemoveAll(v => v.until < Time.time);
+        // l-03: a safety rule is given only to who looks at the thing for a while
+        var aimed = insp.enabled && insp.Current == null ? insp.Aimed : null;
+        string id = aimed != null ? aimed.id : null;
+        if (id != gazeId) { gazeId = id; gazeSince = Time.time; }
+        else if (id != null && !extraBusy)
+        {
+            var e = table.extras.FirstOrDefault(x => x.gaze > 0 && Time.time - gazeSince > x.gaze && Match(x.target, id) && Ok(x));
+            if (e != null) StartCoroutine(RunExtra(e));
+        }
+        DevKeys();
+    }
+
+    void LateUpdate()
+    {
+        // the pause menu gives control back when it closes; a held moment keeps it
+        if (running && holding && (menu == null || !menu.Paused) && (walker.enabled || insp.enabled)) { walker.enabled = false; insp.enabled = false; }
+    }
+
+    // ------------------------------------------------------------------ drawing: voices, papers, the article
+    void OnGUI()
+    {
+        if (GameFlow.HideOverlay || !running) return;
+        float W = Screen.width, H = Screen.height;
+        GUI.depth = -5;
+        if (pen == null) pen = Resources.Load<Font>("Fonts/NanumPenScript-Regular");
+        // a paper read up close, or one glanced at for a few seconds: its words (until the papers have their own pictures)
+        Paper paper = insp.Current != null ? table.papers.FirstOrDefault(p => p.target == insp.Current.id) : Time.time < paperUntil ? timedPaper : null;
+        if (paper != null && paper.lines != null && !insp.Busy) DrawSheet(paper.lines.Select(l => (l.t, l.red)).ToList(), W, H, 0.5f);
+        if (news.Count > 0) DrawSheet(news.Select(t => (t, false)).ToList(), W, H, 0.5f);
+        // the voice that is not there: small cold words at the edges, never in the place of his own lines
+        var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Overflow, fontStyle = FontStyle.Italic };
+        foreach (var v in voices)
+        {
+            var p = VoicePos(v);
+            st.fontSize = (int)(H / (v.pos == "center2" ? 16f : v.pos == "center" ? 24f : 36f));
+            float jx = Mathf.Sin(Time.time * 23f + v.slot * 1.7f) * H * 0.0018f, jy = Mathf.Cos(Time.time * 19f + v.slot) * H * 0.0018f;
+            var r = new Rect(p.x * W - W * 0.25f + jx, p.y * H - H * 0.04f + jy, W * 0.5f, H * 0.08f);
+            GUI.color = new Color(0, 0, 0, 0.7f);
+            GUI.Label(new Rect(r.x + 2, r.y + 2, r.width, r.height), v.text, st);
+            GUI.color = new Color(0.8f, 0.86f, 0.93f, v.pos != null && v.pos.StartsWith("center") ? 1f : 0.82f);
+            GUI.Label(r, v.text, st);
+        }
+        GUI.color = Color.white;
+        if (DevHud)
+        {
+            var d = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.UpperRight, fontSize = (int)(H / 50) };
+            var c = Top;
+            string act = c != null && c.act != null ? $"{c.act.how} {TargetOf(c.act)}" : "-";
+            GUI.Label(new Rect(W * 0.4f, 4, W * 0.6f - 8, H * 0.04f),
+                $"[dev] {StepKey} | {act} | intox {intox:0.00} (L{Level}) | fan {(Has("fan_fixed") ? "fixed" : Has("fan_tripped") ? "off" : "untouched")} | {(Has("film_torn") ? "torn" : Has("printed3") ? "3 prints" : Has("fork_clear") ? "clear" : "before fork")} | last {LastEnding}", d);
+        }
+    }
+
+    static readonly Vector2[] Corners =
+    {
+        new Vector2(0.2f, 0.82f), new Vector2(0.8f, 0.2f), new Vector2(0.22f, 0.24f), new Vector2(0.78f, 0.7f),
+        new Vector2(0.5f, 0.14f), new Vector2(0.16f, 0.52f), new Vector2(0.84f, 0.46f), new Vector2(0.4f, 0.64f),
+    };
+    static Vector2 VoicePos(Voice v)
+    {
+        switch (v.pos)
+        {
+            case "right": return new Vector2(0.86f, 0.42f + (v.slot % 3) * 0.08f);
+            case "left": return new Vector2(0.14f, 0.5f);
+            case "center": return new Vector2(0.5f, 0.42f);
+            case "center2": return new Vector2(0.5f, 0.5f);
+            case "near": return new Vector2(0.72f, 0.66f);      // beside his own line (j-01: the voice ends his sentences)
+        }
+        return Corners[v.slot % Corners.Length];
+    }
+
+    static void DrawSheet(List<(string text, bool red)> lines, float W, float H, float width)
+    {
+        var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.UpperCenter, wordWrap = true, fontSize = (int)(H / 24) };
+        if (pen != null) st.font = pen;
+        float w = W * width, x = (W - w) / 2f, total = 0f;
+        var hs = lines.Select(l => st.CalcHeight(new GUIContent(l.text), w) + H * 0.008f).ToList();
+        foreach (var h in hs) total += h;
+        float y = Mathf.Max(H * 0.06f, (H * 0.8f - total) / 2f);
+        SoftUI.Shade(new Rect(x, y, w, total), 0.78f, H * 0.05f);
+        for (int i = 0; i < lines.Count; i++)
+        {
+            GUI.color = lines[i].red ? new Color(0.98f, 0.5f, 0.42f, 0.98f) : new Color(0.95f, 0.9f, 0.78f, 0.98f);
+            GUI.Label(new Rect(x, y, w, hs[i]), lines[i].text, st);
+            y += hs[i];
+        }
+        GUI.color = Color.white;
+    }
+
+    // ------------------------------------------------------------------ dev
+    static void ReadDevSwitches()
+    {
+        if (devRead) return;
+        devRead = true;
+        var args = Environment.GetCommandLineArgs();
+        for (int i = 0; i < args.Length; i++)
+        {
+            if (args[i] == "-flow3step" && i + 1 < args.Length) DevStart = args[i + 1];
+            if (args[i] == "-flow3intox" && i + 1 < args.Length && float.TryParse(args[i + 1], System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v)) DevIntox = v;
+            if (args[i] == "-flow3route" && i + 1 < args.Length) DevRoute = args[i + 1];
+            if (args[i] == "-flow3fast") DevFast = true;
+            if (args[i] == "-flow3hud") DevHud = true;
+        }
+        if (PlayerPrefs.HasKey("flow3_dev_step"))
+        {
+            DevStart = PlayerPrefs.GetString("flow3_dev_step", "");
+            DevIntox = PlayerPrefs.GetFloat("flow3_dev_intox", -1f);
+            DevRoute = PlayerPrefs.GetString("flow3_dev_route", "");
+            foreach (var k in new[] { "flow3_dev_step", "flow3_dev_intox", "flow3_dev_route" }) PlayerPrefs.DeleteKey(k);
+            PlayerPrefs.Save();
+        }
+        if (!string.IsNullOrEmpty(DevStart)) DevHud = true;
+    }
+
+    // call from a dev script: Flow3.StartAt("h-02#3", 2.4f, "") then load / start the scene
+    public static void StartAt(string stepKey, float forcedIntox = -1f, string route = "")
+    {
+        DevStart = stepKey; DevIntox = forcedIntox; DevRoute = route; DevHud = true;
+    }
+
+    IEnumerator DevAutoStart()
+    {
+        yield return new WaitForSeconds(2f);      // the light rigs warm up behind black first (GameFlow.PrewarmRigs)
+        if (flow.TitleOpen) flow.StartGame();
+    }
+
+    // the state the room would be in when the step at `idx` begins, without playing what comes before it
+    void FastForward(int idx)
+    {
+        int firstEnd = Array.FindIndex(table.steps, s => s.id.StartsWith("j-"));
+        int forkIdx = IndexOf("h-02#3");
+        int n = firstEnd >= 0 ? Mathf.Min(idx, firstEnd) : idx;
+        GameState.Set("intro_done");
+        for (int i = 0; i < n; i++)
+        {
+            var s = table.steps[i];
+            if (s.sub) continue;
+            foreach (var a in s.acts ?? new Act[0])
+            {
+                if (!Empty(a.fx)) foreach (var f in a.fx.Split(',')) StateFx(f.Trim());
+                GameState.Set(a.flag);
+            }
+            if (Has("fan_tripped")) intox += StepBump;
+        }
+        string key = KeyOf(table.steps[idx]);
+        if (forkIdx >= 0 && idx > forkIdx)
+        {
+            string route = !Empty(DevRoute) ? DevRoute : key == "j-02" ? "clear3" : key == "j-01" || key == "j-03" || DevIntox >= ForkThreshold ? "torn" : "clear";
+            if (route == "torn") { GameState.Set("fork_drunk"); GameState.Set("film_torn"); }
+            else { GameState.Set("fork_clear"); if (route == "clear3") GameState.Set("printed3"); }
+        }
+        if (DevIntox >= 0f) intox = DevIntox;
+        intox = Mathf.Clamp(intox, 0f, MaxIntox);
+        levelSeen = Level;                        // the stage lines of what was skipped are not said
+        var leaf = GameFlow.RoomNode("R04_door_leaf"); var seal = GameFlow.RoomNode("R04_door_seal");
+        bool shut = Has("door_shut");
+        if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, shut ? 0f : 80f, 0f);
+        if (seal != null) seal.gameObject.SetActive(shut);
+        if (shut) walker.PlaceAndLook(new Vector3(0.2f, 0f, -0.6f), new Vector3(2.1f, 1.3f, 0f));
+        else { ActRig.Set("Act0_Darkness"); walker.PlaceAndLook(new Vector3(-0.6f, 0f, -1.65f), new Vector3(-0.6f, 1.4f, -3f)); }
+        ApplyLights();
+        flow.Switches3();
+        flow.FadeBlack = 0f;
+        flow.SetControl(true);
+        Debug.Log($"Flow3: DEV start at {key}, intox {intox:0.00}, flags [{string.Join(",", GameState.All)}]");
+    }
+
+    void DevKeys()
+    {
+        if (!Application.isEditor && !Debug.isDebugBuild && !DevHud) return;
+        if (PlayInput.GetKeyDown(KeyCode.F6)) DevHud = !DevHud;
+        if (!DevHud) return;
+        var c = Top;
+        if (PlayInput.GetKeyDown(KeyCode.F7) && c != null && IsInput(c.act.how))      // finish what the step waits for
+        {
+            if (c.gesture != null) { c.gesture = null; focusing = false; Hold(false); }
+            c.done = true;
+        }
+        if (PlayInput.GetKeyDown(KeyCode.F8)) { intox = intox < 1f ? 1.2f : intox < 2f ? 2.3f : intox < 3f ? 3f : 0f; levelSeen = Mathf.Min(levelSeen, Level); }
+        if (PlayInput.GetKeyDown(KeyCode.F9)) { if (Has("fan_fixed")) GameState.Unset("fan_fixed"); else { GameState.Set("fan_tripped"); StateFx("fan_on"); } }
+    }
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// The four hand movements in their simplest working form. All are "hold the left button and move the mouse".
+// Mouse units are those of the "Mouse X" / "Mouse Y" axes (about 0.1 per pixel).
+
+// a tray (or the film tank) rocked from side to side: the picture comes up only while it is rocked
+public class RockGesture : IFlowGesture
+{
+    public const float SecondsForAll = 8f;        // arg 1 = this long of rocking; arg 0.6 = 60 % of it
+    float need, done; int dir;
+    public float Progress => need <= 0 ? 1f : Mathf.Clamp01(done / need);
+    public bool Done => done >= need;
+    public void Begin(float arg) { need = Mathf.Max(0.1f, arg) * SecondsForAll; done = 0; dir = 0; }
+    public string Tick(float dx, float dy, bool held, float dt)
+    {
+        if (!held || Mathf.Abs(dx) < 0.02f) return null;       // stop and it stops (no penalty)
+        done += dt;
+        int d = dx > 0 ? 1 : -1;
+        if (d == dir) return null;
+        dir = d;
+        return "tick";                                         // the liquid laps at each turn of the hand
+    }
+}
+
+// the film wound onto the reel in the dark: one notch for each change of direction; too quick and the film kinks
+public class WindGesture : IFlowGesture
+{
+    public const float MinTravel = 0.6f, MinInterval = 0.22f;
+    int need, count, dir; float travel, sinceNotch;
+    public float Progress => need <= 0 ? 1f : Mathf.Clamp01((float)count / need);
+    public bool Done => count >= need;
+    public void Begin(float arg) { need = Mathf.Max(1, Mathf.RoundToInt(arg)); count = 0; dir = 0; travel = 0; sinceNotch = 1f; }
+    public string Tick(float dx, float dy, bool held, float dt)
+    {
+        sinceNotch += dt;
+        if (!held || Mathf.Abs(dx) < 0.02f) return null;
+        int d = dx > 0 ? 1 : -1;
+        if (d == dir) { travel += Mathf.Abs(dx); return null; }
+        bool farEnough = travel >= MinTravel || dir == 0;
+        dir = d; travel = Mathf.Abs(dx);
+        if (!farEnough) return null;
+        if (sinceNotch < MinInterval) { sinceNotch = 0f; return "kink"; }
+        sinceNotch = 0f; count++;
+        return "tick";
+    }
+}
+
+// rewinding the film in the camera (c-03): drag down turns the camera over and presses the button underneath, drag
+// sideways turns the crank. Without the button the crank catches at 240 degrees; forced on for 0.8 s the film tears
+// (event "tear" -> flag film_cracked) and then winds loose. Either way the film comes out.
+public class CrankGesture : IFlowGesture
+{
+    public const float DegPerUnit = 12f, FlipTravel = 5f, JamAt = 240f, TearAfter = 0.8f;
+    float need, angle, down, jam, nextTick; bool button, jammed, torn;
+    public float Progress => need <= 0 ? 1f : Mathf.Clamp01(angle / need);
+    public bool Done => angle >= need;
+    public void Begin(float arg) { need = Mathf.Max(0.25f, arg) * 360f; angle = down = jam = 0; nextTick = 180f; button = jammed = torn = false; }
+    public string Tick(float dx, float dy, bool held, float dt)
+    {
+        if (!held) return null;
+        string ev = null;
+        if (!button && !torn)
+        {
+            down += Mathf.Max(0f, -dy);
+            if (down >= FlipTravel) { button = true; ev = "button"; }
+        }
+        float turn = Mathf.Abs(dx) * DegPerUnit;
+        if (turn <= 0.2f) return ev;
+        if (!button && !torn && angle + turn >= JamAt)
+        {
+            angle = JamAt;
+            if (!jammed) { jammed = true; return "jam"; }
+            jam += dt;
+            if (jam >= TearAfter) { torn = true; return "tear"; }
+            return ev;
+        }
+        angle += turn;
+        if (angle >= nextTick) { nextTick += 180f; ev = ev == null ? "tick" : ev + ",tick"; }
+        return ev;
+    }
+}
+
+// the enlarger's focus knob: drag to turn (both ways), the picture is sharp only near one place; a press without
+// dragging confirms. Sharp there: done. Not sharp: event "no" (a thought), try again, no penalty.
+public class FocusGesture : IFlowGesture
+{
+    public const float Target = 0.62f, Window = 0.06f, PerUnit = 0.012f;
+    float value, moved, since; bool wasHeld, armed, done;
+    public float Progress => 1f - Mathf.Clamp01(Mathf.Abs(value - Target) / 0.5f);
+    public bool Done => done;
+    public void Begin(float arg) { value = 0.15f; moved = 0; since = 0; wasHeld = true; armed = false; done = false; }
+    public string Tick(float dx, float dy, bool held, float dt)
+    {
+        since += dt;
+        string ev = null;
+        if (held)
+        {
+            if (!wasHeld) moved = 0f;
+            value = Mathf.Clamp01(value + dx * PerUnit);
+            moved += Mathf.Abs(dx);
+        }
+        else
+        {
+            if (wasHeld && armed && moved < 0.5f)              // a press that did not drag: confirm
+            {
+                if (Mathf.Abs(value - Target) <= Window) done = true; else ev = "no";
+            }
+            if (since > 0.3f) armed = true;                    // the click that began the gesture is not a confirm
+        }
+        wasHeld = held;
+        return ev;
+    }
+}

@@ -37,11 +37,45 @@ public class GameFlow : MonoBehaviour
     Texture2D endingTex;
     float endingAlpha, viewfinderClose;
 
+    // ================================================================== 3판 (2026-11-29)
+    // The one switch between the two stories. true: the new flow (Flow3.cs + Resources/Story/steps3.json) runs the
+    // game and everything of the old story in this file (Steps, OnFlag, choice events, dial, endings A/B/C) stays
+    // asleep; this script is then only the frame Flow3 draws with (title, captions, lines, objective, fades, lamp,
+    // head turn). false: the old 2판 game exactly as before. Nothing of the old flow was deleted.
+    public static bool UseFlow3 = true;
+    Flow3 flow3;
+
+    // ---- what Flow3 uses of this script
+    public enum LineKind { Mono, Thought, Named, Paper }
+    struct QLine { public string text, who; public LineKind kind; public float sec; }
+    readonly Queue<QLine> q3 = new Queue<QLine>();
+    LineKind monoKind; string monoWho;
+    public string Objective3;                               // the objective line at the top left (null: none)
+    public string[] IntroCaptions3 = new string[3];         // a-05: radio, breath, the steel door
+    public void Line3(LineKind kind, string text, string who = null, float seconds = 0f) =>
+        q3.Enqueue(new QLine { text = text, who = who, kind = kind, sec = seconds });
+    public bool LineBusy => q3.Count > 0 || monoQueue.Count > 0 || Time.time < monoUntil;
+    public void DropQueued3() => q3.Clear();                // lines not yet on screen (the one showing finishes)
+    public void ClearLines3() { q3.Clear(); monoQueue.Clear(); monoUntil = 0f; captions.Clear(); }
+    public float FadeBlack { get => fadeBlack; set => fadeBlack = value; }
+    public float FlashWhite { get => flashWhite; set => flashWhite = value; }
+    public float Vignette { get => vignette; set => vignette = value; }
+    public void Shake(float seconds) => shake = Mathf.Max(shake, seconds);
+    public void Lamp(bool on) => SetLamp(on);
+    public void Switches3() => Act0Switches();
+    public Coroutine TurnHead(Vector3 target, float seconds) => StartCoroutine(TurnHeadTo(target, seconds));
+    public IEnumerator Intro3() => Intro();
+    public IEnumerator ShutDoor3() => ShutDoor();
+    public static Transform RoomNode(string name) => FindRoom(name);
+    public static Pickable PickableOf(string id) => FindPickable(id);
+    public static void RigLight(string name, bool on) => SetRigLight(name, on);
+
     void Awake()
     {
         if (insp == null) insp = GetComponent<InspectController>();
         if (walker == null) walker = GetComponent<PlayerWalker>();
         menu = GetComponent<GameMenu>();
+        if (UseFlow3) { flow3 = GetComponent<Flow3>(); if (flow3 == null) flow3 = gameObject.AddComponent<Flow3>(); }
         // the hands-on puzzle panels (2026-11-24 퍼즐 보강) live on the player next to the flow
         if (GetComponent<MiniPuzzles>() == null) gameObject.AddComponent<MiniPuzzles>();
         if (GetComponent<MemoryScene>() == null) gameObject.AddComponent<MemoryScene>();   // 2026-11-28 memories
@@ -82,7 +116,14 @@ public class GameFlow : MonoBehaviour
         if (Time.time > monoUntil && monoQueue.Count > 0 && !MemoryScene.Playing)
         {
             monoLine = monoQueue.Dequeue();
+            monoKind = LineKind.Mono; monoWho = null;
             monoUntil = Time.time + Mathf.Clamp(1.4f + monoLine.Length * 0.09f, 2.2f, 5f);
+        }
+        else if (Time.time > monoUntil && q3.Count > 0 && !MemoryScene.Playing)   // 3판: one line at a time, in order
+        {
+            var l = q3.Dequeue();
+            monoLine = l.text; monoKind = l.kind; monoWho = l.who;
+            monoUntil = Time.time + (l.sec > 0f ? l.sec : Mathf.Clamp(1.4f + monoLine.Length * 0.09f, 2.2f, 5f));
         }
         float target = Time.time < monoUntil && !MemoryScene.Playing ? 1f : 0f;
         monoAlpha = Mathf.MoveTowards(monoAlpha, target, Time.deltaTime * 3f);
@@ -145,6 +186,7 @@ public class GameFlow : MonoBehaviour
     {
         // 2026-11-26 blind agent (no hint in 4 minutes stuck): this reset the wait on every glide back from a close look.
         // A staged moment (or a glide) now only pauses the wait
+        if (UseFlow3) return;                              // 3판: Flow3 does its own (45 s light, 75 s thought)
         if (titleOpen) { lastProgress = Time.time; return; }
         if (!walker.enabled && (insp == null || insp.Current == null)) { lastProgress += Time.deltaTime; return; }
         if (openEvent > 0 || MiniPuzzles.Open || dialOpen || negOpen || monoQueue.Count > 0 || Time.time < monoUntil) return;
@@ -221,6 +263,7 @@ public class GameFlow : MonoBehaviour
         var doorLock = FindRoom("P25_inner_lock_timer"); var doorLeaf = FindRoom("R04_door_leaf");
         if (doorLock != null && doorLeaf != null) doorLock.SetParent(doorLeaf, true);
         ShowTitle();
+        if (UseFlow3 && flow3 != null) flow3.OnTitle();
         StartCoroutine(PrewarmRigs());
         if (startOnLoad) StartGame();
     }
@@ -492,6 +535,7 @@ public class GameFlow : MonoBehaviour
         foreach (var n in TitleOff) SetRigLight(n, true);
         CalmStairs();
         Act0Switches();
+        if (UseFlow3) { flow3.Begin(); return; }           // 3판: prologue -> stairs (Intro3) -> the step table
         StartCoroutine(Intro());
     }
 
@@ -532,7 +576,7 @@ public class GameFlow : MonoBehaviour
         if (seal != null) seal.gameObject.SetActive(true);
         Sfx.Play("door_slam", 1f);
         if (introStairLight != null) { introStairLight.color = introStairColor; introStairLight.intensity = introStairI; }
-        Caption("[쾅]", 1.5f);
+        if (!UseFlow3) Caption("[쾅]", 1.5f);              // 3판 b-01: no caption on the slam
         shake = 0.25f;
     }
     IEnumerator Intro()
@@ -545,15 +589,18 @@ public class GameFlow : MonoBehaviour
         Light sl = stairLight != null ? stairLight.GetComponent<Light>() : null;
         Color slc = sl != null ? sl.color : Color.white; float sli = sl != null ? sl.intensity : 0;
         if (sl != null) { sl.color = new Color(1f, 0.78f, 0.5f); sl.intensity = 35f; }   // a weak stair bulb at night
-        // the shutter closes on the title, opens on the stairs
-        for (float t = 0; t < 1; t += Time.deltaTime / 0.25f) { fadeBlack = t; yield return null; }
+        // the shutter closes on the title, opens on the stairs (3판: the prologue already left the screen black)
+        if (fadeBlack < 1f) for (float t = 0; t < 1; t += Time.deltaTime / 0.25f) { fadeBlack = t; yield return null; }
         fadeBlack = 1;
         var keys = new[] {   // feet position, look-at (Unity coords): down the stairs, onto the landing, to the door
             (new Vector3(1.7f, 1.26f, -3.75f), new Vector3(-0.6f, 0.8f, -3.75f)),     // on the 7th step
             (new Vector3(0.45f, 0.36f, -3.75f), new Vector3(-0.6f, 1.0f, -3.2f)),     // the 2nd step
             (new Vector3(-0.6f, 0f, -3.65f), new Vector3(-0.6f, 1.05f, -3.0f)),
         };
-        walker.PlaceAndLook(keys[0].Item1, keys[0].Item2);
+        int k0 = UseFlow3 ? 1 : 0;                         // 3판 a-05: only the last steps of the stairs
+        walker.PlaceAndLook(keys[k0].Item1, keys[k0].Item2);
+        if (!UseFlow3)
+        {
         // 2026-11-28 intro (흐름_재설계 5장 인트로): the date on black - the title print's date, her anniversary - then
         // her voice (A-0): what this room asks of whoever comes in. The steps the opening then asks for are hers.
         dateCard = "2026. 5. 7";
@@ -565,11 +612,13 @@ public class GameFlow : MonoBehaviour
         if (mem != null) yield return mem.Play("a0", false);
         yield return new WaitForSeconds(0.6f);
         Caption("[2층에서 작게 들리는 TV 소리]", 4f);
+        }
+        else if (!string.IsNullOrEmpty(IntroCaptions3[0])) Caption(IntroCaptions3[0], 4f);
         for (float t = 0; t < 1; t += Time.deltaTime / 0.8f) { fadeBlack = 1 - t; yield return null; }
         fadeBlack = 0;
         bool skip = false;
         Say("intro_start");
-        for (int k = 0; k + 1 < keys.Length && !skip; k++)
+        for (int k = k0; k + 1 < keys.Length && !skip; k++)
         {
             for (float t = 0; t < 1 && !skip; t += Time.deltaTime / 2.2f)
             {
@@ -583,7 +632,14 @@ public class GameFlow : MonoBehaviour
         }
         if (!skip)
         {
-            Caption("[무거운 철문 여는 소리]", 2.5f);
+            if (UseFlow3)
+            {
+                if (!string.IsNullOrEmpty(IntroCaptions3[1])) Caption(IntroCaptions3[1], 1.6f);   // a breath at the door
+                yield return new WaitForSeconds(2.0f);
+                if (!string.IsNullOrEmpty(IntroCaptions3[2])) Caption(IntroCaptions3[2], 2.5f);
+                Sfx.Play("lever_lock", 0.7f);
+            }
+            else Caption("[무거운 철문 여는 소리]", 2.5f);
             if (seal != null) seal.gameObject.SetActive(false);
             for (float t = 0; t < 1; t += Time.deltaTime / 1.2f)
             {
@@ -611,8 +667,15 @@ public class GameFlow : MonoBehaviour
         if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, 80f, 0f);
         if (seal != null) seal.gameObject.SetActive(false);
         walker.PlaceAndLook(new Vector3(-0.6f, 0f, -1.65f), new Vector3(-0.6f, 1.4f, -3f));
-        Mutter("오늘이야.. 여기서 정하고 올라가.");
         introStairLight = sl; introStairColor = slc; introStairI = sli;
+        if (UseFlow3)                                      // 3판: no closing line, no act card; Flow3 goes on with b-01
+        {
+            Act = 0;
+            GameState.Set("intro_done");
+            SetControl(true);
+            yield break;
+        }
+        Mutter("오늘이야.. 여기서 정하고 올라가.");
         GameState.Set("intro_done");
         StartCoroutine(EnterAct(0));
     }
@@ -680,6 +743,7 @@ public class GameFlow : MonoBehaviour
 
     void OnFlag(string f)
     {
+        if (UseFlow3) return;                              // 3판: the old story's reactions stay asleep
         // only real progress restarts the hints (looking around or a wrong use is not progress)
         if (!f.StartsWith("look:") && !f.StartsWith("hint_") && f != "wrong_use" && f != "board2_early")
         {
@@ -1604,14 +1668,35 @@ public class GameFlow : MonoBehaviour
             var ms = new GUIStyle(mid) { fontSize = (int)(H / 30), wordWrap = true, alignment = TextAnchor.UpperCenter };
             // second pass against the HUD draft (hud_cmp1.jpg): a subtitle band behind the line in every view, sized
             // to the line (the words were lost over a lit tray)
-            float th = ms.CalcHeight(new GUIContent(monoLine), W * 0.8f);
+            // 3판 l-01: the kinds of words differ in shape only, with what was already here. His spoken line: the band.
+            // A thought: no band, thinner and cooler. Mother / father: the band and the name. Paper: the pen hand.
+            string shownLine = monoLine, shadowLine = monoLine;
+            var ink = new Color(0.96f, 0.94f, 0.9f, monoAlpha);
+            bool band = true;
+            if (monoKind == LineKind.Thought) { band = false; ms.fontSize = (int)(H / 33); ink = new Color(0.82f, 0.86f, 0.9f, monoAlpha * 0.92f); }
+            else if (monoKind == LineKind.Named && !string.IsNullOrEmpty(monoWho))
+            {
+                shownLine = "<color=#ffb84d>" + monoWho + "</color>   " + monoLine;
+                shadowLine = monoWho + "   " + monoLine;
+            }
+            else if (monoKind == LineKind.Paper)
+            {
+                band = false;
+                if (penFont == null) penFont = Resources.Load<Font>("Fonts/NanumPenScript-Regular");
+                if (penFont != null) { ms.font = penFont; ms.fontSize = (int)(H / 22); }
+                ink = new Color(0.95f, 0.88f, 0.72f, monoAlpha);
+            }
+            float th = ms.CalcHeight(new GUIContent(shadowLine), W * 0.8f);
             if (subBand == null) subBand = BandTex();
+            if (band)
+            {
+                GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
+                GUI.DrawTexture(new Rect(W * 0.05f, monoY - H * 0.012f, W * 0.9f, th + H * 0.024f), subBand);
+            }
             GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
-            GUI.DrawTexture(new Rect(W * 0.05f, monoY - H * 0.012f, W * 0.9f, th + H * 0.024f), subBand);
-            GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
-            GUI.Label(new Rect(W * 0.1f + 2, monoY + 2, W * 0.8f, H * 0.12f), monoLine, ms);
-            GUI.color = new Color(0.96f, 0.94f, 0.9f, monoAlpha);
-            GUI.Label(new Rect(W * 0.1f, monoY, W * 0.8f, H * 0.12f), monoLine, ms);
+            GUI.Label(new Rect(W * 0.1f + 2, monoY + 2, W * 0.8f, H * 0.12f), shadowLine, ms);
+            GUI.color = ink;
+            GUI.Label(new Rect(W * 0.1f, monoY, W * 0.8f, H * 0.12f), shownLine, new GUIStyle(ms) { richText = true });
         }
         float y = MiniPuzzles.Open ? H * 0.94f : inspecting ? H * 0.915f : H * 0.845f;
         small.wordWrap = true;
@@ -1646,7 +1731,8 @@ public class GameFlow : MonoBehaviour
     string objShown; float objAlpha, objFlash;
     void UpdateObjective()
     {
-        var want = titleOpen || !GameState.Has("intro_done") || MemoryScene.Playing ? null : CurrentObjective();
+        var want = UseFlow3 ? (titleOpen ? null : Objective3)
+                 : titleOpen || !GameState.Has("intro_done") || MemoryScene.Playing ? null : CurrentObjective();
         float dt = Time.unscaledDeltaTime;
         if (want != objShown)
         {
@@ -1677,6 +1763,7 @@ public class GameFlow : MonoBehaviour
     }
 
     // a horizontal band, solid in the middle and fading at both ends (subtitles)
+    static Font penFont;
     static Texture2D subBand;
     static Texture2D BandTex()
     {

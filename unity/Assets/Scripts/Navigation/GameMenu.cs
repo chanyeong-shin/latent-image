@@ -181,12 +181,34 @@ public class GameMenu : MonoBehaviour
         bright = Row("밝기", bright, -1f, 1.5f, (bright >= 0 ? "+" : "") + bright.ToString("0.0"), x, y, w, lab); y += rowH;
         vol = Row("음량", vol, 0f, 1f, Mathf.RoundToInt(vol * 100) + "%", x, y, w, lab); y += rowH;
         if (!Mathf.Approximately(before, sens + bright + vol)) Apply();
-        GUI.color = new Color(1, 1, 1, 0.45f);
-        var hint = new GUIStyle(lab) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 46) };
-        GUI.Label(new Rect(0, y, W, H * 0.05f), "밝기: 화면이 어두워 물건이 안 보일 때만 올리세요", hint);
+        if (GameFlow.UseFlow3)
+        {
+            // 3판 (시나리오 15-10): the ending he reached stays after the game is closed; '처음부터' forgets it and
+            // starts in a fresh room. Asked once more before it is done (the second press does it). No explaining line.
+            if (MenuItem(new Rect(W * 0.35f, y, W * 0.3f, H * 0.065f), resetAsked ? "처음부터?" : "처음부터", 98))
+            {
+                if (!resetAsked) resetAsked = true;
+                else
+                {
+                    resetAsked = false;
+                    Flow3.ForgetEnding();
+                    PlayerPrefs.Save();
+                    Time.timeScale = 1f; Paused = false; page = Page.Main;
+                    flow.BackToTitle();
+                    return;
+                }
+            }
+        }
+        else
+        {
+            GUI.color = new Color(1, 1, 1, 0.45f);
+            var hint = new GUIStyle(lab) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 46) };
+            GUI.Label(new Rect(0, y, W, H * 0.05f), "밝기: 화면이 어두워 물건이 안 보일 때만 올리세요", hint);
+        }
         GUI.color = Color.white;
-        if (MenuItem(new Rect(W * 0.35f, y + H * 0.08f, W * 0.3f, H * 0.065f), "돌아가기", 99)) { PlayerPrefs.Save(); page = Page.Main; }
+        if (MenuItem(new Rect(W * 0.35f, y + H * 0.08f, W * 0.3f, H * 0.065f), "돌아가기", 99)) { PlayerPrefs.Save(); resetAsked = false; page = Page.Main; }
     }
+    bool resetAsked;
 
     static float Row(string name, float v, float lo, float hi, string shown, float x, float y, float w, GUIStyle lab)
     {
