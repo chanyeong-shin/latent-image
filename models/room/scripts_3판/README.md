@@ -40,3 +40,28 @@ python make_sheets.py       #    묶음 그림                 → design_review
 - 움직이는 부품은 `<id>__<부품>` 이름의 자식이고 원점이 경첩·축이다. 움직임은 custom property `motion` 과 `3판_노드표.md` 에 적었다.
 - 이름 끝이 `__hidden` 이면 게임을 시작할 때 꺼 두는 것(glb 안에서는 보이는 상태).
 - 이번에 만든 것에는 custom property `gen3 = 1` 이 붙는다.
+
+## F 단계: 다듬기 (v2, 2026-11-29)
+
+손으로 만든 소품이 장난감처럼 보여 면을 늘리고 모서리를 깎고 낡은 질감을 구워 넣었다. v1 은 그대로 두고 따로 저장한다.
+
+```
+sh run.sh 05_polish.py roomB.blend roomC.blend     # 다듬기 (roomB = room_3판_v1 과 같은 파일). 묶음 id 를 뒤에 주면 그것만
+sh run.sh 06_export_v2.py                          # roomC.blend → room_layout_3_v2.glb, v1 과 이름·부모·원점 견줌
+sh run.sh verify_glb.py room_layout_3_v2.glb       # 다시 불러 확인
+sh run.sh polish_look.py roomB.blend PB            # 전 렌더 (큰 불 _w / 붉은 안전등 _r)
+sh run.sh polish_look.py roomC.blend PA            # 후 렌더
+python make_polish_sheets.py                       # design_review/research/방_3판/다듬기_전후_NN.jpg, 방_전체_v2.jpg
+```
+
+손으로 복사: `roomC.blend` → `models/room/room_3판_v2.blend`, `room_layout_3_v2.glb` → `models/room/room_layout_3판_v2.glb` (유니티 쪽 교체는 따로).
+
+| 파일 | 하는 일 |
+| --- | --- |
+| `polish_lib.py` | 낡은 질감 노드 묶음 `POL_WEAR`(노이즈 얼룩·틈 때·모서리 닳음·녹·먼지·흘러내린 자국·긁힘·가죽결·나뭇결), 재질 사전 `PRESETS`, 모서리 베벨, 굽기(Cycles CPU, 색 / 거칠기·금속 / 노멀), 구운 재질 `pol_<묶음>` |
+| `polish_geo.py` | 병·뚜껑·실린더를 72각으로 다시 돌려 만들기(속벽·입술·나사산), 차단기 레버, 카메라 디테일 |
+| `05_polish.py` | 묶음 표(G): 어떤 노드를 한 장(256~1024)에 굽는지, 같은 모양(병 3개·트레이 4개 등)은 한 번 구워 나눠 씀 |
+| `06_export_v2.py`, `polish_look.py`, `make_polish_sheets.py` | 내보내기·확인 렌더·묶음 그림 |
+
+- 종이 재질 칸(T08_label/tape, T09, T10, N13 …)과 `g3_glow_dot`, `P10_tip_N`, `P11_marks`, 액체 재질은 굽지 않고 그대로 둔다. 구운 면의 UV 만 새로 편다.
+- 크기가 바뀐 것: 병의 테이프 칸(5.1~5.5 x 1.9 → 6.6 x 3.8cm, 조색액 병은 6.6 x 3.2), 차단기 레버(길이 2.6 → 3.0cm).

@@ -5,7 +5,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib3 import *
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=os.path.join(W, "room_layout_3.glb"))
+GLB = args()[0] if args() else "room_layout_3.glb"          # v2 확인: sh run.sh verify_glb.py room_layout_3_v2.glb
+bpy.ops.import_scene.gltf(filepath=os.path.join(W, GLB))
 objs = list(bpy.data.objects)
 names = [o.name for o in objs]
 print("glb objects", len(objs), "mesh", len([o for o in objs if o.type == "MESH"]), "lights", len([o for o in objs if o.type == "LIGHT"]))
@@ -31,5 +32,5 @@ for nm, pos, tgt in (("se", (1.95, -2.7, 1.6), (-1, 1.5, 1.1)), ("nw", (-1.3, 2.
     cam.data.lens = 15
     look(cam, pos, tgt)
     pt.location = (pos[0], pos[1], pos[2] + 0.15)
-    render(os.path.join(OUT, "glb_%s.jpg" % nm))
+    render(os.path.join(OUT, "glb%s_%s.jpg" % ("_v2" if "v2" in GLB else "", nm)))
 print("VERIFY DONE")
