@@ -1,0 +1,39 @@
+0.0	-	0.00	cmd	wait 7
+2.0	e-01/0	0.40	STEP	e-01
+2.6	e-01/0	0.40	line:Thought	필름은 안전등 빛에도 타 버린다. 불을 끄고 감아야 한다.
+6.9	e-01/0	0.41	objective	불을 끄고 필름을 릴에 감기
+7.0	e-01/0	0.41	cmd	shot devstart_prefs
+7.0	e-01/0	0.41	shot	001_e-01_devstart_prefs.png
+7.0	e-01/0	0.41	cmd	opt wind=fast
+7.0	e-01/0	0.41	cmd	auto e-02
+7.1	e-01/0	0.41	shot	002_e-01_say.png
+7.9	e-01/0	0.41	aim	F14_safelight from (1.1,0.4) dist 1.20 pitch -21 -> aimed F14_safelight label '안전등' action True
+8.3	e-01/0	0.41	shot	003_e-01_aim_F14_safelight.png
+8.4	e-01/0	0.41	caption	[딸깍]
+9.4	e-01/1	0.41	shot	004_e-01_did_F14_safelight.png
+10.3	e-01/1	0.41	aim	P12_dev_tank from (1.1,-1.0) dist 1.20 pitch 30 -> aimed P12_dev_tank label '현상 탱크' action True
+10.6	e-01/1	0.41	shot	005_e-01_aim_P12_dev_tank.png
+10.7	e-01/1	0.41	caption	[사르륵]
+10.8	e-01/1	0.41	caption	[드륵]
+10.9	e-01/1	0.41	line:Thought	필름이 꺾이는 소리다. 천천히 감아야 한다.
+10.9	e-01/1	0.41	caption	[끽]
+11.9	e-01/1	0.41	shot	006_e-01_say.png
+13.1	e-01/1	0.42	caption	[드륵]
+14.2	e-01/1	0.42	caption	[드륵]
+14.9	e-01/1	0.42	shot	007_e-01_gesture_wind.png
+15.2	e-01/1	0.42	caption	[드륵]
+16.3	e-01/1	0.42	caption	[드륵]
+16.6	e-01/1	0.42	gesture	wind finished in 6.0 s, 947 frames, 298 axis units (~2978 px)
+16.7	e-01/1	0.42	caption	[드륵.. 탁]
+17.7	e-01/1	0.42	shot	008_e-01_did_P12_dev_tank.png
+18.1	e-01/1	0.42	caption	[철컥]
+18.9	e-01/1	0.43	line:Thought	뚜껑이 잠겼다. 이제 불을 켜도 된다.
+19.8	e-01/1	0.43	shot	009_e-01_say.png
+23.0	e-01/2	0.43	aim	F14_safelight from (1.1,0.4) dist 1.20 pitch -21 -> aimed F14_safelight label '안전등' action True
+23.4	e-01/2	0.43	shot	010_e-01_aim_F14_safelight.png
+23.4	e-01/2	0.43	caption	[딸깍]
+24.5	e-01/2	0.43	shot	011_e-01_did_F14_safelight.png
+24.6	e-01/2	0.43	line:Mono	엄마는 이걸 눈 감고도 했었지.
+25.6	e-01/2	0.44	shot	012_e-01_say.png
+27.6	e-02/0	0.57	state	auto reached e-02 at e-02
+27.6	e-02/0	0.57	cmd	DONE

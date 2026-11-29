@@ -1,0 +1,46 @@
+0.0	-	0.00	cmd	wait 6
+5.9	j-06/0	0.21	cmd	key F6
+5.9	j-06/0	0.21	line:Mono	엄마처럼은 못 뽑았어. 그래도 웃고 있네.
+5.9	j-06/0	0.21	STEP	j-06
+6.0	j-06/0	0.21	cmd	wait 0.3
+6.3	j-06/0	0.21	cmd	shot hud
+6.3	j-06/0	0.21	shot	001_j-06_hud.png
+6.3	j-06/0	0.21	cmd	key F8
+6.3	j-06/0	1.20	cmd	key F9
+6.3	j-06/0	1.20	caption	[숨소리가 조금 커진다]
+6.3	j-06/0	1.20	cmd	wait 0.3
+6.6	j-06/0	1.20	cmd	shot hud_f8_f9
+6.7	j-06/0	1.20	shot	002_j-06_hud_f8_f9.png
+6.7	j-06/0	1.20	cmd	wait 6
+7.2	j-06/0	1.19	line:Mono	냄새가 좀 나네.
+10.7	j-06/0	1.17	line:Thought	뽑지 않은 필름 두 칸이 확대기에 그대로 끼워져 있다.
+12.7	j-06/0	1.15	cmd	key F7
+12.7	j-06/0	1.15	cmd	wait 3
+12.7	j-06#2/0	1.15	STEP	j-06#2
+12.7	j-06#2/0	1.15	caption	[철컥]
+14.8	j-06#2/0	1.15	line:Thought	찬 공기가 들어온다. 숨이 편해진다.
+15.7	j-06#2/0	1.15	cmd	shot door_open
+15.7	j-06#2/0	1.15	shot	003_j-06p2_door_open.png
+15.7	j-06#2/0	1.15	cmd	wait 2
+17.7	j-06#2/0	1.15	cmd	shot door_open2
+17.8	j-06#2/0	1.15	shot	004_j-06p2_door_open2.png
+17.8	j-06#2/0	1.15	cmd	auto end
+17.8	j-06#2/0	1.15	shot	005_j-06p2_say.png
+19.4	j-06#2/0	1.15	caption	[계단을 올라가는 발소리]
+22.8	j-06#2/0	1.15	caption	[위층에서 라디오 소리가 새어 나온다]
+24.3	j-06#2/0	1.15	line:Thought	아빠 방에는 불이 켜져 있다.
+25.2	j-06#2/0	1.15	shot	006_j-06p2_say.png
+27.1	j-06#2/0	1.15	line:Thought	...
+28.1	j-06#2/0	1.15	shot	007_j-06p2_say.png
+30.4	j-06#2/0	1.15	line:Thought	변한 것은 없다. 내일도 오늘 같을 것이다.
+31.3	j-06#2/0	1.15	shot	008_j-06p2_say.png
+37.7	-	0.00	STEP	
+37.7	-	0.00	state	auto reached end at 
+37.7	-	0.00	cmd	title
+40.7	-	0.00	state	title open True, remembered ending 'stay'
+40.7	-	0.00	shot	009_x_title.png
+40.7	-	0.00	cmd	DONE
+0.0	-	0.00	cmd	wait 0.5
+0.2	-	0.00	cmd	shot settings_page
+0.2	-	0.00	shot	001_x_settings_page.png
+0.2	-	0.00	cmd	DONE
