@@ -1,0 +1,37 @@
+{
+ "2": {
+  "name": "독일어 낭독 (옛 라디오 처리)",
+  "desc": "푸시킨 단편 독일어 낭독. 남자 목소리가 차분히 읽는다.",
+  "url": "https://archive.org/details/ausgewahlte_erzahlungen_puschkin_1505_librivox",
+  "license": "퍼블릭 도메인(LibriVox)",
+  "seconds": 29.0
+ },
+ "3": {
+  "name": "프랑스어 낭독 (옛 라디오 처리)",
+  "desc": "라퐁텐 우화 프랑스어 낭독.",
+  "url": "https://archive.org/details/fables_lafontaine_02_librivox",
+  "license": "퍼블릭 도메인(LibriVox)",
+  "seconds": 29.0
+ },
+ "4": {
+  "name": "독일 라디오 방송 목소리",
+  "desc": "실제 독일 라디오의 진행자 목소리(짧아서 18초 반복).",
+  "url": "https://freesound.org/s/436431/",
+  "license": "CC0",
+  "seconds": 17.0
+ },
+ "5": {
+  "name": "아랍어 확성기·라디오 목소리",
+  "desc": "모로코 시장의 라디오·확성기 말소리. 거리 소리가 조금 섞임.",
+  "url": "https://freesound.org/s/451098/",
+  "license": "CC0",
+  "seconds": 29.0
+ },
+ "6": {
+  "name": "공장에서 틀어 둔 옛 라디오",
+  "desc": "스리랑카 재봉 공장의 낡은 라디오(음악과 말이 섞임, 15초 반복).",
+  "url": "https://freesound.org/s/423446/",
+  "license": "CC0",
+  "seconds": 14.5
+ }
+}

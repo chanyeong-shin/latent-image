@@ -363,6 +363,7 @@ public class GameFlow : MonoBehaviour
     // comes up like a print in the developer -> 3.6 s the title darkens last (2 s) -> 4.4 s the sub-title -> 5.0 s
     // the three menu lines. 'Start': a red cast for 0.4 s, then down to black in 1.2 s (no shutter sound).
     float titleShownAt = float.MaxValue; bool starting3;
+    public bool TitleMusicOn => titleOpen && !starting3;
     float TitleT => Time.unscaledTime - titleShownAt;
     // 2026-11-30 (user: "타이틀 선택했을 때 색감도 다름"): the 시안 lays its red (#ff3020, 0.5) with CSS multiply over
     // the night's blue cast, so the room turns a dim brown-red and stays readable (menu included) until the black.
@@ -630,7 +631,11 @@ public class GameFlow : MonoBehaviour
         var leaf = FindRoom("R04_door_leaf");
         var seal = FindRoom("R04_door_seal");
         float a0 = leaf != null ? leaf.localEulerAngles.y : 0f;
-        for (float t = 0; t < 1; t += Time.deltaTime / 0.6f)
+        if (a0 > 180f) a0 -= 360f;
+        // 2026-11-30: the door is no longer swung nearly shut first (b-01 door_drift is gone), so it comes from wide open
+        // in one pull: a little longer for the heavy leaf, faster as it comes
+        float dur = Mathf.Abs(a0) > 30f ? 0.85f : 0.6f;
+        for (float t = 0; t < 1; t += Time.deltaTime / dur)
         {
             if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, Mathf.Lerp(a0, 0f, t * t), 0f);
             yield return null;

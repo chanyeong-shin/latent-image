@@ -1,0 +1,837 @@
+{
+ "dinner_spoon_bowl": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/freemaster2/sounds/487211/"
+  ],
+  "titles": [
+   "Dropping a spoon in a bowl"
+  ],
+  "seconds": 0.75,
+  "loop": false
+ },
+ "glass_down": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/Brokenphono/sounds/344398/"
+  ],
+  "titles": [
+   "Glass_Lid_001.wav"
+  ],
+  "seconds": 1.0,
+  "loop": false
+ },
+ "chair_drag": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/tlcolbe/sounds/406705/"
+  ],
+  "titles": [
+   "Kids chair against floor_less drag.wav"
+  ],
+  "seconds": 1.03,
+  "loop": false
+ },
+ "breath_out": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/Drkvixn91/sounds/318091/"
+  ],
+  "titles": [
+   "Sigh_5_Male"
+  ],
+  "seconds": 2.35,
+  "loop": false
+ },
+ "door_open_heavy": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/gecop/sounds/525019/"
+  ],
+  "titles": [
+   "door iron.wav"
+  ],
+  "seconds": 5.29,
+  "loop": false
+ },
+ "steps_stairs_self": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/Anthousai/sounds/398783/"
+  ],
+  "titles": [
+   "footsteps - wood stairs 03.wav"
+  ],
+  "seconds": 3.71,
+  "loop": false
+ },
+ "shutter_3": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/yfjesse/sounds/579883/"
+  ],
+  "titles": [
+   "Pentax K1000 Camera Shutter.wav"
+  ],
+  "seconds": 0.29,
+  "loop": false
+ },
+ "door_thud": {
+  "picked": [
+   5
+  ],
+  "from": [
+   "https://freesound.org/people/PostProdDog/sounds/537824/"
+  ],
+  "titles": [
+   "door close"
+  ],
+  "seconds": 0.9,
+  "loop": false
+ },
+ "lamp_buzz_on": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/Qvantor/sounds/881763/"
+  ],
+  "titles": [
+   "Fluorescent Light Flicker On"
+  ],
+  "seconds": 3.39,
+  "loop": false
+ },
+ "lamp_tick": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/bassmosphere/sounds/384701/"
+  ],
+  "titles": [
+   "Relay and loud click"
+  ],
+  "seconds": 0.54,
+  "loop": false
+ },
+ "switch_click": {
+  "picked": [
+   5
+  ],
+  "from": [
+   "https://freesound.org/people/SpaceJoe/sounds/484082/"
+  ],
+  "titles": [
+   "Switch - 7.wav"
+  ],
+  "seconds": 0.3,
+  "loop": false
+ },
+ "fan_rattle_stop": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/greatsoundstube/sounds/630555/"
+  ],
+  "titles": [
+   "Extractor fan turn on.wav"
+  ],
+  "seconds": 9.31,
+  "loop": false
+ },
+ "breaker_trip": {
+  "picked": [
+   5
+  ],
+  "from": [
+   "https://freesound.org/people/sribubba/sounds/130152/"
+  ],
+  "titles": [
+   "Circuit Breaker 1 SP.wav"
+  ],
+  "seconds": 0.54,
+  "loop": false
+ },
+ "bolt_lock": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/Vrymaa/sounds/734641/"
+  ],
+  "titles": [
+   "Lock - strong door"
+  ],
+  "seconds": 1.1,
+  "loop": false
+ },
+ "door_slam_3": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/kyles/sounds/406197/"
+  ],
+  "titles": [
+   "door metal big heavy close kinda slam thud echo offmic.wav"
+  ],
+  "seconds": 2.87,
+  "loop": false
+ },
+ "drawer_locked": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/vestibule-door/sounds/669058/"
+  ],
+  "titles": [
+   "drawer handle tried.wav"
+  ],
+  "seconds": 0.62,
+  "loop": false
+ },
+ "drawer_open": {
+  "picked": [
+   5
+  ],
+  "from": [
+   "https://freesound.org/people/qubodup/sounds/752216/"
+  ],
+  "titles": [
+   "Sliding Squeaking Drawer Soft Opening"
+  ],
+  "seconds": 2.09,
+  "loop": false
+ },
+ "key_pickup": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/WeeJee_vdH/sounds/267711/"
+  ],
+  "titles": [
+   "Picking Up Keys"
+  ],
+  "seconds": 1.09,
+  "loop": false
+ },
+ "key_unlock": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/baidonovan/sounds/187341/"
+  ],
+  "titles": [
+   "Unlocking Door with Key.wav"
+  ],
+  "seconds": 0.8,
+  "loop": false
+ },
+ "tank_lid_open": {
+  "picked": [
+   2,
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/InMotionAudio/sounds/661379/",
+   "https://freesound.org/people/PixaPexelAudio/sounds/674977/"
+  ],
+  "titles": [
+   "OBJCont_WhiskeyBottle01_InMotionAudio_FREESampleSunday.wav",
+   "Coffee Jar Open.wav"
+  ],
+  "seconds": 2.93,
+  "loop": false
+ },
+ "rewind_button": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/_stubb/sounds/406618/"
+  ],
+  "titles": [
+   "Camera Button_Depress_Near_mono.wav"
+  ],
+  "seconds": 0.35,
+  "loop": false
+ },
+ "rewind_done": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/Alexsani/sounds/117280/"
+  ],
+  "titles": [
+   "front tick.wav"
+  ],
+  "seconds": 0.29,
+  "loop": false
+ },
+ "rewind_stuck": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/uwesoundboiz/sounds/109831/"
+  ],
+  "titles": [
+   "TubeSqueak09_NTG3.wav"
+  ],
+  "seconds": 0.71,
+  "loop": false
+ },
+ "film_rip_in_camera": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/13GPanska_Langerova_Lucie/sounds/378298/"
+  ],
+  "titles": [
+   "tearing of tape.wav"
+  ],
+  "seconds": 2.42,
+  "loop": false
+ },
+ "camera_back_open": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/Anthousai/sounds/337175/"
+  ],
+  "titles": [
+   "pentax me - film wind - closed 02.wav"
+  ],
+  "seconds": 1.88,
+  "loop": false
+ },
+ "bottle_cap": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/PixaPexelAudio/sounds/674983/"
+  ],
+  "titles": [
+   "Small Bottle Cap Dropped.wav"
+  ],
+  "seconds": 0.61,
+  "loop": false
+ },
+ "cough": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/SoundDesignForYou/sounds/646656/"
+  ],
+  "titles": [
+   "Male Cough [7]"
+  ],
+  "seconds": 1.47,
+  "loop": false
+ },
+ "cough_double": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/qubodup/sounds/743360/"
+  ],
+  "titles": [
+   "Strong Double Cough"
+  ],
+  "seconds": 1.04,
+  "loop": false
+ },
+ "tank_lid_lock": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/sophiehall3535/sounds/248032/"
+  ],
+  "titles": [
+   "Jar Closing.wav"
+  ],
+  "seconds": 0.34,
+  "loop": false
+ },
+ "reel_wind": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/paulprit/sounds/507068/"
+  ],
+  "titles": [
+   "Angel Fly Fish Reel Fast Wind_1.wav"
+  ],
+  "seconds": 2.17,
+  "loop": false
+ },
+ "reel_kink": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/Reitanna/sounds/332672/"
+  ],
+  "titles": [
+   "plastic squeak8.wav"
+  ],
+  "seconds": 0.72,
+  "loop": false
+ },
+ "reel_end": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/jameswrowles/sounds/437227/"
+  ],
+  "titles": [
+   "Insert key release locking pin then ratchet.wav"
+  ],
+  "seconds": 0.83,
+  "loop": false
+ },
+ "film_pull": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/ekfink/sounds/235501/"
+  ],
+  "titles": [
+   "masking tape_pull and tear_short.wav"
+  ],
+  "seconds": 1.41,
+  "loop": false
+ },
+ "timer_wind": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/zharvill/sounds/721826/"
+  ],
+  "titles": [
+   "Kitchen Timer"
+  ],
+  "seconds": 2.49,
+  "loop": false
+ },
+ "timer_tick_loop": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/dawidwmika/sounds/372515/"
+  ],
+  "titles": [
+   "kitchen timer ticking"
+  ],
+  "seconds": 9.8,
+  "loop": true
+ },
+ "timer_bell": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/JulesV4/sounds/615949/"
+  ],
+  "titles": [
+   "Ding Effect.wav"
+  ],
+  "seconds": 0.86,
+  "loop": false
+ },
+ "pour_in": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/shakala1/sounds/116396/"
+  ],
+  "titles": [
+   "liquid-pour.mp3"
+  ],
+  "seconds": 1.95,
+  "loop": false
+ },
+ "pour_out": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/canberries4/sounds/868106/"
+  ],
+  "titles": [
+   "pour_1"
+  ],
+  "seconds": 0.52,
+  "loop": false
+ },
+ "lightbox_ting": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/ValentinPetiteau/sounds/610392/"
+  ],
+  "titles": [
+   "Fingers nails on glass bottle - tap.wav"
+  ],
+  "seconds": 0.53,
+  "loop": false
+ },
+ "filter_slot": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/KieranKeegan/sounds/418230/"
+  ],
+  "titles": [
+   "Slot in"
+  ],
+  "seconds": 0.37,
+  "loop": false
+ },
+ "film_carrier": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/WasabiWielder/sounds/323375/"
+  ],
+  "titles": [
+   "Metal Flick 3"
+  ],
+  "seconds": 0.92,
+  "loop": false
+ },
+ "focus_turn": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/deleted_user_3137935/sounds/232763/"
+  ],
+  "titles": [
+   "knob_1.wav"
+  ],
+  "seconds": 0.49,
+  "loop": false
+ },
+ "focus_click": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/JonnyRuss01/sounds/478196/"
+  ],
+  "titles": [
+   "Click_2.wav"
+  ],
+  "seconds": 0.38,
+  "loop": false
+ },
+ "enlarger_on": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/funkysandwich/sounds/870283/"
+  ],
+  "titles": [
+   "light_switch04"
+  ],
+  "seconds": 0.23,
+  "loop": false
+ },
+ "tray_slosh": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/alegemaate/sounds/667272/"
+  ],
+  "titles": [
+   "Bottle Slosh"
+  ],
+  "seconds": 0.66,
+  "loop": false
+ },
+ "tray_slosh_loop": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/simeonradivoev/sounds/804497/"
+  ],
+  "titles": [
+   "Metal Water Bottle Sloshes"
+  ],
+  "seconds": 9.36,
+  "loop": true
+ },
+ "bolt_rattle": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/BenjaminNelan/sounds/321087/"
+  ],
+  "titles": [
+   "Door Locked"
+  ],
+  "seconds": 0.62,
+  "loop": false
+ },
+ "knock3": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/jankooiker/sounds/237937/"
+  ],
+  "titles": [
+   "Knock on door"
+  ],
+  "seconds": 0.71,
+  "loop": false
+ },
+ "knock2": {
+  "picked": [
+   5
+  ],
+  "from": [
+   "https://freesound.org/people/Flem0527/sounds/629987/"
+  ],
+  "titles": [
+   "Knocking on Wood Door (1)"
+  ],
+  "seconds": 0.59,
+  "loop": false
+ },
+ "steps_stairs_down": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/mistorcaveman/sounds/154709/"
+  ],
+  "titles": [
+   "WALKING_DOWNSTAIRS_1-2.aif"
+  ],
+  "seconds": 3.48,
+  "loop": false
+ },
+ "steps_stairs_up": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/wlabarron/sounds/451238/"
+  ],
+  "titles": [
+   "Thumping/walking from upstairs"
+  ],
+  "seconds": 4.12,
+  "loop": false
+ },
+ "steps_above_3": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/musicboy9000/sounds/232824/"
+  ],
+  "titles": [
+   "sound 12 - walking upstairs.mp3"
+  ],
+  "seconds": 3.56,
+  "loop": false
+ },
+ "pull_cord": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/kyles/sounds/637662/"
+  ],
+  "titles": [
+   "light bulb string pull switch.flac"
+  ],
+  "seconds": 1.2,
+  "loop": false
+ },
+ "photo_tear": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/adamdavidsmith/sounds/877174/"
+  ],
+  "titles": [
+   "Paper Tear"
+  ],
+  "seconds": 1.15,
+  "loop": false
+ },
+ "door_unlock_open": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/kyles/sounds/637478/"
+  ],
+  "titles": [
+   "door metal institutional int open separate latch left creak right.flac"
+  ],
+  "seconds": 2.49,
+  "loop": false
+ },
+ "newspaper": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/rambler52/sounds/332112/"
+  ],
+  "titles": [
+   "newspaper_open_point.wav"
+  ],
+  "seconds": 3.42,
+  "loop": false
+ },
+ "breath_loop_1": {
+  "picked": [
+   4
+  ],
+  "from": [
+   "https://freesound.org/people/BehanSean/sounds/422342/"
+  ],
+  "titles": [
+   "heavy breathing.wav"
+  ],
+  "seconds": 1.44,
+  "loop": true
+ },
+ "breath_loop_2": {
+  "picked": [
+   5
+  ],
+  "from": [
+   "https://freesound.org/people/jcdeegs123/sounds/757113/"
+  ],
+  "titles": [
+   "Heavy Breathing"
+  ],
+  "seconds": 19.4,
+  "loop": true
+ },
+ "breath_loop_3": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/drewsimko/sounds/682884/"
+  ],
+  "titles": [
+   "Shaky_Breaths.wav"
+  ],
+  "seconds": 5.26,
+  "loop": true
+ },
+ "breaker_on": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/Syndicate12/sounds/141581/"
+  ],
+  "titles": [
+   "Fuse Box (klick)"
+  ],
+  "seconds": 0.47,
+  "loop": false
+ },
+ "fan_start": {
+  "picked": [
+   5
+  ],
+  "from": [
+   "https://freesound.org/people/Jordy_soap/sounds/876477/"
+  ],
+  "titles": [
+   "Air conditioner start up"
+  ],
+  "seconds": 5.68,
+  "loop": false
+ },
+ "fan_loop": {
+  "picked": [
+   3
+  ],
+  "from": [
+   "https://freesound.org/people/jgxxx/sounds/704393/"
+  ],
+  "titles": [
+   "Fan looping.wav"
+  ],
+  "seconds": 19.4,
+  "loop": true
+ },
+ "dust_fall": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/Wagna/sounds/326303/"
+  ],
+  "titles": [
+   "sandfall1.wav"
+  ],
+  "seconds": 3.81,
+  "loop": false
+ },
+ "paper_rustle": {
+  "picked": [
+   2
+  ],
+  "from": [
+   "https://freesound.org/people/BenjaminNelan/sounds/353125/"
+  ],
+  "titles": [
+   "Paper Rustle"
+  ],
+  "seconds": 0.87,
+  "loop": false
+ }
+}

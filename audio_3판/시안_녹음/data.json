@@ -28,17 +28,37 @@
     },
     {
      "n": 2,
-     "name": "녹음: websdr shortwave am radio weird recording snippet",
-     "desc": "올린 사람 TimLwry · 원본 20.0초 · 내려받기 234회, 별점 4.9 · CC0(자유 사용)\n찾은 말: radio music",
-     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/TimLwry/sounds/697581/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+     "name": "독일어 낭독 (옛 라디오 처리)",
+     "desc": "푸시킨 단편 독일어 낭독. 남자 목소리가 차분히 읽는다. 29초 반복. 퍼블릭 도메인(LibriVox).\n옛 라디오처럼 다듬음(좁은 대역, 지직거림, 웅웅거림). 게임에서는 위층에서 들리게 더 먹먹하게 깎아 작게 깐다.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://archive.org/details/ausgewahlte_erzahlungen_puschkin_1505_librivox\" target=\"_blank\" rel=\"noopener\">원본 보기</a></div>"
     },
     {
      "n": 3,
-     "name": "녹음: radio receiver short scrolling",
-     "desc": "올린 사람 Fonografus · 원본 11.0초 · 내려받기 131회, 별점 3.4 · CC0(자유 사용)\n찾은 말: old radio",
-     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/people/Fonografus/sounds/875569/\" target=\"_blank\" rel=\"noopener\">Freesound에서 원본 보기</a></div>"
+     "name": "프랑스어 낭독 (옛 라디오 처리)",
+     "desc": "라퐁텐 우화 프랑스어 낭독. 29초 반복. 퍼블릭 도메인(LibriVox).\n옛 라디오처럼 다듬음(좁은 대역, 지직거림, 웅웅거림). 게임에서는 위층에서 들리게 더 먹먹하게 깎아 작게 깐다.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://archive.org/details/fables_lafontaine_02_librivox\" target=\"_blank\" rel=\"noopener\">원본 보기</a></div>"
+    },
+    {
+     "n": 4,
+     "name": "독일 라디오 방송 목소리",
+     "desc": "실제 독일 라디오의 진행자 목소리(짧아서 18초 반복). 17초 반복. CC0.\n옛 라디오처럼 다듬음(좁은 대역, 지직거림, 웅웅거림). 게임에서는 위층에서 들리게 더 먹먹하게 깎아 작게 깐다.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/s/436431/\" target=\"_blank\" rel=\"noopener\">원본 보기</a></div>"
+    },
+    {
+     "n": 5,
+     "name": "아랍어 확성기·라디오 목소리",
+     "desc": "모로코 시장의 라디오·확성기 말소리. 거리 소리가 조금 섞임. 29초 반복. CC0.\n옛 라디오처럼 다듬음(좁은 대역, 지직거림, 웅웅거림). 게임에서는 위층에서 들리게 더 먹먹하게 깎아 작게 깐다.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/s/451098/\" target=\"_blank\" rel=\"noopener\">원본 보기</a></div>"
+    },
+    {
+     "n": 6,
+     "name": "공장에서 틀어 둔 옛 라디오",
+     "desc": "스리랑카 재봉 공장의 낡은 라디오(음악과 말이 섞임, 15초 반복). 14초 반복. CC0.\n옛 라디오처럼 다듬음(좁은 대역, 지직거림, 웅웅거림). 게임에서는 위층에서 들리게 더 먹먹하게 깎아 작게 깐다.",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_6.mp3\" style=\"width:100%;max-width:520px\"></audio><div style=\"font-size:13px;margin-top:4px\"><a href=\"https://freesound.org/s/423446/\" target=\"_blank\" rel=\"noopener\">원본 보기</a></div>"
     }
-   ]
+   ],
+   "rev": 2,
+   "revnote": "코멘트대로 외국어 말소리로 다시 찾았어요. 옛 외국어 방송 CC0 녹음이 거의 없어 퍼블릭 도메인 낭독(독일어·프랑스어)을 옛 라디오처럼 다듬은 것도 넣었어요."
   },
   {
    "id": "dinner_spoon_bowl",
@@ -3173,5 +3193,5 @@
   }
  ],
  "rev": 2,
- "revnote": "지금 효과음 자체가 마음에 안 드신다고 해서, 합성음 변형 대신 실제 녹음(Freesound CC0)을 찾아 왔어요."
+ "revnote": "고르신 효과음 71개는 게임에 넣었어요. 위층 라디오만 외국어 말소리 후보로 다시 골라 주세요."
 }

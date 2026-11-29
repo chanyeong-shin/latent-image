@@ -428,6 +428,7 @@ public class Flow3 : MonoBehaviour
     }
     // the sounds that go on, from the state of the night (so a rewind, a dev start and the pause all come out right)
     bool radioOn, hushed, timerOn, fanJustFixed; float fanLoopAt = -1f;
+    public static float TitleMusicVol = 0.45f;
     void Loops()
     {
         Sfx.Tick(Time.deltaTime);
@@ -444,6 +445,10 @@ public class Flow3 : MonoBehaviour
         Sfx.Loop("tinnitus_loop", room && !inEnding && !hushed && intox >= ForkThreshold ? Mathf.Lerp(0.1f, 0.3f, intox - 2f) : 0f, 1.2f);
         Sfx.Loop("timer_tick_loop", timerOn ? 0.3f : 0f, 0.1f);
         Sfx.Loop("radio_upstairs_loop", radioOn && running ? 0.22f : 0f, radioOn ? 0.6f : 0.03f);      // the slam cuts it dead
+        // 2026-11-30 (user: "노래는 타이틀에만 나오게"): the piano (YuE2, 피아노 배경음 2판 타이틀 C) plays only while the
+        // title is up; 'start' takes it down with the red cast and the black (1.2 s)
+        bool title = flow.TitleMusicOn;
+        Sfx.Loop("bgm_title", title ? TitleMusicVol : 0f, title ? 2.5f : 1.2f);
     }
 
     void Show(Line l)

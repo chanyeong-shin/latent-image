@@ -12,7 +12,7 @@ FONT = r'C:\Windows\Fonts\malgunbd.ttf'
 f_h = ImageFont.truetype(FONT, 20); f_s = ImageFont.truetype(FONT, 12)
 OUT = 'design_review/research/대조_3판'
 REF = 'design_review/research/시안_프레임'
-SHOTS = 'unity/Assets/Screenshots/flow3_v5'      # 5차(구도 맞춤) 캡처. 4차는 flow3_v4
+SHOTS = 'unity/Assets/Screenshots/flow3_v6'      # 6차(2026-11-30 타이틀·시작 색감·목표 줄·문 닫기 고친 뒤). M2/M4/M6은 v5를 복사해 씀
 RUNS = ['A', 'B', 'C1', 'C2', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6']   # M*: 한 장면만 따로 본 실행(뿌예지는 글, 틀렸을 때, 취한 큰 불, 흰 금, 급하게 감기)
 RUNS_FOR = {'j-01': ['A', 'M5'], 'j-03': ['A'], 'j-02': ['B'], 'j-06': ['C1', 'C2'], 'k-05': ['C2', 'B', 'C1'], 'j-05': ['A', 'B', 'C1'], 'a-02': ['A'], 'a-03': ['M1', 'A'],
             'l-02': ['C1'], 'l-03': ['A'], 'd-04': ['C1'], 'l-04': ['M2', 'M3'], 'k-03': ['M2'], 'k-01': ['M6', 'M2', 'A'], 'k-02': ['M2', 'M4', 'A'], 'i-01': ['A', 'B', 'M4'],
