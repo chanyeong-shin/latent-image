@@ -1829,6 +1829,7 @@ public class GameFlow : MonoBehaviour
     // on a soft dark plate with the focus frame's amber mark. A new objective fades the old one out, then comes in
     // with the mark bright for a moment so the change is noticed.
     string objShown; float objAlpha, objFlash;
+    public static float ObjNudge = 0f;
     void UpdateObjective()
     {
         var want = UseFlow3 ? (titleOpen ? null : Objective3)
@@ -1846,19 +1847,24 @@ public class GameFlow : MonoBehaviour
     void DrawObjective(float W, float H)
     {
         if (objShown == null || objAlpha <= 0.01f || OverlayUp) return;
-        var st = new GUIStyle(GUI.skin.label) { fontSize = (int)(H / 36), alignment = TextAnchor.UpperLeft, wordWrap = false, clipping = TextClipping.Overflow };
+        // 2026-11-30 (user: "왼쪽 위 글씨가 정렬이 안 됨, 노란색 선과"): the text was laid from the top of its box and
+        // sat ~0.15 line lower than the mark. Both are centred on one line now: the text MiddleLeft in a box of the
+        // line's height, the mark on that box's middle, as tall as the letters (ObjNudge: fine vertical trim, in lines).
+        var st = new GUIStyle(GUI.skin.label) { fontSize = (int)(H / 36), alignment = TextAnchor.MiddleLeft, wordWrap = false, clipping = TextClipping.Overflow, padding = new RectOffset(0, 0, 0, 0), margin = new RectOffset(0, 0, 0, 0) };
         st.normal.textColor = Color.white;   // the skin's grey made it dimmer than the reference (cmp_ref_vs_game.png)
         float fs = st.fontSize, x0 = H * 0.04f, y0 = H * 0.045f;
-        float tw = st.CalcSize(new GUIContent(objShown)).x;
-        SoftUI.Shade(new Rect(x0 - fs * 0.2f, y0 - fs * 0.15f, tw + fs * 1.6f, fs * 1.6f), 0.7f * objAlpha, fs * 0.6f);
+        var tsz = st.CalcSize(new GUIContent(objShown));
+        float tw = tsz.x, lh = tsz.y, mid = y0 + lh / 2f;
+        SoftUI.Shade(new Rect(x0 - fs * 0.2f, mid - fs * 0.8f, tw + fs * 1.6f, fs * 1.6f), 0.7f * objAlpha, fs * 0.6f);
         // the amber mark, brighter and a little longer just after a change
         GUI.color = new Color(1f, 0.72f, 0.3f, objAlpha * (0.85f + 0.15f * objFlash));
-        float mh = fs * (1.0f + 0.25f * objFlash);
-        GUI.DrawTexture(new Rect(x0, y0 + fs * 0.65f - mh / 2f, Mathf.Max(3f, H * 0.005f), mh), Texture2D.whiteTexture);
+        float mh = fs * (0.95f + 0.25f * objFlash);
+        GUI.DrawTexture(new Rect(x0, mid - mh / 2f, Mathf.Max(3f, H * 0.005f), mh), Texture2D.whiteTexture);
+        float ty = mid - lh / 2f + ObjNudge * fs;
         GUI.color = new Color(0, 0, 0, 0.6f * objAlpha);
-        GUI.Label(new Rect(x0 + fs * 0.65f + 1, y0 + 1, tw + 4, fs * 1.5f), objShown, st);
+        GUI.Label(new Rect(x0 + fs * 0.65f + 1, ty + 1, tw + 4, lh), objShown, st);
         GUI.color = new Color(0.96f, 0.94f, 0.9f, objAlpha);
-        GUI.Label(new Rect(x0 + fs * 0.65f, y0, tw + 4, fs * 1.5f), objShown, st);
+        GUI.Label(new Rect(x0 + fs * 0.65f, ty, tw + 4, lh), objShown, st);
         GUI.color = Color.white;
     }
 
