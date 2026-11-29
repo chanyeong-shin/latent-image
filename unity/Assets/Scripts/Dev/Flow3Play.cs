@@ -141,6 +141,9 @@ public class Flow3Play : MonoBehaviour
                     watchView = $"|{c[2]}|{c[3]}|{(c.Length > 4 ? c[4] : "40")}"; watchName = c[1]; watchNext = 0f;
                     break;
                 case "unwatch": watchView = null; break;
+                case "ptr": PlayInput.SetPointer(new Vector2(float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture) * Screen.width, (1f - float.Parse(c[2], System.Globalization.CultureInfo.InvariantCulture)) * Screen.height)); break;      // ptr 0.33 0.52: the pointer, fractions from the top left
+                case "settings": if (menu != null) menu.OpenSettings(); break;
+                case "rwait": yield return new WaitForSecondsRealtime(float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture)); break;
                 case "wait": yield return new WaitForSeconds(float.Parse(c[1], System.Globalization.CultureInfo.InvariantCulture)); break;
                 case "shot": yield return Shot(c[1]); break;
                 case "esc": PlayInput.PressEscape(); yield return null; yield return null; Note("state", "menu paused " + (menu != null && menu.Paused)); break;
@@ -345,10 +348,10 @@ public class Flow3Play : MonoBehaviour
             if (F == null || insp == null) { Grab(); yield return null; if (until == "end" && flow != null && flow.TitleOpen) break; continue; }
             if (until == "end" ? (!F.Running && flow.TitleOpen) : F.StepKey == until) break;
             if (!F.Running) { yield return null; continue; }
-            string sig = F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow;
+            string sig = F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow + "/" + F.CountNow;
             if (sig != lastSig) { lastSig = sig; stuck = Time.time; tries = 0; }
             string tgt = F.WaitTarget;
-            bool canAct = tgt != "" && !F.Holding && !F.GestureOn && !insp.Busy && insp.enabled && (menu == null || !menu.Paused);
+            bool canAct = tgt != "" && !F.Holding && !F.GestureOn && !F.Pouring && !insp.Busy && insp.enabled && (menu == null || !menu.Paused);
             if (!canAct)
             {
                 // timers and the stairs: a picture every few seconds (lines get theirs a second after they come up)
@@ -372,10 +375,10 @@ public class Flow3Play : MonoBehaviour
             }
             if (waitFrom != null) { Note("timer", $"ended after {Time.time - waitBegan:0.0} s; walked {Vector3.Distance(waitFrom.Value, walker.transform.position):0.00} m from start"); waitFrom = null; }
             // a person reads the line first, then acts when the objective is up
-            for (float t = 0; t < 25f && F != null && F.Running && !F.PromptDone && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow == sig; t += Time.deltaTime) yield return null;
+            for (float t = 0; t < 25f && F != null && F.Running && !F.PromptDone && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow + "/" + F.CountNow == sig; t += Time.deltaTime) yield return null;
             yield return Quiet(20f);
             yield return new WaitForSeconds(0.8f);
-            if (F == null || !F.Running || F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow != sig) continue;
+            if (F == null || !F.Running || F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow + "/" + F.CountNow != sig) continue;
             string how = F.WaitHow;
             yield return Click(tgt, true);
             lastShot = Time.time;
@@ -384,14 +387,14 @@ public class Flow3Play : MonoBehaviour
                 if (++tries >= 2) { Note("FAIL", "could not click " + tgt + " -> F7"); PlayInput.PressKey(KeyCode.F6); yield return null; yield return null; PlayInput.PressKey(KeyCode.F7); yield return null; yield return null; }
                 continue;
             }
-            if (how != "click")
+            if (how != "click" && how != "count")
             {
                 yield return null;
                 if (!F.GestureOn) { Note("FAIL", "gesture did not begin on " + tgt); if (++tries >= 3) break; continue; }
                 yield return Gesture(how);
             }
-            for (int i = 0; i < 90 && F != null && F.Running && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow == sig; i++) yield return null;
-            if (F != null && F.Running && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow == sig && ++tries >= 3) { Note("FAIL", "click on " + tgt + " did nothing"); yield return Shot("noeffect"); break; }
+            for (int i = 0; i < 90 && F != null && F.Running && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow + "/" + F.CountNow == sig; i++) yield return null;
+            if (F != null && F.Running && F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow + "/" + F.CountNow == sig && ++tries >= 3) { Note("FAIL", "click on " + tgt + " did nothing"); yield return Shot("noeffect"); break; }
             yield return new WaitForSeconds(1.0f);
             if (F != null && F.Running) { yield return Shot("did_" + tgt); lastShot = Time.time; }
         }
@@ -400,6 +403,7 @@ public class Flow3Play : MonoBehaviour
     }
 
     // the hand movements with mouse deltas a person makes (axis units: about 0.1 per pixel, 60 frames a second)
+    float nextBurst;
     IEnumerator Gesture(string how)
     {
         float began = Time.time; int frames = 0; float units = 0;
@@ -417,6 +421,7 @@ public class Flow3Play : MonoBehaviour
                 if (Time.time >= next) { dir = -dir; next = Time.time + h; }
                 Move(dir * speed, 0);
                 if (!shot && F.GestureProgress > 0.5f) { shot = true; yield return Shot("gesture_" + how); }
+                if (opts.Contains("burst") && Time.time > nextBurst) { nextBurst = Time.time + 0.9f; yield return Shot("burst_" + how); }
                 yield return null;
             }
         }

@@ -58,8 +58,8 @@ public class GameMenu : MonoBehaviour
     void Update()
     {
         if (!PlayInput.GetKeyDown(KeyCode.Escape)) return;
-        if (flow.TitleOpen) { page = Page.Main; return; }
-        if (Paused) { if (page == Page.Settings) page = Page.Main; else Resume(); return; }
+        if (flow.TitleOpen) { page = Page.Main; activeRow = -1; return; }
+        if (Paused) { Resume(); return; }
         // Esc leaves an inspect view first (InspectController); only while walking freely does it pause
         if (insp.enabled && insp.Current == null && !insp.Busy && !flow.OverlayUp) Pause();
         // 3판 (2026-11-29 first run): Flow3 holds the controls for up to 40 s at a time (prologue on black, the film
@@ -93,54 +93,49 @@ public class GameMenu : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ drawing
+    // 3판 a-02 (시안 1). Title: '설정' opens three rows over the dimmed room; on the '밝기' row the room behind is the
+    // game's first picture (the dark room seen from the steel door) and the dim lifts, so the brightness is set by
+    // looking at it. '음량' ticks at each step, as loud as that step. In the game Esc opens only the right third:
+    // the same three rows and 계속하기 / 타이틀로 / 종료; the left stays the stopped game. One amber dot, left of the
+    // row or word under the pointer. No explaining lines, no numbers, no frames.
     void OnGUI()
     {
         if (GameFlow.HideOverlay) return;
+        bool want = flow.TitleOpen && page == Page.Settings && activeRow == 1;
+        if (want != doorPreview) { doorPreview = want; flow.TitlePreviewDoor(want); }
         if (!flow.TitleOpen && !Paused) return;
         GUI.depth = -10;
         float W = Screen.width, H = Screen.height;
-        if (Paused)
-        {
-            GUI.color = new Color(0, 0, 0, 0.72f);
-            GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
-            GUI.color = new Color(1, 1, 1, 0.5f);
-            var head = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 30) };
-            GUI.Label(new Rect(0, H * 0.26f, W, H * 0.06f), "일시정지", head);
-        }
+        if (Event.current.type == EventType.Repaint) { hoverNow = -1; }
+        if (Paused) { DrawPause(W, H); return; }
         GUI.color = Color.white;
         if (page == Page.Settings) { DrawSettings(W, H); return; }
 
         var items = new System.Collections.Generic.List<(string label, System.Action act)>();
-        if (flow.TitleOpen)
-        {
-            if (flow.LastEnding != "A") items.Add(("게임 시작", () => flow.StartGame()));
-            items.Add(("설정", () => page = Page.Settings));
-            items.Add(("종료", Quit));
-        }
-        else
-        {
-            items.Add(("계속하기", Resume));
-            items.Add(("설정", () => page = Page.Settings));
-            items.Add(("타이틀로", () => { Time.timeScale = 1f; Paused = false; flow.BackToTitle(); }));
-            items.Add(("종료", Quit));
-        }
+        if (flow.LastEnding != "A") items.Add(("게임 시작", () => flow.StartGame()));
+        items.Add(("설정", () => page = Page.Settings));
+        items.Add(("종료", Quit));
         // 3판 a-01: the three lines at 58 / 66 / 74 % of the height, coming up at 5.0 s
-        bool t3 = flow.TitleOpen && GameFlow.UseFlow3;
-        menuAlpha = flow.TitleOpen ? flow.TitleMenuAlpha : 1f;
+        bool t3 = GameFlow.UseFlow3;
+        menuAlpha = flow.TitleMenuAlpha;
         if (menuAlpha <= 0.01f) return;
-        float step = t3 ? H * 0.08f : H * 0.065f, y0 = t3 ? H * 0.58f - step / 2f : flow.TitleOpen ? H * 0.6f : H * 0.38f;
+        float step = t3 ? H * 0.08f : H * 0.065f, y0 = t3 ? H * 0.58f - step / 2f : H * 0.6f;
         // over the light print of the title the white words need a soft dark ground (2026-11-24)
         if (flow.PrintAlpha > 0.01f) SoftUI.Shade(new Rect(W * 0.42f, y0 + step * 0.1f, W * 0.16f, step * (items.Count - 0.2f)), 0.55f * flow.PrintAlpha, H * 0.04f);
         for (int i = 0; i < items.Count; i++)
             if (MenuItem(new Rect(W * 0.35f, y0 + i * step, W * 0.3f, step), items[i].label, i)) items[i].act();
     }
 
+    static Vector2 Ptr => PlayInput.Scripted ? PlayInput.GuiPointer : Event.current.mousePosition;      // the scripted player points too
+    public void OpenSettings() { page = Page.Settings; }
     float menuAlpha = 1f;
-    bool MenuItem(Rect r, string text, int idx)
+    int hoverNow = -1, activeRow = -1;
+    bool doorPreview;
+    bool MenuItem(Rect r, string text, int idx, float size = 0f)
     {
-        bool over = r.Contains(Event.current.mousePosition);
-        if (over && Event.current.type == EventType.Repaint) hover = idx;
-        var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(Screen.height / 32) };
+        bool over = r.Contains(Ptr);
+        if (over && Event.current.type == EventType.Repaint) { hover = idx; hoverNow = idx; }
+        var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(size > 0f ? size : Screen.height / 32f) };
         // 2026-11-28 (user: "타이틀 화면 너무 대충 만든 느낌.. - 글씨 - 이게 문제"): no dashes. The item under the pointer
         // brightens and a small amber dot - the safelight's colour - stands to its left
         GUI.color = over ? new Color(1f, 0.96f, 0.9f, menuAlpha) : new Color(1, 1, 1, 0.5f * menuAlpha);
@@ -157,7 +152,7 @@ public class GameMenu : MonoBehaviour
 
     static bool Use() { Event.current.Use(); return true; }
 
-    static Texture2D dotTex;
+    static Texture2D dotTex, sideTex;
     static Texture2D DotTex()
     {
         if (dotTex != null) return dotTex;
@@ -173,28 +168,59 @@ public class GameMenu : MonoBehaviour
         return dotTex;
     }
 
+    // the three rows. cx: where the names are centred, tx..tx+tw: the track (fractions of the width), ys: their heights
+    void Rows(float W, float H, float cx, float tx, float tw, float y0, float dy, float fs)
+    {
+        float before = sens + bright + vol;
+        int row = -1;
+        sens = Row(0, "마우스 감도", sens, 0.5f, 5f, W, H, cx, tx, tw, y0, fs, ref row);
+        bright = Row(1, "밝기", bright, -1f, 1.5f, W, H, cx, tx, tw, y0 + dy, fs, ref row);
+        float v0 = vol;
+        vol = Mathf.Round(Row(2, "음량", vol, 0f, 1f, W, H, cx, tx, tw, y0 + dy * 2f, fs, ref row) * 12f) / 12f;      // twelve steps
+        if (Event.current.type == EventType.Repaint) activeRow = row;
+        if (!Mathf.Approximately(before, sens + bright + vol)) Apply();
+        if (!Mathf.Approximately(v0, vol)) Sfx.Play("tick", 1f);            // 시안 5.6 s: a tick at each step, as loud as the step
+    }
+
+    float Row(int idx, string name, float v, float lo, float hi, float W, float H, float cx, float tx, float tw, float y, float fs, ref int row)
+    {
+        var lab = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)fs };
+        var hit = new Rect(W * (cx - 0.09f), H * y - fs * 1.1f, W * (tx + tw - cx + 0.11f), fs * 2.2f);
+        bool over = hit.Contains(Ptr) || GUIUtility.hotControl != 0 && activeRow == idx;
+        if (over) row = idx;
+        GUI.color = new Color(0.91f, 0.886f, 0.84f, over ? 1f : 0.5f);
+        GUI.Label(new Rect(W * cx - W * 0.1f, H * y - fs, W * 0.2f, fs * 2f), name, lab);
+        if (over)
+        {
+            float nw = lab.CalcSize(new GUIContent(name)).x, dot = fs * 0.32f;
+            GUI.color = new Color(1f, 0.7f, 0.28f, 0.95f);
+            GUI.DrawTexture(new Rect(W * cx - nw / 2f - dot * 3.2f, H * y - dot / 2f, dot, dot), DotTex());
+        }
+        var track = new Rect(W * tx, H * y - 1f, W * tw, Mathf.Max(2f, H * 0.004f));
+        GUI.color = new Color(0.91f, 0.886f, 0.84f, 0.35f);
+        GUI.DrawTexture(track, Texture2D.whiteTexture);
+        float k = Mathf.InverseLerp(lo, hi, v), kn = fs * 0.62f;
+        GUI.color = over ? new Color(1f, 0.945f, 0.84f, 1f) : new Color(0.91f, 0.886f, 0.84f, 0.6f);
+        GUI.DrawTexture(new Rect(track.x + track.width * k - kn / 2f, H * y - kn / 2f, kn, kn), DotTex());
+        GUI.color = Color.white;
+        return GUI.HorizontalSlider(new Rect(track.x, H * y - fs, track.width, fs * 2f), v, lo, hi, GUIStyle.none, GUIStyle.none);
+    }
+
     void DrawSettings(float W, float H)
     {
-        if (flow.TitleOpen)
-        {
-            GUI.color = new Color(0, 0, 0, 0.6f);
-            GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
-        }
-        var lab = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleLeft, fontSize = (int)(H / 36) };
-        var head = new GUIStyle(lab) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 26) };
-        GUI.color = new Color(1, 1, 1, 0.85f);
-        GUI.Label(new Rect(0, H * 0.24f, W, H * 0.07f), "설정", head);
-        float x = W * 0.3f, w = W * 0.4f, y = H * 0.36f, rowH = H * 0.08f;
-        float before = sens + bright + vol;
-        sens = Row("마우스 감도", sens, 0.5f, 5f, sens.ToString("0.0"), x, y, w, lab); y += rowH;
-        bright = Row("밝기", bright, -1f, 1.5f, (bright >= 0 ? "+" : "") + bright.ToString("0.0"), x, y, w, lab); y += rowH;
-        vol = Row("음량", vol, 0f, 1f, Mathf.RoundToInt(vol * 100) + "%", x, y, w, lab); y += rowH;
-        if (!Mathf.Approximately(before, sens + bright + vol)) Apply();
+        // on the brightness row the dim lifts so the room behind (the first picture of the game) can be judged
+        dim = Mathf.MoveTowards(dim, activeRow == 1 ? 0.12f : 0.6f, Time.unscaledDeltaTime * 2f);
+        GUI.color = new Color(0, 0, 0, dim);
+        GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture);
+        var head = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H * 2.8f / 61.8f) };
+        GUI.color = new Color(0.91f, 0.886f, 0.84f, 1f);
+        GUI.Label(new Rect(0, H * 0.24f - H * 0.04f, W, H * 0.08f), "설정", head);
+        Rows(W, H, 0.33f, 0.45f, 0.25f, 0.40f, 0.12f, H * 2.0f / 61.8f);
         if (GameFlow.UseFlow3)
         {
-            // 3판 (시나리오 15-10): the ending he reached stays after the game is closed; '처음부터' forgets it and
-            // starts in a fresh room. Asked once more before it is done (the second press does it). No explaining line.
-            if (MenuItem(new Rect(W * 0.35f, y, W * 0.3f, H * 0.065f), resetAsked ? "처음부터?" : "처음부터", 98))
+            // 시나리오 15-10: the ending he reached stays after the game is closed; '처음부터' forgets it and starts in
+            // a fresh room. Asked once more before it is done (the second press does it). No explaining line.
+            if (MenuItem(new Rect(W * 0.4f, H * 0.73f - H * 0.03f, W * 0.2f, H * 0.06f), resetAsked ? "처음부터?" : "처음부터", 98, H * 1.7f / 61.8f))
             {
                 if (!resetAsked) resetAsked = true;
                 else
@@ -202,35 +228,35 @@ public class GameMenu : MonoBehaviour
                     resetAsked = false;
                     Flow3.ForgetEnding();
                     PlayerPrefs.Save();
-                    Time.timeScale = 1f; Paused = false; page = Page.Main;
+                    Time.timeScale = 1f; Paused = false; page = Page.Main; activeRow = -1;
                     flow.BackToTitle();
                     return;
                 }
             }
         }
-        else
-        {
-            GUI.color = new Color(1, 1, 1, 0.45f);
-            var hint = new GUIStyle(lab) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H / 46) };
-            GUI.Label(new Rect(0, y, W, H * 0.05f), "밝기: 화면이 어두워 물건이 안 보일 때만 올리세요", hint);
-        }
-        GUI.color = Color.white;
-        if (MenuItem(new Rect(W * 0.35f, y + H * 0.08f, W * 0.3f, H * 0.065f), "돌아가기", 99)) { PlayerPrefs.Save(); resetAsked = false; page = Page.Main; }
+        if (MenuItem(new Rect(W * 0.4f, H * 0.82f - H * 0.03f, W * 0.2f, H * 0.06f), "돌아가기", 99, H * 2.0f / 61.8f)) { PlayerPrefs.Save(); resetAsked = false; page = Page.Main; activeRow = -1; }
     }
-    bool resetAsked;
+    bool resetAsked; float dim = 0.6f;
 
-    static float Row(string name, float v, float lo, float hi, string shown, float x, float y, float w, GUIStyle lab)
+    // the game stopped: the right third only (시안 9.2 s). The left is the picture as it was.
+    void DrawPause(float W, float H)
     {
-        GUI.color = new Color(1, 1, 1, 0.8f);
-        float rh = lab.fontSize * 1.9f;   // was 30 px: cut the words at 1440p (2026-11-24 playtest)
-        GUI.Label(new Rect(x, y, w * 0.32f, rh), name, lab);
-        GUI.Label(new Rect(x + w * 0.86f, y, w * 0.14f, rh), shown, lab);
-        // a visible track: the default slider is almost invisible on the dark title
-        GUI.color = new Color(1, 1, 1, 0.35f);
-        GUI.DrawTexture(new Rect(x + w * 0.32f, y + rh / 2, w * 0.5f, 2), Texture2D.whiteTexture);
-        GUI.color = new Color(1, 1, 1, 0.9f);
-        GUI.DrawTexture(new Rect(x + w * 0.32f, y + rh / 2, w * 0.5f * Mathf.InverseLerp(lo, hi, v), 2), Texture2D.whiteTexture);
-        GUI.color = Color.white;
-        return GUI.HorizontalSlider(new Rect(x + w * 0.32f, y + rh / 2 - 9, w * 0.5f, 20), v, lo, hi);
+        if (sideTex == null)
+        {
+            sideTex = new Texture2D(64, 1, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+            for (int x = 0; x < 64; x++) sideTex.SetPixel(x, 0, new Color(0, 0, 0, Mathf.Clamp01(x / 63f / 0.32f)));
+            sideTex.Apply();
+        }
+        GUI.color = new Color(1, 1, 1, 0.95f);
+        GUI.DrawTexture(new Rect(W * 0.52f, 0, W * 0.48f, H), sideTex);
+        menuAlpha = 1f;
+        var head = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(H * 2.6f / 61.8f) };
+        GUI.color = new Color(0.91f, 0.886f, 0.84f, 1f);
+        GUI.Label(new Rect(W * 0.64f, H * 0.16f - H * 0.04f, W * 0.36f, H * 0.08f), "설정", head);
+        Rows(W, H, 0.72f, 0.79f, 0.16f, 0.30f, 0.10f, H * 1.8f / 61.8f);
+        float fs = H * 2.0f / 61.8f;
+        if (MenuItem(new Rect(W * 0.72f, H * 0.66f - H * 0.035f, W * 0.2f, H * 0.07f), "계속하기", 10, fs)) { PlayerPrefs.Save(); Resume(); }
+        if (MenuItem(new Rect(W * 0.72f, H * 0.74f - H * 0.035f, W * 0.2f, H * 0.07f), "타이틀로", 11, fs)) { PlayerPrefs.Save(); Time.timeScale = 1f; Paused = false; flow.BackToTitle(); }
+        if (MenuItem(new Rect(W * 0.72f, H * 0.82f - H * 0.035f, W * 0.2f, H * 0.07f), "종료", 12, fs)) Quit();
     }
 }

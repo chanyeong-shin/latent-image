@@ -115,8 +115,37 @@ public class Room3 : MonoBehaviour
         t2eyes = Resources.Load<Texture2D>("Story/Tex/T02_frame2_eyes"); t3smile = Resources.Load<Texture2D>("Story/Tex/T03_frame3_smile");
     }
 
+    // the marks his mistakes and his first try leave on the first print (T13): the white crack of a film torn in the
+    // camera (c-03), and the edge that did not come up ("한쪽이 덜 나왔어"). Mixed once for each picture.
+    readonly Dictionary<string, Texture2D> flawed = new Dictionary<string, Texture2D>();
+    Texture Flaw(Texture tex)
+    {
+        var src = tex as Texture2D;
+        bool late = src == t1 || src == dev[5] || src == dev[4] || src == dev[3];
+        if (src == null || !late) return tex;
+        bool crack = Has("film_cracked");
+        string key = src.name + (crack ? "+crack" : "");
+        if (flawed.TryGetValue(key, out var done) && done != null) return done;
+        var stain = Resources.Load<Texture2D>("Story/Tex/T13_stain_edge"); var ck = crack ? Resources.Load<Texture2D>("Story/Tex/T13_film_crack") : null;
+        if (stain == null && ck == null) return tex;
+        int w = src.width, h = src.height;
+        var rt = RenderTexture.GetTemporary(w, h, 0, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB);
+        var old = RenderTexture.active; RenderTexture.active = rt;
+        GL.PushMatrix(); GL.LoadPixelMatrix(0, w, h, 0);
+        Graphics.DrawTexture(new Rect(0, 0, w, h), src);
+        if (stain != null && src != dev[3]) Graphics.DrawTexture(new Rect(0, 0, w, h), stain);
+        if (ck != null) Graphics.DrawTexture(new Rect(0, 0, w, h), ck);
+        GL.PopMatrix();
+        var o = new Texture2D(w, h, TextureFormat.RGBA32, true, false);
+        o.ReadPixels(new Rect(0, 0, w, h), 0, 0); o.Apply(true); o.wrapMode = TextureWrapMode.Clamp; o.name = key;
+        RenderTexture.active = old; RenderTexture.ReleaseTemporary(rt);
+        flawed[key] = o;
+        return o;
+    }
+
     void SetPicture(Transform t, Texture tex)
     {
+        tex = Flaw(tex);
         var r = t != null ? t.GetComponent<Renderer>() : null;
         if (r == null || tex == null) return;
         r.GetPropertyBlock(mpb);
@@ -164,7 +193,7 @@ public class Room3 : MonoBehaviour
     public void Sync()
     {
         StopAllCoroutines();
-        held = false; busyFan = false; rockAmp = 0f; lineTint = 1f; facePrints = false; faceK = 0f; knobAngle = 0f; reelAngle = 0f; lampOn = false; lampK = 0f; coverDown = false; lifted = null;
+        held = false; busyFan = false; rockAmp = 0f; lineTint = 1f; facePrints = false; faceK = 0f; knobAngle = 0f; reelAngle = 0f; lampOn = false; lampK = 0f; coverDown = false; lifted = null; pourHeld = -1; levelNow = 0f; Level(0f); FilmRing(0f); TimerHand(-1f);
         if (handLight != null) handLight.enabled = false;
         foreach (var kv in rest)
         {
@@ -371,6 +400,8 @@ public class Room3 : MonoBehaviour
             case "cam_down": return CamDown();
             case "film_out": return FilmOut();
             case "pour_stock": return PourStock(n);
+            case "pour_one": return PourOneMark(n);
+            case "pour_done": return PourDone(n);
             case "store": return Store(n);
             case "reel_in": return ReelIn();
             case "tank_pour": return TankPour(n);
@@ -680,6 +711,7 @@ public class Room3 : MonoBehaviour
         yield return Tw(0.45f, k => v.position = Vector3.Lerp(home, lift, k));
         yield return Tw(0.45f, k => { v.position = Vector3.Lerp(lift, over, k); v.rotation = Quaternion.Slerp(hr, tip, k); });
         Sfx.Play("pour", 0.5f);
+        Stream(mouthOfTarget + Vector3.up * 0.04f, mouthOfTarget - Vector3.up * 0.05f, sec);
         yield return Tw(sec, k => { if (during != null) during(k); });
         yield return Tw(0.4f, k => { v.position = Vector3.Lerp(over, lift, k); v.rotation = Quaternion.Slerp(tip, hr, k); });
         yield return Tw(0.4f, k => v.position = Vector3.Lerp(lift, home, k));
@@ -691,6 +723,85 @@ public class Room3 : MonoBehaviour
             cap.localPosition = capP; cap.localRotation = rest[cap].r;
         }
     }
+    // the liquid seen falling from the tipped vessel into the one below (a thin unlit thread, for `sec` seconds)
+    void Stream(Vector3 from, Vector3 to, float sec)
+    {
+        var go = new GameObject("pour_stream");
+        var lr = go.AddComponent<LineRenderer>();
+        lr.positionCount = 2; lr.SetPosition(0, from); lr.SetPosition(1, to);
+        lr.startWidth = 0.005f; lr.endWidth = 0.0035f; lr.numCapVertices = 2; lr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        var sh = Shader.Find("HDRP/Unlit");
+        if (sh != null)
+        {
+            var mat = new Material(sh);
+            bool amber = Has("filter_amber"), bulb = Has("bulb_on"), dark = Has("lights_off");
+            mat.SetColor("_UnlitColor", dark ? new Color(0.02f, 0.02f, 0.02f, 0.5f) : bulb ? new Color(0.62f, 0.56f, 0.44f, 0.7f) : amber ? new Color(0.5f, 0.3f, 0.1f, 0.7f) : new Color(0.5f, 0.1f, 0.08f, 0.7f));
+            mat.SetFloat("_SurfaceType", 1f); mat.SetFloat("_BlendMode", 0f);
+            HDMaterial.ValidateMaterial(mat);
+            lr.sharedMaterial = mat;
+        }
+        Destroy(go, sec);
+    }
+
+    // d-02 시안 2: marks are counted. The first press lifts the bottle over the cylinder; every press tips it for one
+    // mark; the storage bottle ends it: the bottle goes back, water comes up (developer: twice the stock; the others:
+    // to the top mark) and the cylinder is emptied into the storage bottle.
+    int pourHeld = -1; Vector3 pourHome, pourOver; Quaternion pourHr, pourTip, pourWait; Transform pourCap; Vector3 pourCapP;
+    IEnumerator PourOneMark(int i)
+    {
+        var v = T("P08_chem_bottle_" + i); if (v == null) yield break;
+        Vector3 mouth = Mouth("P11_graduate");
+        if (pourHeld != i)
+        {
+            pourHeld = i; pourHome = v.position; pourHr = v.rotation;
+            pourCap = T("P08_chem_bottle_" + i + "__cap");
+            if (pourCap != null)
+            {
+                pourCapP = pourCap.localPosition; var cap = pourCap;
+                yield return Tw(0.2f, k => { cap.localPosition = pourCapP + new Vector3(0f, 0.03f * k, 0f); cap.localRotation = rest[cap].r * Quaternion.Euler(0f, 200f * k, 0f); });
+                cap.gameObject.SetActive(false);
+            }
+            Vector3 d = pourHome - mouth; d.y = 0f; if (d.sqrMagnitude < 1e-4f) d = new Vector3(-1f, 0f, 0f); d.Normalize();
+            var axis = Vector3.Cross(Vector3.up, -d);
+            pourTip = Quaternion.AngleAxis(108f, axis) * pourHr; pourWait = Quaternion.AngleAxis(72f, axis) * pourHr;
+            pourOver = mouth + Vector3.up * 0.035f - (Quaternion.AngleAxis(108f, axis) * Vector3.up) * 0.19f;
+            Vector3 lift = Vector3.Lerp(pourHome, pourOver, 0.5f) + Vector3.up * 0.12f;
+            yield return Tw(0.3f, k => v.position = Vector3.Lerp(pourHome, lift, k));
+            yield return Tw(0.3f, k => { v.position = Vector3.Lerp(lift, pourOver, k); v.rotation = Quaternion.Slerp(pourHr, pourWait, k); });
+        }
+        yield return Tw(0.1f, k => v.rotation = Quaternion.Slerp(pourWait, pourTip, k));
+        Sfx.Play("pour", 0.3f);
+        Stream(mouth + Vector3.up * 0.04f, mouth - Vector3.up * 0.05f, 0.28f);
+        float from = levelNow, to = Mathf.Min(20f, levelNow + 1f);
+        yield return Tw(0.28f, k => { levelNow = Mathf.Lerp(from, to, k); Level(levelNow); });
+        yield return Tw(0.1f, k => v.rotation = Quaternion.Slerp(pourTip, pourWait, k));
+    }
+    IEnumerator PourDone(int i)
+    {
+        var v = T("P08_chem_bottle_" + i);
+        if (v != null && pourHeld == i)
+        {
+            Vector3 lift = Vector3.Lerp(pourHome, pourOver, 0.5f) + Vector3.up * 0.12f, p0 = v.position; Quaternion r0 = v.rotation;
+            yield return Tw(0.3f, k => { v.position = Vector3.Lerp(p0, lift, k); v.rotation = Quaternion.Slerp(r0, pourHr, k); });
+            yield return Tw(0.3f, k => v.position = Vector3.Lerp(lift, pourHome, k));
+            v.position = pourHome; v.rotation = pourHr;
+            if (pourCap != null)
+            {
+                var cap = pourCap; cap.gameObject.SetActive(true);
+                yield return Tw(0.2f, k => { cap.localPosition = pourCapP + new Vector3(0f, 0.03f * (1f - k), 0f); cap.localRotation = rest[cap].r * Quaternion.Euler(0f, 200f * (1f - k), 0f); });
+                cap.localPosition = pourCapP; cap.localRotation = rest[cap].r;
+            }
+        }
+        pourHeld = -1;
+        float stock = levelNow, top = i == 0 ? Mathf.Min(20f, stock * 3f) : 20f;
+        if (top > stock + 0.01f)
+        {
+            Sfx.Play("pour", 0.35f);
+            yield return Tw(0.9f, k => { levelNow = Mathf.Lerp(stock, top, k); Level(levelNow); });
+        }
+        yield return Empty("N15_storage_bottle_" + i);
+    }
+
     Vector3 Mouth(string node) { var t = T(node); if (t == null) return Vector3.zero; var b = BoundsOf(t); return new Vector3(b.center.x, b.max.y, b.center.z); }
     IEnumerator PourStock(int i)
     {
@@ -723,7 +834,54 @@ public class Room3 : MonoBehaviour
     IEnumerator Store(int i) { yield return Empty("N15_storage_bottle_" + i); }
 
     // ---- e-01 / e-02: the tank
+    // e-02: the timer is one piece (its own hands are part of the picture on its face), so the hand that is set and
+    // runs down is a thin luminous blade put on the dial: `remain` seconds of a 60 s dial, at the top when it rings.
+    Transform timerPivot;
+    public static Vector3 TimerHub = new Vector3(2.064f, 1.008f, -0.6157f);
+    public void TimerHand(float remain)
+    {
+        if (room == null) return;
+        if (timerPivot == null)
+        {
+            if (remain < 0f) return;
+            timerPivot = new GameObject("timer_hand").transform;
+            timerPivot.position = TimerHub;
+            var q = GameObject.CreatePrimitive(PrimitiveType.Quad);
+            var col = q.GetComponent<Collider>(); if (col != null) Destroy(col);
+            q.transform.SetParent(timerPivot, false);
+            q.transform.localPosition = new Vector3(0f, 0.014f, 0f);
+            q.transform.localRotation = Quaternion.LookRotation(Vector3.right, Vector3.up);
+            q.transform.localScale = new Vector3(0.003f, 0.034f, 1f);
+            var sh = Shader.Find("HDRP/Unlit");
+            if (sh != null) { var mat = new Material(sh); mat.SetColor("_UnlitColor", new Color(0.55f, 1f, 0.62f, 1f) * 0.5f); mat.SetFloat("_DoubleSidedEnable", 1f); HDMaterial.ValidateMaterial(mat); q.GetComponent<Renderer>().sharedMaterial = mat; }
+            q.GetComponent<Renderer>().shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        }
+        timerPivot.gameObject.SetActive(remain >= 0f);
+        timerPivot.rotation = Quaternion.AngleAxis(-Mathf.Max(0f, remain) / 60f * 360f, Vector3.right);
+    }
     float reelAngle;
+    // the film wound onto the reel: a dark band that grows with each notch (e-01)
+    Transform filmRing;
+    void FilmRing(float k)
+    {
+        var reel = nodes.TryGetValue("P12_dev_tank__reel", out var rr) ? rr : null;
+        if (reel == null) return;
+        if (filmRing == null)
+        {
+            if (k <= 0f) return;
+            var go = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
+            var col = go.GetComponent<Collider>(); if (col != null) Destroy(col);
+            go.name = "reel_film";
+            filmRing = go.transform; filmRing.SetParent(reel, false);
+            var b = BoundsOf(reel); filmRing.position = b.center; filmRing.rotation = Quaternion.identity;
+            var r = go.GetComponent<Renderer>(); r.GetPropertyBlock(mpb); mpb.SetColor("_BaseColor", new Color(0.1f, 0.06f, 0.04f, 1f)); r.SetPropertyBlock(mpb); mpb.Clear();
+        }
+        filmRing.gameObject.SetActive(k > 0f);
+        if (k <= 0f) return;
+        var rb = BoundsOf(reel); float rad = Mathf.Lerp(0.3f, 0.86f, k) * rb.extents.x, hh = rb.extents.y * 0.62f;
+        var ls = reel.lossyScale;
+        filmRing.localScale = new Vector3(rad * 2f / Mathf.Max(1e-4f, ls.x), hh / Mathf.Max(1e-4f, ls.y), rad * 2f / Mathf.Max(1e-4f, ls.z));
+    }
     IEnumerator TankOpen()
     {
         var lid = T("P12_dev_tank__lid"); var reel = T("P12_dev_tank__reel"); if (lid == null || reel == null) yield break;
@@ -1150,7 +1308,7 @@ public class Room3 : MonoBehaviour
     {
         if (room == null) return;
         if (how == "crank" && ev == "button") StartCoroutine(ButtonPress());
-        if (how == "wind" && ev == "tick") reelAngle += 30f;
+        if (how == "wind" && ev == "tick") { reelAngle += 30f; FilmRing(Mathf.Max(0.08f, flow.GestureProgress)); }
         if (how == "wind" && ev == "kink") reelAngle -= 8f;
     }
     public void GestureEnd(string how) { }
@@ -1261,7 +1419,7 @@ public class Room3 : MonoBehaviour
             }
         }
         if (readSlots.Count == 0) return;
-        readK = Mathf.MoveTowards(readK, 1f, Time.deltaTime * 1.8f);
+        readK = Mathf.MoveTowards(readK, 1f, Time.deltaTime / 1.6f);       // 시안 l-02 4.2 s: the red leaves the paper over 1.6 s
         foreach (var s in readSlots)
         {
             if (s.r == null) continue;

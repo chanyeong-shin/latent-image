@@ -50,6 +50,7 @@ public class GameFlow : MonoBehaviour
     struct QLine { public string text, who; public LineKind kind; public float sec; }
     readonly Queue<QLine> q3 = new Queue<QLine>();
     LineKind monoKind; string monoWho;
+    public float Smear3;                                    // 0..1: the line on screen out of focus (a-03 '사..')
     public string Objective3;                               // the objective line at the top left (null: none)
     public string[] IntroCaptions3 = new string[3];         // a-05: radio, breath, the steel door
     public void Line3(LineKind kind, string text, string who = null, float seconds = 0f) =>
@@ -479,6 +480,22 @@ public class GameFlow : MonoBehaviour
             k = (k + 1) % TitleFrames.Length;
             if (!TitleFixed3.HasValue) walker.PlaceAndLook(TitleFrames[k].feet, TitleFrames[k].look);
         }
+    }
+
+    // a-02 시안 1: while the brightness row is under the pointer the title shows the game's first picture: the dark
+    // room seen from just inside the open steel door, lit only by the stairwell
+    (Vector3 feet, Vector3 look)? previewWas; bool previewOn;
+    public void TitlePreviewDoor(bool on)
+    {
+        if (on == previewOn || !titleOpen && on) return;
+        previewOn = on;
+        var leaf = RoomNode("R04_door_leaf"); var seal = RoomNode("R04_door_seal");
+        if (on) { previewWas = TitleFixed3; TitleFixed3 = (new Vector3(-0.2f, 0f, -0.9f), new Vector3(-0.75f, 1.2f, -3f)); }
+        else TitleFixed3 = previewWas;
+        if (titleRig != null) titleRig.SetActive(!on);
+        SetRigLight("stair_bulb", on);
+        if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, on ? 80f : 0f, 0f);
+        if (seal != null) seal.gameObject.SetActive(!on);
     }
 
     Light TitleLight(LightType type, Vector3 pos, Color c, float lumen, Vector3? aim, float angle, float range, bool shadows)
@@ -1749,6 +1766,19 @@ public class GameFlow : MonoBehaviour
             }
             GUI.color = new Color(0, 0, 0, monoAlpha * 0.6f);
             GUI.Label(new Rect(W * 0.1f + 2, monoY + 2, W * 0.8f, H * 0.12f), shadowLine, ms);
+            if (Smear3 > 0.01f)
+            {
+                // out of focus: the words drawn many times a little apart, each faint
+                var sm = new GUIStyle(ms) { richText = true };
+                float so = H * 0.0075f * Smear3;
+                GUI.color = new Color(ink.r, ink.g, ink.b, ink.a * Mathf.Lerp(0.5f, 0.16f, Smear3));
+                for (int si = 0; si < 8; si++)
+                {
+                    float ang = si * Mathf.PI / 4f;
+                    GUI.Label(new Rect(W * 0.1f + Mathf.Cos(ang) * so * (1f + si % 2), monoY + Mathf.Sin(ang) * so * 0.6f, W * 0.8f, H * 0.12f), shownLine, sm);
+                }
+                ink.a *= Mathf.Lerp(1f, 0.25f, Smear3);
+            }
             GUI.color = ink;
             GUI.Label(new Rect(W * 0.1f, monoY, W * 0.8f, H * 0.12f), shownLine, new GUIStyle(ms) { richText = true });
         }

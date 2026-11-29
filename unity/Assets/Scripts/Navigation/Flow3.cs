@@ -63,7 +63,7 @@ public class Flow3 : MonoBehaviour
     [Serializable] public class Wrong { public string target, fx, group; public bool free; public float intox; public int skip; public Line[] lines; }
     [Serializable] public class Act
     {
-        public string how, target, alt, objective, fx, skipFx, flag, lateFlag, note;      // skipFx: instead of fx when a wrong move skipped ahead
+        public string how, target, alt, to, objective, fx, skipFx, flag, lateFlag, note;      // to: (count) the thing whose click ends the counting      // skipFx: instead of fx when a wrong move skipped ahead
         public float arg, within; public bool hold;
         public Line[] before, mid, after; public Wrong[] wrong;
     }
@@ -80,7 +80,7 @@ public class Flow3 : MonoBehaviour
     public static string KeyOf(Step s) => s.part > 1 ? s.id + "#" + s.part : s.id;
 
     // ------------------------------------------------------------------ state
-    class Ctx { public Step step; public Act act; public bool done, late, prompted; public int skip, nudge; public float began, deadline; public IFlowGesture gesture; }
+    class Ctx { public Step step; public Act act; public bool done, late, prompted, pouring; public int skip, nudge, count; public float began, deadline; public IFlowGesture gesture; }
     class Snapshot { public List<string> flags; public float intox; public int levelSeen; public bool k03Done, lvl3Said; }
     // shy: it stops the moment the head turns to look for it (k-03). nag: one of the sentences that crowd in at the fork.
     class Voice { public string text, pos; public float until, size, from; public int slot, nag = -1; public bool shy; public Vector3 fwd; }
@@ -124,7 +124,9 @@ public class Flow3 : MonoBehaviour
     public string TopKey => Top != null ? KeyOf(Top.step) : "";
     public int ActIndex => Top != null && Top.act != null && Top.step.acts != null ? Array.IndexOf(Top.step.acts, Top.act) : -1;
     public string WaitHow => Top != null && Top.act != null && !Top.done ? Top.act.how : "";
-    public string WaitTarget => Top != null && Top.act != null && !Top.done && IsInput(Top.act.how) ? TargetOf(Top.act) : "";
+    public string WaitTarget => Top == null || Top.act == null || Top.done || !IsInput(Top.act.how) ? "" : Top.act.how == "count" && Top.count >= Mathf.RoundToInt(Top.act.arg) ? Top.act.to : TargetOf(Top.act);
+    public bool Pouring => Top != null && Top.pouring;
+    public int CountNow => Top != null ? Top.count : 0;       // d-02: marks poured so far in a counting act
     public bool GestureOn => Top != null && Top.gesture != null;
     public float GestureProgress => Top != null && Top.gesture != null ? Top.gesture.Progress : 0f;
     public string Objective => objective;
@@ -285,14 +287,14 @@ public class Flow3 : MonoBehaviour
         var acts = s.acts ?? new Act[0];
         for (int i = 0; i < acts.Length && !abort; i++)
         {
-            c.act = acts[i]; c.done = false; c.late = false; c.prompted = false; c.skip = 0; c.nudge = 0; c.gesture = null;
+            c.act = acts[i]; c.done = false; c.late = false; c.prompted = false; c.skip = 0; c.nudge = 0; c.gesture = null; c.count = 0; c.pouring = false;
             yield return RunAct(c);
             if (c.skip > 1) i += c.skip - 1;       // a wrong move that still went on (skipped the stop bath)
         }
         stack.Remove(c);
     }
 
-    static bool IsInput(string how) => how == "click" || how == "rock" || how == "wind" || how == "crank" || how == "focus";
+    static bool IsInput(string how) => how == "click" || how == "rock" || how == "wind" || how == "crank" || how == "focus" || how == "count";
     string TargetOf(Act a) => !Empty(a.target) && !hotIds.Contains(a.target) && !Empty(a.alt) ? a.alt : a.target;
 
     IEnumerator RunAct(Ctx c)
@@ -340,9 +342,11 @@ public class Flow3 : MonoBehaviour
             for (float t = 0; t < dur && !abort && !devSkipWait; t += Time.deltaTime)
             {
                 if (t >= nextTick) { nextTick += 1f; Sfx.Play("tick", 0.18f); }
+                if (room != null) room.TimerHand(a.arg * (1f - t / dur));      // e-02: the luminous hand comes round to the top
                 if (!mid && t > dur * 0.5f) { mid = true; StartCoroutine(Play(a.mid)); }
                 yield return null;
             }
+            if (room != null) room.TimerHand(0f);
             GameState.Set(a.flag);
             yield return Play(a.after);
         }
@@ -526,6 +530,18 @@ public class Flow3 : MonoBehaviour
                     flow.Switches3();
                     break;
                 case "door_open": StartCoroutine(OpenDoor()); break;
+                case "door_drift": StartCoroutine(DoorDrift()); break;       // b-01: the steel door swings to under its own weight and stops a hand's breadth open
+                case "after_keep":        // e-01 시안 3: what the eye keeps of the lit bench when the light goes out (fades over 4 s)
+                    yield return new WaitForSeconds(0.9f);         // the head has turned to the bench first
+                    ghost.KeepAfterImage(null, null); ghost.AfterAlpha = 0.3f; ghost.AfterWant = 0.03f; ghost.AfterFade = 0.075f;
+                    break;
+                case "after_off": ghost.AfterWant = 0f; ghost.AfterAlpha = 0f; break;
+                case "smear":             // a-03: the line on screen goes out of focus (smear:amount:seconds)
+                    { var z = arg.Split(':'); StartCoroutine(Fade(v => flow.Smear3 = v, flow.Smear3, Num(z[0], 0f), z.Length > 1 ? Num(z[1], 0.4f) : 0.4f)); }
+                    break;
+                case "row":               // l-02 시안 10: the line he is reading is lit on the paper (row:node:y0:y1, fractions from the top; row:off)
+                    { var z = arg.Split(':'); rowNode = z.Length > 2 ? GameFlow.RoomNode(z[0]) : null; if (z.Length > 2) { rowA = Num(z[1], 0f); rowB = Num(z[2], 1f); rowFrom = Time.time; } }
+                    break;
                 case "lamp_on": case "safelight_on": case "amber": case "bulb": case "lights_off": case "lights_on": case "fan_trip": case "fan_on": case "camera_show":
                     StateFx(fx); break;
                 case "fork":      // 15-8: the road is set by how drunk he is at this moment
@@ -727,6 +743,16 @@ public class Flow3 : MonoBehaviour
         flow.FadeBlack = 0f;
     }
 
+    IEnumerator DoorDrift()
+    {
+        var leaf = GameFlow.RoomNode("R04_door_leaf"); if (leaf == null || Has("door_shut")) yield break;
+        float a0 = leaf.localEulerAngles.y; if (a0 > 180f) a0 -= 360f;
+        // 시안 b-01 0.9 s: it closes over 1.6 s, faster as it comes, and stops short (the cloth on the floor): [툭]
+        for (float t = 0; t < 1 && !Has("door_shut"); t += Time.deltaTime / 1.6f) { leaf.localRotation = Quaternion.Euler(0f, Mathf.Lerp(a0, 7f, t * t), 0f); yield return null; }
+        if (!Has("door_shut")) leaf.localRotation = Quaternion.Euler(0f, 7f, 0f);
+    }
+    Transform rowNode; float rowA, rowB, rowFrom;
+
     IEnumerator OpenDoor()
     {
         var leaf = GameFlow.RoomNode("R04_door_leaf"); var seal = GameFlow.RoomNode("R04_door_seal");
@@ -796,6 +822,7 @@ public class Flow3 : MonoBehaviour
         if (c != null && c.act != null && IsInput(c.act.how) && !c.done && c.gesture == null)
         {
             if (h.id == TargetOf(c.act)) return "";
+            if (c.act.how == "count" && h.id == c.act.to && c.count > 0) return "";
             if (c.act.wrong != null && c.act.wrong.Any(w => Match(w.target, h.id))) return "";
         }
         if (table.extras.Any(e => e.gaze <= 0 && Match(e.target, h.id) && Ok(e))) return "";
@@ -813,7 +840,14 @@ public class Flow3 : MonoBehaviour
         var c = Top;
         if (c != null && c.act != null && IsInput(c.act.how) && !c.done && c.gesture == null)
         {
-            if (h.id == TargetOf(c.act))
+            if (c.act.how == "count")
+            {
+                // d-02 시안 2: each press pours one mark from the bottle; the storage bottle ends it. Nothing says
+                // whether the count was right.
+                if (h.id == TargetOf(c.act)) { if (!c.pouring) StartCoroutine(PourOne(c)); return true; }
+                if (h.id == c.act.to && c.count > 0 && !c.pouring) { StartCoroutine(PourEnd(c)); return true; }
+            }
+            else if (h.id == TargetOf(c.act))
             {
                 if (c.act.how == "click") c.done = true; else BeginGesture(c);
                 return true;
@@ -825,6 +859,33 @@ public class Flow3 : MonoBehaviour
         if (e == null) return !CanInspect(h);
         if (!extrasOn.Contains(e.id) && (Empty(e.call) || !extraBusy)) StartCoroutine(RunExtra(e));
         return !CanInspect(h);
+    }
+
+    IEnumerator PourOne(Ctx c)
+    {
+        c.pouring = true;
+        c.count++;
+        var e = room != null ? room.Fx("r:pour_one:" + c.act.note) : null;
+        if (e != null) yield return e;
+        c.pouring = false;
+    }
+    IEnumerator PourEnd(Ctx c)
+    {
+        c.pouring = true;
+        int need = Mathf.RoundToInt(c.act.arg), over = c.count - need;
+        if (c.act.note == "0") over = c.count - 6;                      // developer: water is twice the stock whatever the count; only an overfull cylinder is strong
+        var e = room != null ? room.Fx("r:pour_done:" + c.act.note) : null;
+        if (e != null) yield return e;
+        Debug.Log($"Flow3: mixed bottle {c.act.note}: {c.count} marks (mother's {need})" + (over > 0 ? " -> too strong" : ""));
+        if (over > 0)
+        {
+            // too strong: no word says so. The smell and the cough do (l-04), and the air gets worse faster.
+            AddIntox(Mathf.Min(0.45f, 0.15f * over));
+            GameState.Set("mix_strong");
+            StartCoroutine(Play(GroupOf("l-04", "m1")));
+        }
+        c.pouring = false;
+        c.done = true;
     }
 
     // things outside the step order: fixing the fan (k-05), the locked door, printing the other two frames
@@ -921,6 +982,13 @@ public class Flow3 : MonoBehaviour
         StartCoroutine(Play(GroupOf(c.step, "ev_start")));
     }
 
+    // the red rig switched on for the one frame the after-image camera needs (the room itself stays dark)
+    void LitForAfterImage(bool on)
+    {
+        var root = GameObject.Find("Lights"); var red = root != null ? root.transform.Find(Has("filter_amber") ? "Act2_Amber" : "Act1_Red") : null;
+        if (red != null) red.gameObject.SetActive(on);
+    }
+
     void GestureTick(Ctx c)
     {
         string evs = c.gesture.Tick(PlayInput.GetAxis("Mouse X"), PlayInput.GetAxis("Mouse Y"), PlayInput.GetMouseButton(0), Time.deltaTime);
@@ -933,6 +1001,17 @@ public class Flow3 : MonoBehaviour
                 if (lastEv.TryGetValue(ev, out var last) && Time.time < last + gap) continue;
                 lastEv[ev] = Time.time;
                 if (room != null) room.GestureEvent(c.act.how, ev);
+                if (c.act.how == "wind" && ghost != null)
+                {
+                    // e-01 시안 3: at each notch the after-image comes back for a moment (the reel and the tank where
+                    // they are now), weaker each time; a kink and it is gone
+                    if (ev == "tick")
+                    {
+                        float n = c.gesture.Progress;
+                        if (n < 0.55f) { ghost.KeepAfterImage(() => LitForAfterImage(true), () => LitForAfterImage(false)); ghost.AfterAlpha = Mathf.Lerp(0.24f, 0.12f, n / 0.55f); ghost.AfterWant = 0f; ghost.AfterFade = 0.3f; }
+                    }
+                    else if (ev == "kink") { ghost.AfterAlpha = 0f; ghost.AfterWant = 0f; }
+                }
                 StartCoroutine(Play(GroupOf(c.step, "ev_" + ev)));
             }
         if (!c.gesture.Done) return;
@@ -1029,6 +1108,26 @@ public class Flow3 : MonoBehaviour
         // a paper read up close, or one glanced at for a few seconds: its words (until the papers have their own pictures)
         Paper paper = insp.Current != null ? table.papers.FirstOrDefault(p => p.target == insp.Current.id) : Time.time < paperUntil ? timedPaper : null;
         if (paper != null && paper.lines != null && !paper.shown && !insp.Busy) DrawSheet(paper.lines.Select(l => (l.t, l.red)).ToList(), W, H, 0.5f);
+        if (rowNode != null && insp.Current != null)
+        {
+            // the row being read: everything else on the paper sinks a little, the row stays
+            var rr = rowNode.GetComponentInChildren<Renderer>();
+            if (rr != null)
+            {
+                var b = rr.bounds; var cam = insp.cam; Vector3 mn = new Vector3(float.MaxValue, float.MaxValue), mx = new Vector3(float.MinValue, float.MinValue);
+                for (int i = 0; i < 8; i++)
+                {
+                    var p = cam.WorldToScreenPoint(b.center + Vector3.Scale(b.extents, new Vector3((i & 1) == 0 ? -1 : 1, (i & 2) == 0 ? -1 : 1, (i & 4) == 0 ? -1 : 1)));
+                    mn = Vector3.Min(mn, p); mx = Vector3.Max(mx, p);
+                }
+                float px = mn.x, pw = mx.x - mn.x, py = H - mx.y, ph = mx.y - mn.y, ra = 0.5f * Mathf.Clamp01((Time.time - rowFrom) / 0.35f);
+                GUI.color = new Color(0, 0, 0, ra);
+                GUI.DrawTexture(new Rect(px, py, pw, ph * rowA), Texture2D.whiteTexture);
+                GUI.DrawTexture(new Rect(px, py + ph * rowB, pw, ph * (1f - rowB)), Texture2D.whiteTexture);
+                GUI.color = Color.white;
+            }
+        }
+        else if (rowNode != null && insp.Current == null && Time.time - rowFrom > 1f) rowNode = null;
         if (Time.time < dawnUntil)
         {
             // 시안 j-03 1.3 s: the door is opened; at one side of the black the blue of early morning spreads (2 s)

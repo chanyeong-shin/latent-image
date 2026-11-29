@@ -42,17 +42,28 @@ public class Ghost3 : MonoBehaviour
     }
     public bool AnyCut(string tag) { foreach (var c in Cuts) if (c.tag == tag && Time.time < c.until) return true; return false; }
 
-    // keep what the eye sees now as an after-image (call while the light is still on)
-    public void KeepAfterImage()
+    // keep what the eye sees now as an after-image: small, colourless (the picture is read back and greyed).
+    // lit/unlit: switch a light rig on for this one picture when the room is dark (the notches of e-01).
+    Texture2D afterTex;
+    public void KeepAfterImage(System.Action lit, System.Action unlit)
     {
         if (eye == null) return;
-        int w = Mathf.Max(64, Screen.width / 3), h = Mathf.Max(64, Screen.height / 3);
+        int w = Mathf.Max(64, Screen.width / 6), h = Mathf.Max(64, Screen.height / 6);
         if (after == null || after.width != w) { if (after != null) after.Release(); after = new RenderTexture(w, h, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); }
         Ensure();
         var old = cam.targetTexture; bool was = cam.enabled;
-        cam.targetTexture = after; cam.fieldOfView = eye.fieldOfView;
-        for (int i = 0; i < 3; i++) cam.Render();
+        if (lit != null) lit();
+        cam.targetTexture = after; cam.fieldOfView = eye.fieldOfView; cam.nearClipPlane = eye.nearClipPlane; cam.farClipPlane = eye.farClipPlane;
+        for (int i = 0; i < 2; i++) cam.Render();
+        if (unlit != null) unlit();
         cam.targetTexture = old; cam.enabled = was;
+        if (afterTex == null || afterTex.width != w) afterTex = new Texture2D(w, h, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        var prev = RenderTexture.active; RenderTexture.active = after;
+        afterTex.ReadPixels(new Rect(0, 0, w, h), 0, 0);
+        RenderTexture.active = prev;
+        var px = afterTex.GetPixels32();
+        for (int i = 0; i < px.Length; i++) { byte g = (byte)Mathf.Min(255, (px[i].r * 0.6f + px[i].g * 0.3f + px[i].b * 0.1f) * 1.5f); px[i] = new Color32(g, g, g, 255); }
+        afterTex.SetPixels32(px); afterTex.Apply();
     }
 
     void Ensure()
@@ -131,11 +142,11 @@ public class Ghost3 : MonoBehaviour
                 GUI.DrawTexture(new Rect(ex, ey, W, H), rt, ScaleMode.StretchToFill, false);
             }
         }
-        if (after != null && AfterAlpha > 0.004f)
+        if (afterTex != null && AfterAlpha > 0.004f)
         {
             // e-01: what the eye keeps of the lit bench, pale and colourless, fading
-            GUI.color = new Color(0.62f, 0.5f, 0.5f, AfterAlpha);
-            GUI.DrawTexture(new Rect(0, 0, W, H), after, ScaleMode.StretchToFill, false);
+            GUI.color = new Color(0.8f, 0.76f, 0.74f, AfterAlpha);
+            GUI.DrawTexture(new Rect(0, 0, W, H), afterTex, ScaleMode.StretchToFill, true);
         }
         if (Glow.a > 0.004f)
         {
