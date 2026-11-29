@@ -59,10 +59,11 @@ public class Flow3 : MonoBehaviour
 
     // ------------------------------------------------------------------ table (JsonUtility)
     [Serializable] public class Line { public string k, t, key, sfx, fx, has, lacks, route, pos; public float w, sec, vol; public int min, below; }
-    [Serializable] public class Wrong { public string target; public bool free; public float intox; public int skip; public Line[] lines; }
+    // fx: what the wrong move does in the room (the wrong bottle is really poured); group: its lines, by name, from the step's groups
+    [Serializable] public class Wrong { public string target, fx, group; public bool free; public float intox; public int skip; public Line[] lines; }
     [Serializable] public class Act
     {
-        public string how, target, alt, objective, fx, flag, lateFlag, note;
+        public string how, target, alt, objective, fx, skipFx, flag, lateFlag, note;      // skipFx: instead of fx when a wrong move skipped ahead
         public float arg, within; public bool hold;
         public Line[] before, mid, after; public Wrong[] wrong;
     }
@@ -70,7 +71,8 @@ public class Flow3 : MonoBehaviour
     [Serializable] public class Step { public string id, title, objective, ending; public int part; public bool sub; public Act[] acts; public Group[] groups; }
     [Serializable] public class Extra { public string id, target, needs, lacks, flag, fx, call, note; public bool repeat; public float gaze; public Line[] lines; }
     [Serializable] public class PaperLine { public string t, key; public bool red; }
-    [Serializable] public class Paper { public string id, target, real; public PaperLine[] lines; }
+    // shown: the paper is in the room with its own picture (read up close in its own colours, no words drawn over it)
+    [Serializable] public class Paper { public string id, target, real; public bool shown; public PaperLine[] lines; }
     [Serializable] public class Label { public string id, label, needs, real; }
     [Serializable] public class Table { public string version, note; public Label[] labels; public string[] hide; public Step[] steps; public Extra[] extras; public Step[] rules; public Paper[] papers; }
 
@@ -82,7 +84,8 @@ public class Flow3 : MonoBehaviour
     class Snapshot { public List<string> flags; public float intox; public int levelSeen; public bool k03Done, lvl3Said; }
     class Voice { public string text, pos; public float until; public int slot; }
 
-    GameFlow flow; InspectController insp; PlayerWalker walker; GameMenu menu;
+    GameFlow flow; InspectController insp; PlayerWalker walker; GameMenu menu; Room3 room;
+    bool soberDue, mistakeBusy;
     readonly List<Ctx> stack = new List<Ctx>();
     Ctx Top => stack.Count > 0 ? stack[stack.Count - 1] : null;
     readonly HashSet<string> hotIds = new HashSet<string>();
@@ -143,6 +146,7 @@ public class Flow3 : MonoBehaviour
     {
         Instance = this;
         flow = GetComponent<GameFlow>(); insp = GetComponent<InspectController>(); walker = GetComponent<PlayerWalker>(); menu = GetComponent<GameMenu>();
+        room = GetComponent<Room3>(); if (room == null) room = gameObject.AddComponent<Room3>();      // the real props of the 3판 room
         var ta = Resources.Load<TextAsset>("Story/steps3");
         table = ta != null ? JsonUtility.FromJson<Table>(ta.text) : new Table();
         if (ta == null) Debug.LogError("Flow3: Resources/Story/steps3.json not found");
@@ -153,11 +157,8 @@ public class Flow3 : MonoBehaviour
 
     void Start()
     {
-        MakeClickable("R11_vent");            // the wall vent stands in for the fan switch and its dust cover
         foreach (var h in FindObjectsByType<Hotspot>(FindObjectsInactive.Include, FindObjectsSortMode.None)) hotIds.Add(h.id);
         HideOldProps();
-        var cam = GameFlow.PickableOf("P18_film_camera");      // the camera of that day waits in the locked drawer (c-01)
-        if (cam != null) cam.SetVisible(false);
         foreach (var s in table.steps)
             foreach (var a in s.acts ?? new Act[0])
                 if (!Empty(a.target) && !hotIds.Contains(a.target))
@@ -209,13 +210,14 @@ public class Flow3 : MonoBehaviour
     }
 
     // ------------------------------------------------------------------ title / ending memory
-    // j-05: the title room after an ending. The three dressings need props that do not exist yet (N11, N14, N16),
-    // so for now the state is only read and logged here; dress the room in this method when they are in.
+    // j-05: the title room after an ending: murder = the torn photo and film on the floor, hope = the framed photo
+    // by the door in warm light, stay (or a first run) = the room as it always is. Room3 dresses it.
     public void OnTitle()
     {
         string e = LastEnding;
-        string state = e == "murder" ? "바닥에 찢어진 세 장" : e == "hope" ? "벽의 액자 + 아침빛" : "변화 없음";
-        Debug.Log($"Flow3 title: last ending '{e}' -> 타이틀 방 상태: {state} (자리만 잡아 둠)");
+        string state = e == "murder" ? "바닥에 찢어진 사진과 필름" : e == "hope" ? "벽의 액자 + 아침빛" : "변화 없음";
+        Debug.Log($"Flow3 title: last ending '{e}' -> 타이틀 방 상태: {state}");
+        if (room != null) room.DressTitle(e);
     }
 
     IEnumerator Finish(string ending)
@@ -235,6 +237,8 @@ public class Flow3 : MonoBehaviour
     {
         if (running) return;
         Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
+        flow.TitleFixed3 = null;
+        if (room != null) room.Sync();          // whatever the title showed (torn photo, frame) is put away
         StartCoroutine(Run());
     }
 
@@ -309,7 +313,8 @@ public class Flow3 : MonoBehaviour
             {
                 if (a.hold) Hold(true);
                 wrongStreak = 0;
-                if (!Empty(a.fx)) yield return Fx(a.fx);
+                string fxs = c.skip > 1 && !Empty(a.skipFx) ? a.skipFx : a.fx;
+                if (!Empty(fxs)) yield return Fx(fxs);
                 GameState.Set(a.flag);
                 yield return Play(a.after);
             }
@@ -465,6 +470,16 @@ public class Flow3 : MonoBehaviour
                 case "head_sag": LookAt(null, 0.45f); break;
                 case "head_down": LookAt(null, 1.5f); break;
                 case "paper": timedPaper = table.papers.FirstOrDefault(p => p.id == arg); paperUntil = Time.time + 8f; break;
+                case "news_clear": news.Clear(); break;
+                case "lamp_breathe":      // b-02: the lamp over the door catches twice before it stays on
+                    for (int i = 0; i < 2; i++) { flow.Lamp(true); yield return new WaitForSeconds(0.22f); flow.Lamp(false); yield return new WaitForSeconds(0.34f); }
+                    break;
+                case "inspect":           // a paper is brought up close without a click (the note by the fan switch)
+                    {
+                        var h = FindObjectsByType<Hotspot>(FindObjectsSortMode.None).FirstOrDefault(x => x.id == arg);
+                        if (h != null && insp.enabled && insp.Current == null && !insp.Busy) insp.Inspect(h);
+                    }
+                    break;
                 case "door_shut":
                     SetObjective(null);
                     GameState.Set("door_shut");
@@ -480,7 +495,12 @@ public class Flow3 : MonoBehaviour
                     break;
                 case "after_bulb": if (Has("printed3")) jump = "j-02"; break;
                 case "decide": jump = DecideAtDoor(); break;
-                default: Debug.LogWarning("Flow3: unknown fx " + fx); break;
+                default:
+                    {
+                        var e = room != null ? room.Fx(fx) : null;      // "r:..." the real props (Room3)
+                        if (e != null) yield return e; else Debug.LogWarning("Flow3: unknown fx " + fx);
+                    }
+                    break;
             }
         }
     }
@@ -501,6 +521,7 @@ public class Flow3 : MonoBehaviour
             case "fan_on":
                 GameState.Set("fan_fixed");
                 lateFixFactor = intox >= ForkThreshold ? LateFixFallFactor : 1f;
+                soberDue = intox >= ForkThreshold;      // 15-10: one thought when the head clears (only a sign, decides nothing)
                 Sfx.RoomTone(true);
                 break;
             case "camera_show": { var p = GameFlow.PickableOf("P18_film_camera"); if (p != null) p.SetVisible(true); } break;
@@ -545,6 +566,7 @@ public class Flow3 : MonoBehaviour
     IEnumerator OpenDoor()
     {
         var leaf = GameFlow.RoomNode("R04_door_leaf"); var seal = GameFlow.RoomNode("R04_door_seal");
+        if (room != null) room.Unbolt();
         if (seal != null) seal.gameObject.SetActive(false);
         if (leaf == null) yield break;
         float a0 = leaf.localEulerAngles.y;
@@ -623,7 +645,7 @@ public class Flow3 : MonoBehaviour
     // true: taken (InspectController does nothing more). false: it may still open a close look.
     public bool OnClick(Hotspot h)
     {
-        if (!running || h == null || holding) return true;
+        if (!running || h == null || holding || mistakeBusy) return true;
         var c = Top;
         if (c != null && c.act != null && IsInput(c.act.how) && !c.done && c.gesture == null)
         {
@@ -669,10 +691,17 @@ public class Flow3 : MonoBehaviour
             Debug.Log($"Flow3: wrong action {wrongStreak} in {KeyOf(c.step)} (+{w.intox} intox)");
             if (wrongStreak >= WrongsToRewind && w.skip == 0) { abort = true; yield break; }
         }
+        mistakeBusy = true;
+        if (!Empty(w.fx)) yield return Fx(w.fx);
+        mistakeBusy = false;
+        // a named group of the step (the wrong bottle: smell, cough, and twenty seconds later the nose gone numb) runs
+        // on its own so the hands are free meanwhile
+        bool grouped = !Empty(w.group);
+        if (grouped) StartCoroutine(Play(GroupOf(c.step, w.group)));
         yield return Play(w.lines);
         if (!w.free)
         {
-            if (w.lines == null || w.lines.Length == 0) yield return Play(GroupOf("l-04", "m1"));
+            if (!grouped && (w.lines == null || w.lines.Length == 0)) yield return Play(GroupOf("l-04", "m1"));
             if (wrongStreak == 2) yield return Play(GroupOf("l-04", "m2"));
             yield return Play(GroupOf("l-04", "drunk"));
             if (Level >= 2 && !k03Done) { k03Done = true; yield return Play(GroupOf("k-03", "first_mistake")); }
@@ -710,12 +739,11 @@ public class Flow3 : MonoBehaviour
         Hold(false);
     }
 
-    // TODO(물건 상태 복원): when trays, bottles, paper and tongs have real state (ChemState), put them back here to
-    // what they were at Capture(). For now only what the flags decide is restored.
+    // every lasting state of a prop is a flag: Room3 puts the room back to what the restored flags say
     void RestoreObjects(Snapshot s)
     {
-        var cam = GameFlow.PickableOf("P18_film_camera");
-        if (cam != null) cam.SetVisible(s.flags.Contains("desk_drawer_open"));
+        mistakeBusy = false;
+        if (room != null) room.Sync();
     }
 
     // ------------------------------------------------------------------ gestures (누른 채 좌우)
@@ -725,6 +753,7 @@ public class Flow3 : MonoBehaviour
         c.gesture.Begin(c.act.arg);
         focusing = c.act.how == "focus";
         Hold(true);
+        if (room != null) room.GestureBegin(c.act.how, KeyOf(c.step));
         StartCoroutine(Play(GroupOf(c.step, "ev_start")));
     }
 
@@ -739,6 +768,7 @@ public class Flow3 : MonoBehaviour
                 float gap = ev == "tick" ? 0.9f : 2.5f;
                 if (lastEv.TryGetValue(ev, out var last) && Time.time < last + gap) continue;
                 lastEv[ev] = Time.time;
+                if (room != null) room.GestureEvent(c.act.how, ev);
                 StartCoroutine(Play(GroupOf(c.step, "ev_" + ev)));
             }
         if (!c.gesture.Done) return;
@@ -781,6 +811,11 @@ public class Flow3 : MonoBehaviour
             StartCoroutine(Play(GroupOf("k-01", "lvl" + levelSeen)));
             if (levelSeen == 3 && !Has("fork_clear") && !Has("fork_drunk")) StartCoroutine(Later(4f, GroupOf(table.steps.FirstOrDefault(s => s.id == "d-01"), "recall3")));
         }
+        if (soberDue && intox < ForkThreshold && !inEnding)
+        {
+            soberDue = false;
+            StartCoroutine(Play(GroupOf("k-01", "clear")));
+        }
         // the screen: darker at the edges from stage 2 (the doubled picture of k-01 comes with the art pass);
         // while focusing, the edges open as the picture gets sharp
         float vig = Level >= 3 ? 0.34f : Level >= 2 ? 0.24f : 0f;
@@ -815,7 +850,7 @@ public class Flow3 : MonoBehaviour
         if (pen == null) pen = Resources.Load<Font>("Fonts/NanumPenScript-Regular");
         // a paper read up close, or one glanced at for a few seconds: its words (until the papers have their own pictures)
         Paper paper = insp.Current != null ? table.papers.FirstOrDefault(p => p.target == insp.Current.id) : Time.time < paperUntil ? timedPaper : null;
-        if (paper != null && paper.lines != null && !insp.Busy) DrawSheet(paper.lines.Select(l => (l.t, l.red)).ToList(), W, H, 0.5f);
+        if (paper != null && paper.lines != null && !paper.shown && !insp.Busy) DrawSheet(paper.lines.Select(l => (l.t, l.red)).ToList(), W, H, 0.5f);
         if (news.Count > 0) DrawSheet(news.Select(t => (t, false)).ToList(), W, H, 0.5f);
         // the voice that is not there: small cold words at the edges, never in the place of his own lines
         var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, wordWrap = false, clipping = TextClipping.Overflow, fontStyle = FontStyle.Italic };
@@ -928,6 +963,7 @@ public class Flow3 : MonoBehaviour
         int firstEnd = Array.FindIndex(table.steps, s => s.id.StartsWith("j-"));
         int forkIdx = IndexOf("h-02#3");
         int n = firstEnd >= 0 ? Mathf.Min(idx, firstEnd) : idx;
+        GameState.Clear();            // a dev start is a fresh night (flags of an earlier dev start stayed: the fan was "fixed" already)
         GameState.Set("intro_done");
         for (int i = 0; i < n; i++)
         {
@@ -935,8 +971,10 @@ public class Flow3 : MonoBehaviour
             if (s.sub) continue;
             foreach (var a in s.acts ?? new Act[0])
             {
-                if (!Empty(a.fx)) foreach (var f in a.fx.Split(',')) StateFx(f.Trim());
+                if (!Empty(a.fx)) foreach (var f in a.fx.Split(',')) { StateFx(f.Trim()); if (room != null) room.Skip(f.Trim()); }
                 GameState.Set(a.flag);
+                foreach (var l in (a.before ?? new Line[0]).Concat(a.after ?? new Line[0]))
+                    if (!Empty(l.fx) && room != null && Empty(l.has) && Empty(l.lacks)) foreach (var f in l.fx.Split(',')) room.Skip(f.Trim());
             }
             if (Has("fan_tripped")) intox += StepBump;
         }
@@ -945,11 +983,12 @@ public class Flow3 : MonoBehaviour
         {
             string route = !Empty(DevRoute) ? DevRoute : key == "j-02" ? "clear3" : key == "j-01" || key == "j-03" || DevIntox >= ForkThreshold ? "torn" : "clear";
             if (route == "torn") { GameState.Set("fork_drunk"); GameState.Set("film_torn"); }
-            else { GameState.Set("fork_clear"); if (route == "clear3") GameState.Set("printed3"); }
+            else { GameState.Set("fork_clear"); if (route == "clear3") { GameState.Set("printed3"); GameState.Set("prints23_done"); } }
         }
         if (DevIntox >= 0f) intox = DevIntox;
         intox = Mathf.Clamp(intox, 0f, MaxIntox);
         levelSeen = Level;                        // the stage lines of what was skipped are not said
+        if (room != null) room.Sync();            // the props as the skipped steps would have left them
         var leaf = GameFlow.RoomNode("R04_door_leaf"); var seal = GameFlow.RoomNode("R04_door_seal");
         bool shut = Has("door_shut");
         if (leaf != null) leaf.localRotation = Quaternion.Euler(0f, shut ? 0f : 80f, 0f);
@@ -976,7 +1015,7 @@ public class Flow3 : MonoBehaviour
             c.done = true;
         }
         if (PlayInput.GetKeyDown(KeyCode.F8)) { intox = intox < 1f ? 1.2f : intox < 2f ? 2.3f : intox < 3f ? 3f : 0f; levelSeen = Mathf.Min(levelSeen, Level); }
-        if (PlayInput.GetKeyDown(KeyCode.F9)) { if (Has("fan_fixed")) GameState.Unset("fan_fixed"); else { GameState.Set("fan_tripped"); StateFx("fan_on"); } }
+        if (PlayInput.GetKeyDown(KeyCode.F9)) { if (Has("fan_fixed")) GameState.Unset("fan_fixed"); else { GameState.Set("fan_tripped"); GameState.Set("fan_cover_off"); GameState.Set("breaker_open"); StateFx("fan_on"); if (room != null) room.Sync(); } }
     }
 }
 

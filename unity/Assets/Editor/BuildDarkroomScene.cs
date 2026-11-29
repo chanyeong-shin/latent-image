@@ -109,8 +109,8 @@ public static class BuildDarkroomScene
             if (timer != null) { timer.position = new Vector3(2.04f, 1.0f, -0.62f); var l = timer.GetComponent<Light>(); l.intensity = 0.35f; l.range = 0.16f; }
             // amber: the white trays and the print in them sit right under the safelight and burnt out, the picture
             // coming up could not be seen. The spot is weaker, the room's bounce a little stronger.
-            var amb = a2.Find("Safelight"); if (amb != null) amb.GetComponent<Light>().intensity = 62f * WattToLumen;
-            var bounce = a2.Find("AmberBounce"); if (bounce != null) bounce.GetComponent<Light>().intensity = 30f * WattToLumen;
+            var amb = a2.Find("Safelight"); if (amb != null) amb.GetComponent<Light>().intensity = 45f * WattToLumen;
+            var bounce = a2.Find("AmberBounce"); if (bounce != null) bounce.GetComponent<Light>().intensity = 34f * WattToLumen;
         }
         foreach (Transform t in root) t.gameObject.SetActive(t.name == "Act1_Red");
     }

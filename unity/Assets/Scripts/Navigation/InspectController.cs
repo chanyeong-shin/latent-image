@@ -311,6 +311,9 @@ public class InspectController : MonoBehaviour
             var o = part.owner;
             var pk = o.GetComponent<Pickable>();
             if (pk != null && (!pk.Visible || pk.Gone)) continue;
+            // 3판: only a small thing that can be used right now pulls the aim to itself. The tongs lying across each
+            // tray took every click meant for the tray (2026-11-29, new room).
+            if (GameFlow.UseFlow3 && Flow3.Instance != null && Flow3.Instance.Running && Flow3.Instance.ActionFor(o) == null) continue;
             var size = pk != null ? pk.WorldBounds().size : o.bounds.size;
             float ext = Mathf.Max(size.x, size.y, size.z);
             // only a small thing lying on/against something big (tongs in a tray, key on the floor, handle on the

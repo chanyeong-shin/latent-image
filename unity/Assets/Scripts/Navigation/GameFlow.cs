@@ -69,6 +69,10 @@ public class GameFlow : MonoBehaviour
     public static Transform RoomNode(string name) => FindRoom(name);
     public static Pickable PickableOf(string id) => FindPickable(id);
     public static void RigLight(string name, bool on) => SetRigLight(name, on);
+    // 3판 j-05: the title room after an ending is one fixed framing (Room3.DressTitle sets it and adds its lights)
+    public (Vector3 feet, Vector3 look)? TitleFixed3;
+    public Light AddTitleLight(LightType type, Vector3 pos, Color c, float lumen, Vector3? aim, float angle, float range, bool shadows) =>
+        TitleLight(type, pos, c, lumen, aim, angle, range, shadows);
 
     void Awake()
     {
@@ -231,6 +235,7 @@ public class GameFlow : MonoBehaviour
             m.SetTextureScale("_BaseColorMap", Vector2.one); m.SetTextureOffset("_BaseColorMap", Vector2.zero);
             q.GetComponent<Renderer>().sharedMaterial = m;
         }
+        if (UseFlow3) return;      // 3판: the papers carry their own pictures (Editor/Room3Setup)
         foreach (var (obj, tex) in new[] { ("D11_process_chart", "D-11_process_chart"), ("R10_plan_today", "R-10_plan_today"),
                                            ("D13_timetable", "D-13_timetable"), ("D05_mirror_memo", "D-05_mirror_memo") })
         {
@@ -441,6 +446,7 @@ public class GameFlow : MonoBehaviour
             for (float t = 0; t < hold && titleOpen; t += Time.deltaTime)
             {
                 var sway = new Vector3(Mathf.Sin(t * 0.7f) * 0.02f, Mathf.Sin(t * 1.1f + 1f) * 0.012f, 0f);
+                if (TitleFixed3.HasValue) f = TitleFixed3.Value;
                 walker.PlaceAndLook(f.feet, f.look + sway);
                 yield return null;
             }
@@ -448,7 +454,7 @@ public class GameFlow : MonoBehaviour
             // 2026-11-26 (user: "타이틀도 사진 찍는 연출 없애고 ... 약간씩 움직이는 것과 컷 바뀌는 것은 남겨 놓자"):
             // no shutter blackout and no print any more, a plain cut to the next framing
             k = (k + 1) % TitleFrames.Length;
-            walker.PlaceAndLook(TitleFrames[k].feet, TitleFrames[k].look);
+            if (!TitleFixed3.HasValue) walker.PlaceAndLook(TitleFrames[k].feet, TitleFrames[k].look);
         }
     }
 
@@ -1339,6 +1345,7 @@ public class GameFlow : MonoBehaviour
     // (new wording) are baked into room_layout.glb, so the new prints replace them at run time
     static void SwapDocs()
     {
+        if (UseFlow3) return;      // 3판: T04 is on the board already
         // 2026-11-28: the pen-hand versions (concept/polish_textures.py; the old ones lost their yellow and pale words under amber)
         foreach (var (id, res) in new[] { ("D11_process_chart", "Polish/docs/D-11_process_chart"), ("D15_third_person_note", "Polish/docs/D-15_third_person_note") })
         {
