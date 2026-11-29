@@ -1,0 +1,3576 @@
+{
+ "C01": {
+  "key": "C01",
+  "nodes": [
+   "Mesh_0.014"
+  ],
+  "instances": [
+   "C01_box_closed"
+  ],
+  "n_inst": 1,
+  "tris": 8000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   40.0,
+   39.5,
+   35.7
+  ],
+  "center": [
+   1.95,
+   2.65,
+   0.179
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "C01_box_closed": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "C02": {
+  "key": "C02",
+  "nodes": [
+   "Mesh_0.064"
+  ],
+  "instances": [
+   "C02_energy_bar"
+  ],
+  "n_inst": 1,
+  "tris": 6000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   3.3,
+   11.6,
+   12.0
+  ],
+  "center": [
+   1.766,
+   1.468,
+   0.859
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "C02_energy_bar": [
+    -0.0,
+    "F02_desk"
+   ]
+  }
+ },
+ "C03": {
+  "key": "C03",
+  "nodes": [
+   "Mesh_0.037"
+  ],
+  "instances": [
+   "C03_water_bottle"
+  ],
+  "n_inst": 1,
+  "tris": 5998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   6.5,
+   7.6,
+   24.0
+  ],
+  "center": [
+   -2.13,
+   -0.86,
+   1.02
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "C03_water_bottle": [
+    0.0,
+    "F03_wing_board_s"
+   ]
+  }
+ },
+ "C04": {
+  "key": "C04",
+  "nodes": [
+   "Mesh_0.036"
+  ],
+  "instances": [
+   "C04_chem_jug"
+  ],
+  "n_inst": 1,
+  "tris": 8000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   8.5,
+   18.3,
+   30.0
+  ],
+  "center": [
+   -2.0,
+   1.12,
+   0.15
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "C04_chem_jug": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "C05": {
+  "key": "C05",
+  "nodes": [
+   "Mesh_0.045"
+  ],
+  "instances": [
+   "C05_paper_box"
+  ],
+  "n_inst": 1,
+  "tris": 5998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   24.0,
+   30.0,
+   16.6
+  ],
+  "center": [
+   -1.9,
+   2.2,
+   0.083
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": false,
+  "gap_cm": {
+   "C05_paper_box": [
+    5.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "C06": {
+  "key": "C06",
+  "nodes": [
+   "C06_mug",
+   "C06_mug_handle"
+  ],
+  "instances": [
+   "C06_mug",
+   "C06_mug_handle"
+  ],
+  "n_inst": 2,
+  "tris": 1276,
+  "components": 2,
+  "boundary_edges": 0,
+  "size_cm": [
+   8.0,
+   11.6,
+   9.5
+  ],
+  "center": [
+   2.05,
+   0.772,
+   0.844
+  ],
+  "materials": 1,
+  "doublesided": 2,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "C06_mug": [
+    -3.2,
+    "C06_mug_handle"
+   ],
+   "C06_mug_handle": [
+    1.9,
+    "C06_mug"
+   ]
+  }
+ },
+ "C07": {
+  "key": "C07",
+  "nodes": [
+   "Mesh_0.010"
+  ],
+  "instances": [
+   "C07_ashtray"
+  ],
+  "n_inst": 1,
+  "tris": 5993,
+  "components": 1,
+  "boundary_edges": 1,
+  "size_cm": [
+   12.0,
+   12.0,
+   3.4
+  ],
+  "center": [
+   2.05,
+   1.899,
+   0.814
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "C07_ashtray": [
+    0.0,
+    "F02_desk"
+   ]
+  }
+ },
+ "C08": {
+  "key": "C08",
+  "nodes": [
+   "Mesh_0.065"
+  ],
+  "instances": [
+   "C08_broken_bottle"
+  ],
+  "n_inst": 1,
+  "tris": 10000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   10.3,
+   28.0,
+   9.8
+  ],
+  "center": [
+   0.65,
+   1.91,
+   0.049
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "C08_broken_bottle": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "C09": {
+  "key": "C09",
+  "nodes": [
+   "Mesh_0.066"
+  ],
+  "instances": [
+   "C09_apron"
+  ],
+  "n_inst": 1,
+  "tris": 14998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   54.8,
+   70.0,
+   10.2
+  ],
+  "center": [
+   -0.15,
+   2.45,
+   0.051
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "C09_apron": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "D01": {
+  "key": "D01",
+  "nodes": [
+   "D01_id_card"
+  ],
+  "instances": [
+   "D01_id_card"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   8.6,
+   5.4,
+   0.1
+  ],
+  "center": [
+   1.78,
+   1.55,
+   0.75
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1460x920"
+  ],
+  "ctx_clear": false,
+  "gap_cm": {
+   "D01_id_card": [
+    74.9,
+    "R02_floor"
+   ]
+  }
+ },
+ "D02": {
+  "key": "D02",
+  "nodes": [
+   "D02_graduation_photo"
+  ],
+  "instances": [
+   "D02_graduation_photo"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   0.3,
+   13.0,
+   18.0
+  ],
+  "center": [
+   2.06,
+   -1.95,
+   0.646
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1000x1180"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D02_graduation_photo": [
+    3.0,
+    "D03_newspaper"
+   ]
+  }
+ },
+ "D03": {
+  "key": "D03",
+  "nodes": [
+   "D03_newspaper"
+  ],
+  "instances": [
+   "D03_newspaper"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   30.0,
+   40.0,
+   0.3
+  ],
+  "center": [
+   2.05,
+   -2.04,
+   0.525
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1400x1900"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D03_newspaper": [
+    0.2,
+    "F08_low_shelf"
+   ]
+  }
+ },
+ "D04": {
+  "key": "D04",
+  "nodes": [
+   "D04_burnt_record"
+  ],
+  "instances": [
+   "D04_burnt_record"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   21.0,
+   29.7,
+   0.2
+  ],
+  "center": [
+   -1.83,
+   -1.6,
+   1.09
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1240x1754"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D04_burnt_record": [
+    0.1,
+    "F10_flat_file"
+   ]
+  }
+ },
+ "D05": {
+  "key": "D05",
+  "nodes": [
+   "D05_mirror_memo"
+  ],
+  "instances": [
+   "D05_mirror_memo"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   0.2,
+   10.0,
+   7.0
+  ],
+  "center": [
+   2.18,
+   -1.7,
+   1.45
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1200x260"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D05_mirror_memo": [
+    89.3,
+    "F08_low_shelf"
+   ]
+  }
+ },
+ "D07": {
+  "key": "D07",
+  "nodes": [
+   "D07_photo_0_0",
+   "D07_photo_0_1",
+   "D07_photo_0_2",
+   "D07_photo_0_3",
+   "D07_photo_0_4",
+   "D07_photo_1_0"
+  ],
+  "instances": [
+   "D07_photo_0_0",
+   "D07_photo_0_1",
+   "D07_photo_0_2",
+   "D07_photo_0_3",
+   "D07_photo_0_4",
+   "D07_photo_1_0",
+   "D07_photo_1_1",
+   "D07_photo_1_2",
+   "D07_photo_1_3",
+   "D07_photo_1_4",
+   "D07_photo_2_0",
+   "D07_photo_2_1",
+   "D07_photo_2_2",
+   "D07_photo_2_3",
+   "D07_photo_2_4",
+   "D07_photo_3_0",
+   "D07_photo_3_1",
+   "D07_photo_3_2",
+   "D07_photo_3_3",
+   "D07_photo_3_4"
+  ],
+  "n_inst": 20,
+  "tris": 240,
+  "components": 20,
+  "boundary_edges": 0,
+  "size_cm": [
+   0.4,
+   146.9,
+   79.0
+  ],
+  "center": [
+   2.225,
+   0.99,
+   1.922
+  ],
+  "materials": 6,
+  "doublesided": 20,
+  "tex": [
+   "1536x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D07_photo_0_0": [
+    9.7,
+    "D07_photo_1_0"
+   ],
+   "D07_photo_0_1": [
+    12.4,
+    "D07_photo_1_1"
+   ],
+   "D07_photo_0_2": [
+    10.2,
+    "D07_photo_1_2"
+   ],
+   "D07_photo_0_3": [
+    11.5,
+    "D07_photo_1_3"
+   ],
+   "D07_photo_0_4": [
+    14.2,
+    "D07_photo_1_4"
+   ],
+   "D07_photo_1_0": [
+    12.6,
+    "D07_photo_2_0"
+   ],
+   "D07_photo_1_1": [
+    13.1,
+    "D07_photo_2_1"
+   ],
+   "D07_photo_1_2": [
+    13.5,
+    "D07_photo_2_2"
+   ],
+   "D07_photo_1_3": [
+    10.5,
+    "D07_photo_2_3"
+   ],
+   "D07_photo_1_4": [
+    10.0,
+    "D07_photo_2_4"
+   ],
+   "D07_photo_2_0": [
+    11.1,
+    "D07_photo_3_0"
+   ],
+   "D07_photo_2_1": [
+    10.8,
+    "D07_photo_3_1"
+   ],
+   "D07_photo_2_2": [
+    11.6,
+    "D07_photo_3_2"
+   ],
+   "D07_photo_2_3": [
+    12.1,
+    "D07_photo_3_3"
+   ],
+   "D07_photo_2_4": [
+    11.4,
+    "D07_photo_3_4"
+   ],
+   "D07_photo_3_0": [
+    8.9,
+    "R10_plan_today"
+   ],
+   "D07_photo_3_1": [
+    152.7,
+    "R02_floor"
+   ],
+   "D07_photo_3_2": [
+    74.0,
+    "F02_desk"
+   ],
+   "D07_photo_3_3": [
+    74.0,
+    "F02_desk"
+   ],
+   "D07_photo_3_4": [
+    20.0,
+    "D13_street_map"
+   ]
+  }
+ },
+ "D07a": {
+  "key": "D07a",
+  "nodes": [
+   "D07_cropped"
+  ],
+  "instances": [
+   "D07_cropped"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   0.4,
+   20.0,
+   27.0
+  ],
+  "center": [
+   2.225,
+   1.15,
+   1.25
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "691x615"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D07_cropped": [
+    32.1,
+    "F02_desk"
+   ]
+  }
+ },
+ "D10": {
+  "key": "D10",
+  "nodes": [
+   "D10_mother_photo"
+  ],
+  "instances": [
+   "D10_mother_photo"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   0.3,
+   10.0,
+   15.0
+  ],
+  "center": [
+   2.184,
+   -2.08,
+   0.601
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1536"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D10_mother_photo": [
+    0.3,
+    "D03_newspaper"
+   ]
+  }
+ },
+ "D10b": {
+  "key": "D10b",
+  "nodes": [
+   "D10_test_strips"
+  ],
+  "instances": [
+   "D10_test_strips"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   25.0,
+   20.0,
+   0.2
+  ],
+  "center": [
+   -1.8,
+   1.84,
+   0.996
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1000x1536"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D10_test_strips": [
+    0.4,
+    "P14_light_box"
+   ]
+  }
+ },
+ "D11": {
+  "key": "D11",
+  "nodes": [
+   "D11_process_chart"
+  ],
+  "instances": [
+   "D11_process_chart"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   0.2,
+   30.0,
+   21.0
+  ],
+  "center": [
+   -2.22,
+   -0.3,
+   1.45
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1600x1100"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D11_process_chart": [
+    44.9,
+    "F03_sink_counter"
+   ]
+  }
+ },
+ "D12": {
+  "key": "D12",
+  "nodes": [
+   "D12_print_0",
+   "D12_print_1",
+   "D12_print_2",
+   "D12_print_3",
+   "D12_print_4",
+   "D12_print_5"
+  ],
+  "instances": [
+   "D12_print_0",
+   "D12_print_1",
+   "D12_print_2",
+   "D12_print_3",
+   "D12_print_4",
+   "D12_print_5"
+  ],
+  "n_inst": 6,
+  "tris": 72,
+  "components": 6,
+  "boundary_edges": 0,
+  "size_cm": [
+   330.9,
+   0.4,
+   41.3
+  ],
+  "center": [
+   -0.15,
+   0.6,
+   1.852
+  ],
+  "materials": 4,
+  "doublesided": 6,
+  "tex": [],
+  "ctx_clear": false,
+  "gap_cm": {
+   "D12_print_0": [
+    90.1,
+    "F03_wing_board_n"
+   ],
+   "D12_print_1": [
+    170.8,
+    "R02_floor"
+   ],
+   "D12_print_2": [
+    165.6,
+    "R02_floor"
+   ],
+   "D12_print_3": [
+    164.6,
+    "R02_floor"
+   ],
+   "D12_print_4": [
+    167.7,
+    "R02_floor"
+   ],
+   "D12_print_5": [
+    175.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "D13": {
+  "key": "D13",
+  "nodes": [
+   "D13_street_map"
+  ],
+  "instances": [
+   "D13_street_map"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   0.4,
+   42.0,
+   30.0
+  ],
+  "center": [
+   2.225,
+   1.75,
+   1.2
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1754x1240"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D13_street_map": [
+    25.9,
+    "F02_desk"
+   ]
+  }
+ },
+ "D13b": {
+  "key": "D13b",
+  "nodes": [
+   "D13_timetable"
+  ],
+  "instances": [
+   "D13_timetable"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   0.4,
+   21.0,
+   29.7
+  ],
+  "center": [
+   2.225,
+   2.25,
+   1.35
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1240x1754"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D13_timetable": [
+    120.2,
+    "R02_floor"
+   ]
+  }
+ },
+ "D14": {
+  "key": "D14",
+  "nodes": [
+   "D14_contact_sheet"
+  ],
+  "instances": [
+   "D14_contact_sheet"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   25.0,
+   20.0,
+   0.2
+  ],
+  "center": [
+   -1.8,
+   1.67,
+   0.996
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1600x1250"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D14_contact_sheet": [
+    0.5,
+    "P14_light_box"
+   ]
+  }
+ },
+ "D15": {
+  "key": "D15",
+  "nodes": [
+   "D15_third_person_note"
+  ],
+  "instances": [
+   "D15_third_person_note"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   10.0,
+   15.0,
+   0.2
+  ],
+  "center": [
+   1.75,
+   -1.15,
+   0.46
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1000x1300"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D15_third_person_note": [
+    15.0,
+    "F07_armchair"
+   ]
+  }
+ },
+ "D16": {
+  "key": "D16",
+  "nodes": [
+   "D16_plan_drawing"
+  ],
+  "instances": [
+   "D16_plan_drawing"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   50.0,
+   35.0,
+   0.2
+  ],
+  "center": [
+   -1.83,
+   -1.75,
+   0.765
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1754x1240"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D16_plan_drawing": [
+    76.1,
+    "F10_flat_file"
+   ]
+  }
+ },
+ "D17": {
+  "key": "D17",
+  "nodes": [
+   "D17_calendar"
+  ],
+  "instances": [
+   "D17_calendar"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   30.0,
+   45.0,
+   0.4
+  ],
+  "center": [
+   1.0,
+   2.25,
+   0.002
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1240x1500"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "D17_calendar": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F01": {
+  "key": "F01",
+  "nodes": [
+   "Mesh_0"
+  ],
+  "instances": [
+   "F01_chair"
+  ],
+  "n_inst": 1,
+  "tris": 40000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   42.2,
+   45.6,
+   85.0
+  ],
+  "center": [
+   0.0,
+   0.05,
+   0.425
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F01_chair": [
+    0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F02": {
+  "key": "F02",
+  "nodes": [
+   "Mesh_0.001"
+  ],
+  "instances": [
+   "F02_desk"
+  ],
+  "n_inst": 1,
+  "tris": 59998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   60.3,
+   120.0,
+   80.4
+  ],
+  "center": [
+   1.93,
+   1.3,
+   0.402
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F02_desk": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F03": {
+  "key": "F03",
+  "nodes": [
+   "F03_wing_board_n",
+   "F03_wing_board_s",
+   "Mesh_0.015"
+  ],
+  "instances": [
+   "F03_sink_counter",
+   "F03_wing_board_n",
+   "F03_wing_board_s"
+  ],
+  "n_inst": 3,
+  "tris": 59879,
+  "components": 6,
+  "boundary_edges": 113,
+  "size_cm": [
+   70.0,
+   200.0,
+   121.6
+  ],
+  "center": [
+   -1.88,
+   0.0,
+   0.608
+  ],
+  "materials": 2,
+  "doublesided": 3,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F03_sink_counter": [
+    -0.0,
+    "R02_floor"
+   ],
+   "F03_wing_board_n": [
+    87.0,
+    "R02_floor"
+   ],
+   "F03_wing_board_s": [
+    87.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F04": {
+  "key": "F04",
+  "nodes": [
+   "Mesh_0.038"
+  ],
+  "instances": [
+   "F04_enlarger_bench"
+  ],
+  "n_inst": 1,
+  "tris": 49998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   64.9,
+   140.0,
+   91.3
+  ],
+  "center": [
+   -1.9,
+   2.2,
+   0.457
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F04_enlarger_bench": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F05": {
+  "key": "F05",
+  "nodes": [
+   "Mesh_0.039"
+  ],
+  "instances": [
+   "F05_enlarger"
+  ],
+  "n_inst": 1,
+  "tris": 59994,
+  "components": 2,
+  "boundary_edges": 0,
+  "size_cm": [
+   60.0,
+   76.6,
+   110.0
+  ],
+  "center": [
+   -1.94,
+   2.4,
+   1.45
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F05_enlarger": [
+    -1.1,
+    "F04_enlarger_bench"
+   ]
+  }
+ },
+ "F06": {
+  "key": "F06",
+  "nodes": [
+   "F06_cot_canvas",
+   "F06_cot_leg_0_-1",
+   "F06_cot_leg_0_1",
+   "F06_cot_leg_1_-1",
+   "F06_cot_leg_1_1",
+   "F06_cot_leg_2_-1"
+  ],
+  "instances": [
+   "F06_cot_canvas",
+   "F06_cot_leg_0_-1",
+   "F06_cot_leg_0_1",
+   "F06_cot_leg_1_-1",
+   "F06_cot_leg_1_1",
+   "F06_cot_leg_2_-1",
+   "F06_cot_leg_2_1",
+   "F06_cot_rail_-1",
+   "F06_cot_rail_1",
+   "F06_pillow",
+   "F06_sleeping_bag"
+  ],
+  "n_inst": 11,
+  "tris": 132,
+  "components": 11,
+  "boundary_edges": 0,
+  "size_cm": [
+   190.0,
+   71.0,
+   56.0
+  ],
+  "center": [
+   1.25,
+   -2.6,
+   0.28
+  ],
+  "materials": 4,
+  "doublesided": 11,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F06_cot_canvas": [
+    38.1,
+    "R02_floor"
+   ],
+   "F06_cot_leg_0_-1": [
+    0.0,
+    "R02_floor"
+   ],
+   "F06_cot_leg_0_1": [
+    0.0,
+    "R02_floor"
+   ],
+   "F06_cot_leg_1_-1": [
+    0.0,
+    "R02_floor"
+   ],
+   "F06_cot_leg_1_1": [
+    0.0,
+    "R02_floor"
+   ],
+   "F06_cot_leg_2_-1": [
+    0.0,
+    "R02_floor"
+   ],
+   "F06_cot_leg_2_1": [
+    0.0,
+    "R02_floor"
+   ],
+   "F06_cot_rail_-1": [
+    38.1,
+    "R02_floor"
+   ],
+   "F06_cot_rail_1": [
+    38.1,
+    "R02_floor"
+   ],
+   "F06_pillow": [
+    1.0,
+    "F06_sleeping_bag"
+   ],
+   "F06_sleeping_bag": [
+    2.9,
+    "F06_cot_canvas"
+   ]
+  }
+ },
+ "F07": {
+  "key": "F07",
+  "nodes": [
+   "Mesh_0.046"
+  ],
+  "instances": [
+   "F07_armchair"
+  ],
+  "n_inst": 1,
+  "tris": 49998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   77.6,
+   90.0,
+   70.3
+  ],
+  "center": [
+   1.75,
+   -1.15,
+   0.352
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F07_armchair": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F08": {
+  "key": "F08",
+  "nodes": [
+   "Mesh_0.047"
+  ],
+  "instances": [
+   "F08_low_shelf"
+  ],
+  "n_inst": 1,
+  "tris": 29998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   24.8,
+   60.0,
+   52.2
+  ],
+  "center": [
+   2.08,
+   -1.95,
+   0.261
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F08_low_shelf": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F09": {
+  "key": "F09",
+  "nodes": [
+   "Mesh_0.053"
+  ],
+  "instances": [
+   "F09_crate"
+  ],
+  "n_inst": 1,
+  "tris": 29996,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   50.0,
+   49.8,
+   41.0
+  ],
+  "center": [
+   -1.45,
+   -2.72,
+   0.205
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F09_crate": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F10": {
+  "key": "F10",
+  "nodes": [
+   "Mesh_0.055"
+  ],
+  "instances": [
+   "F10_flat_file"
+  ],
+  "n_inst": 1,
+  "tris": 59991,
+  "components": 2,
+  "boundary_edges": 2,
+  "size_cm": [
+   74.4,
+   74.2,
+   110.0
+  ],
+  "center": [
+   -1.83,
+   -1.6,
+   0.55
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F10_flat_file": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F11": {
+  "key": "F11",
+  "nodes": [
+   "Mesh_0.056"
+  ],
+  "instances": [
+   "F11_large_format_camera"
+  ],
+  "n_inst": 1,
+  "tris": 59998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   97.2,
+   155.1,
+   160.0
+  ],
+  "center": [
+   -0.85,
+   -2.215,
+   0.8
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F11_large_format_camera": [
+    0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F12": {
+  "key": "F12",
+  "nodes": [
+   "Mesh_0.057"
+  ],
+  "instances": [
+   "F12_studio_light"
+  ],
+  "n_inst": 1,
+  "tris": 49982,
+  "components": 1,
+  "boundary_edges": 3,
+  "size_cm": [
+   92.2,
+   91.3,
+   180.0
+  ],
+  "center": [
+   -0.15,
+   -2.5,
+   0.9
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F12_studio_light": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F13": {
+  "key": "F13",
+  "nodes": [
+   "Mesh_0.058"
+  ],
+  "instances": [
+   "F13_backdrop_roll"
+  ],
+  "n_inst": 1,
+  "tris": 30000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   33.9,
+   81.0,
+   220.0
+  ],
+  "center": [
+   -2.07,
+   -2.55,
+   1.1
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F13_backdrop_roll": [
+    0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F14": {
+  "key": "F14",
+  "nodes": [
+   "Mesh_0.016"
+  ],
+  "instances": [
+   "F14_safelight"
+  ],
+  "n_inst": 1,
+  "tris": 19996,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   19.2,
+   15.6,
+   25.0
+  ],
+  "center": [
+   -2.144,
+   0.0,
+   1.975
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F14_safelight": [
+    119.8,
+    "F03_sink_counter"
+   ]
+  }
+ },
+ "F15": {
+  "key": "F15",
+  "nodes": [
+   "Mesh_0.011"
+  ],
+  "instances": [
+   "F15_in_use_lamp"
+  ],
+  "n_inst": 1,
+  "tris": 9998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   30.0,
+   10.9,
+   11.3
+  ],
+  "center": [
+   0.6,
+   2.93,
+   2.341
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F15_in_use_lamp": [
+    17.5,
+    "R04_door_frame_top"
+   ]
+  }
+ },
+ "F16": {
+  "key": "F16",
+  "nodes": [
+   "Mesh_0.048"
+  ],
+  "instances": [
+   "F16_covered_mirror"
+  ],
+  "n_inst": 1,
+  "tris": 19969,
+  "components": 1,
+  "boundary_edges": 1,
+  "size_cm": [
+   3.7,
+   59.5,
+   70.0
+  ],
+  "center": [
+   2.2,
+   -1.95,
+   1.5
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F16_covered_mirror": [
+    115.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F17": {
+  "key": "F17",
+  "nodes": [
+   "Mesh_0.049"
+  ],
+  "instances": [
+   "F17_bucket"
+  ],
+  "n_inst": 1,
+  "tris": 19959,
+  "components": 1,
+  "boundary_edges": 4,
+  "size_cm": [
+   28.6,
+   30.0,
+   26.3
+  ],
+  "center": [
+   1.0,
+   -1.85,
+   0.131
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F17_bucket": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "F18": {
+  "key": "F18",
+  "nodes": [
+   "Mesh_0.002"
+  ],
+  "instances": [
+   "F18_folding_chair"
+  ],
+  "n_inst": 1,
+  "tris": 30000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   52.8,
+   78.5,
+   80.0
+  ],
+  "center": [
+   1.35,
+   1.25,
+   0.4
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "F18_folding_chair": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "M_OUTSIDE_stairwell": {
+  "key": "M_OUTSIDE_stairwell",
+  "nodes": [
+   "OUTSIDE_stairwell"
+  ],
+  "instances": [
+   "OUTSIDE_stairwell"
+  ],
+  "n_inst": 1,
+  "tris": 2524,
+  "components": 45,
+  "boundary_edges": 0,
+  "size_cm": [
+   405.1,
+   142.8,
+   457.4
+  ],
+  "center": [
+   -0.525,
+   3.75,
+   2.187
+  ],
+  "materials": 14,
+  "doublesided": 14,
+  "tex": []
+ },
+ "M_R04_door_handle_lever": {
+  "key": "M_R04_door_handle_lever",
+  "nodes": [
+   "R04_door_handle_lever"
+  ],
+  "instances": [
+   "R04_door_handle_lever"
+  ],
+  "n_inst": 1,
+  "tris": 1344,
+  "components": 6,
+  "boundary_edges": 0,
+  "size_cm": [
+   18.0,
+   5.7,
+   20.0
+  ],
+  "center": [
+   -0.062,
+   -0.029,
+   -0.03
+  ],
+  "materials": 2,
+  "doublesided": 2,
+  "tex": []
+ },
+ "P01": {
+  "key": "P01",
+  "nodes": [
+   "Mesh_0.054"
+  ],
+  "instances": [
+   "P01_safe"
+  ],
+  "n_inst": 1,
+  "tris": 39990,
+  "components": 2,
+  "boundary_edges": 0,
+  "size_cm": [
+   30.4,
+   35.0,
+   28.8
+  ],
+  "center": [
+   -1.45,
+   -2.72,
+   0.544
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P01_safe": [
+    0.0,
+    "F09_crate"
+   ]
+  }
+ },
+ "P02": {
+  "key": "P02",
+  "nodes": [
+   "Mesh_0.004",
+   "Mesh_0.005",
+   "Mesh_0.006",
+   "Mesh_0.007",
+   "Mesh_0.008"
+  ],
+  "instances": [
+   "P02_cassette_0",
+   "P02_cassette_1",
+   "P02_cassette_2",
+   "P02_cassette_3",
+   "P02_cassette_4"
+  ],
+  "n_inst": 5,
+  "tris": 9992,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   6.2,
+   10.0,
+   1.2
+  ],
+  "center": [
+   2.051,
+   1.45,
+   0.803
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P02_cassette_0": [
+    -0.0,
+    "F02_desk"
+   ],
+   "P02_cassette_1": [
+    -0.0,
+    "F02_desk"
+   ],
+   "P02_cassette_2": [
+    74.7,
+    "F10_flat_file"
+   ],
+   "P02_cassette_3": [
+    -0.2,
+    "F07_armchair"
+   ],
+   "P02_cassette_4": [
+    0.0,
+    "D03_newspaper"
+   ]
+  }
+ },
+ "P03": {
+  "key": "P03",
+  "nodes": [
+   "Mesh_0.003"
+  ],
+  "instances": [
+   "P03_cassette_recorder"
+  ],
+  "n_inst": 1,
+  "tris": 29995,
+  "components": 1,
+  "boundary_edges": 1,
+  "size_cm": [
+   8.7,
+   25.0,
+   20.2
+  ],
+  "center": [
+   1.993,
+   0.965,
+   0.899
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P03_cassette_recorder": [
+    0.0,
+    "F02_desk"
+   ]
+  }
+ },
+ "P04": {
+  "key": "P04",
+  "nodes": [
+   "Mesh_0.059"
+  ],
+  "instances": [
+   "P04_key"
+  ],
+  "n_inst": 1,
+  "tris": 10000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   6.0,
+   4.5,
+   0.9
+  ],
+  "center": [
+   1.83,
+   1.65,
+   0.803
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P04_key": [
+    -0.0,
+    "F02_desk"
+   ]
+  }
+ },
+ "P05": {
+  "key": "P05",
+  "nodes": [
+   "Mesh_0.050"
+  ],
+  "instances": [
+   "P05_lighter"
+  ],
+  "n_inst": 1,
+  "tris": 7995,
+  "components": 1,
+  "boundary_edges": 1,
+  "size_cm": [
+   8.0,
+   3.3,
+   1.3
+  ],
+  "center": [
+   0.84,
+   -1.8,
+   -0.044
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": false,
+  "gap_cm": {
+   "P05_lighter": [
+    0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "P06": {
+  "key": "P06",
+  "nodes": [
+   "Mesh_0.012"
+  ],
+  "instances": [
+   "P06_photo_frame"
+  ],
+  "n_inst": 1,
+  "tris": 15000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   1.9,
+   18.6,
+   24.0
+  ],
+  "center": [
+   2.08,
+   -1.95,
+   0.646
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P06_photo_frame": [
+    0.0,
+    "D03_newspaper"
+   ]
+  }
+ },
+ "P06b": {
+  "key": "P06b",
+  "nodes": [
+   "Mesh_0.013"
+  ],
+  "instances": [
+   "P06_photo_frame_broken"
+  ],
+  "n_inst": 1,
+  "tris": 15000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   40.0,
+   35.8,
+   1.9
+  ],
+  "center": [
+   0.3,
+   2.479,
+   0.01
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P06_photo_frame_broken": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "P07": {
+  "key": "P07",
+  "nodes": [
+   "Mesh_0.017",
+   "Mesh_0.018",
+   "Mesh_0.019",
+   "Mesh_0.020"
+  ],
+  "instances": [
+   "P07_dev_tray_0",
+   "P07_dev_tray_1",
+   "P07_dev_tray_2",
+   "P07_dev_tray_3"
+  ],
+  "n_inst": 4,
+  "tris": 15000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   40.0,
+   35.9,
+   6.1
+  ],
+  "center": [
+   -1.84,
+   -0.76,
+   0.93
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P07_dev_tray_0": [
+    0.0,
+    "F03_wing_board_s"
+   ],
+   "P07_dev_tray_1": [
+    0.3,
+    "F03_sink_counter"
+   ],
+   "P07_dev_tray_2": [
+    0.3,
+    "F03_sink_counter"
+   ],
+   "P07_dev_tray_3": [
+    0.0,
+    "F03_wing_board_n"
+   ]
+  }
+ },
+ "P08": {
+  "key": "P08",
+  "nodes": [
+   "Mesh_0.024",
+   "Mesh_0.025",
+   "Mesh_0.026",
+   "Mesh_0.027",
+   "Mesh_0.028",
+   "Mesh_0.029"
+  ],
+  "instances": [
+   "P08_chem_bottle_0",
+   "P08_chem_bottle_1",
+   "P08_chem_bottle_2",
+   "P08_chem_bottle_3",
+   "P08_chem_bottle_4",
+   "P08_chem_bottle_5",
+   "P08_chem_bottle_6",
+   "P08_chem_bottle_7",
+   "P08_chem_bottle_8"
+  ],
+  "n_inst": 9,
+  "tris": 11998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   10.4,
+   10.4,
+   24.0
+  ],
+  "center": [
+   -2.05,
+   -0.9,
+   0.12
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P08_chem_bottle_0": [
+    -0.0,
+    "R02_floor"
+   ],
+   "P08_chem_bottle_1": [
+    -0.0,
+    "R02_floor"
+   ],
+   "P08_chem_bottle_2": [
+    -0.0,
+    "F03_sink_counter"
+   ],
+   "P08_chem_bottle_3": [
+    0.0,
+    "F03_sink_counter"
+   ],
+   "P08_chem_bottle_4": [
+    0.0,
+    "F03_sink_counter"
+   ],
+   "P08_chem_bottle_5": [
+    0.0,
+    "F03_sink_counter"
+   ],
+   "P08_chem_bottle_6": [
+    0.0,
+    "F03_sink_counter"
+   ],
+   "P08_chem_bottle_7": [
+    -0.0,
+    "F03_sink_counter"
+   ],
+   "P08_chem_bottle_8": [
+    -0.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "P09": {
+  "key": "P09",
+  "nodes": [
+   "Mesh_0.033"
+  ],
+  "instances": [
+   "P09_timer"
+  ],
+  "n_inst": 1,
+  "tris": 19998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   11.6,
+   16.4,
+   22.0
+  ],
+  "center": [
+   -2.13,
+   0.62,
+   1.01
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P09_timer": [
+    -0.0,
+    "F03_wing_board_n"
+   ]
+  }
+ },
+ "P10": {
+  "key": "P10",
+  "nodes": [
+   "Mesh_0.021",
+   "Mesh_0.022",
+   "Mesh_0.023"
+  ],
+  "instances": [
+   "P10_tongs_0",
+   "P10_tongs_1",
+   "P10_tongs_2"
+  ],
+  "n_inst": 3,
+  "tris": 8000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   20.0,
+   6.8,
+   1.8
+  ],
+  "center": [
+   -1.84,
+   -0.76,
+   0.915
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P10_tongs_0": [
+    -0.0,
+    "P07_dev_tray_0"
+   ],
+   "P10_tongs_1": [
+    -0.0,
+    "P07_dev_tray_1"
+   ],
+   "P10_tongs_2": [
+    -0.0,
+    "P07_dev_tray_2"
+   ]
+  }
+ },
+ "P11": {
+  "key": "P11",
+  "nodes": [
+   "Mesh_0.034"
+  ],
+  "instances": [
+   "P11_graduate"
+  ],
+  "n_inst": 1,
+  "tris": 10000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   10.1,
+   10.4,
+   26.0
+  ],
+  "center": [
+   -2.13,
+   -0.62,
+   1.03
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P11_graduate": [
+    0.0,
+    "F03_wing_board_s"
+   ]
+  }
+ },
+ "P12": {
+  "key": "P12",
+  "nodes": [
+   "Mesh_0.035"
+  ],
+  "instances": [
+   "P12_dev_tank"
+  ],
+  "n_inst": 1,
+  "tris": 14997,
+  "components": 3,
+  "boundary_edges": 1,
+  "size_cm": [
+   11.5,
+   11.2,
+   13.0
+  ],
+  "center": [
+   -2.13,
+   0.88,
+   0.965
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P12_dev_tank": [
+    -0.0,
+    "F03_wing_board_n"
+   ]
+  }
+ },
+ "P13": {
+  "key": "P13",
+  "nodes": [
+   "Mesh_0.044"
+  ],
+  "instances": [
+   "P13_paper_safe"
+  ],
+  "n_inst": 1,
+  "tris": 14998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   18.5,
+   32.0,
+   23.5
+  ],
+  "center": [
+   -1.9,
+   1.8,
+   0.554
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P13_paper_safe": [
+    0.0,
+    "F04_enlarger_bench"
+   ]
+  }
+ },
+ "P14": {
+  "key": "P14",
+  "nodes": [
+   "Mesh_0.041"
+  ],
+  "instances": [
+   "P14_light_box"
+  ],
+  "n_inst": 1,
+  "tris": 14996,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   36.7,
+   40.0,
+   8.1
+  ],
+  "center": [
+   -1.8,
+   1.75,
+   0.953
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P14_light_box": [
+    0.2,
+    "F04_enlarger_bench"
+   ]
+  }
+ },
+ "P15": {
+  "key": "P15",
+  "nodes": [
+   "Mesh_0.040"
+  ],
+  "instances": [
+   "P15_easel"
+  ],
+  "n_inst": 1,
+  "tris": 14998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   12.3,
+   40.0,
+   14.1
+  ],
+  "center": [
+   -1.85,
+   2.4,
+   1.049
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P15_easel": [
+    1.8,
+    "F05_enlarger"
+   ]
+  }
+ },
+ "P16": {
+  "key": "P16",
+  "nodes": [
+   "P16_loupe",
+   "P16_loupe_ring"
+  ],
+  "instances": [
+   "P16_loupe",
+   "P16_loupe_ring"
+  ],
+  "n_inst": 2,
+  "tris": 184,
+  "components": 2,
+  "boundary_edges": 0,
+  "size_cm": [
+   4.2,
+   4.2,
+   5.7
+  ],
+  "center": [
+   -1.72,
+   1.67,
+   1.025
+  ],
+  "materials": 2,
+  "doublesided": 2,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P16_loupe": [
+    0.0,
+    "D14_contact_sheet"
+   ],
+   "P16_loupe_ring": [
+    -0.0,
+    "P16_loupe"
+   ]
+  }
+ },
+ "P17": {
+  "key": "P17",
+  "nodes": [
+   "P17_cutter_blade",
+   "P17_cutter_board",
+   "P17_cutter_handle"
+  ],
+  "instances": [
+   "P17_cutter_blade",
+   "P17_cutter_board",
+   "P17_cutter_handle"
+  ],
+  "n_inst": 3,
+  "tris": 36,
+  "components": 3,
+  "boundary_edges": 0,
+  "size_cm": [
+   35.0,
+   41.7,
+   19.2
+  ],
+  "center": [
+   -1.9,
+   2.556,
+   0.534
+  ],
+  "materials": 3,
+  "doublesided": 3,
+  "tex": [],
+  "ctx_clear": false,
+  "gap_cm": {
+   "P17_cutter_blade": [
+    -2.2,
+    "P17_cutter_board"
+   ],
+   "P17_cutter_board": [
+    0.5,
+    "F04_enlarger_bench"
+   ],
+   "P17_cutter_handle": [
+    -4.4,
+    "P17_cutter_blade"
+   ]
+  }
+ },
+ "P18": {
+  "key": "P18",
+  "nodes": [
+   "Mesh_0.009"
+  ],
+  "instances": [
+   "P18_film_camera"
+  ],
+  "n_inst": 1,
+  "tris": 24998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   28.1,
+   30.0,
+   17.3
+  ],
+  "center": [
+   1.85,
+   1.25,
+   0.885
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P18_film_camera": [
+    -0.0,
+    "F02_desk"
+   ]
+  }
+ },
+ "P19": {
+  "key": "P19",
+  "nodes": [
+   "Mesh_0.051"
+  ],
+  "instances": [
+   "P19_pill_bottle"
+  ],
+  "n_inst": 1,
+  "tris": 8000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   4.6,
+   4.6,
+   8.0
+  ],
+  "center": [
+   2.16,
+   -1.9,
+   0.566
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P19_pill_bottle": [
+    0.3,
+    "D03_newspaper"
+   ]
+  }
+ },
+ "P20": {
+  "key": "P20",
+  "nodes": [
+   "Mesh_0.043"
+  ],
+  "instances": [
+   "P20_notebook"
+  ],
+  "n_inst": 1,
+  "tris": 9998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   21.0,
+   16.6,
+   1.3
+  ],
+  "center": [
+   -1.9,
+   1.8,
+   0.679
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": false,
+  "gap_cm": {
+   "P20_notebook": [
+    0.1,
+    "P13_paper_safe"
+   ]
+  }
+ },
+ "P21": {
+  "key": "P21",
+  "nodes": [
+   "Mesh_0.052"
+  ],
+  "instances": [
+   "P21_candle"
+  ],
+  "n_inst": 1,
+  "tris": 8000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   6.3,
+   6.3,
+   7.0
+  ],
+  "center": [
+   2.074,
+   -2.09,
+   0.561
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P21_candle": [
+    0.0,
+    "D03_newspaper"
+   ]
+  }
+ },
+ "P22": {
+  "key": "P22",
+  "nodes": [
+   "Mesh_0.042"
+  ],
+  "instances": [
+   "P22_negative_sleeves"
+  ],
+  "n_inst": 1,
+  "tris": 14994,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   23.8,
+   9.1,
+   30.0
+  ],
+  "center": [
+   -2.12,
+   2.85,
+   1.06
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P22_negative_sleeves": [
+    -0.3,
+    "F04_enlarger_bench"
+   ]
+  }
+ },
+ "P23": {
+  "key": "P23",
+  "nodes": [
+   "Mesh_0.060"
+  ],
+  "instances": [
+   "P23_safelight_filters"
+  ],
+  "n_inst": 1,
+  "tris": 7972,
+  "components": 1,
+  "boundary_edges": 2,
+  "size_cm": [
+   18.9,
+   20.0,
+   6.7
+  ],
+  "center": [
+   1.845,
+   0.92,
+   0.832
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P23_safelight_filters": [
+    -0.0,
+    "F02_desk"
+   ]
+  }
+ },
+ "P24": {
+  "key": "P24",
+  "nodes": [
+   "Mesh_0.061"
+  ],
+  "instances": [
+   "P24_cassette_splicer"
+  ],
+  "n_inst": 1,
+  "tris": 8000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   12.0,
+   12.0,
+   4.9
+  ],
+  "center": [
+   -1.68,
+   2.12,
+   0.985
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "1024x1024"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P24_cassette_splicer": [
+    5.0,
+    "F04_enlarger_bench"
+   ]
+  }
+ },
+ "P25": {
+  "key": "P25",
+  "nodes": [
+   "Mesh_0.062"
+  ],
+  "instances": [
+   "P25_inner_lock_timer"
+  ],
+  "n_inst": 1,
+  "tris": 10000,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   15.0,
+   8.9,
+   11.4
+  ],
+  "center": [
+   0.95,
+   2.93,
+   1.277
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P25_inner_lock_timer": [
+    122.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "P26": {
+  "key": "P26",
+  "nodes": [
+   "Mesh_0.063"
+  ],
+  "instances": [
+   "P26_diy_camera_kit"
+  ],
+  "n_inst": 1,
+  "tris": 9998,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   18.0,
+   15.7,
+   15.0
+  ],
+  "center": [
+   1.95,
+   1.75,
+   0.873
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [
+   "2048x2048"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "P26_diy_camera_kit": [
+    0.0,
+    "F02_desk"
+   ]
+  }
+ },
+ "R01": {
+  "key": "R01",
+  "nodes": [
+   "R01_wall_east_above",
+   "R01_wall_east_below",
+   "R01_wall_east_side_n",
+   "R01_wall_east_side_s",
+   "R01_wall_north_left",
+   "R01_wall_north_right"
+  ],
+  "instances": [
+   "R01_wall_east_above",
+   "R01_wall_east_below",
+   "R01_wall_east_side_n",
+   "R01_wall_east_side_s",
+   "R01_wall_north_left",
+   "R01_wall_north_right",
+   "R01_wall_north_top",
+   "R01_wall_south",
+   "R01_wall_west"
+  ],
+  "n_inst": 9,
+  "tris": 108,
+  "components": 9,
+  "boundary_edges": 0,
+  "size_cm": [
+   480.0,
+   630.0,
+   270.0
+  ],
+  "center": [
+   0.0,
+   0.0,
+   1.35
+  ],
+  "materials": 1,
+  "doublesided": 9,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R01_wall_east_above": [
+    0.0,
+    "R01_wall_east_side_s"
+   ],
+   "R01_wall_east_below": null,
+   "R01_wall_east_side_n": [
+    -0.0,
+    "R01_wall_east_below"
+   ],
+   "R01_wall_east_side_s": [
+    -0.0,
+    "R01_wall_east_below"
+   ],
+   "R01_wall_north_left": null,
+   "R01_wall_north_right": null,
+   "R01_wall_north_top": [
+    0.0,
+    "R04_door_frame_top"
+   ],
+   "R01_wall_south": null,
+   "R01_wall_west": null
+  }
+ },
+ "R02": {
+  "key": "R02",
+  "nodes": [
+   "R02_floor"
+  ],
+  "instances": [
+   "R02_floor"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   450.0,
+   600.0,
+   5.0
+  ],
+  "center": [
+   0.0,
+   0.0,
+   -0.025
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R02_floor": null
+  }
+ },
+ "R03": {
+  "key": "R03",
+  "nodes": [
+   "R03_ceiling"
+  ],
+  "instances": [
+   "R03_ceiling"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   450.0,
+   600.0,
+   5.0
+  ],
+  "center": [
+   0.0,
+   0.0,
+   2.725
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R03_ceiling": [
+    -0.0,
+    "R08_bulb_cord"
+   ]
+  }
+ },
+ "R04": {
+  "key": "R04",
+  "nodes": [
+   "R04_door_frame_l",
+   "R04_door_frame_r",
+   "R04_door_frame_top",
+   "R04_door_handle",
+   "R04_door_leaf",
+   "R04_door_seal"
+  ],
+  "instances": [
+   "R04_door_frame_l",
+   "R04_door_frame_r",
+   "R04_door_frame_top",
+   "R04_door_handle",
+   "R04_door_leaf",
+   "R04_door_seal"
+  ],
+  "n_inst": 6,
+  "tris": 120,
+  "components": 6,
+  "boundary_edges": 0,
+  "size_cm": [
+   107.0,
+   20.0,
+   211.5
+  ],
+  "center": [
+   0.6,
+   3.0,
+   1.053
+  ],
+  "materials": 2,
+  "doublesided": 6,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R04_door_frame_l": [
+    -0.0,
+    "R01_wall_north_left"
+   ],
+   "R04_door_frame_r": [
+    0.0,
+    "R01_wall_north_right"
+   ],
+   "R04_door_frame_top": [
+    0.0,
+    "R01_wall_north_top"
+   ],
+   "R04_door_handle": [
+    98.2,
+    "R02_floor"
+   ],
+   "R04_door_leaf": null,
+   "R04_door_seal": [
+    -0.5,
+    "R02_floor"
+   ]
+  }
+ },
+ "R05": {
+  "key": "R05",
+  "nodes": [
+   "R05_key_0",
+   "R05_key_1",
+   "R05_key_10",
+   "R05_key_11",
+   "R05_key_2",
+   "R05_key_3"
+  ],
+  "instances": [
+   "R05_key_0",
+   "R05_key_1",
+   "R05_key_10",
+   "R05_key_11",
+   "R05_key_2",
+   "R05_key_3",
+   "R05_key_4",
+   "R05_key_5",
+   "R05_key_6",
+   "R05_key_7",
+   "R05_key_8",
+   "R05_key_9",
+   "R05_keypad_body",
+   "R05_keypad_display"
+  ],
+  "n_inst": 14,
+  "tris": 168,
+  "components": 14,
+  "boundary_edges": 0,
+  "size_cm": [
+   11.0,
+   3.3,
+   16.0
+  ],
+  "center": [
+   1.325,
+   2.984,
+   1.35
+  ],
+  "materials": 2,
+  "doublesided": 14,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R05_key_0": [
+    0.8,
+    "R05_key_3"
+   ],
+   "R05_key_1": [
+    0.8,
+    "R05_key_4"
+   ],
+   "R05_key_10": [
+    129.0,
+    "R02_floor"
+   ],
+   "R05_key_11": [
+    129.0,
+    "R02_floor"
+   ],
+   "R05_key_2": [
+    0.8,
+    "R05_key_5"
+   ],
+   "R05_key_3": [
+    0.8,
+    "R05_key_6"
+   ],
+   "R05_key_4": [
+    0.8,
+    "R05_key_7"
+   ],
+   "R05_key_5": [
+    0.8,
+    "R05_key_8"
+   ],
+   "R05_key_6": [
+    0.8,
+    "R05_key_9"
+   ],
+   "R05_key_7": [
+    0.8,
+    "R05_key_10"
+   ],
+   "R05_key_8": [
+    0.8,
+    "R05_key_11"
+   ],
+   "R05_key_9": [
+    129.0,
+    "R02_floor"
+   ],
+   "R05_keypad_body": [
+    127.0,
+    "R02_floor"
+   ],
+   "R05_keypad_display": [
+    1.4,
+    "R05_key_2"
+   ]
+  }
+ },
+ "R06": {
+  "key": "R06",
+  "nodes": [
+   "R06_window_cloth",
+   "R06_window_leak",
+   "R06_window_tape_h0",
+   "R06_window_tape_h1",
+   "R06_window_tape_v0",
+   "R06_window_tape_v1"
+  ],
+  "instances": [
+   "R06_window_cloth",
+   "R06_window_leak",
+   "R06_window_tape_h0",
+   "R06_window_tape_h1",
+   "R06_window_tape_v0",
+   "R06_window_tape_v1"
+  ],
+  "n_inst": 6,
+  "tris": 72,
+  "components": 6,
+  "boundary_edges": 0,
+  "size_cm": [
+   14.8,
+   112.0,
+   72.0
+  ],
+  "center": [
+   2.306,
+   -0.4,
+   1.9
+  ],
+  "materials": 3,
+  "doublesided": 6,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R06_window_cloth": [
+    -3.5,
+    "R06_window_tape_h1"
+   ],
+   "R06_window_leak": [
+    -0.0,
+    "R01_wall_east_below"
+   ],
+   "R06_window_tape_h0": [
+    -2.4,
+    "R09_drying_line_1"
+   ],
+   "R06_window_tape_h1": [
+    -1.5,
+    "R06_window_cloth"
+   ],
+   "R06_window_tape_v0": [
+    -0.5,
+    "R06_window_tape_h1"
+   ],
+   "R06_window_tape_v1": [
+    -0.5,
+    "R06_window_tape_h1"
+   ]
+  }
+ },
+ "R07": {
+  "key": "R07",
+  "nodes": [
+   "R07_curtain_fold_0",
+   "R07_curtain_fold_1",
+   "R07_curtain_fold_2",
+   "R07_curtain_fold_3",
+   "R07_curtain_fold_4",
+   "R07_curtain_fold_5"
+  ],
+  "instances": [
+   "R07_curtain_fold_0",
+   "R07_curtain_fold_1",
+   "R07_curtain_fold_2",
+   "R07_curtain_fold_3",
+   "R07_curtain_fold_4",
+   "R07_curtain_fold_5",
+   "R07_curtain_fold_6",
+   "R07_curtain_rail"
+  ],
+  "n_inst": 8,
+  "tris": 96,
+  "components": 8,
+  "boundary_edges": 0,
+  "size_cm": [
+   200.0,
+   11.0,
+   226.5
+  ],
+  "center": [
+   0.3,
+   2.88,
+   1.133
+  ],
+  "materials": 2,
+  "doublesided": 8,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R07_curtain_fold_0": [
+    -0.0,
+    "R02_floor"
+   ],
+   "R07_curtain_fold_1": [
+    -0.0,
+    "R02_floor"
+   ],
+   "R07_curtain_fold_2": [
+    -0.0,
+    "R02_floor"
+   ],
+   "R07_curtain_fold_3": [
+    -0.0,
+    "R02_floor"
+   ],
+   "R07_curtain_fold_4": [
+    -0.0,
+    "R02_floor"
+   ],
+   "R07_curtain_fold_5": [
+    -0.0,
+    "R02_floor"
+   ],
+   "R07_curtain_fold_6": [
+    -0.0,
+    "R02_floor"
+   ],
+   "R07_curtain_rail": [
+    223.5,
+    "R02_floor"
+   ]
+  }
+ },
+ "R08": {
+  "key": "R08",
+  "nodes": [
+   "R08_bulb",
+   "R08_bulb_cord",
+   "R08_bulb_socket"
+  ],
+  "instances": [
+   "R08_bulb",
+   "R08_bulb_cord",
+   "R08_bulb_socket"
+  ],
+  "n_inst": 3,
+  "tris": 312,
+  "components": 3,
+  "boundary_edges": 0,
+  "size_cm": [
+   8.0,
+   8.0,
+   63.0
+  ],
+  "center": [
+   0.0,
+   0.0,
+   2.385
+  ],
+  "materials": 2,
+  "doublesided": 3,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R08_bulb": [
+    165.9,
+    "F01_chair"
+   ],
+   "R08_bulb_cord": [
+    0.0,
+    "R08_bulb_socket"
+   ],
+   "R08_bulb_socket": [
+    -1.0,
+    "R08_bulb"
+   ]
+  }
+ },
+ "R09": {
+  "key": "R09",
+  "nodes": [
+   "R09_clothespin_0_0",
+   "R09_clothespin_0_1",
+   "R09_clothespin_0_2",
+   "R09_clothespin_0_3",
+   "R09_clothespin_0_4",
+   "R09_clothespin_0_5"
+  ],
+  "instances": [
+   "R09_clothespin_0_0",
+   "R09_clothespin_0_1",
+   "R09_clothespin_0_2",
+   "R09_clothespin_0_3",
+   "R09_clothespin_0_4",
+   "R09_clothespin_0_5",
+   "R09_clothespin_0_6",
+   "R09_clothespin_0_7",
+   "R09_clothespin_0_8",
+   "R09_clothespin_1_0",
+   "R09_clothespin_1_1",
+   "R09_clothespin_1_2",
+   "R09_clothespin_1_3",
+   "R09_clothespin_1_4",
+   "R09_clothespin_1_5",
+   "R09_clothespin_1_6",
+   "R09_clothespin_1_7",
+   "R09_clothespin_1_8",
+   "R09_drying_line_0",
+   "R09_drying_line_1",
+   "R09_film_0",
+   "R09_film_1",
+   "R09_film_2",
+   "R09_film_3",
+   "R09_film_4",
+   "R09_film_5",
+   "R09_hook_0_-1",
+   "R09_hook_0_1",
+   "R09_hook_1_-1",
+   "R09_hook_1_1"
+  ],
+  "n_inst": 30,
+  "tris": 1104,
+  "components": 30,
+  "boundary_edges": 32,
+  "size_cm": [
+   450.0,
+   101.0,
+   60.4
+  ],
+  "center": [
+   0.0,
+   0.1,
+   1.933
+  ],
+  "materials": 4,
+  "doublesided": 30,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R09_clothespin_0_0": [
+    99.0,
+    "P07_dev_tray_3"
+   ],
+   "R09_clothespin_0_1": [
+    189.3,
+    "R02_floor"
+   ],
+   "R09_clothespin_0_2": [
+    187.0,
+    "R02_floor"
+   ],
+   "R09_clothespin_0_3": [
+    -3.1,
+    "D12_print_3"
+   ],
+   "R09_clothespin_0_4": [
+    187.9,
+    "R02_floor"
+   ],
+   "R09_clothespin_0_5": [
+    191.1,
+    "R02_floor"
+   ],
+   "R09_clothespin_0_6": [
+    191.1,
+    "R02_floor"
+   ],
+   "R09_clothespin_0_7": [
+    187.2,
+    "R02_floor"
+   ],
+   "R09_clothespin_0_8": [
+    192.6,
+    "R02_floor"
+   ],
+   "R09_clothespin_1_0": [
+    194.1,
+    "R02_floor"
+   ],
+   "R09_clothespin_1_1": [
+    190.9,
+    "R02_floor"
+   ],
+   "R09_clothespin_1_2": [
+    189.6,
+    "R02_floor"
+   ],
+   "R09_clothespin_1_3": [
+    190.0,
+    "R02_floor"
+   ],
+   "R09_clothespin_1_4": [
+    192.3,
+    "R02_floor"
+   ],
+   "R09_clothespin_1_5": [
+    196.4,
+    "R02_floor"
+   ],
+   "R09_clothespin_1_6": [
+    132.9,
+    "F03_sink_counter"
+   ],
+   "R09_clothespin_1_7": [
+    189.6,
+    "R02_floor"
+   ],
+   "R09_clothespin_1_8": [
+    196.8,
+    "R02_floor"
+   ],
+   "R09_drying_line_0": [
+    -4.0,
+    "D12_print_1"
+   ],
+   "R09_drying_line_1": [
+    194.9,
+    "R02_floor"
+   ],
+   "R09_film_0": [
+    173.8,
+    "R02_floor"
+   ],
+   "R09_film_1": [
+    166.4,
+    "R02_floor"
+   ],
+   "R09_film_2": [
+    163.1,
+    "R02_floor"
+   ],
+   "R09_film_3": [
+    164.1,
+    "R02_floor"
+   ],
+   "R09_film_4": [
+    169.4,
+    "R02_floor"
+   ],
+   "R09_film_5": [
+    179.0,
+    "R02_floor"
+   ],
+   "R09_hook_0_-1": [
+    -0.3,
+    "R09_drying_line_0"
+   ],
+   "R09_hook_0_1": [
+    -0.3,
+    "R09_drying_line_0"
+   ],
+   "R09_hook_1_-1": [
+    -0.3,
+    "R09_drying_line_1"
+   ],
+   "R09_hook_1_1": [
+    -0.3,
+    "R09_drying_line_1"
+   ]
+  }
+ },
+ "R10": {
+  "key": "R10",
+  "nodes": [
+   "R10_plan_today",
+   "R10_planning_board"
+  ],
+  "instances": [
+   "R10_plan_today",
+   "R10_planning_board"
+  ],
+  "n_inst": 2,
+  "tris": 24,
+  "components": 2,
+  "boundary_edges": 0,
+  "size_cm": [
+   2.7,
+   240.0,
+   150.0
+  ],
+  "center": [
+   2.236,
+   1.3,
+   1.8
+  ],
+  "materials": 2,
+  "doublesided": 2,
+  "tex": [
+   "1240x1754"
+  ],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R10_plan_today": [
+    115.1,
+    "R02_floor"
+   ],
+   "R10_planning_board": [
+    105.0,
+    "R02_floor"
+   ]
+  }
+ },
+ "R11": {
+  "key": "R11",
+  "nodes": [
+   "R11_vent"
+  ],
+  "instances": [
+   "R11_vent"
+  ],
+  "n_inst": 1,
+  "tris": 12,
+  "components": 1,
+  "boundary_edges": 0,
+  "size_cm": [
+   5.0,
+   35.0,
+   35.0
+  ],
+  "center": [
+   -2.225,
+   -1.5,
+   2.3
+  ],
+  "materials": 1,
+  "doublesided": 1,
+  "tex": [],
+  "ctx_clear": true,
+  "gap_cm": {
+   "R11_vent": [
+    212.5,
+    "R02_floor"
+   ]
+  }
+ }
+}
