@@ -1,0 +1,3787 @@
+{
+ "id": "jamsang-sfx",
+ "title": "잠상 효과음 시안",
+ "intro": "소리마다 성격이 다른 시안 6개입니다. 들어 보고 마음에 드는 것을 고르세요. 여러 개를 고르면 섞으라는 뜻으로 읽습니다.\n어느 것도 아니면 고르지 말고 코멘트에 원하는 느낌을 적어 주세요(예: '더 짧게', '쇠 소리 말고 나무').\n전부 계산으로 만든 소리라 녹음한 소리보다 인공적일 수 있습니다. 크기는 시안끼리 맞춰 두었습니다.",
+ "items": [
+  {
+   "id": "radio_upstairs_loop",
+   "group": "프롤로그·계단",
+   "title": "위층의 먹먹한 라디오(이어짐). 문이 닫히면 뚝 끊는다(파일 없이 정지)",
+   "text": "쓰는 곳: a-03 a-05 b-01 j-06\n파일: radio_upstairs_loop.wav  ·  반복되는 소리\n메모: 선율이 단순한 합성음. 아주 작게 깔 때만",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/radio_upstairs_loop_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "dinner_spoon_bowl",
+   "group": "프롤로그·계단",
+   "title": "[수저가 그릇에 닿는다]",
+   "text": "쓰는 곳: a-03\n파일: dinner_spoon_bowl.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dinner_spoon_bowl_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "glass_down",
+   "group": "프롤로그·계단",
+   "title": "[잔을 내려놓는 소리]",
+   "text": "쓰는 곳: a-03\n파일: glass_down.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/glass_down_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "chair_drag",
+   "group": "프롤로그·계단",
+   "title": "의자 끄는 소리(17.4초, 자막 없음)",
+   "text": "쓰는 곳: a-03\n파일: chair_drag.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/chair_drag_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "breath_out",
+   "group": "프롤로그·계단",
+   "title": "[숨을 내쉰다]",
+   "text": "쓰는 곳: a-05\n파일: breath_out.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breath_out_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-05\\alt5_04.8s.jpg",
+     "caption": "a-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "ui_blip",
+   "group": "프롤로그·계단",
+   "title": "음량 조절 띡",
+   "text": "쓰는 곳: a-02\n파일: ui_blip.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ui_blip_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-02\\alt1_09.6s.jpg",
+     "caption": "a-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "door_open_heavy",
+   "group": "프롤로그·계단",
+   "title": "[무거운 철문이 열리는 소리]",
+   "text": "쓰는 곳: a-05\n파일: door_open_heavy.wav  ·  한 번 나는 소리\n메모: 경첩 끼익이 인공적일 수 있음",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_open_heavy_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-05\\alt5_04.8s.jpg",
+     "caption": "a-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "steps_stairs_self",
+   "group": "프롤로그·계단",
+   "title": "도윤이 계단을 내려감(가까움)",
+   "text": "쓰는 곳: a-03 끝\n파일: steps_stairs_self.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_self_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-03\\alt1_15.1s.jpg",
+     "caption": "a-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "shutter",
+   "group": "프롤로그·계단",
+   "title": "[찰칵]",
+   "text": "쓰는 곳: a-04 j-02\n파일: shutter.wav  ·  한 번 나는 소리\n메모: 지금의 shutter 대신",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/shutter_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\a-04\\alt2_03.6s.jpg",
+     "caption": "a-04 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "door_thud",
+   "group": "문·불·환풍기",
+   "title": "[툭] 문이 제 무게로 닫혀 오다 멈춤",
+   "text": "쓰는 곳: b-01\n파일: door_thud.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_thud_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-01\\alt1_09.0s.jpg",
+     "caption": "b-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "lamp_buzz_on",
+   "group": "문·불·환풍기",
+   "title": "'사용 중' 등이 두 번 깜박이고 켜지는 지잉",
+   "text": "쓰는 곳: b-02\n파일: lamp_buzz_on.wav  ·  한 번 나는 소리\n메모: 깜박임 0.02·0.24·0.52초. 화면의 숨 두 번과 길이를 맞춰야 함",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_buzz_on_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-02\\alt1_08.6s.jpg",
+     "caption": "b-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "lamp_tick",
+   "group": "문·불·환풍기",
+   "title": "[틱] 등이 0.3초 켜졌다 꺼짐",
+   "text": "쓰는 곳: b-03\n파일: lamp_tick.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lamp_tick_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-03\\alt5_08.4s.jpg",
+     "caption": "b-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "switch_click",
+   "group": "문·불·환풍기",
+   "title": "[딸깍] 스위치 공용",
+   "text": "쓰는 곳: b-03 b-04 e-01 i-01 k-05\n파일: switch_click.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/switch_click_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-03\\alt5_08.4s.jpg",
+     "caption": "b-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "fan_rattle_stop",
+   "group": "문·불·환풍기",
+   "title": "[덜덜덜덜] 2초 -> 느려져 멎음(2.0~2.9초)",
+   "text": "쓰는 곳: b-04\n파일: fan_rattle_stop.wav  ·  한 번 나는 소리\n메모: 2.0초에 breaker_trip을 겹친다",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_rattle_stop_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-04\\alt1_08.6s.jpg",
+     "caption": "b-04 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "breaker_trip",
+   "group": "문·불·환풍기",
+   "title": "[탁] 차단기 떨어짐",
+   "text": "쓰는 곳: b-04\n파일: breaker_trip.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_trip_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-04\\alt1_08.6s.jpg",
+     "caption": "b-04 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "bolt_lock",
+   "group": "문·불·환풍기",
+   "title": "[철컥] 빗장을 잠금",
+   "text": "쓰는 곳: b-02\n파일: bolt_lock.wav  ·  한 번 나는 소리\n메모: 지금의 lever_lock 대신",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_lock_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-02\\alt1_08.6s.jpg",
+     "caption": "b-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "door_slam",
+   "group": "문·불·환풍기",
+   "title": "쾅: 철문을 닫음(라디오 뚝)",
+   "text": "쓰는 곳: b-01\n파일: door_slam.wav  ·  한 번 나는 소리\n메모: 지금의 door_slam 대신",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_slam_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\b-01\\alt1_09.0s.jpg",
+     "caption": "b-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "drawer_locked",
+   "group": "카메라 찾기·되감기",
+   "title": "[덜컥] 잠긴 서랍",
+   "text": "쓰는 곳: c-01\n파일: drawer_locked.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_locked_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_locked_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_locked_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_locked_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_locked_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_locked_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "drawer_open",
+   "group": "카메라 찾기·되감기",
+   "title": "[드르륵] 서랍 열림",
+   "text": "쓰는 곳: c-01\n파일: drawer_open.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/drawer_open_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "key_pickup",
+   "group": "카메라 찾기·되감기",
+   "title": "탱크 안 열쇠를 집음(짤랑)",
+   "text": "쓰는 곳: c-01\n파일: key_pickup.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_pickup_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "key_unlock",
+   "group": "카메라 찾기·되감기",
+   "title": "[철컥] 열쇠를 꽂고 돌림(뒤에 drawer_open)",
+   "text": "쓰는 곳: c-01\n파일: key_unlock.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/key_unlock_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "tank_lid_open",
+   "group": "카메라 찾기·되감기",
+   "title": "[끼익] 탱크 뚜껑을 돌려 엶",
+   "text": "쓰는 곳: c-01\n파일: tank_lid_open.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_open_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-01\\alt1_13.5s.jpg",
+     "caption": "c-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "rewind_button",
+   "group": "카메라 찾기·되감기",
+   "title": "[딸깍] 되감기 단추",
+   "text": "쓰는 곳: c-03\n파일: rewind_button.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_button_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "rewind_crank",
+   "group": "카메라 찾기·되감기",
+   "title": "[사각, 사각] 손잡이 한 바퀴",
+   "text": "쓰는 곳: c-03\n파일: rewind_crank.wav  ·  한 번 나는 소리\n메모: 바퀴마다 한 번 재생",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_crank_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "rewind_done",
+   "group": "카메라 찾기·되감기",
+   "title": "[틱] 다 감김",
+   "text": "쓰는 곳: c-03\n파일: rewind_done.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_done_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "rewind_stuck",
+   "group": "카메라 찾기·되감기",
+   "title": "[끼익] 단추 없이 돌려 걸림",
+   "text": "쓰는 곳: c-03\n파일: rewind_stuck.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/rewind_stuck_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "film_rip_in_camera",
+   "group": "카메라 찾기·되감기",
+   "title": "[찌직] 카메라 안에서 필름이 뜯김",
+   "text": "쓰는 곳: c-03\n파일: film_rip_in_camera.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_rip_in_camera_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "camera_back_open",
+   "group": "카메라 찾기·되감기",
+   "title": "카메라 뒤 뚜껑 열림",
+   "text": "쓰는 곳: c-03 뒤\n파일: camera_back_open.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/camera_back_open_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\c-03\\alt1_15.0s.jpg",
+     "caption": "c-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "bottle_cap",
+   "group": "약 타기",
+   "title": "[딸깍] 병 뚜껑",
+   "text": "쓰는 곳: d-02 e-02\n파일: bottle_cap.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bottle_cap_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\d-02\\alt2_16.5s.jpg",
+     "caption": "d-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "tank_lid_lock",
+   "group": "릴·탱크·타이머",
+   "title": "[철컥] 탱크 뚜껑 잠김",
+   "text": "쓰는 곳: e-01\n파일: tank_lid_lock.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tank_lid_lock_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "reel_wind",
+   "group": "릴·탱크·타이머",
+   "title": "[드륵] 릴 감기 한 번",
+   "text": "쓰는 곳: e-01\n파일: reel_wind.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_wind_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "reel_kink",
+   "group": "릴·탱크·타이머",
+   "title": "[끽] 급하게 감아 꺾임",
+   "text": "쓰는 곳: e-01\n파일: reel_kink.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_kink_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "reel_end",
+   "group": "릴·탱크·타이머",
+   "title": "[드륵.. 탁] 끝까지 감김",
+   "text": "쓰는 곳: e-01\n파일: reel_end.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/reel_end_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "film_pull",
+   "group": "릴·탱크·타이머",
+   "title": "[사르륵] 필름을 뽑음",
+   "text": "쓰는 곳: e-01\n파일: film_pull.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_pull_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-01\\alt3_13.6s.jpg",
+     "caption": "e-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "timer_wind",
+   "group": "릴·탱크·타이머",
+   "title": "[드르륵] 타이머를 돌림",
+   "text": "쓰는 곳: e-02\n파일: timer_wind.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_wind_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_wind_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_wind_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_wind_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_wind_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_wind_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "timer_tick_loop",
+   "group": "릴·탱크·타이머",
+   "title": "[째깍, 째깍] 이어짐(4초 루프)",
+   "text": "쓰는 곳: e-02\n파일: timer_tick_loop.wav  ·  반복되는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/timer_tick_loop_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "timer_bell",
+   "group": "릴·탱크·타이머",
+   "title": "[땡] 타이머 종",
+   "text": "쓰는 곳: e-02\n파일: timer_bell.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/timer_bell_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "pour_in",
+   "group": "릴·탱크·타이머",
+   "title": "[쪼르륵] 약을 붓는다",
+   "text": "쓰는 곳: e-02 d-02\n파일: pour_in.wav  ·  한 번 나는 소리\n메모: 물방울 소리가 전자음처럼 들릴 수 있음",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_in_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "pour_out",
+   "group": "릴·탱크·타이머",
+   "title": "[쏴아] 약을 따라 낸다",
+   "text": "쓰는 곳: e-02\n파일: pour_out.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pour_out_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\e-02\\alt4_09.7s.jpg",
+     "caption": "e-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "lightbox_ting",
+   "group": "라이트박스",
+   "title": "[팅] 필름을 라이트박스에 올림",
+   "text": "쓰는 곳: f-01\n파일: lightbox_ting.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/lightbox_ting_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\f-01\\alt1_18.4s.jpg",
+     "caption": "f-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "filter_slot",
+   "group": "확대기·초점",
+   "title": "[달칵] 호박색 필터를 끼움",
+   "text": "쓰는 곳: g-02\n파일: filter_slot.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/filter_slot_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "film_carrier",
+   "group": "확대기·초점",
+   "title": "[철컥] 필름을 확대기에 끼움",
+   "text": "쓰는 곳: g-02\n파일: film_carrier.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_carrier_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "focus_turn",
+   "group": "확대기·초점",
+   "title": "초점 손잡이를 돌리는 소리(돌릴 때마다 짧게)",
+   "text": "쓰는 곳: g-02\n파일: focus_turn.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_turn_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "focus_click",
+   "group": "확대기·초점",
+   "title": "[딸깍] 초점 확정",
+   "text": "쓰는 곳: g-02\n파일: focus_click.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/focus_click_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "enlarger_on",
+   "group": "확대기·초점",
+   "title": "[탁] 확대기 불",
+   "text": "쓰는 곳: g-02 h-02\n파일: enlarger_on.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/enlarger_on_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\g-02\\alt1_12.5s.jpg",
+     "caption": "g-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "tray_slosh",
+   "group": "트레이·인화",
+   "title": "[찰랑] 한 번",
+   "text": "쓰는 곳: h-01\n파일: tray_slosh.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tray_slosh_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-01\\alt2_16.6s.jpg",
+     "caption": "h-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "tray_slosh_loop",
+   "group": "트레이·인화",
+   "title": "[찰랑, 찰랑] 흔드는 동안(3.2초 루프, 0.8초마다)",
+   "text": "쓰는 곳: h-02 h-03\n파일: tray_slosh_loop.wav  ·  반복되는 소리\n메모: 스테레오. 흔드는 속도에 음량만 묶기",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tray_slosh_loop_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-02\\alt4_31.3s.jpg",
+     "caption": "h-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "tongs",
+   "group": "트레이·인화",
+   "title": "집게가 트레이에 닿음",
+   "text": "쓰는 곳: h-01\n파일: tongs.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tongs_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-01\\alt2_16.6s.jpg",
+     "caption": "h-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "film_tear",
+   "group": "트레이·인화",
+   "title": "[필름이 찢어지는 소리]",
+   "text": "쓰는 곳: h-02 k-04\n파일: film_tear.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/film_tear_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-02\\alt4_31.3s.jpg",
+     "caption": "h-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "bolt_rattle",
+   "group": "트레이·인화",
+   "title": "기척이 있는 동안 빗장을 눌러도 덜그럭",
+   "text": "쓰는 곳: h-03\n파일: bolt_rattle.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/bolt_rattle_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "knock3",
+   "group": "트레이·인화",
+   "title": "[똑, 똑, 똑] 철문 너머 노크",
+   "text": "쓰는 곳: h-03\n파일: knock3.wav  ·  한 번 나는 소리\n메모: Sfx.PlayAt으로 문 위치에서",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock3_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "knock2",
+   "group": "트레이·인화",
+   "title": "[똑, 똑]",
+   "text": "쓰는 곳: h-03\n파일: knock2.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/knock2_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "steps_stairs_down",
+   "group": "트레이·인화",
+   "title": "발소리가 내려온다(문 밖, 다가옴)",
+   "text": "쓰는 곳: h-03\n파일: steps_stairs_down.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_down_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "steps_stairs_up",
+   "group": "트레이·인화",
+   "title": "발소리가 계단을 올라간다(멀어짐). j-03은 4초 뒤 멎음과 맞음",
+   "text": "쓰는 곳: h-03 j-03 j-06\n파일: steps_stairs_up.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_stairs_up_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "steps_above",
+   "group": "트레이·인화",
+   "title": "천장 너머 발소리",
+   "text": "쓰는 곳: h-03 앞\n파일: steps_above.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/steps_above_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\h-03\\alt3_21.3s.jpg",
+     "caption": "h-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "pull_cord",
+   "group": "건조 줄·큰 불",
+   "title": "전구 줄 당김",
+   "text": "쓰는 곳: i-01\n파일: pull_cord.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/pull_cord_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\i-01\\alt6_00.4s.jpg",
+     "caption": "i-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "photo_tear",
+   "group": "엔딩",
+   "title": "[사진이 찢어진다]",
+   "text": "쓰는 곳: j-01\n파일: photo_tear.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/photo_tear_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\j-01\\alt2_10.7s.jpg",
+     "caption": "j-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "door_unlock_open",
+   "group": "엔딩",
+   "title": "[철컥] 엔딩: 빗장이 풀리고 문이 열림",
+   "text": "쓰는 곳: j-02 j-03 j-06\n파일: door_unlock_open.wav  ·  한 번 나는 소리\n메모: 경첩 끼익이 인공적일 수 있음. 앞 0.6초만 써도 됨",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/door_unlock_open_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\j-02\\alt5_14.6s.jpg",
+     "caption": "j-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "newspaper",
+   "group": "엔딩",
+   "title": "신문 종이가 나옴",
+   "text": "쓰는 곳: j-03\n파일: newspaper.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/newspaper_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\j-03\\alt3_03.6s.jpg",
+     "caption": "j-03 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "breath_loop_1",
+   "group": "취함·고치기",
+   "title": "숨소리 취함 1(4초 주기)",
+   "text": "쓰는 곳: k-01 e-02\n파일: breath_loop_1.wav  ·  반복되는 소리\n메모: 잡음으로 만든 숨이라 가까이 들으면 바람 같다",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_1_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "breath_loop_2",
+   "group": "취함·고치기",
+   "title": "숨소리 취함 2(3초 주기)",
+   "text": "쓰는 곳: k-01 l-04\n파일: breath_loop_2.wav  ·  반복되는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_2_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "breath_loop_3",
+   "group": "취함·고치기",
+   "title": "숨소리 취함 3(2.2초 주기, 떨림)",
+   "text": "쓰는 곳: k-01 k-03\n파일: breath_loop_3.wav  ·  반복되는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/breath_loop_3_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "breaker_on",
+   "group": "취함·고치기",
+   "title": "[탁] 차단기 '환'을 올림",
+   "text": "쓰는 곳: k-05\n파일: breaker_on.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/breaker_on_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "fan_start",
+   "group": "취함·고치기",
+   "title": "고친 뒤 켜짐: 웅 하고 올라감",
+   "text": "쓰는 곳: k-05\n파일: fan_start.wav  ·  한 번 나는 소리\n메모: 1.3초쯤 fan_loop를 0.8초 페이드 인으로 겹치고 이 소리는 끝까지 둔다",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/fan_start_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "fan_loop",
+   "group": "취함·고치기",
+   "title": "[웅—] 고르게 도는 환풍기(이어짐)",
+   "text": "쓰는 곳: k-05 이후\n파일: fan_loop.wav  ·  반복되는 소리\n메모: 스테레오",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/fan_loop_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "dust_fall",
+   "group": "취함·고치기",
+   "title": "[먼지가 쏟아진다] (뒤에 cough)",
+   "text": "쓰는 곳: k-05\n파일: dust_fall.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/dust_fall_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-05\\alt1_12.9s.jpg",
+     "caption": "k-05 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "tinnitus_loop",
+   "group": "취함·고치기",
+   "title": "귀 울림(이어짐, 취함 값에 음량을 묶음)",
+   "text": "쓰는 곳: k-01 k-04\n파일: tinnitus_loop.wav  ·  반복되는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼. (이어지는 소리라 반복 재생됩니다)",
+     "html": "<audio controls preload=\"none\" loop src=\"snd/tinnitus_loop_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "ear_muffle",
+   "group": "취함·고치기",
+   "title": "[귀가 먹먹하게 울린다]",
+   "text": "쓰는 곳: k-01 a-03\n파일: ear_muffle.wav  ·  한 번 나는 소리\n메모: 작은 스피커에서는 저역이 안 들릴 수 있음",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ear_muffle_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ear_muffle_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ear_muffle_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ear_muffle_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ear_muffle_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/ear_muffle_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\k-01\\alt1_12.3s.jpg",
+     "caption": "k-01 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "paper_rustle",
+   "group": "취함·고치기",
+   "title": "[사락] 종이로 다가감",
+   "text": "쓰는 곳: l-02 d-03\n파일: paper_rustle.wav  ·  한 번 나는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/paper_rustle_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\l-02\\alt10_10.8s.jpg",
+     "caption": "l-02 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  },
+  {
+   "id": "tinnitus",
+   "group": "취함·고치기",
+   "title": "[귀가 울린다] 한 번",
+   "text": "쓰는 곳: l-04 h-02\n파일: tinnitus.wav  ·  한 번 나는 소리\n메모: 순음이라 원래 인공적이어도 되는 소리",
+   "alts": [
+    {
+     "n": 1,
+     "name": "지금 게임에 들어간 것",
+     "desc": "지금 유니티에 연결된 파일 그대로입니다. 작은 지하실 울림이 살짝 묻어 있어요.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_1.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 2,
+     "name": "가깝고 건조하게",
+     "desc": "방 울림을 거의 빼서 귀 바로 앞에서 나는 소리처럼. 또렷하고 작게 느껴집니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_2.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 3,
+     "name": "넓게 울리는 지하실",
+     "desc": "콘크리트 지하실의 울림을 길고 크게. 소리가 끝난 뒤에도 방에 남습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_3.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 4,
+     "name": "묵직하고 낮게",
+     "desc": "음을 낮추고 느리게 해서 크고 무거운 물건처럼. 저음을 조금 키웠습니다.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_4.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 5,
+     "name": "낡고 거칠게",
+     "desc": "소리를 살짝 찌그러뜨리고 쇳가루 같은 잡음을 섞어 오래된 물건처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_5.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    },
+    {
+     "n": 6,
+     "name": "멀고 먹먹하게",
+     "desc": "높은 소리를 깎고 울림을 더해 문 너머나 기억 속에서 들리는 것처럼.",
+     "html": "<audio controls preload=\"none\" src=\"snd/tinnitus_6.mp3\" style=\"width:100%;max-width:520px\"></audio>"
+    }
+   ],
+   "images": [
+    {
+     "src": "C:\\Users\\scysc\\Desktop\\게임개발실습기말과제\\game-dev-practice-final\\audio_3판\\시안\\..\\..\\design_review\\research\\시안_프레임\\l-04\\alt2_20.2s.jpg",
+     "caption": "l-04 시안 화면 (이 소리가 나는 장면)"
+    }
+   ],
+   "rules": [
+    "목소리는 글로만 쓰기로 정함(기침·웅얼거림·속삭임은 이 페이지에 없음)",
+    "크기는 시안끼리 같게 맞춰 두었고, 게임 안 크기는 따로 조절함"
+   ]
+  }
+ ]
+}
