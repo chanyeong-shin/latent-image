@@ -243,6 +243,23 @@ public static class Room3Setup
                 r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
         }
 
+        // --- the breakers: cream bodies with black slots read as three letters "C" from across the room, and the
+        // one lever that is down could not be told from the others. Dark bodies, pale levers.
+        var brkBody = Plain("N04_breaker_body", new Color(0.13f, 0.12f, 0.11f), 0.35f);
+        var brkLever = Plain("N04_breaker_lever", new Color(0.86f, 0.82f, 0.7f), 0.3f);
+        foreach (var r in room.GetComponentsInChildren<Renderer>(true))
+        {
+            if (!r.name.StartsWith("N04_breaker_box")) continue;
+            var ms = r.sharedMaterials;
+            for (int i = 0; i < ms.Length; i++)
+            {
+                if (ms[i] == null) continue;
+                if (r.name.Contains("__lever_")) ms[i] = brkLever;
+                else if (ms[i].name == "g3_paint_cream") ms[i] = brkBody;
+            }
+            r.sharedMaterials = ms;
+        }
+
         // --- shapes: some planes came out portrait where their picture is landscape (or the other way round).
         // Their two in-plane scales are swapped (the picture stays upright, children keep their world shape).
         Shape(Node("T05_fan_warning"), true, false);

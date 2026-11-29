@@ -352,9 +352,32 @@ public class GameFlow : MonoBehaviour
         yield return null;
         if (cam != null) cam.targetTexture = oldTarget;
         rt.Release(); Destroy(rt);
+        // 3판 a-01: no fade from black, the room comes up out of white paper (drawn in OnGUI from titleShownAt)
+        if (UseFlow3) { fadeBlack = 0f; titleShownAt = Time.unscaledTime; yield break; }
         for (float k = 0; k < 1; k += Time.deltaTime / 0.4f) { fadeBlack = 1 - k; yield return null; }
         fadeBlack = 0f;
     }
+
+    // ---- 3판 a-01 (확정_연출_체크리스트 a-01 시안 1, 시간표 r5_A.json): white printing paper -> over 4 s the room
+    // comes up like a print in the developer -> 3.6 s the title darkens last (2 s) -> 4.4 s the sub-title -> 5.0 s
+    // the three menu lines. 'Start': a red cast for 0.4 s, then down to black in 1.2 s (no shutter sound).
+    float titleShownAt = float.MaxValue; bool starting3;
+    float TitleT => Time.unscaledTime - titleShownAt;
+    public float TitleMenuAlpha => !UseFlow3 ? 1f : starting3 ? 0f : Mathf.Clamp01((TitleT - 5.0f) / 0.8f);
+    IEnumerator Start3()
+    {
+        starting3 = true;
+        for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 0.4f) { startRed = 0.5f * t; yield return null; }
+        for (float t = 0; t < 1; t += Time.unscaledDeltaTime / 1.2f) { fadeBlack = t; startRed = 0.5f * (1 - t); yield return null; }
+        fadeBlack = 1f; startRed = 0f; starting3 = false;
+        titleOpen = false;
+        if (titleRig != null) Destroy(titleRig);
+        foreach (var n in TitleOff) SetRigLight(n, true);
+        CalmStairs();
+        Act0Switches();
+        flow3.Begin();
+    }
+    float startRed;
 
     // ------------------------------------------------------------------ title
     // 2026-11-24 title staging (타이틀_개선_2026-11-24.md): the title is the room itself, framed through the viewfinder.
@@ -536,6 +559,7 @@ public class GameFlow : MonoBehaviour
             return;
         }
         startOnLoad = false;
+        if (UseFlow3) { if (!starting3) StartCoroutine(Start3()); return; }
         titleOpen = false;
         if (titleRig != null) Destroy(titleRig);
         foreach (var n in TitleOff) SetRigLight(n, true);
@@ -1615,12 +1639,20 @@ public class GameFlow : MonoBehaviour
             // the room is the title: no full-screen dim (it was 55 % black over every title, 2026-11-24); a soft
             // dark patch behind the words only
             if (titleShade == null) titleShade = RadialShade(128);
-            GUI.color = new Color(0, 0, 0, 0.62f);
-            GUI.DrawTexture(new Rect(W * 0.28f, H * 0.12f, W * 0.44f, H * 0.78f), titleShade);
+            float tt = UseFlow3 ? TitleT : 99f;
+            if (UseFlow3)
+            {
+                // the white paper the room develops out of (warm white, as paper is)
+                float white = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tt / 4f));
+                if (white > 0.002f) { GUI.color = new Color(0.97f, 0.96f, 0.93f, white); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }
+                if (startRed > 0f) { GUI.color = new Color(1f, 0.19f, 0.125f, startRed); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }
+            }
+            GUI.color = new Color(0, 0, 0, UseFlow3 ? 0.5f * Mathf.Clamp01((tt - 3.2f) / 0.6f) : 0.62f);
+            GUI.DrawTexture(new Rect(W * 0.3f, H * 0.1f, W * 0.4f, H * 0.78f), titleShade);
             // 2026-11-24: back to the original title (the user: "원래 타이틀 화면에서 너무 벗어나지 않게"); the
             // film strip / finder scale tries are gone. What is new: the camera takes pictures of the room
             // (TitleShots: shutter blackouts and new framings) and the words develop like a print in the tray
-            DrawViewfinder(W, H, false);
+            if (!UseFlow3) DrawViewfinder(W, H, false);     // 3판 시안 a-01 has no finder corners
             if (menu == null || !menu.InSettings)
             {
                 // reference: a print in the developer: nothing, then a soft low-contrast image that darkens and
@@ -1633,12 +1665,15 @@ public class GameFlow : MonoBehaviour
                     // caption, the sub-title smaller and lighter (2026-11-29, user: the thin amber rule under the title is gone)
                     var t1 = new GUIStyle(big) { fontSize = (int)(H / 11), fontStyle = FontStyle.Normal };
                     var t2 = new GUIStyle(mid) { fontSize = (int)(H / 34) };
-                    GUI.color = new Color(0, 0, 0, 0.55f);
-                    GUI.Label(new Rect(3, H * 0.29f + 3, W, H * 0.13f), "잠   상", t1);
-                    GUI.color = new Color(0.97f, 0.94f, 0.88f, 0.95f);
-                    GUI.Label(new Rect(0, H * 0.29f, W, H * 0.13f), "잠   상", t1);
-                    GUI.color = new Color(0.9f, 0.87f, 0.82f, 0.75f);
-                    GUI.Label(new Rect(0, H * 0.445f, W, H * 0.05f), "닫 힌  방 의  기 억", t2);
+                    float a1 = Mathf.Clamp01((tt - 3.6f) / 2.0f), a2 = Mathf.Clamp01((tt - 4.4f) / 1.2f);
+                    if (starting3) { a1 *= 1f - fadeBlack; a2 *= 1f - fadeBlack; }
+                    float ty = UseFlow3 ? H * 0.205f : H * 0.29f, sy = UseFlow3 ? H * 0.365f : H * 0.445f;     // 시안: title at 27 %, sub-title at 39 %
+                    GUI.color = new Color(0, 0, 0, 0.55f * a1);
+                    GUI.Label(new Rect(3, ty + 3, W, H * 0.13f), "잠   상", t1);
+                    GUI.color = new Color(0.91f, 0.886f, 0.84f, a1);
+                    GUI.Label(new Rect(0, ty, W, H * 0.13f), "잠   상", t1);
+                    GUI.color = new Color(0.91f, 0.886f, 0.84f, 0.8f * a2);
+                    GUI.Label(new Rect(0, sy, W, H * 0.05f), "닫 힌  방 의  기 억", t2);
                     GUI.color = Color.white;
                 }
             }

@@ -9,18 +9,19 @@
     { "id": "N03_fan_switch", "label": "환풍기 스위치" },
     { "id": "N02_fan_cover", "label": "환풍기 덮개" },
     { "id": "N04_breaker_box", "label": "두꺼비집" },
-    { "id": "T05_fan_warning", "label": "경고문" },
-    { "id": "T06_fan_note", "label": "엄마 쪽지" },
-    { "id": "T07_note_0", "label": "엄마 쪽지" }, { "id": "T07_note_1", "label": "엄마 쪽지" }, { "id": "T07_note_2", "label": "엄마 쪽지" },
-    { "id": "T07_note_3", "label": "엄마 쪽지" }, { "id": "T07_note_4", "label": "엄마 쪽지" }, { "id": "T07_note_5", "label": "엄마 쪽지" },
-    { "id": "T07_note_6", "label": "엄마 쪽지" }, { "id": "T07_note_7", "label": "엄마 쪽지" }, { "id": "T07_note_8", "label": "엄마 쪽지" },
+    { "id": "T05_fan_warning", "label": "" },
+    { "id": "T06_fan_note", "label": "" },
+    { "id": "T07_note_0", "label": "" }, { "id": "T07_note_1", "label": "" }, { "id": "T07_note_2", "label": "" },
+    { "id": "T07_note_3", "label": "" }, { "id": "T07_note_4", "label": "" }, { "id": "T07_note_5", "label": "" },
+    { "id": "T07_note_6", "label": "" }, { "id": "T07_note_7", "label": "" }, { "id": "T07_note_8", "label": "" },
     { "id": "P09_timer", "label": "타이머" },
     { "id": "F02_desk", "label": "책상 서랍" },
     { "id": "N07_camera_cloth", "label": "천에 싸인 카메라", "needs": "desk_drawer_open" },
     { "id": "P12_dev_tank", "label": "현상 탱크" },
     { "id": "P18_film_camera", "label": "그날 카메라", "needs": "cloth_off" },
-    { "id": "P08_chem_bottle_0", "label": "현상액" }, { "id": "P08_chem_bottle_1", "label": "정지액" }, { "id": "P08_chem_bottle_2", "label": "정착액" },
-    { "id": "P08_chem_bottle_3", "label": "조색액" }, { "id": "P08_chem_bottle_4", "label": "세정액" },
+    { "id": "P23_safelight_filters", "label": "호박색 필터", "needs": "desk_drawer_open" },
+    { "id": "P08_chem_bottle_0", "label": "약병 라벨" }, { "id": "P08_chem_bottle_1", "label": "약병 라벨" }, { "id": "P08_chem_bottle_2", "label": "약병 라벨" },
+    { "id": "P08_chem_bottle_3", "label": "약병 라벨" }, { "id": "P08_chem_bottle_4", "label": "약병 라벨" },
     { "id": "P11_graduate", "label": "계량 실린더" },
     { "id": "N15_storage_bottle_0", "label": "보관 병" }, { "id": "N15_storage_bottle_1", "label": "보관 병" }, { "id": "N15_storage_bottle_2", "label": "보관 병" },
     { "id": "D11_process_chart", "label": "엄마의 순서표" },
@@ -60,9 +61,9 @@
     {
       "id": "a-04", "title": "찰칵 + 엄마 두 마디",
       "acts": [
-        { "how": "auto", "hold": true, "note": "필름 한 컷 잔상 그림(T01)이 아직 없어 흰 번쩍임만 나온다", "before": [
-          { "k": "sound", "t": "[찰칵]", "key": "a-04-r2-sfx", "w": 0.4, "sfx": "shutter", "fx": "flash", "sec": 1.5 },
-          { "k": "mom", "t": "엄마 예쁘게 나오고 있어?", "key": "a-04-r2-m1", "w": 2.8 },
+        { "how": "auto", "hold": true, "before": [
+          { "k": "sound", "t": "[찰칵]", "key": "a-04-r2-sfx", "w": 0.4, "sfx": "shutter", "fx": "flash,pic:T01_frame1", "sec": 1.5 },
+          { "k": "mom", "t": "엄마 예쁘게 나오고 있어?", "key": "a-04-r2-m1", "w": 3.0 },
           { "k": "mom", "t": "이따 같이 뽑아 보자.", "key": "a-04-r2-m2", "w": 0.6 }
         ] }
       ]
@@ -89,7 +90,7 @@
           ],
           "wrong": [
             { "target": "F14_safelight", "free": true, "lines": [
-              { "k": "sound", "t": "[틱]", "key": "b-05-r1-tick", "sfx": "tick", "fx": "look:R04_door_leaf", "sec": 1.2 },
+              { "k": "sound", "t": "[틱]", "key": "b-05-r1-tick", "sfx": "tick", "fx": "blip,look:R04_door_leaf", "sec": 1.2 },
               { "k": "mono", "t": "아직이야. 문부터 닫아야 해.", "key": "b-05-r1-mono1" }
             ] }
           ],
@@ -104,7 +105,7 @@
           "before": [ { "k": "thought", "t": "잠그기도 해야겠지.", "key": "b-02-r1-think0", "w": 0.8 } ],
           "wrong": [
             { "target": "F14_safelight", "free": true, "lines": [
-              { "k": "sound", "t": "[틱]", "key": "b-05-r1-tick", "sfx": "tick", "fx": "look:N05_door_bolt", "sec": 1.2 },
+              { "k": "sound", "t": "[틱]", "key": "b-05-r1-tick", "sfx": "tick", "fx": "blip,look:N05_door_bolt", "sec": 1.2 },
               { "k": "mono", "t": "아직이야. 문을 먼저 잠가야 해.", "key": "b-05-r1-mono2" }
             ] }
           ],
@@ -120,7 +121,7 @@
     {
       "id": "b-03", "title": "안전등",
       "acts": [
-        { "how": "click", "target": "F14_safelight", "fx": "safelight_on",
+        { "how": "click", "target": "F14_safelight", "fx": "safelight_on,rise:3",
           "before": [ { "k": "thought", "t": "사진 인화를 위해서 안전등을 켜야 한다", "key": "b-03-r5-think", "w": 3.2 } ],
           "after": [ { "k": "mono", "t": "붉은 안전등은 인화지를 태우지 않는 빛이라고 했었지.", "key": "b-03-r5-mono", "w": 3 } ]
         }
@@ -177,11 +178,9 @@
       "id": "c-02", "title": "카메라 뒤 엄마 딱지",
       "acts": [
         { "how": "click", "target": "P18_film_camera", "hold": true, "fx": "r:cam_look",
-          "note": "카메라를 들어 뒤를 본다. 딱지(T09)는 제 색으로 보인다. 글 두 줄은 딱지가 작아 자막으로도 남긴다",
+          "note": "카메라를 들어 뒤를 본다. 딱지(T09)의 글 두 줄(c-02-r1-tape1 필름 다 감고 열 것 / tape2 밑 단추 먼저)은 딱지에서 제 색으로 읽는다(자막 중복 없음)",
           "after": [
-            { "k": "paper", "t": "필름 다 감고 열 것", "key": "c-02-r1-tape1", "w": 0.8 },
-            { "k": "paper", "t": "밑 단추 먼저", "key": "c-02-r1-tape2" },
-            { "k": "mono", "t": "엄마 글씨네.", "key": "c-02-r1-s1" },
+            { "k": "mono", "t": "엄마 글씨네.", "key": "c-02-r1-s1", "w": 2.6 },
             { "k": "thought", "t": "필름을 다 감기 전에 뚜껑을 열면, 빛 때문에 사진이 날아간다.", "key": "c-02-r1-th1" },
             { "k": "fx", "fx": "r:cam_down" }
           ]

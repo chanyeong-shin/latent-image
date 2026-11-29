@@ -25,7 +25,7 @@ public class Room3 : MonoBehaviour
     public static float BackDoorOpen = 110f;        // camera back
     public static float EaselFrameUp = -55f;        // easel frame lifted
     public static float ProjGlow = 0.42f;           // the enlarger's picture on the easel
-    public static Vector3 HoldBack = new Vector3(0.0f, -0.045f, 0.17f);    // the camera held up, its back to the eyes
+    public static Vector3 HoldBack = new Vector3(0.0f, -0.04f, 0.125f);     // close: the tape tag (5 x 1.8 cm) has to be read    // the camera held up, its back to the eyes
     public static Vector3 HoldCrank = new Vector3(0.02f, -0.06f, 0.24f);
 
     struct Pose { public Transform parent; public Vector3 p, s; public Quaternion r; public bool on; }
@@ -1024,7 +1024,7 @@ public class Room3 : MonoBehaviour
             if (f0 != null) f0.position = new Vector3(0.52f, 0.004f, -1.33f);
             if (f1 != null) f1.position = new Vector3(0.68f, 0.004f, -1.12f);
             On("T11_newspaper__hidden", true);
-            gf.TitleFixed3 = (new Vector3(1.0f, 0f, -0.72f), new Vector3(0.3f, 0.35f, -1.3f));        // the pieces low in the left third
+            gf.TitleFixed3 = (new Vector3(1.25f, 0f, -0.5f), new Vector3(1.25f, 0.2f, -1.9f));        // the pieces low in the left third
             gf.AddTitleLight(LightType.Spot, new Vector3(0.6f, 2.2f, -0.6f), new Color(0.7f, 0.78f, 0.86f), 1500f, new Vector3(0.58f, 0f, -1.15f), 44f, 4f, true);
         }
         else if (ending == "hope")
@@ -1125,8 +1125,21 @@ public class Room3 : MonoBehaviour
         lampK = Mathf.MoveTowards(lampK, lampOn ? 1f : 0f, Time.deltaTime * 4f);
         if (lampOn || lampK > 0f || (proj != null && proj.activeSelf)) SetProjection(lampK > 0f, lampK);
 
+        // h-03: while he stands at the door a line of light lies under it (시안 h-03: "문 밑에 빛이 들었다")
+        bool atDoor = Has("dad_at_door");
+        if (atDoor && sill == null)
+        {
+            var go = new GameObject("door_sill_light");
+            go.transform.position = new Vector3(-0.6f, 0.035f, -2.9f);
+            sill = go.AddComponent<Light>(); var hd = go.AddComponent<HDAdditionalLightData>();
+            sill.type = LightType.Point; sill.color = new Color(1f, 0.8f, 0.55f); sill.range = 0.85f; sill.shadows = LightShadows.None;
+            sill.lightUnit = UnityEngine.Rendering.LightUnit.Lumen; hd.affectsVolumetric = false; sill.intensity = 0f;
+        }
+        if (sill != null) { sill.intensity = Mathf.MoveTowards(sill.intensity, atDoor ? 16f : 0f, Time.deltaTime * 20f); sill.enabled = sill.intensity > 0.01f; }
+
         ReadUpClose();
     }
+    Light sill;
 
     // a paper looked at up close shows in its own colours: its picture is raised as emission, its lit colour sinks
     void ReadUpClose()

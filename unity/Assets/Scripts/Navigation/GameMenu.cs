@@ -124,13 +124,18 @@ public class GameMenu : MonoBehaviour
             items.Add(("타이틀로", () => { Time.timeScale = 1f; Paused = false; flow.BackToTitle(); }));
             items.Add(("종료", Quit));
         }
-        float y0 = flow.TitleOpen ? H * 0.6f : H * 0.38f, step = H * 0.065f;
+        // 3판 a-01: the three lines at 58 / 66 / 74 % of the height, coming up at 5.0 s
+        bool t3 = flow.TitleOpen && GameFlow.UseFlow3;
+        menuAlpha = flow.TitleOpen ? flow.TitleMenuAlpha : 1f;
+        if (menuAlpha <= 0.01f) return;
+        float step = t3 ? H * 0.08f : H * 0.065f, y0 = t3 ? H * 0.58f - step / 2f : flow.TitleOpen ? H * 0.6f : H * 0.38f;
         // over the light print of the title the white words need a soft dark ground (2026-11-24)
         if (flow.PrintAlpha > 0.01f) SoftUI.Shade(new Rect(W * 0.42f, y0 + step * 0.1f, W * 0.16f, step * (items.Count - 0.2f)), 0.55f * flow.PrintAlpha, H * 0.04f);
         for (int i = 0; i < items.Count; i++)
             if (MenuItem(new Rect(W * 0.35f, y0 + i * step, W * 0.3f, step), items[i].label, i)) items[i].act();
     }
 
+    float menuAlpha = 1f;
     bool MenuItem(Rect r, string text, int idx)
     {
         bool over = r.Contains(Event.current.mousePosition);
@@ -138,16 +143,16 @@ public class GameMenu : MonoBehaviour
         var st = new GUIStyle(GUI.skin.label) { alignment = TextAnchor.MiddleCenter, fontSize = (int)(Screen.height / 32) };
         // 2026-11-28 (user: "타이틀 화면 너무 대충 만든 느낌.. - 글씨 - 이게 문제"): no dashes. The item under the pointer
         // brightens and a small amber dot - the safelight's colour - stands to its left
-        GUI.color = over ? new Color(1f, 0.96f, 0.9f, 1f) : new Color(1, 1, 1, 0.5f);
+        GUI.color = over ? new Color(1f, 0.96f, 0.9f, menuAlpha) : new Color(1, 1, 1, 0.5f * menuAlpha);
         GUI.Label(r, text, st);
         if (over)
         {
             float tw = st.CalcSize(new GUIContent(text)).x, dot = st.fontSize * 0.32f;
-            GUI.color = new Color(1f, 0.62f, 0.22f, 0.95f);
+            GUI.color = new Color(1f, 0.7f, 0.28f, 0.95f * menuAlpha);
             GUI.DrawTexture(new Rect(r.center.x - tw / 2f - dot * 3.2f, r.center.y - dot / 2f, dot, dot), DotTex());
         }
         GUI.color = Color.white;
-        return over && Event.current.type == EventType.MouseUp && Event.current.button == 0 && Use();
+        return over && menuAlpha > 0.6f && Event.current.type == EventType.MouseUp && Event.current.button == 0 && Use();
     }
 
     static bool Use() { Event.current.Use(); return true; }

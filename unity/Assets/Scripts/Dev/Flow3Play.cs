@@ -7,7 +7,7 @@ using UnityEngine;
 // Dev (2026-11-29): a scripted player for the 3판 flow (Flow3 + steps3.json). It plays through the player's own
 // inputs (PlayInput: it stands where the dot really lands on the thing, presses the left button, holds and moves the
 // mouse for the four hand movements), takes a Game-view picture at every act, and writes what was said to log.tsv.
-// Pictures and log: Assets/Screenshots/flow3_v2/<run>/NN_<step>_<what>.png  (flow3/ holds the first runs on the old room)
+// Pictures and log: Assets/Screenshots/flow3_v3/<run>/NN_<step>_<what>.png  (flow3/ holds the first runs on the old room)
 //
 //   Flow3Play.Run("A", "title; start; auto end")            play mode must be on; commands separated by ';'
 //   Flow3Play.Busy / Flow3Play.Status                       still playing? / the last lines of the log
@@ -49,7 +49,7 @@ public class Flow3Play : MonoBehaviour
         Application.runInBackground = true;
         PlayInput.Scripted = true;
         if (inst.run != runName) { inst.run = runName; inst.shotN = 0; inst.log.Clear(); inst.t0 = Time.realtimeSinceStartup; }
-        inst.dir = "Assets/Screenshots/flow3_v2/" + runName;
+        inst.dir = "Assets/Screenshots/flow3_v3/" + runName;
         Directory.CreateDirectory(inst.dir);
         inst.StartCoroutine(inst.Play(script));
         return "started " + runName;
@@ -85,11 +85,19 @@ public class Flow3Play : MonoBehaviour
             {
                 case "title":
                     for (float t = 0; t < 20f && (flow == null || !flow.TitleOpen); t += Time.unscaledDeltaTime) { if (flow == null) Grab(); yield return null; }
-                    yield return new WaitForSecondsRealtime(3f);
+                    // a-01: white paper -> the room (4 s) -> title (3.6 s) -> menu (5.0 s)
+                    yield return new WaitForSecondsRealtime(0.8f); yield return Shot("title_paper");
+                    yield return new WaitForSecondsRealtime(1.6f); yield return Shot("title_coming");
+                    yield return new WaitForSecondsRealtime(2.2f); yield return Shot("title_words");
+                    yield return new WaitForSecondsRealtime(2.6f);
                     Note("state", "title open " + (flow != null && flow.TitleOpen) + ", remembered ending '" + Flow3.LastEnding + "'");
                     yield return Shot("title");
                     break;
-                case "start": flow.StartGame(); yield return null; break;
+                case "start":
+                    flow.StartGame();
+                    yield return new WaitForSecondsRealtime(0.3f); yield return Shot("start_red");
+                    for (float t = 0; t < 10f && (F == null || !F.Running); t += Time.unscaledDeltaTime) yield return null;
+                    break;
                 case "auto": yield return Auto(c.Length > 1 ? c[1] : "end"); break;
                 case "click": yield return Click(c[1], true); break;
                 case "clicks":
@@ -167,6 +175,7 @@ public class Flow3Play : MonoBehaviour
     int lastNews; float saidAt, lastSay; bool sayDue, autoOn;
     readonly HashSet<string> capsSeen = new HashSet<string>();
     readonly HashSet<object> voicesSeen = new HashSet<object>();
+    bool picShot;
     string watchView, watchName; float watchNext; int watchN;
     void LateUpdate()
     {
@@ -194,6 +203,8 @@ public class Flow3Play : MonoBehaviour
         if (F.NewsCount != lastNews) { lastNews = F.NewsCount; saidAt = Time.time; sayDue = true; Note("news", "lines " + lastNews); }
         if (sayDue && autoOn && Time.time - saidAt > 0.9f && Time.time - lastSay > 1.6f) { sayDue = false; lastSay = Time.time; StartCoroutine(Shot("say")); }
         if (F.StepKey != lastStep) { lastStep = F.StepKey; Note("STEP", lastStep); }
+        if (F.PicUp && !picShot) { picShot = true; StartCoroutine(Shot("snapshot")); }
+        if (!F.PicUp) picShot = false;
     }
 
     // ------------------------------------------------------------------ pictures

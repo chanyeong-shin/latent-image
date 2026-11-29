@@ -375,6 +375,8 @@ public class InspectController : MonoBehaviour
     {
         Busy = true;
         float a0 = eyeAdjust.weight, l0 = accent.intensity, l1 = 0f;
+        // 3판 (l-02): up close the room stays as dim as it is; only the paper shows in its own colours (Room3)
+        if (GameFlow.UseFlow3) toAdjust = 0f;
         if (toAdjust > 0f && Current != null)
         {
             var d = Vector3.Distance(toPos, Current.inspectLookAt);

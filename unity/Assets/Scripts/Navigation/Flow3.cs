@@ -85,7 +85,7 @@ public class Flow3 : MonoBehaviour
     class Voice { public string text, pos; public float until; public int slot; }
 
     GameFlow flow; InspectController insp; PlayerWalker walker; GameMenu menu; Room3 room;
-    bool soberDue, mistakeBusy;
+    bool soberDue, mistakeBusy; Ghost3 ghost;
     readonly List<Ctx> stack = new List<Ctx>();
     Ctx Top => stack.Count > 0 ? stack[stack.Count - 1] : null;
     readonly HashSet<string> hotIds = new HashSet<string>();
@@ -129,6 +129,7 @@ public class Flow3 : MonoBehaviour
     public bool PromptDone => Top != null && Top.prompted;      // the lines before the act are over, the objective is up
     public int VoiceCount => voices.Count;
     public int NewsCount => news.Count;
+    public bool PicUp => picTex != null && Time.time > picFrom + 0.3f && Time.time < picUntil;
 
     static bool Has(string f) => GameState.Has(f);
     static bool Empty(string s) => string.IsNullOrEmpty(s);
@@ -147,6 +148,8 @@ public class Flow3 : MonoBehaviour
         Instance = this;
         flow = GetComponent<GameFlow>(); insp = GetComponent<InspectController>(); walker = GetComponent<PlayerWalker>(); menu = GetComponent<GameMenu>();
         room = GetComponent<Room3>(); if (room == null) room = gameObject.AddComponent<Room3>();      // the real props of the 3판 room
+        ghost = GetComponent<Ghost3>(); if (ghost == null) ghost = gameObject.AddComponent<Ghost3>();  // k-01: the doubled picture
+        ghost.eye = insp != null ? insp.cam : null;
         var ta = Resources.Load<TextAsset>("Story/steps3");
         table = ta != null ? JsonUtility.FromJson<Table>(ta.text) : new Table();
         if (ta == null) Debug.LogError("Flow3: Resources/Story/steps3.json not found");
@@ -414,7 +417,7 @@ public class Flow3 : MonoBehaviour
                     foreach (var x in GroupOf("k-02", twistFlip ? "twist_a" : "twist_b")) flow.Line3(GameFlow.LineKind.Thought, x.t, null, x.sec);
                     if (!lvl3Said) { lvl3Said = true; StartCoroutine(Later(6f, GroupOf("k-02", "lvl3_once"))); }
                 }
-                if (plain && Level >= 2 && sec <= 0) sec = 1.8f;
+                if (plain && Level >= 2 && sec <= 0) sec = 1.4f;      // k-02 시안 2: the lines get short
                 flow.Line3(GameFlow.LineKind.Thought, l.t, null, sec);
                 if (plain && Level == 2 && !hurrySaid) { hurrySaid = true; foreach (var x in GroupOf("k-02", "lvl2")) flow.Line3(GameFlow.LineKind.Thought, x.t, null, x.sec); }
                 break;
@@ -471,6 +474,15 @@ public class Flow3 : MonoBehaviour
                 case "head_down": LookAt(null, 1.5f); break;
                 case "paper": timedPaper = table.papers.FirstOrDefault(p => p.id == arg); paperUntil = Time.time + 8f; break;
                 case "news_clear": news.Clear(); break;
+                case "pic":           // a-04: one snapshot stays on the black for 2.4 s (a frame of that day, still in the camera)
+                    picTex = Resources.Load<Texture2D>("Story/Tex/" + arg); picFrom = Time.time + 0.2f; picUntil = picFrom + 2.4f;
+                    break;
+                case "rise":          // b-03: the light that was just switched on comes up over `arg` seconds
+                    StartCoroutine(RigRise(float.TryParse(arg, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var rs) ? rs : 3f, 0f));
+                    break;
+                case "blip":          // b-05: pressed too early, the safelight shows the sink wall dimly for 0.3 s and goes out
+                    StartCoroutine(Blip());
+                    break;
                 case "lamp_breathe":      // b-02: the lamp over the door catches twice before it stays on
                     for (int i = 0; i < 2; i++) { flow.Lamp(true); yield return new WaitForSeconds(0.22f); flow.Lamp(false); yield return new WaitForSeconds(0.34f); }
                     break;
@@ -554,6 +566,32 @@ public class Flow3 : MonoBehaviour
     {
         for (float t = 0; t < 1; t += Time.deltaTime / sec) { set(Mathf.Lerp(a, b, t)); yield return null; }
         set(b);
+    }
+
+    Texture2D picTex; float picFrom, picUntil;
+    IEnumerator RigRise(float sec, float from)
+    {
+        var root = GameObject.Find("Lights"); var rig = root != null ? root.transform.Find(ActRig.Current ?? "") : null;
+        if (rig == null) yield break;
+        var ls = rig.GetComponentsInChildren<Light>(true); var full = ls.Select(l => l.intensity).ToArray();
+        for (float t = 0; t < 1; t += Time.deltaTime / sec)
+        {
+            float k = Mathf.Lerp(from, 1f, Mathf.SmoothStep(0, 1, t));
+            for (int i = 0; i < ls.Length; i++) if (ls[i] != null) ls[i].intensity = full[i] * k;
+            yield return null;
+        }
+        for (int i = 0; i < ls.Length; i++) if (ls[i] != null) ls[i].intensity = full[i];
+    }
+    IEnumerator Blip()
+    {
+        var root = GameObject.Find("Lights"); var red = root != null ? root.transform.Find("Act1_Red") : null;
+        if (red == null || red.gameObject.activeSelf) yield break;
+        var ls = red.GetComponentsInChildren<Light>(true); var full = ls.Select(l => l.intensity).ToArray();
+        for (int i = 0; i < ls.Length; i++) ls[i].intensity = full[i] * 0.22f;
+        red.gameObject.SetActive(true);
+        yield return new WaitForSeconds(0.3f);
+        red.gameObject.SetActive(false);
+        for (int i = 0; i < ls.Length; i++) ls[i].intensity = full[i];
     }
 
     IEnumerator Blink()
@@ -822,6 +860,8 @@ public class Flow3 : MonoBehaviour
         var top = Top;
         if (focusing && top != null && top.gesture != null) vig = Mathf.Max(vig, (1f - top.gesture.Progress) * 0.5f);
         flow.Vignette = inEnding ? 0f : Mathf.MoveTowards(flow.Vignette, vig, Time.deltaTime * 0.6f);
+        // k-01: the picture doubles (it clears over about six seconds once the fan runs: k-05 18.8 s)
+        if (ghost != null) ghost.Amount = inEnding ? 0f : Mathf.MoveTowards(ghost.Amount, intox, Time.deltaTime * 0.35f);
         voices.RemoveAll(v => v.until < Time.time);
         // l-03: a safety rule is given only to who looks at the thing for a while
         var aimed = insp.enabled && insp.Current == null ? insp.Aimed : null;
@@ -848,6 +888,17 @@ public class Flow3 : MonoBehaviour
         float W = Screen.width, H = Screen.height;
         GUI.depth = -5;
         if (pen == null) pen = Resources.Load<Font>("Fonts/NanumPenScript-Regular");
+        if (picTex != null && Time.time > picFrom && Time.time < picUntil + 0.45f)
+        {
+            // 시안 a-04 r2: 36 % of the width at (50 %, 43 %), tilted 2 degrees, in 0.05 s, out 0.45 s
+            float pa = Time.time < picUntil ? Mathf.Clamp01((Time.time - picFrom) / 0.05f) : 1f - (Time.time - picUntil) / 0.45f;
+            float pw = W * 0.36f, ph = pw * picTex.height / picTex.width;
+            var m0 = GUI.matrix;
+            GUIUtility.RotateAroundPivot(-2f, new Vector2(W * 0.5f, H * 0.43f));
+            GUI.color = new Color(1, 1, 1, pa);
+            GUI.DrawTexture(new Rect(W * 0.5f - pw / 2f, H * 0.43f - ph / 2f, pw, ph), picTex);
+            GUI.matrix = m0; GUI.color = Color.white;
+        }
         // a paper read up close, or one glanced at for a few seconds: its words (until the papers have their own pictures)
         Paper paper = insp.Current != null ? table.papers.FirstOrDefault(p => p.target == insp.Current.id) : Time.time < paperUntil ? timedPaper : null;
         if (paper != null && paper.lines != null && !paper.shown && !insp.Busy) DrawSheet(paper.lines.Select(l => (l.t, l.red)).ToList(), W, H, 0.5f);
@@ -888,8 +939,9 @@ public class Flow3 : MonoBehaviour
     {
         switch (v.pos)
         {
-            case "right": return new Vector2(0.86f, 0.42f + (v.slot % 3) * 0.08f);
-            case "left": return new Vector2(0.14f, 0.64f);      // not 0.5: Corners[5] is there (the fork: two voices on top of each other)
+            // k-03 시안 2: from behind his shoulder, the words hang half cut off at the edge of the screen
+            case "right": return new Vector2(0.965f, 0.42f + (v.slot % 3) * 0.08f);
+            case "left": return new Vector2(0.035f, 0.64f);
             case "center": return new Vector2(0.5f, 0.42f);
             case "center2": return new Vector2(0.5f, 0.5f);
             case "near": return new Vector2(0.72f, 0.66f);      // beside his own line (j-01: the voice ends his sentences)
