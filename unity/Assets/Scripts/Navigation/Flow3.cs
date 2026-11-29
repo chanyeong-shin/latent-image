@@ -474,6 +474,16 @@ public class Flow3 : MonoBehaviour
                 case "head_down": LookAt(null, 1.5f); break;
                 case "paper": timedPaper = table.papers.FirstOrDefault(p => p.id == arg); paperUntil = Time.time + 8f; break;
                 case "news_clear": news.Clear(); break;
+                case "mem": yield return Mem(arg); break;                 // a memory begins / ends (d-01, i-01, l-03)
+                case "cut": ShowCut(arg); break;                          // one shadow picture: res:x%:h%:seconds[:alpha[:fadeOut[:tag[:blink]]]]
+                case "cut_fade": ghost.FadeCuts(null, Num(arg, 0.85f)); break;
+                case "stand": yield return Stand(arg); break;             // x/z:lookx/y/z[:seconds]  he steps there and looks
+                case "dim": StartCoroutine(RigDim(Num(arg.Split(':')[0], 1f), arg.Contains(":") ? Num(arg.Split(':')[1], 0.4f) : 0.4f)); break;
+                case "flicker": StartCoroutine(Flicker()); break;
+                case "zoom":              // zoom:fov[:seconds]  the eye narrows on what it looks at (0: back to the walking view)
+                    { var z = arg.Split(':'); StartCoroutine(Zoom(Num(z[0], 0f), z.Length > 1 ? Num(z[1], 0.8f) : 0.8f)); }
+                    break;         // the safelight catches once
+                case "warmflash": StartCoroutine(Fade(v => flow.FlashWhite = v, 0.85f, 0f, 0.5f)); break;
                 case "pic":           // a-04: one snapshot stays on the black for 2.4 s (a frame of that day, still in the camera)
                     picTex = Resources.Load<Texture2D>("Story/Tex/" + arg); picFrom = Time.time + 0.2f; picUntil = picFrom + 2.4f;
                     break;
@@ -560,6 +570,91 @@ public class Flow3 : MonoBehaviour
         bool stay = !Has("film_torn") || Has("fan_fixed");   // 사용자 결정(2026-11-29): 찢은 뒤 환풍기를 고쳤으면 기다릴 필요 없이 그대로 살기. 맑아지는 것은 화면 연출일 뿐
         Debug.Log($"Flow3: DOOR torn {Has("film_torn")} fan fixed {Has("fan_fixed")} intox {intox:0.00} -> {(stay ? "stay" : "murder")}");
         return stay ? "j-06#2" : "j-01";
+    }
+
+    static float Num(string s, float def) => float.TryParse(s, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : def;
+    static Vector3 Vec(string s) { var a = s.Split('/'); return a.Length == 2 ? new Vector3(Num(a[0], 0), 0f, Num(a[1], 0)) : new Vector3(Num(a[0], 0), Num(a[1], 0), Num(a[2], 0)); }
+
+    // ---- the lamps of the rigs, dimmed and raised together (their full values are read once)
+    readonly Dictionary<Light, float> fullLm = new Dictionary<Light, float>();
+    float rigK = 1f;
+    void RigScale(float k)
+    {
+        var root = GameObject.Find("Lights"); if (root == null) return;
+        if (fullLm.Count == 0) foreach (var l in root.GetComponentsInChildren<Light>(true)) fullLm[l] = l.intensity;
+        rigK = k;
+        foreach (var kv in fullLm) if (kv.Key != null && kv.Key.name != "InUseLamp") kv.Key.intensity = kv.Value * k;
+    }
+    IEnumerator RigDim(float to, float sec)
+    {
+        float from = rigK;
+        for (float t = 0; t < 1; t += Time.deltaTime / Mathf.Max(0.01f, sec)) { RigScale(Mathf.Lerp(from, to, t)); yield return null; }
+        RigScale(to);
+    }
+    float baseFov, zoomGoal;
+    IEnumerator Zoom(float fov, float sec)
+    {
+        if (baseFov <= 0f) baseFov = insp.cam.fieldOfView;
+        float to = fov <= 0f ? baseFov : fov, from = insp.cam.fieldOfView;
+        zoomGoal = to;
+        for (float t = 0; t < 1 && zoomGoal == to; t += Time.deltaTime / Mathf.Max(0.01f, sec)) { insp.cam.fieldOfView = Mathf.Lerp(from, to, Mathf.SmoothStep(0, 1, t)); yield return null; }
+        if (zoomGoal == to) insp.cam.fieldOfView = to;
+    }
+    IEnumerator Flicker()
+    {
+        float k = rigK;
+        yield return RigDim(0.3f * k, 0.12f);
+        yield return new WaitForSeconds(0.03f);
+        yield return RigDim(k, 0.12f);
+    }
+
+    // d-01 시안 1: the safelight catches once, the room turns to the amber light she worked in and goes soft, a warm
+    // glow stands where the shadows will be.
+    bool memOn;
+    IEnumerator Mem(string arg)
+    {
+        if (arg == "off")
+        {
+            if (!memOn) yield break;
+            memOn = false;
+            ghost.SoftWant = 0f; ghost.GlowWant = 0f;
+            yield return RigDim(0.3f, 0.3f);
+            ApplyLights();
+            yield return RigDim(1f, 0.5f);
+            yield break;
+        }
+        var p = arg.Split(':');
+        yield return RigDim(0.3f, 0.12f);
+        memOn = true;
+        if (Has("door_shut") && !Has("bulb_on") && ActRig.Current != "Act2_Amber") ActRig.Set("Act2_Amber");
+        ghost.SoftWant = 0.55f; ghost.GlowWant = 0.4f;
+        ghost.GlowAt = new Vector2(p.Length > 1 ? Num(p[1], 30f) / 100f : 0.3f, 0.45f);
+        yield return RigDim(1f, 0.5f);
+    }
+    void ShowCut(string arg)
+    {
+        var p = arg.Split(':');
+        if (p.Length < 4) { Debug.LogWarning("Flow3: cut needs res:x:h:seconds (" + arg + ")"); return; }
+        var c = ghost.Show(p[0], Num(p[1], 30f), Num(p[2], 90f), Num(p[3], 2f), p.Length > 4 ? Num(p[4], 1f) : 1f, p.Length > 5 ? Num(p[5], 0.35f) : 0.35f, p.Length > 6 ? p[6] : null, !holding || p.Length > 6);
+        if (c != null && p.Length > 7) c.blink = Num(p[7], 0f);
+    }
+    IEnumerator Stand(string arg)
+    {
+        var p = arg.Split(':');
+        if (p.Length < 2) yield break;
+        if (insp.Current != null) insp.ForceExit();
+        bool was = holding; Hold(true);
+        var cam = insp.cam.transform;
+        Vector3 p0 = walker.transform.position, p1 = Vec(p[0]), l0 = cam.position + cam.forward * 1.5f, l1 = Vec(p[1]);
+        float sec = p.Length > 2 ? Num(p[2], 1f) : 1f;
+        for (float t = 0; t < 1; t += Time.deltaTime / sec)
+        {
+            float e = Mathf.SmoothStep(0, 1, t);
+            walker.PlaceAndLook(Vector3.Lerp(p0, p1, e), Vector3.Lerp(l0, l1, e));
+            yield return null;
+        }
+        walker.PlaceAndLook(p1, l1);
+        if (!was) Hold(false);
     }
 
     static IEnumerator Fade(Action<float> set, float a, float b, float sec)
@@ -937,6 +1032,7 @@ public class Flow3 : MonoBehaviour
     };
     static Vector2 VoicePos(Voice v)
     {
+        if (v.pos != null && v.pos.Contains("/")) { var a = v.pos.Split('/'); return new Vector2(Num(a[0], 50f) / 100f, Num(a[1], 50f) / 100f); }
         switch (v.pos)
         {
             // k-03 시안 2: from behind his shoulder, the words hang half cut off at the edge of the screen

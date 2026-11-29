@@ -27,6 +27,7 @@ public class Flow3Play : MonoBehaviour
     public static bool Busy => inst != null && inst.busy;
     public static string Status => inst == null ? "not started" : string.Join("\n", inst.log.Skip(Mathf.Max(0, inst.log.Count - 25)));
     const string StatusFile = "Temp/flow3play_status.txt";
+    public static string Root = "Assets/Screenshots/flow3_v4/";      // test shots: set to "Temp/t/"
 
     bool busy;
     string dir, run;
@@ -49,7 +50,7 @@ public class Flow3Play : MonoBehaviour
         Application.runInBackground = true;
         PlayInput.Scripted = true;
         if (inst.run != runName) { inst.run = runName; inst.shotN = 0; inst.log.Clear(); inst.t0 = Time.realtimeSinceStartup; }
-        inst.dir = "Assets/Screenshots/flow3_v3/" + runName;
+        inst.dir = Root + runName;
         Directory.CreateDirectory(inst.dir);
         inst.StartCoroutine(inst.Play(script));
         return "started " + runName;
