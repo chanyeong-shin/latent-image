@@ -17,17 +17,12 @@
 
 ### 플레이 영상
 
-처음부터 엔딩까지 실제 속도로, 소리를 켜고 녹화했다. 둘 다 약 13분이다. 엔딩까지 나오니 스포일러에 주의.
+처음부터 엔딩까지 실제 속도로, 소리를 켜고 녹화했다. 둘 다 약 13분이다. 아래 움직이는 그림은 각 영상의 한 장면(소리 없음)이고, **누르면 전체 영상(mp4, 약 19MB)을 받는다.** 엔딩이 나오니 스포일러에 주의.
 
-**희망 엔딩** — 환풍기를 고치고 맑은 채로 끝까지 간 판
-
-<video src="https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/hope_ending.mp4" controls width="100%"></video>
-
-**살해 엔딩** — 환풍기를 그냥 두고 취한 채 갈림길에 선 판
-
-<video src="https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/murder_ending.mp4" controls width="100%"></video>
-
-영상이 재생되지 않으면: [희망 엔딩](docs/media/video/hope_ending.mp4) · [살해 엔딩](docs/media/video/murder_ending.mp4)
+| 희망 엔딩 — 환풍기를 고치고 맑은 채로 끝까지 | 살해 엔딩 — 환풍기를 그냥 두고 취한 채 갈림길에 |
+|---|---|
+| [![희망 엔딩 장면](docs/media/hope_clip.gif)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/hope_ending.mp4) | [![살해 엔딩 장면](docs/media/murder_clip.gif)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/murder_ending.mp4) |
+| [▶ 전체 영상 (13분)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/hope_ending.mp4) | [▶ 전체 영상 (13분)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/murder_ending.mp4) |
 
 ---
 
