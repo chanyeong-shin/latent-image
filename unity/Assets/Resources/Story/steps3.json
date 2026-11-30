@@ -9,33 +9,33 @@
     { "id": "N03_fan_switch", "label": "환풍기 스위치" },
     { "id": "N02_fan_cover", "label": "환풍기 덮개" },
     { "id": "N04_breaker_box", "label": "두꺼비집" },
-    { "id": "T05_fan_warning", "label": "" },
-    { "id": "T06_fan_note", "label": "" },
-    { "id": "T07_note_0", "label": "" }, { "id": "T07_note_1", "label": "" }, { "id": "T07_note_2", "label": "" },
-    { "id": "T07_note_3", "label": "" }, { "id": "T07_note_4", "label": "" }, { "id": "T07_note_5", "label": "" },
-    { "id": "T07_note_6", "label": "" }, { "id": "T07_note_7", "label": "" }, { "id": "T07_note_8", "label": "" },
+    { "id": "T05_fan_warning", "label": "환기 경고문" },
+    { "id": "T06_fan_note", "label": "환풍기 쪽지" },
+    { "id": "T07_note_0", "label": "쪽지 ‘수건은 여기’" }, { "id": "T07_note_1", "label": "쪽지 ‘나갈 때 물 잠그기’" }, { "id": "T07_note_2", "label": "쪽지 ‘도윤이 간식은 2층에’" },
+    { "id": "T07_note_3", "label": "쪽지 ‘앞치마 꼭 입기’" }, { "id": "T07_note_4", "label": "쪽지 ‘병은 쓰고 바로 닫기’" }, { "id": "T07_note_5", "label": "쪽지 ‘라디오 소리 줄이기’" },
+    { "id": "T07_note_6", "label": "쪽지 ‘집게는 자기 트레이에만’" }, { "id": "T07_note_7", "label": "쪽지 ‘불 끄고 나가기’" }, { "id": "T07_note_8", "label": "쪽지 ‘조색액은 엄마만 만져’" },
     { "id": "P09_timer", "label": "타이머" },
     { "id": "F02_desk", "label": "책상 서랍" },
     { "id": "N07_camera_cloth", "label": "천에 싸인 카메라", "needs": "desk_drawer_open" },
     { "id": "P12_dev_tank", "label": "현상 탱크" },
     { "id": "P18_film_camera", "label": "그날 카메라", "needs": "cloth_off" },
     { "id": "P23_safelight_filters", "label": "호박색 필터", "needs": "desk_drawer_open" },
-    { "id": "P08_chem_bottle_0", "label": "약병 라벨" }, { "id": "P08_chem_bottle_1", "label": "약병 라벨" }, { "id": "P08_chem_bottle_2", "label": "약병 라벨" },
-    { "id": "P08_chem_bottle_3", "label": "약병 라벨" }, { "id": "P08_chem_bottle_4", "label": "약병 라벨" },
+    { "id": "P08_chem_bottle_0", "label": "현상액 원액" }, { "id": "P08_chem_bottle_1", "label": "정지액 원액" }, { "id": "P08_chem_bottle_2", "label": "정착액 원액" },
+    { "id": "P08_chem_bottle_3", "label": "조색액 원액" }, { "id": "P08_chem_bottle_4", "label": "세정액" },
     { "id": "P11_graduate", "label": "계량 실린더" },
-    { "id": "N15_storage_bottle_0", "label": "보관 병" }, { "id": "N15_storage_bottle_1", "label": "보관 병" }, { "id": "N15_storage_bottle_2", "label": "보관 병" },
+    { "id": "N15_storage_bottle_0", "label": "현상액 보관 병" }, { "id": "N15_storage_bottle_1", "label": "정지액 보관 병" }, { "id": "N15_storage_bottle_2", "label": "정착액 보관 병" },
     { "id": "D11_process_chart", "label": "엄마의 순서표" },
     { "id": "P14_light_box", "label": "라이트박스" },
     { "id": "F05_enlarger", "label": "확대기" },
     { "id": "P13_paper_safe", "label": "인화지 보관함" },
-    { "id": "P07_dev_tray_0", "label": "현상액" },
-    { "id": "P07_dev_tray_1", "label": "정지액" },
-    { "id": "P07_dev_tray_2", "label": "정착액" },
-    { "id": "P07_dev_tray_3", "label": "물" },
-    { "id": "P10_tongs_0", "label": "집게" },
-    { "id": "P10_tongs_1", "label": "집게" },
-    { "id": "P10_tongs_2", "label": "집게" },
-    { "id": "P10_tongs_3", "label": "집게" },
+    { "id": "P07_dev_tray_0", "label": "현상액 트레이" },
+    { "id": "P07_dev_tray_1", "label": "정지액 트레이" },
+    { "id": "P07_dev_tray_2", "label": "정착액 트레이" },
+    { "id": "P07_dev_tray_3", "label": "물 트레이" },
+    { "id": "P10_tongs_0", "label": "현상액 집게" },
+    { "id": "P10_tongs_1", "label": "정지액 집게" },
+    { "id": "P10_tongs_2", "label": "정착액 집게" },
+    { "id": "P10_tongs_3", "label": "물 집게" },
     { "id": "R09_drying_line_0", "label": "건조줄" },
     { "id": "R08_bulb", "label": "전구 줄" }
   ],
@@ -59,7 +59,7 @@
           { "k": "fx", "fx": "smear:0:0.1", "w": 2.0 },
           { "k": "fx", "w": 0.0, "sfx": "chair_drag,door_slam_3*0.5@0.8", "vol": 0.45 },
           { "k": "fx", "w": 1.2 },
-          { "k": "mono", "t": "이것만 인화하면 알 수 있을 거야.", "key": "a-03-r1-think", "sfx": "steps_stairs_self", "vol": 0.5, "w": 1.6 },
+          { "k": "mono", "t": "그것만 인화하면 알 수 있을 거야.", "key": "a-03-r1-think", "sfx": "steps_stairs_self", "vol": 0.5, "w": 1.6 },
           { "k": "mono", "t": "이 사진만 있으면...", "key": "a-03-r1-mono2", "w": 1 }
         ] }
       ]
@@ -74,7 +74,7 @@
           { "k": "fx", "w": 1.6 },
           { "k": "mono", "t": "아빠는 내일 1층을 다 비운다고 했다.", "key": "a-04-r3-mono1", "w": 0.4, "sec": 3.0 },
           { "k": "mono", "t": "\"그날 네가 사진만 안 찍었어도.\" ..그 말이 계속 맴돈다.", "key": "a-04-r3-mono2", "w": 0.6, "sec": 3.6 },
-          { "k": "mono", "t": "이것만 인화하면 알 수 있을 거야.", "key": "a-04-r3-mono3", "sfx": "steps_stairs_self", "vol": 0.5, "w": 1.2, "sec": 3.0 }
+          { "k": "mono", "t": "그것만 인화하면 알 수 있을 거야.", "key": "a-04-r3-mono3", "sfx": "steps_stairs_self", "vol": 0.5, "w": 1.2, "sec": 3.0 }
         ] }
       ]
     },
@@ -112,7 +112,7 @@
     {
       "id": "b-02", "title": "빗장 → '사용 중' 불이 저절로",
       "acts": [
-        { "how": "click", "target": "N05_door_bolt", "objective": "아무도 못 들어오게 문 잠그기", "hold": true, "fx": "shot:-1.0/1.32/-2.4:-1.0/1.277/-2.96:40:0.4,r:bolt", "flag": "lock_on",
+        { "how": "click", "target": "N05_door_bolt", "objective": "아무도 못 들어오게 문 잠그기", "hold": true, "fx": "r:bolt", "flag": "lock_on",
           "before": [ { "k": "thought", "t": "잠그기도 해야겠지.", "key": "b-02-r1-think0", "w": 0.8 } ],
           "wrong": [
             { "target": "F14_safelight", "free": true, "lines": [
@@ -133,7 +133,7 @@
     {
       "id": "b-03", "title": "안전등",
       "acts": [
-        { "how": "click", "target": "F14_safelight", "hold": true, "fx": "shot:-0.35/1.5/0.35:2.2/1.45/0.95:58:1.2,safelight_on,rise:3", "note": "켜는 소리만(자막 없음). 시안 5: 일하는 벽(환풍기·서랍장·싱크대)이 한 화면에 들어오는 자리에서 3초에 떠오른다",
+        { "how": "click", "target": "F14_safelight", "objective": "안전등 켜기", "hold": true, "fx": "shot:-0.35/1.5/0.35:2.2/1.45/0.95:58:1.2,safelight_on,rise:3", "note": "켜는 소리만(자막 없음). 시안 5: 일하는 벽(환풍기·서랍장·싱크대)이 한 화면에 들어오는 자리에서 3초에 떠오른다",
           "before": [ { "k": "thought", "t": "사진 인화를 위해서 안전등을 켜야 한다", "key": "b-03-r5-think", "w": 3.2 } ],
           "after": [
             { "k": "fx", "sfx": "switch_click", "vol": 0.5 },
@@ -146,7 +146,7 @@
     {
       "id": "b-04", "title": "환풍기를 켜 보지만 멈춘다 (이때부터 취함이 오른다)",
       "acts": [
-        { "how": "click", "target": "N03_fan_switch", "hold": true, "fx": "shot:-0.35/1.5/0.35:2.2/1.45/0.95:58:0.7,fan_trip,r:fan_try",
+        { "how": "click", "target": "N03_fan_switch", "objective": "환풍기 켜기", "hold": true, "fx": "shot:-0.35/1.5/0.35:2.2/1.45/0.95:58:0.7,fan_trip,r:fan_try",
           "note": "목표 줄도 생각도 없다. 한 번은 꼭 켜 봐야 다음으로 간다",
           "after": [
             { "k": "sound", "t": "[딸깍]", "key": "b-04-r1-click", "sfx": "switch_click", "vol": 0.5, "fx": "look:R11_vent,shot:0.3/1.6/0.5:2.19/2.1/1.4:40:0.8", "sec": 1.2 },
@@ -162,7 +162,7 @@
     {
       "id": "c-01", "title": "잠긴 서랍 → 안전등이 깜빡이고 엄마 목소리 → 탱크(열쇠가 빛난다) → 서랍 안을 내려다본다", "objective": "그날의 카메라 찾기",
       "acts": [
-        { "how": "click", "target": "F02_desk", "hold": true, "fx": "shot:-1.0/0.78/-0.97:-1.87/0.56/-0.97:38:0.5,r:drawer_locked",
+        { "how": "click", "target": "F02_desk", "hold": true, "fx": "r:drawer_locked",
           "before": [ { "k": "thought", "t": "그날 카메라는.. 책상 서랍 안에 있었지.", "key": "c-01-r1-th1", "w": 0.4, "fx": "glow:F02_desk__drawer:22:7" } ],
           "after": [
             { "k": "sound", "t": "[덜컥]", "key": "c-01-r1-lock", "sfx": "drawer_locked", "vol": 0.55, "sec": 1.5 },
@@ -194,7 +194,7 @@
     {
       "id": "c-02", "title": "카메라 뒤 엄마 딱지",
       "acts": [
-        { "how": "click", "target": "P18_film_camera", "hold": true, "fx": "r:cam_look",
+        { "how": "click", "target": "P18_film_camera", "objective": "카메라 살펴보기", "hold": true, "fx": "r:cam_look",
           "note": "카메라를 들어 뒤를 본다. 딱지(T09)의 글 두 줄(c-02-r1-tape1 필름 다 감고 열 것 / tape2 밑 단추 먼저)은 딱지에서 제 색으로 읽는다(자막 중복 없음)",
           "after": [
             { "k": "mono", "t": "엄마 글씨네.", "key": "c-02-r1-s1", "w": 2.6 },
@@ -207,7 +207,7 @@
     {
       "id": "c-03", "title": "되감기: 아래로 끌어 밑 단추, 옆으로 끌어 2바퀴 반", "objective": "필름을 되감아 꺼내기",
       "acts": [
-        { "how": "crank", "target": "P18_film_camera", "arg": 2.5, "fx": "r:film_out",
+        { "how": "crank", "target": "P18_film_camera", "arg": 2.5, "objective": "누른 채 아래로 끌어 밑 단추를 누르고, 휠을 굴려 필름 되감기", "fx": "r:film_out",
           "note": "누른 채 아래로 끌면 뒤집혀 밑 단추가 눌리고, 옆으로 끌면 감긴다. 단추 없이 감으면 240도에서 걸리고 0.8초 더 끌면 찢어진다(film_cracked)",
           "after": [
             { "k": "mono", "t": "아직 안 잊었네, 엄마.", "key": "c-03-r1-sok", "lacks": "film_cracked" },
@@ -274,18 +274,23 @@
     {
       "id": "d-02", "title": "약 타기 (시안 2): 원액 병을 누른 만큼 한 칸씩 붓는다 → 보관 병을 누르면 물이 차고 옮겨 담는다. 맞았는지 말해 주지 않는다. 조색액·세정액은 틀린 병", "objective": "엄마가 섞던 대로 약 타기",
       "acts": [
-        { "how": "count", "target": "P08_chem_bottle_0", "to": "N15_storage_bottle_0", "arg": 5, "note": "0",
-          "before": [ { "k": "thought", "t": "이제 약을 타야 한다.", "key": "d-02-r2-th1", "w": 0.6 } ],
+        { "how": "count", "target": "P08_chem_bottle_0", "to": "N15_storage_bottle_0", "arg": 5, "note": "0", "objective": "현상액 원액 병을 누를 때마다 실린더에 한 칸, 다 따르면 보관 병을 눌러 담기",
+          "before": [ { "k": "thought", "t": "이제 약을 타야 한다.", "key": "d-02-r2-th1", "w": 0.6 }, { "k": "thought", "t": "순서표대로, 실린더 눈금을 세면서 따르자.", "key": "d-02-fix-th1b" } ],
           "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" }, { "target": "P08_chem_bottle_4", "intox": 0.45, "fx": "r:pour_stock:4", "group": "wrong_bottle" } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "d-02-r2-capj", "sfx": "bottle_cap", "vol": 0.5, "sec": 1.4 } ] },
-        { "how": "count", "target": "P08_chem_bottle_1", "to": "N15_storage_bottle_1", "arg": 1, "note": "1",
+        { "how": "count", "target": "P08_chem_bottle_1", "to": "N15_storage_bottle_1", "arg": 1, "note": "1", "objective": "정지액 원액 병을 누를 때마다 한 칸, 다 따르면 보관 병을 눌러 담기",
+          "before": [ { "k": "thought", "t": "다음은 정지액.", "key": "d-02-fix-th2" } ],
           "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" }, { "target": "P08_chem_bottle_4", "intox": 0.45, "fx": "r:pour_stock:4", "group": "wrong_bottle" } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "d-02-r2-capj", "sfx": "bottle_cap", "vol": 0.5, "sec": 1.4 } ] },
-        { "how": "count", "target": "P08_chem_bottle_2", "to": "N15_storage_bottle_2", "arg": 4, "note": "2", "flag": "chems_mixed",
+        { "how": "count", "target": "P08_chem_bottle_2", "to": "N15_storage_bottle_2", "arg": 4, "note": "2", "flag": "chems_mixed", "objective": "정착액 원액 병을 누를 때마다 한 칸, 다 따르면 보관 병을 눌러 담기",
+          "before": [ { "k": "thought", "t": "마지막은 정착액.", "key": "d-02-fix-th3" } ],
           "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" }, { "target": "P08_chem_bottle_4", "intox": 0.45, "fx": "r:pour_stock:4", "group": "wrong_bottle" } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "d-02-r2-capj", "sfx": "bottle_cap", "vol": 0.5, "sec": 1.4 } ] }
       ],
       "groups": [
+        { "name": "pour_first", "note": "2026-11-30: 처음 한 칸을 따른 뒤 한 번. 끝내는 곳(보관 병)이 은은히 밝아진다", "lines": [
+          { "k": "thought", "t": "다 따랐으면 보관 병에 옮겨 담자.", "key": "d-02-fix-pour1" }
+        ] },
         { "name": "wrong_bottle", "lines": [
           { "k": "sound", "t": "[썩은 달걀 냄새]", "key": "d-02-r2-egg", "sec": 2.5 },
           { "k": "sound", "t": "[콜록, 콜록]", "key": "d-02-r2-cough", "sfx": "cough_double", "vol": 0.5, "w": 0.6, "sec": 2 },
@@ -302,7 +307,7 @@
           "note": "시안 3: 불을 끄면 방금 본 작업대가 빛바랜 잔상으로 남았다가 4초에 걸쳐 사라진다. 감을 때마다 잠깐 되살아난다. 2026-11-30 사용자 '그렇게 고쳐': 생각이 나오는 동안 작업대를 가까이 잡고, 그 구도에서 탱크를 누르면 불이 꺼진다(고개를 들어 안전등을 보지 않는다)",
           "before": [ { "k": "thought", "t": "필름은 안전등 빛에도 타 버린다. 불을 끄고 감아야 한다.", "key": "e-01-r3-th1", "w": 0.6 } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "e-01-r3-off", "sfx": "switch_click", "vol": 0.5, "sec": 1.2 } ] },
-        { "how": "wind", "target": "P12_dev_tank", "arg": 12, "fx": "r:reel_in", "view": "1.75/1.55/-0.88:2.13/0.92/-0.88:34:0.9",
+        { "how": "wind", "target": "P12_dev_tank", "arg": 12, "objective": "휠을 천천히 굴려 필름을 릴에 감기", "fx": "r:reel_in", "view": "1.75/1.55/-0.88:2.13/0.92/-0.88:34:0.9",
           "note": "누른 채 좌우로 번갈아 움직이면 한 칸. 너무 빨리 꺾으면 [끽]",
           "wrong": [
             { "target": "R04_door_handle", "free": true, "lines": [ { "k": "thought", "t": "지금 열면 필름이 다 탄다.", "key": "e-01-r3-lock" } ] },
@@ -349,13 +354,13 @@
             { "k": "sound", "t": "[땡]", "key": "e-02-r4-ding", "sfx": "timer_bell", "vol": 0.6, "sec": 2 },
             { "k": "thought", "t": "종이 울렸다. 약을 따라 내야 한다.", "key": "e-02-r4-th3" }
           ] },
-        { "how": "click", "target": "P12_dev_tank", "within": 10, "lateFlag": "film_dark", "hold": true, "fx": "shot:1.45/1.5/-0.6:2.1/0.98/-0.84:36:0.5,r:tank_drain", "note": "땡 뒤 10초 안에 안 따르면 film_dark(사진이 어둡게)",
+        { "how": "click", "target": "P12_dev_tank", "within": 10, "lateFlag": "film_dark", "hold": true, "fx": "r:tank_drain", "note": "땡 뒤 10초 안에 안 따르면 film_dark(사진이 어둡게)",
           "before": [ { "k": "fx", "fx": "soft:P12_dev_tank:5" } ],
           "after": [ ] },
-        { "how": "click", "target": "P12_dev_tank", "hold": true, "fx": "shot:1.45/1.5/-0.6:2.1/0.98/-0.84:36:0.5,r:tank_pour:1,r:tank_drain", "note": "정지액을 붓고 따라 낸다(시간은 재지 않는다)",
+        { "how": "click", "target": "P12_dev_tank", "hold": true, "fx": "r:tank_pour:1,r:tank_drain", "note": "정지액을 붓고 따라 낸다(시간은 재지 않는다)",
           "before": [ { "k": "todo", "t": "TODO(대사 없음): 정지액을 부을 차례라는 생각 자막" } ],
           "after": [ { "k": "sound", "t": "[쪼르륵]", "key": "e-02-r4-pour", "sec": 1.6 } ] },
-        { "how": "click", "target": "P12_dev_tank", "hold": true, "fx": "shot:1.45/1.5/-0.6:2.1/0.98/-0.84:36:0.5,r:tank_pour:2", "note": "정착액을 붓는다",
+        { "how": "click", "target": "P12_dev_tank", "hold": true, "fx": "r:tank_pour:2", "note": "정착액을 붓는다",
           "before": [ { "k": "todo", "t": "TODO(대사 없음): 정착액을 부을 차례라는 생각 자막" } ],
           "after": [ { "k": "sound", "t": "[쪼르륵]", "key": "e-02-r4-pour", "sec": 1.6 } ] },
         { "how": "click", "target": "P09_timer",
@@ -365,7 +370,7 @@
             { "k": "sound", "t": "[땡]", "key": "e-02-r4-ding", "sfx": "timer_bell", "vol": 0.6, "sec": 2 },
             { "k": "thought", "t": "종이 울렸다. 약을 따라 내야 한다.", "key": "e-02-r4-th3" }
           ] },
-        { "how": "click", "target": "P12_dev_tank", "within": 10, "lateFlag": "film_dark", "hold": true, "fx": "shot:1.45/1.5/-0.6:2.1/0.98/-0.84:36:0.5,r:tank_drain", "flag": "film_developed",
+        { "how": "click", "target": "P12_dev_tank", "within": 10, "lateFlag": "film_dark", "hold": true, "fx": "r:tank_drain", "flag": "film_developed",
           "before": [ { "k": "fx", "fx": "soft:P12_dev_tank:5" } ],
           "after": [ ] }
       ]
@@ -396,7 +401,7 @@
     {
       "id": "g-02", "title": "호박색 필터 → 필름 말리기 → 끼우기 → 초점 → 한 장에 빛",
       "acts": [
-        { "how": "click", "target": "F14_safelight", "fx": "amber,r:filter_swap",
+        { "how": "click", "target": "F14_safelight", "objective": "안전등에 호박색 필터 끼우기", "fx": "amber,r:filter_swap",
           "before": [ { "k": "thought", "t": "인화하려면 안전등을 주황으로 바꿔야 한다.", "key": "g-02-r1-amb", "w": 0.6 } ],
           "after": [
             { "k": "sound", "t": "[달칵]", "key": "g-02-r1-flt", "sfx": "filter_slot", "vol": 0.5, "sec": 1.2 },
@@ -405,20 +410,20 @@
             { "k": "fx", "fx": "r:film_to_line", "w": 0.9 },
             { "k": "fx", "fx": "unblack", "w": 0.5 }
           ] },
-        { "how": "click", "target": "F05_enlarger", "fx": "r:film_in",
+        { "how": "click", "target": "F05_enlarger", "objective": "확대기에 필름 끼우기", "fx": "r:film_in",
           "after": [
             { "k": "sound", "t": "[철컥]", "key": "g-02-r1-in", "sfx": "film_carrier", "vol": 0.5, "sec": 1.4 },
             { "k": "thought", "t": "받침판의 모습이 흐리다. 초점을 맞춰야 또렷하게 뽑힌다.", "key": "g-02-r1-th1", "w": 0.8 }
           ] },
-        { "how": "focus", "target": "F05_enlarger", "objective": "웃는 컷이 또렷해질 때까지 초점 맞추기", "hold": true, "view": "1.36/1.52/-2.40:1.91/0.98/-2.40:20:1.0",
+        { "how": "focus", "target": "F05_enlarger", "objective": "휠을 굴려 웃는 컷이 또렷해지면 클릭하기", "hold": true, "view": "1.36/1.52/-2.40:1.91/0.98/-2.40:20:1.0",
           "note": "누른 채 좌우로 끌면 초점 손잡이가 돌고 받침판의 상이 또렷해진다. 끌지 않고 한 번 누르면 확정",
           "after": [
             { "k": "sound", "t": "[딸깍]", "key": "g-02-r1-ok", "sfx": "focus_click", "vol": 0.5, "sec": 1.2 },
             { "k": "thought", "t": "됐다. 웃는 얼굴이 또렷하다.", "key": "g-02-r1-m", "fx": "shot:1.5/1.42/-2.40:1.91/0.98/-2.40:15:1.2" },
             { "k": "thought", "t": "초점은 맞췄다. 이 한 장부터 뽑자.", "key": "g-02-r1-one", "fx": "r:lamp_off" }
           ] },
-        { "how": "click", "target": "P13_paper_safe", "fx": "r:paper_out", "note": "인화지를 꺼내 받침판에 놓는다" },
-        { "how": "click", "target": "F05_enlarger", "fx": "r:expose", "flag": "exposed_1",
+        { "how": "click", "target": "P13_paper_safe", "objective": "인화지를 꺼내 확대기 받침에 놓기", "fx": "r:paper_out", "note": "인화지를 꺼내 받침판에 놓는다" },
+        { "how": "click", "target": "F05_enlarger", "objective": "확대기 불을 켜 인화지에 빛 쬐기", "fx": "r:expose", "flag": "exposed_1",
           "after": [ { "k": "sound", "t": "[탁]", "key": "g-02-r1-exp", "sfx": "enlarger_on", "vol": 0.5, "sec": 1.4 } ] }
       ],
       "groups": [
@@ -438,7 +443,7 @@
     {
       "id": "h-02", "part": 1, "title": "트레이를 흔든 만큼 떠오른다 (앞 절반)", "objective": "트레이를 흔들어 사진을 떠올리기",
       "acts": [
-        { "how": "rock", "target": "P07_dev_tray_0", "arg": 0.6, "flag": "print_half", "view": "1.75/1.30/0.76:1.84/0.92/0.76:40:0.9:1/0/0", "hold": true,
+        { "how": "rock", "target": "P07_dev_tray_0", "objective": "누른 채 좌우로 끌어 트레이를 흔들기", "arg": 0.6, "flag": "print_half", "view": "1.75/1.30/0.76:1.84/0.92/0.76:40:0.9:1/0/0", "hold": true,
           "note": "누른 채 좌우로 흔든 만큼 진행. 멈추면 멈춘다",
           "before": [ { "k": "thought", "t": "트레이를 살살 흔들어야 약이 고르게 닿는다.", "key": "h-02-r4-hint", "w": 4 } ] }
       ],
@@ -471,7 +476,7 @@
     {
       "id": "h-02", "part": 2, "title": "트레이를 흔든 만큼 떠오른다 (뒤 절반)", "objective": "트레이를 흔들어 사진을 떠올리기",
       "acts": [
-        { "how": "rock", "target": "P07_dev_tray_0", "arg": 0.4, "flag": "print_1_up", "view": "1.75/1.30/0.76:1.84/0.92/0.76:40:0.9:1/0/0", "hold": true,
+        { "how": "rock", "target": "P07_dev_tray_0", "objective": "누른 채 좌우로 끌어 트레이를 흔들기", "arg": 0.4, "flag": "print_1_up", "view": "1.75/1.30/0.76:1.84/0.92/0.76:40:0.9:1/0/0", "hold": true,
           "after": [
             { "k": "fx", "w": 2.0 },
             { "k": "sound", "t": "[작게 숨을 들이쉰다]", "key": "h-02-r6-breath", "sfx": "breath_out", "vol": 0.25, "w": 0.2, "sec": 1.4 },
@@ -487,7 +492,7 @@
     {
       "id": "h-01", "part": 2, "title": "정지액 → 정착액 (생각은 '옆 통'까지만. 건너뛰면 누런 김 + 기침 + 취함, 막지는 않는다)", "objective": "인화지를 약 세 가지에 차례로 담그기",
       "acts": [
-        { "how": "click", "target": "P07_dev_tray_1", "hold": true, "fx": "shot:1.66/1.3/0.0:1.9/0.68/0.0:50:0.6:1/0/0,r:paper_to:1", "skipFx": "shot:1.66/1.3/0.0:1.9/0.68/0.0:50:0.6:1/0/0,r:paper_to:2",
+        { "how": "click", "target": "P07_dev_tray_1", "hold": true, "fx": "r:paper_to:1", "skipFx": "r:paper_to:2",
           "before": [ { "k": "thought", "t": "상이 다 떠올랐다. 옆 통으로 옮기자.", "key": "h-01-r2-t2", "w": 0.4 } ],
           "wrong": [
             { "target": "P07_dev_tray_2", "intox": 0.35, "skip": 2, "lines": [
@@ -503,7 +508,7 @@
             ] }
           ],
           "after": [ { "k": "sound", "t": "[찰랑]", "key": "h-01-r2-s1", "sfx": "tongs,tray_slosh@0.35", "vol": 0.4, "sec": 1.4 } ] },
-        { "how": "click", "target": "P07_dev_tray_2", "hold": true, "fx": "shot:1.66/1.3/0.0:1.9/0.68/0.0:50:0.6:1/0/0,r:paper_to:2",
+        { "how": "click", "target": "P07_dev_tray_2", "hold": true, "fx": "r:paper_to:2",
           "before": [ { "k": "thought", "t": "하나 더 옮기면 된다.", "key": "h-01-r2-t3", "w": 0.4 } ],
           "wrong": [
             { "target": "P07_dev_tray_3", "intox": 0.35, "lines": [
@@ -540,11 +545,12 @@
             { "k": "nag", "t": "그걸 뽑아서 뭘 어쩌게.", "key": "h-02-r4-n5", "has": "fork_drunk" },
             { "k": "voice", "t": "그래, 쟤는 끝까지 못 봐.", "key": "k-04-r3-vb", "has": "fork_drunk", "sec": -1, "pos": "88/32", "size": 1.49 },
             { "k": "nag", "t": "너만 아니었어도.", "key": "h-02-r4-n6", "has": "fork_drunk" },
-            { "k": "voice", "t": "찢어 버려.", "key": "h-02-r4-n7", "has": "fork_drunk", "sec": 2.9, "w": 0.6, "pos": "center" },
+            { "k": "voice", "t": "찢어 버려.", "key": "h-02-r4-n7", "has": "fork_drunk", "sec": 2.9, "w": 0.6, "pos": "center", "fx": "deafen:1:1.6,dolly:80:6,pant:1:4.4", "fx_note": "2026-11-30 사용자: 찢어 버려 할 때 귀가 먹먹해지고 돌리 줌, 점점 헐떡임. 청각적으로 힘들다가 확 조용해지고 크게 찢는다. 돌리 줌도 찢을 때 멈춘다" },
             { "k": "voice", "t": "찢어 버려.", "key": "k-04-r3-vc", "has": "fork_drunk", "sec": -1, "w": 3.0, "pos": "center2" },
-            { "k": "sound", "t": "[필름이 찢어지는 소리]", "key": "h-02-r4-tear", "sfx": "film_tear", "vol": 0.6, "has": "fork_drunk", "w": 2.4, "fx": "shake,r:tear_film", "sec": 1.6 },
-            { "k": "fx", "fx": "voices_clear", "has": "fork_drunk", "w": 0.1 },
-            { "k": "mono", "t": "나도 아니까 닥쳐!!!", "key": "h-02-r4-m3", "has": "fork_drunk", "w": 1.6, "fx": "hush:0" },
+            { "k": "fx", "fx": "dolly_stop,pant:0:0.06,deafen:0:0.05", "has": "fork_drunk", "w": 1.6, "fx_note": "확 조용해진다(숨·귀 울림·먹먹함이 한 번에 멎고 화면도 멈춘다)" },
+            { "k": "mono", "t": "나도 아니까 닥쳐!!!", "key": "h-02-r4-m3", "has": "fork_drunk", "w": 0.6, "fx": "voices_clear", "fx_note": "2026-11-30 사용자: '나도 알아' 하고 찢는 게 자연스럽다 → 고함이 정적을 깨고, 그다음 찢는다" },
+            { "k": "sound", "t": "[필름이 찢어지는 소리]", "key": "h-02-r4-tear", "sfx": "film_tear_loud", "vol": 1.0, "has": "fork_drunk", "w": 0.9, "fx": "r:tear_film", "sec": 1.6 },
+            { "k": "fx", "fx": "hush:0", "has": "fork_drunk", "w": 0.3 },
             { "k": "thought", "t": "확대기는 비었다. 필름 두 칸이 찢어져 바닥에 떨어져 있다. 웃는 사진은 그대로다.", "key": "h-02-r4-t4", "has": "fork_drunk", "w": 0.4 }
           ] }
       ]
@@ -598,7 +604,7 @@
             { "k": "mono", "t": "엄마처럼은 못 뽑았어. 그래도 웃고 있네.", "key": "j-06-r5-m1", "has": "fork_clear", "w": 1.5 },
             { "k": "thought", "t": "뽑지 않은 필름 두 칸이 확대기에 그대로 끼워져 있다.", "key": "j-06-r5-t1", "has": "fork_clear", "w": 1.2 }
           ] },
-        { "how": "click", "target": "N05_door_bolt", "fx": "r:unbolt,decide",
+        { "how": "click", "target": "N05_door_bolt", "objective": "문을 열고 나가기", "fx": "r:unbolt,decide",
           "before": [
             { "k": "fx", "fx": "glow:N05_door_bolt", "w": 3 }
           ] }
@@ -637,7 +643,7 @@
           { "k": "voice", "t": "..미안해. 내가 미안해.", "key": "j-01-r2-v3", "min": 0, "w": 1.4, "sec": 1.8, "pos": "67/72" },
           { "k": "mono", "t": "이제는 다 끝내고 싶어...", "key": "j-01-r2-u5", "w": 4.0, "sec": 3.0, "nw": true },
           { "k": "voice", "t": "..끝내고 싶어.", "key": "j-01-r2-v4", "min": 0, "w": 2.0, "sec": 2.0, "pos": "join" },
-          { "k": "fx", "fx": "crack", "w": 3.6 },
+          { "k": "fx", "w": 3.6, "fx_note": "2026-11-30 사용자: 짜치는 연출 빼기 — 화면에 그리던 흰 금(crack)을 빼고 사진 자체가 찢어진다(r:tear_photo)" },
           { "k": "sound", "t": "[사진이 찢어진다]", "key": "j-01-r2-tear", "sfx": "photo_tear", "vol": 0.6, "w": 1.2, "fx": "r:tear_photo", "sec": 1.6 },
           { "k": "fx", "fx": "black", "w": 2.8 }
         ] }
@@ -697,7 +703,7 @@
           { "k": "sound", "t": "[확대기 불이 두 번 켜졌다 꺼진다]", "key": "h-02-r4-lamp", "sfx": "enlarger_on,enlarger_on@0.9", "vol": 0.5, "w": 0.6, "sec": 2.4 },
           { "k": "fx", "w": 1.2, "fx": "r:prints23" }
         ] },
-        { "how": "rock", "target": "P07_dev_tray_0", "arg": 1, "fx": "r:prints23:done", "view": "1.75/1.30/0.76:1.84/0.92/0.76:40:0.9:1/0/0", "hold": true,
+        { "how": "rock", "target": "P07_dev_tray_0", "objective": "누른 채 좌우로 끌어 트레이를 흔들기", "arg": 1, "fx": "r:prints23:done", "view": "1.75/1.30/0.76:1.84/0.92/0.76:40:0.9:1/0/0", "hold": true,
           "note": "두 장을 한꺼번에 현상액에 넣고 흔든다. 정지·정착은 둘을 함께(지금은 자동)",
           "after": [
             { "k": "sound", "t": "[찰랑]", "key": "h-01-r2-s1", "sfx": "tongs,tray_slosh@0.35", "vol": 0.4, "sec": 1.4 },
@@ -731,7 +737,7 @@
         { "k": "sound", "t": "[환풍기가 멈춘다]", "key": "b-04-r1-stop", "w": 1.9, "sec": 2 },
         { "k": "mono", "t": "먼지망부터 털어야 해.", "key": "k-05-r1-late", "w": 1.6 }
       ] },
-    { "id": "k-05/차단기", "target": "N04_breaker_box", "needs": "fan_cover_off,breaker_open", "lacks": "fan_fixed", "hold": true, "fx": "shot:-1.36/1.5/-2.2:-1.36/1.5/-2.95:35:0.5,fan_on,r:breaker_up",
+    { "id": "k-05/차단기", "target": "N04_breaker_box", "needs": "fan_cover_off,breaker_open", "lacks": "fan_fixed", "hold": true, "fx": "fan_on,r:breaker_up",
       "lines": [
         { "k": "sound", "t": "[탁]", "key": "k-05-r1-clack", "sfx": "breaker_on", "vol": 0.55, "sec": 1.2 },
         { "k": "sound", "t": "[웅— 환풍기가 돈다]", "key": "k-05-r1-hum", "sfx": "fan_start", "vol": 0.45, "w": 1.2, "sec": 3, "fx": "shot:1.35/2.0/1.5:2.15/2.3/1.5:40:1.2" },

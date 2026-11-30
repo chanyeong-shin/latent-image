@@ -23,13 +23,17 @@ public static class PlayInput
     public static void Press(int button) { Fresh(); if (button == 0) down0 = true; else down1 = true; }
     public static void PressEscape() { Fresh(); esc = true; }
     public static void PressKey(KeyCode k) { Fresh(); keys.Add(k); }
+    public static void SetScroll(float notches) { Fresh(); sc = notches; }
+    static float sc;
+    // 2026-11-30 (user: "뭘 감는 액션은 스크롤로도 되면 좋겠음"): the wheel, in notches (+ away from the player)
+    public static float Scroll => Scripted ? (Live ? sc : 0f) : Input.mouseScrollDelta.y;
     public static void SetPointer(Vector2 screenFromBottomLeft) => pointer = screenFromBottomLeft;
     public static void Hold(bool on) => held0 = on;
 
     static void Fresh()
     {
         if (frame == Time.frameCount) return;
-        frame = Time.frameCount; mx = my = h = v = 0; down0 = down1 = esc = false; keys.Clear();
+        frame = Time.frameCount; mx = my = h = v = sc = 0; down0 = down1 = esc = false; keys.Clear();
     }
     static bool Live => Time.frameCount == frame + 1;
 

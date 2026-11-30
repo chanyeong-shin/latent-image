@@ -171,6 +171,16 @@ public class Flow3 : MonoBehaviour
             foreach (var a in s.acts ?? new Act[0])
                 if (!Empty(a.target) && !hotIds.Contains(a.target))
                     Debug.LogWarning($"Flow3: step {KeyOf(s)} target {a.target} is not in the scene" + (Empty(a.alt) ? "" : $" -> {a.alt}"));
+        // 2026-11-30 (user: "옵젝 아래에 설명이 비어 있는 경우 / 약병같이 각자의 이름이 중요한데 같은 경우"): a name tag
+        // with no words, or one name on two things, is said in the log at start
+        foreach (var l in table.labels.Where(l => Empty(l.label))) Debug.LogWarning("Flow3: empty name for " + l.id);
+        foreach (var g in table.labels.Where(l => !Empty(l.label)).GroupBy(l => l.label).Where(g => g.Count() > 1))
+            Debug.LogWarning($"Flow3: one name '{g.Key}' on {string.Join(", ", g.Select(l => l.id))}");
+        // and a thing the player must touch to go on, with no objective at the top left
+        foreach (var s in table.steps)
+            foreach (var a in s.acts ?? new Act[0])
+                if (IsInput(a.how) && Empty(a.objective) && Empty(s.objective))
+                    Debug.LogWarning($"Flow3: step {KeyOf(s)} asks for {a.how} on {a.target} with no objective line");
         if (!Empty(DevStart)) StartCoroutine(DevAutoStart());
     }
 
@@ -312,7 +322,7 @@ public class Flow3 : MonoBehaviour
             while (!c.done && !abort)
             {
                 if (c.deadline > 0 && Time.time > c.deadline && !c.late) { c.late = true; GameState.Set(a.lateFlag); }
-                if (c.gesture != null) GestureTick(c); else Nudge(c);
+                if (c.gesture != null) GestureTick(c); else { WheelStart(c); Nudge(c); }
                 yield return null;
             }
             StopCoroutine(pre);
@@ -507,8 +517,18 @@ public class Flow3 : MonoBehaviour
         Sfx.Loop("fan_loop", fan && Time.time >= fanLoopAt && !momQuiet ? 0.3f : 0f, momQuiet ? 0.25f : fan ? 0.8f : 0.4f);
         // his breath: one loop for each stage (none when clear), the ringing from stage 2 by how far gone he is
         int lv = room && !inEnding ? Level : 0;
-        for (int i = 1; i <= 3; i++) Sfx.Loop("breath_loop_" + i, lv == i && !hushed ? (i == 1 ? 0.22f : i == 2 ? 0.3f : 0.4f) : 0f, 1.5f);
-        Sfx.Loop("tinnitus_loop", room && !inEnding && !hushed && intox >= ForkThreshold ? Mathf.Lerp(0.1f, 0.3f, intox - 2f) : 0f, 1.2f);
+        // 2026-11-30 (user: "찢어 버려 할 때 점점 헐떡이면 좋겠음 ... 찢고 헉헉 그만하고"): `pant` (fx pant:) swells the
+        // heaviest breath over the voices even in the hush, and takes the others away; after the tear it stops
+        for (int i = 1; i <= 3; i++)
+        {
+            float bv = lv == i && !hushed ? (i == 1 ? 0.22f : i == 2 ? 0.3f : 0.4f) : 0f;
+            if (pant > 0.01f) bv = 0f;
+            Sfx.Loop("breath_loop_" + i, bv, pantStopping ? 0.08f : pant > 0.01f ? 0.35f : 1.5f);
+        }
+        // pant_loop: breath_loop_3 made 12 dB louder (limited) for the climb to the tear
+        Sfx.Loop("pant_loop", pant > 0.01f ? Mathf.Lerp(0.2f, 1f, pant) : 0f, pantStopping ? 0.08f : 0.35f);
+        // (pantStopping: the moment everything stops at once before the tear: the ring goes as fast as the breath)
+        Sfx.Loop("tinnitus_loop", Mathf.Max(room && !inEnding && !hushed && intox >= ForkThreshold ? Mathf.Lerp(0.1f, 0.3f, intox - 2f) : 0f, deafNow * 0.22f), pantStopping ? 0.08f : 1.2f);
         Sfx.Loop("timer_tick_loop", timerOn ? 0.3f : 0f, 0.1f);
         Sfx.Loop("radio_upstairs_loop", radioOn && running ? 0.22f : 0f, radioOn ? 0.6f : 0.03f);      // the slam cuts it dead
         // 2026-11-30 (user: "노래는 타이틀에만 나오게"): the piano (YuE2, 피아노 배경음 2판 타이틀 C) plays only while the
@@ -622,7 +642,11 @@ public class Flow3 : MonoBehaviour
                 case "cut": ShowCut(arg); break;                          // one shadow picture: res:x%:h%:seconds[:alpha[:fadeOut[:tag[:blink]]]]
                 case "cut_fade": ghost.FadeCuts(null, Num(arg, 0.85f)); break;
                 case "stand": yield return Stand(arg); break;
-                case "shot": ShotTo(arg); break;                          // shot:px/py/pz:lx/ly/lz:fov[:seconds[:upx/upy/upz]] | shot:off[:seconds]  the framed view of the 시안
+                case "dolly_stop": dollyGen++; break;
+                case "pant": { var z = arg.Split(':'); StartCoroutine(Pant(Num(z[0], 1f), z.Length > 1 ? Num(z[1], 3f) : 3f)); } break;      // pant:0..1[:seconds]  his breath grows heavy (0: it stops)
+                case "deafen": { var z = arg.Split(':'); StartCoroutine(Deafen(Num(z[0], 1f), z.Length > 1 ? Num(z[1], 1f) : 1f)); } break;   // deafen:0..1[:seconds]  every sound dulls (the ears close)
+                case "dolly": { var z = arg.Split(':'); StartCoroutine(Dolly(Num(z[0], 70f), z.Length > 1 ? Num(z[1], 2.5f) : 2.5f)); } break;  // dolly:fov[:seconds]  the framed shot widens while it closes in
+                case "shot": ShotTo(arg); break;                         // shot:px/py/pz:lx/ly/lz:fov[:seconds[:upx/upy/upz]] | shot:off[:seconds]  the framed view of the 시안
                 case "soft": SoftOn(arg); break;                          // soft:node[:lumen] | soft:@x/y/z[:lumen]  the thing to touch now is softly bright until it is touched             // x/z:lookx/y/z[:seconds]  he steps there and looks
                 case "dim": StartCoroutine(RigDim(Num(arg.Split(':')[0], 1f), arg.Contains(":") ? Num(arg.Split(':')[1], 0.4f) : 0.4f)); break;
                 case "flicker": StartCoroutine(Flicker()); break;
@@ -829,6 +853,10 @@ public class Flow3 : MonoBehaviour
         var cam = insp.cam.transform;
         Vector3 p0 = walker.transform.position, p1 = Vec(p[0]), l0 = cam.position + cam.forward * 1.5f, l1 = Vec(p[1]);
         float sec = p.Length > 2 ? Num(p[2], 1f) : 1f;
+        // 2026-11-30: from across the room the 0.5 s step slid him metres in a blink; the step takes the time its way needs
+        var flat0 = Vector3.ProjectOnPlane(cam.forward, Vector3.up); var flat1 = Vector3.ProjectOnPlane(l1 - p1, Vector3.up);
+        float turn = flat0.sqrMagnitude > 1e-4f && flat1.sqrMagnitude > 1e-4f ? Vector3.Angle(flat0, flat1) : 0f;
+        sec = Mathf.Max(sec, Mathf.Min(2.2f, 0.35f + Vector3.Distance(p0, p1) * 0.6f + turn / 90f * 0.45f));
         for (float t = 0; t < 1; t += Time.deltaTime / sec)
         {
             float e = Mathf.SmoothStep(0, 1, t);
@@ -837,6 +865,69 @@ public class Flow3 : MonoBehaviour
         }
         walker.PlaceAndLook(p1, l1);
         if (!was) Hold(false);
+    }
+
+    // 2026-11-30 (user: "찢어 버려 할 때 귀가 먹먹해지면 좋겠음, 돌리 줌 되면서"): the ears close. A low-pass on the
+    // listener dulls every sound (room, voices, the tear itself), a thin ring comes up under it; 0 opens them again.
+    AudioLowPassFilter earLp; float deafNow; int deafGen;
+    float pant; bool pantStopping; int pantGen, dollyGen;
+    IEnumerator Pant(float to, float sec)
+    {
+        int gen = ++pantGen; float from = pant; pantStopping = to <= 0.01f;
+        for (float t = 0; t < 1; t += Time.deltaTime / Mathf.Max(0.01f, sec))
+        {
+            if (gen != pantGen) yield break;
+            pant = Mathf.Lerp(from, to, t);       // steadily heavier (linear: it keeps climbing to the tear)
+            yield return null;
+        }
+        pant = to;
+        if (pantStopping) { yield return new WaitForSeconds(0.6f); if (gen == pantGen) pantStopping = false; }
+    }
+    IEnumerator Deafen(float to, float sec)
+    {
+        var lis = FindAnyObjectByType<AudioListener>();
+        if (lis == null) yield break;
+        if (earLp == null) earLp = lis.GetComponent<AudioLowPassFilter>();
+        if (earLp == null) earLp = lis.gameObject.AddComponent<AudioLowPassFilter>();
+        earLp.enabled = true;
+        int gen = ++deafGen; float from = deafNow;
+        if (to > 0.5f && from < 0.5f) Sfx.Play("ear_muffle", 0.45f);      // the ring under it comes from Loops (deafNow)
+        for (float t = 0; t < 1; t += Time.deltaTime / Mathf.Max(0.01f, sec))
+        {
+            if (gen != deafGen) yield break;
+            SetDeaf(Mathf.Lerp(from, to, Mathf.SmoothStep(0, 1, t)));
+            yield return null;
+        }
+        SetDeaf(to);
+    }
+    void SetDeaf(float k)
+    {
+        deafNow = Mathf.Clamp01(k);
+        if (earLp == null) return;
+        earLp.cutoffFrequency = Mathf.Lerp(22000f, 420f, Mathf.Sqrt(deafNow));
+        earLp.lowpassResonanceQ = Mathf.Lerp(1f, 1.6f, deafNow);
+        AudioListener.volume = Mathf.Lerp(1f, 0.7f, deafNow);
+        if (deafNow <= 0.001f) earLp.enabled = false;
+    }
+    // the dolly zoom: the framed shot's field of view widens while the camera moves in on what it looks at so that thing
+    // keeps its size and the room behind it stretches away (needs a framed shot; the head's own view is left alone)
+    IEnumerator Dolly(float fovTo, float sec)
+    {
+        if (!shotOn || !shotLookSet) yield break;
+        var cam = insp.cam; int gen = shotGen, dg = ++dollyGen;
+        Vector3 look = shotLook, p0 = shotP; float f0 = cam.fieldOfView;
+        Vector3 dir = (p0 - look); float d0 = dir.magnitude; if (d0 < 0.05f) yield break; dir /= d0;
+        float k0 = Mathf.Tan(f0 * Mathf.Deg2Rad / 2f);
+        zoomGoal = -1f;
+        for (float t = 0; t < 1; t += Time.deltaTime / Mathf.Max(0.01f, sec))
+        {
+            if (gen != shotGen || !shotOn || dg != dollyGen) yield break;      // dolly_stop: it freezes where it is
+            float f = Mathf.Lerp(f0, fovTo, Mathf.SmoothStep(0, 1, t));
+            float d = d0 * k0 / Mathf.Tan(f * Mathf.Deg2Rad / 2f);
+            shotP = look + dir * d; camP = shotP;          // no lag: the effect lives on the exact pairing of place and lens
+            cam.fieldOfView = f;
+            yield return null;
+        }
     }
 
     static IEnumerator Fade(Action<float> set, float a, float b, float sec)
@@ -1012,8 +1103,20 @@ public class Flow3 : MonoBehaviour
         c.count++;
         var e = room != null ? room.Fx("r:pour_one:" + c.act.note) : null;
         if (e != null) yield return e;
+        // 2026-11-30 (user: "약병 따르는 거 자체가 이해가 힘듦 어케 해야할지 직관적이지 못함"): he counts the marks
+        // under his breath (whether the count is right is still not said), and after the first mark the bottle that ends
+        // it begins to glow softly, with a thought the first time
+        flow.Caption(CountWord(c.count), 1.3f);
+        if (c.count == 1)
+        {
+            flow.GlowOn(c.act.to, new Color(1f, 0.82f, 0.55f), 30f, 6f);
+            if (!pourHintSaid) { pourHintSaid = true; StartCoroutine(Play(GroupOf(c.step, "pour_first"))); }
+        }
         c.pouring = false;
     }
+    bool pourHintSaid;
+    static readonly string[] Counts = { "한 칸", "두 칸", "세 칸", "네 칸", "다섯 칸", "여섯 칸", "일곱 칸", "여덟 칸", "아홉 칸", "열 칸" };
+    static string CountWord(int n) => n >= 1 && n <= Counts.Length ? Counts[n - 1] : n + " 칸";
     IEnumerator PourEnd(Ctx c)
     {
         c.pouring = true;
@@ -1096,6 +1199,7 @@ public class Flow3 : MonoBehaviour
     {
         Debug.Log("Flow3: REWIND to the start of " + KeyOf(s));
         stack.Clear(); voices.Clear(); extrasOn.Clear(); focusing = false; timerOn = false; hushed = false;
+        deafGen++; SetDeaf(0f); pantGen++; pant = 0f; pantStopping = false;
         ShotTo("off:0.3");
         flow.ClearLines3();
         foreach (var l in GroupOf("l-04", "rewind")) if (l.k == "sound") flow.Caption(l.t, l.sec > 0 ? l.sec : 2f);
@@ -1130,6 +1234,17 @@ public class Flow3 : MonoBehaviour
         if (room != null) room.GestureBegin(c.act.how, KeyOf(c.step));
         if (!Empty(c.act.view)) ShotTo(c.act.view);
         StartCoroutine(Play(GroupOf(c.step, "ev_start")));
+    }
+
+    // 2026-11-30 (user: "뭘 감는 액션은 스크롤로도"): a turning act (reel, crank, focus knob) also begins when the wheel
+    // turns while the eye is on the thing, without the click first
+    void WheelStart(Ctx c)
+    {
+        var how = c.act.how;
+        if (how != "wind" && how != "crank" && how != "focus") return;
+        if (holding || mistakeBusy || insp.Current != null || Mathf.Abs(PlayInput.Scroll) < 0.01f) return;
+        if (insp.Aimed == null || insp.Aimed.id != TargetOf(c.act)) return;
+        BeginGesture(c);
     }
 
     // the red rig switched on for the one frame the after-image camera needs (the room itself stays dark)
@@ -1176,7 +1291,9 @@ public class Flow3 : MonoBehaviour
     {
         if (holding || (menu != null && menu.Paused) || insp.Current != null) { c.began += Time.deltaTime; return; }
         float t = Time.time - c.began;
-        if (c.nudge == 0 && t > NudgeGlowAt) { c.nudge = 1; flow.GlowOn(TargetOf(c.act), new Color(1f, 0.72f, 0.42f), 40f, 8f); }
+        // counting: once something is poured the stuck hand is shown the bottle that ends it
+        string glowAt = c.act.how == "count" && c.count > 0 && !Empty(c.act.to) ? c.act.to : TargetOf(c.act);
+        if (c.nudge == 0 && t > NudgeGlowAt) { c.nudge = 1; flow.GlowOn(glowAt, new Color(1f, 0.72f, 0.42f), 40f, 8f); }
         if (c.nudge == 1 && t > NudgeThoughtAt)
         {
             c.nudge = 0; c.began = Time.time;
@@ -1303,17 +1420,57 @@ public class Flow3 : MonoBehaviour
         Vector3 pos = Vec(p[0]), look = Vec(p[1]);
         float fov = p.Length > 2 ? Num(p[2], baseFov) : baseFov, sec = p.Length > 3 ? Num(p[3], 1f) : 1f;
         Vector3 up = p.Length > 4 ? Vec(p[4]) : Vector3.up;
+        bool fromHead = !shotOn || shotLeaving || shotRelease;
         shotOn = true; shotLeaving = false; freeFor = 0f;
         var rot = Quaternion.LookRotation(look - pos, up);
+        shotLook = look; shotLookSet = true;
+        fov = fov <= 0f ? baseFov : fov;
+        // 2026-11-30 (user: "카메라가 연출대로 움직일 때 현재 플레이어가 보고 있는 위치에서 이상하게 움직이고 연출이
+        // 시작됨"): the camera flew in a straight line from wherever the head was, looking wherever it looked, so it
+        // swung round sideways, backwards or through a wall into the framing. Now, from the head: when the framing is far
+        // or a wall/prop stands between, the eye closes for a moment and opens on the framing; otherwise the head first
+        // turns to the thing (as a person would) and then leans in.
+        if (sec > 0.01f && fromHead)
+        {
+            Vector3 c0 = cam.transform.position;
+            if (Vector3.Distance(c0, pos) > ShotCutDist || Blocked(c0, pos)) { StartCoroutine(ShotCut(pos, rot, fov, ++shotGen)); return; }
+        }
         // 2026-11-30 (user: "카메라가 순간이동하는 부분들도 있는 것 같던데"): many shots cross the room in 0.4~0.7 s, which
         // reads as a jump. A move takes at least as long as its distance and its turn need (a cut stays a cut: 0 s)
         if (sec > 0.01f) sec = Mathf.Max(sec, MoveTime(shotP, shotR, pos, rot));
-        StartCoroutine(ShotTween(pos, rot, fov <= 0f ? baseFov : fov, sec, ++shotGen));
+        StartCoroutine(ShotTween(pos, rot, fov, sec, ++shotGen, fromHead ? look : (Vector3?)null));
     }
-    IEnumerator ShotTween(Vector3 p1, Quaternion r1, float fov, float sec, int gen)
+    public static float ShotCutDist = 2.6f;
+    Vector3 shotLook; bool shotLookSet;
+    // anything solid between two points (the click boxes of the Hotspot layer and triggers do not count)
+    static bool Blocked(Vector3 a, Vector3 b)
+    {
+        int hot = LayerMask.NameToLayer("Hotspot");
+        int mask = Physics.DefaultRaycastLayers & ~(1 << 2) & (hot >= 0 ? ~(1 << hot) : ~0);
+        var d = b - a; float len = d.magnitude;
+        if (len < 0.05f) return false;
+        // a sphere the size of a head, stopping short of the framing (it often sits right against the thing it frames)
+        return Physics.SphereCast(a, 0.06f, d / len, out _, Mathf.Max(0f, len - 0.12f), mask, QueryTriggerInteraction.Ignore);
+    }
+    IEnumerator ShotTween(Vector3 p1, Quaternion r1, float fov, float sec, int gen, Vector3? turnTo = null)
     {
         var cam = insp.cam; Vector3 p0 = shotP; Quaternion r0 = shotR; float f0 = cam.fieldOfView;
         zoomGoal = -1f;
+        if (turnTo.HasValue && (turnTo.Value - p0).sqrMagnitude > 1e-4f)
+        {
+            // first the head turns where it stands, to the thing the framing looks at
+            var rl = Quaternion.LookRotation(turnTo.Value - p0, Vector3.up);
+            float t1 = Mathf.Clamp(Quaternion.Angle(r0, rl) / 90f * 0.55f, 0f, 0.8f);
+            for (float t = 0; t < 1 && t1 > 0.05f; t += Time.deltaTime / t1)
+            {
+                if (gen != shotGen) yield break;
+                shotR = Turn(r0, rl, Mathf.SmoothStep(0, 1, t));
+                yield return null;
+            }
+            if (gen != shotGen) yield break;
+            r0 = shotR = rl;
+            sec = Mathf.Max(0.35f, sec - t1 * 0.5f);
+        }
         for (float t = 0; t < 1 && sec > 0.01f; t += Time.deltaTime / sec)
         {
             if (gen != shotGen) yield break;
@@ -1323,6 +1480,31 @@ public class Flow3 : MonoBehaviour
         }
         if (gen != shotGen) yield break;
         shotP = p1; shotR = r1; cam.fieldOfView = fov;
+    }
+    // the eye closes for a blink and opens on the new view (a long way off, or something solid in between)
+    IEnumerator ShotCut(Vector3 p1, Quaternion r1, float fov, int gen, bool toHead = false)
+    {
+        float b0 = flow.FadeBlack; zoomGoal = -1f;
+        if (b0 < 0.95f)
+            for (float t = 0; t < 1; t += Time.deltaTime / 0.2f)
+            {
+                if (gen != shotGen) { flow.FadeBlack = b0; yield break; }
+                flow.FadeBlack = Mathf.Lerp(b0, 1f, t);
+                yield return null;
+            }
+        if (gen != shotGen) { flow.FadeBlack = b0; yield break; }
+        if (toHead) { p1 = walker.transform.TransformPoint(walker.HeadRestLocal); r1 = walker.transform.rotation * walker.HeadRestLocalRot; fov = baseFov; }
+        shotP = p1; shotR = r1; camP = p1; camR = r1; camInit = true; insp.cam.fieldOfView = fov;
+        insp.cam.transform.SetPositionAndRotation(p1, r1);
+        if (toHead) shotRelease = true;
+        yield return null;
+        for (float t = 0; t < 1; t += Time.deltaTime / 0.3f)
+        {
+            if (gen != shotGen) { flow.FadeBlack = b0; yield break; }
+            flow.FadeBlack = Mathf.Lerp(1f, b0, t);
+            yield return null;
+        }
+        flow.FadeBlack = b0;
     }
     // 점검(2026-11-30, b-03): a straight slerp between two views tilts the horizon on the way (the lamp over the door
     // was seen leaning 30 degrees). The gaze turns and the up-vector turns, each on its own: level ends stay level between
@@ -1337,7 +1519,18 @@ public class Flow3 : MonoBehaviour
         Mathf.Min(2.4f, MoveBase + Vector3.Distance(p0, p1) * MovePerMetre + Quaternion.Angle(r0, r1) / 90f * MovePer90);
     IEnumerator ShotOff(float sec)
     {
-        if (sec > 0.01f) sec = Mathf.Max(sec, MoveTime(shotP, shotR, walker.transform.TransformPoint(walker.HeadRestLocal), walker.transform.rotation * walker.HeadRestLocalRot));
+        // 2026-11-30: coming back, the head faces what the framing showed (it had snapped back to wherever it looked
+        // before the moment began, often the other way)
+        if (shotLookSet && insp.Current == null && !inEnding) walker.PlaceAndLook(walker.transform.position, shotLook);
+        shotLookSet = false;
+        Vector3 hp = walker.transform.TransformPoint(walker.HeadRestLocal);
+        if (sec > 0.01f && (Vector3.Distance(shotP, hp) > ShotCutDist || Blocked(shotP, hp)))
+        {
+            shotLeaving = true;
+            yield return ShotCut(Vector3.zero, Quaternion.identity, baseFov, ++shotGen, true);
+            yield break;
+        }
+        if (sec > 0.01f) sec = Mathf.Max(sec, MoveTime(shotP, shotR, hp, walker.transform.rotation * walker.HeadRestLocalRot));
         int gen = ++shotGen; shotLeaving = true;
         var cam = insp.cam; Vector3 p0 = shotP; Quaternion r0 = shotR; float f0 = cam.fieldOfView;
         zoomGoal = -1f;
@@ -1752,10 +1945,20 @@ public class WindGesture : IFlowGesture
     int need, count, dir; float pos, far, from, sinceNotch;
     public float Progress => need <= 0 ? 1f : Mathf.Clamp01((float)count / need);
     public bool Done => count >= need;
-    public void Begin(float arg) { need = Mathf.Max(1, Mathf.RoundToInt(arg)); count = 0; dir = 0; pos = far = from = 0; sinceNotch = 1f; }
+    public void Begin(float arg) { need = Mathf.Max(1, Mathf.RoundToInt(arg)); count = 0; dir = 0; pos = far = from = 0; sinceNotch = 1f; wheel = 0f; }
+    float wheel;
     public string Tick(float dx, float dy, bool held, float dt)
     {
         sinceNotch += dt;
+        // 2026-11-30 (user: "뭘 감는 액션은 스크롤로도"): the wheel winds too, one notch of film per wheel notch; a wheel
+        // spun faster than the film can take only loses the extra notches (it does not kink: a wheel flick is quick by nature)
+        float sc = Mathf.Abs(PlayInput.Scroll);
+        if (sc > 0.01f)
+        {
+            wheel = Mathf.Min(1f, wheel + sc);
+            if (wheel >= 1f && sinceNotch >= MinInterval) { wheel = 0f; sinceNotch = 0f; count++; return "tick"; }
+            return null;
+        }
         if (!held || Mathf.Abs(dx) < 0.02f) return null;
         pos += dx;
         if (dir == 0) { dir = dx > 0 ? 1 : -1; from = far = pos - dx; }
@@ -1780,16 +1983,18 @@ public class CrankGesture : IFlowGesture
     public float Progress => need <= 0 ? 1f : Mathf.Clamp01(angle / need);
     public bool Done => angle >= need;
     public void Begin(float arg) { need = Mathf.Max(0.25f, arg) * 360f; angle = down = jam = 0; nextTick = 180f; button = jammed = torn = false; }
+    public const float WheelDeg = 40f;        // one wheel notch turns the crank this far (2026-11-30: the wheel turns it too)
     public string Tick(float dx, float dy, bool held, float dt)
     {
-        if (!held) return null;
+        float wheelTurn = Mathf.Abs(PlayInput.Scroll) * WheelDeg;
+        if (!held && wheelTurn <= 0f) return null;
         string ev = null;
-        if (!button && !torn)
+        if (held && !button && !torn)
         {
             down += Mathf.Max(0f, -dy);
             if (down >= FlipTravel) { button = true; ev = "button"; }
         }
-        float turn = Mathf.Abs(dx) * DegPerUnit;
+        float turn = (held ? Mathf.Abs(dx) * DegPerUnit : 0f) + wheelTurn;
         if (turn <= 0.2f) return ev;
         if (!button && !torn && angle + turn >= JamAt)
         {
@@ -1809,7 +2014,7 @@ public class CrankGesture : IFlowGesture
 // dragging confirms. Sharp there: done. Not sharp: event "no" (a thought), try again, no penalty.
 public class FocusGesture : IFlowGesture
 {
-    public const float Target = 0.62f, Window = 0.06f, PerUnit = 0.012f;
+    public const float Target = 0.62f, Window = 0.06f, PerUnit = 0.012f, WheelStep = 0.025f;
     float value, moved, since; bool wasHeld, armed, done;
     public float Progress => 1f - Mathf.Clamp01(Mathf.Abs(value - Target) / 0.5f);
     public bool Done => done;
@@ -1818,6 +2023,7 @@ public class FocusGesture : IFlowGesture
     {
         since += dt;
         string ev = null;
+        value = Mathf.Clamp01(value + PlayInput.Scroll * WheelStep);     // 2026-11-30: the knob turns with the wheel too
         if (held)
         {
             if (!wasHeld) moved = 0f;

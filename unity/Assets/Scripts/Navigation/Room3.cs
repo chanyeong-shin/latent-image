@@ -105,7 +105,11 @@ public class Room3 : MonoBehaviour
         if (warned.Add(name)) Debug.LogWarning("Room3: no node " + name);
         return null;
     }
-    void On(string name, bool on) { var t = T(name); if (t != null && t.gameObject.activeSelf != on) t.gameObject.SetActive(on); }
+    void On(string name, bool on)
+    {
+        var t = T(name); if (t == null || t.gameObject.activeSelf == on) return;
+        t.gameObject.SetActive(on);
+    }
     void Rest(Transform t)
     {
         if (t == null || !rest.TryGetValue(t, out var p)) return;
@@ -263,7 +267,9 @@ public class Room3 : MonoBehaviour
         On("N09_film_canister", !Has("film_out"));
         // film strip: light box -> line -> carrier -> torn on the floor
         bool onBox = Has("film_on_box") && !Has("film_on_line");
-        On("N10_film_strip_lightbox__hidden", onBox);
+        // 2026-11-30: held up before the eyes (StripUp) it stays shown: a Sync in the fork lines had hidden it at once,
+        // so the film he tears was never seen
+        On("N10_film_strip_lightbox__hidden", onBox || stripUp != null);
         Opal(onBox ? 1f : 0f);
         On("N10_film_strip_line__hidden", Has("film_on_line") && !Has("film_in_carrier"));
         On("N10_film_strip_carrier__hidden", Has("film_in_carrier") && !Has("film_torn"));
@@ -479,7 +485,7 @@ public class Room3 : MonoBehaviour
     void ApplyFilm()
     {
         bool onBox = Has("film_on_box") && !Has("film_on_line");
-        On("N10_film_strip_lightbox__hidden", onBox); Opal(onBox ? 1f : 0f);
+        On("N10_film_strip_lightbox__hidden", onBox || stripUp != null); Opal(onBox ? 1f : 0f);
         On("N10_film_strip_line__hidden", Has("film_on_line") && !Has("film_in_carrier"));
         On("N10_film_strip_carrier__hidden", Has("film_in_carrier") && !Has("film_torn"));
     }
@@ -742,15 +748,16 @@ public class Room3 : MonoBehaviour
         Vector3 d = home - mouthOfTarget; d.y = 0f;
         if (d.sqrMagnitude < 1e-4f) d = new Vector3(-1f, 0f, 0f);
         d.Normalize();
-        // the vessel's mouth is `height` above its base: tipped 108 degrees toward the target it ends over the mouth
+        // tipped 108 degrees toward the target, its own mouth just above and inside the target's rim (`height` is no
+        // longer guessed: MouthLocal measures it)
         Quaternion tip = Quaternion.AngleAxis(108f, Vector3.Cross(Vector3.up, -d)) * hr;
-        Vector3 up2 = Quaternion.AngleAxis(108f, Vector3.Cross(Vector3.up, -d)) * Vector3.up;
-        Vector3 over = mouthOfTarget + Vector3.up * 0.035f - up2 * height;
+        Vector3 want = mouthOfTarget + Vector3.up * PourAbove + d * PourInside;
+        Vector3 over = PlaceMouth(v, home, hr, tip, MouthLocal(v), want);
         Vector3 lift = Vector3.Lerp(home, over, 0.5f) + Vector3.up * 0.12f;
         yield return Tw(0.45f, k => v.position = Vector3.Lerp(home, lift, k));
         yield return Tw(0.45f, k => { v.position = Vector3.Lerp(lift, over, k); v.rotation = Quaternion.Slerp(hr, tip, k); });
         Sfx.Play(pourOut ? "pour_out" : "pour_in", 0.4f);
-        Stream(mouthOfTarget + Vector3.up * 0.04f, mouthOfTarget - Vector3.up * 0.05f, sec);
+        Stream(want, mouthOfTarget - Vector3.up * 0.05f, sec);
         yield return Tw(sec, k => { if (during != null) during(k); });
         yield return Tw(0.4f, k => { v.position = Vector3.Lerp(over, lift, k); v.rotation = Quaternion.Slerp(tip, hr, k); });
         yield return Tw(0.4f, k => v.position = Vector3.Lerp(lift, home, k));
@@ -785,7 +792,7 @@ public class Room3 : MonoBehaviour
     // d-02 시안 2: marks are counted. The first press lifts the bottle over the cylinder; every press tips it for one
     // mark; the storage bottle ends it: the bottle goes back, water comes up (developer: twice the stock; the others:
     // to the top mark) and the cylinder is emptied into the storage bottle.
-    int pourHeld = -1; Vector3 pourHome, pourOver; Quaternion pourHr, pourTip, pourWait; Transform pourCap; Vector3 pourCapP;
+    int pourHeld = -1; Vector3 pourHome, pourOver, pourOverWait, pourMouth; Quaternion pourHr, pourTip, pourWait; Transform pourCap; Vector3 pourCapP;
     IEnumerator PourOneMark(int i)
     {
         var v = T("P08_chem_bottle_" + i); if (v == null) yield break;
@@ -803,24 +810,29 @@ public class Room3 : MonoBehaviour
             Vector3 d = pourHome - mouth; d.y = 0f; if (d.sqrMagnitude < 1e-4f) d = new Vector3(-1f, 0f, 0f); d.Normalize();
             var axis = Vector3.Cross(Vector3.up, -d);
             pourTip = Quaternion.AngleAxis(108f, axis) * pourHr; pourWait = Quaternion.AngleAxis(72f, axis) * pourHr;
-            pourOver = mouth + Vector3.up * 0.035f - (Quaternion.AngleAxis(108f, axis) * Vector3.up) * 0.19f;
-            Vector3 lift = Vector3.Lerp(pourHome, pourOver, 0.5f) + Vector3.up * 0.12f;
+            pourMouth = mouth + Vector3.up * PourAbove + d * PourInside;
+            var ml = MouthLocal(v);
+            pourOver = PlaceMouth(v, pourHome, pourHr, pourTip, ml, pourMouth);
+            // between marks the bottle rests less tipped with its mouth still right over the cylinder (2 cm higher):
+            // at the pouring place it had hung its mouth ~18 cm above the rim, floating
+            pourOverWait = PlaceMouth(v, pourHome, pourHr, pourWait, ml, pourMouth + Vector3.up * 0.02f);
+            Vector3 lift = Vector3.Lerp(pourHome, pourOverWait, 0.5f) + Vector3.up * 0.12f;
             yield return Tw(0.3f, k => v.position = Vector3.Lerp(pourHome, lift, k));
-            yield return Tw(0.3f, k => { v.position = Vector3.Lerp(lift, pourOver, k); v.rotation = Quaternion.Slerp(pourHr, pourWait, k); });
+            yield return Tw(0.3f, k => { v.position = Vector3.Lerp(lift, pourOverWait, k); v.rotation = Quaternion.Slerp(pourHr, pourWait, k); });
         }
-        yield return Tw(0.1f, k => v.rotation = Quaternion.Slerp(pourWait, pourTip, k));
+        yield return Tw(0.1f, k => { v.rotation = Quaternion.Slerp(pourWait, pourTip, k); v.position = Vector3.Lerp(pourOverWait, pourOver, k); });
         Sfx.Play("pour", 0.3f);
-        Stream(mouth + Vector3.up * 0.04f, mouth - Vector3.up * 0.05f, 0.28f);
+        Stream(pourMouth, Surface("P11_graduate", mouth), 0.28f);
         float from = levelNow, to = Mathf.Min(20f, levelNow + 1f);
         yield return Tw(0.28f, k => { levelNow = Mathf.Lerp(from, to, k); Level(levelNow); });
-        yield return Tw(0.1f, k => v.rotation = Quaternion.Slerp(pourTip, pourWait, k));
+        yield return Tw(0.1f, k => { v.rotation = Quaternion.Slerp(pourTip, pourWait, k); v.position = Vector3.Lerp(pourOver, pourOverWait, k); });
     }
     IEnumerator PourDone(int i)
     {
         var v = T("P08_chem_bottle_" + i);
         if (v != null && pourHeld == i)
         {
-            Vector3 lift = Vector3.Lerp(pourHome, pourOver, 0.5f) + Vector3.up * 0.12f, p0 = v.position; Quaternion r0 = v.rotation;
+            Vector3 lift = Vector3.Lerp(pourHome, pourOverWait, 0.5f) + Vector3.up * 0.12f, p0 = v.position; Quaternion r0 = v.rotation;
             yield return Tw(0.3f, k => { v.position = Vector3.Lerp(p0, lift, k); v.rotation = Quaternion.Slerp(r0, pourHr, k); });
             yield return Tw(0.3f, k => v.position = Vector3.Lerp(lift, pourHome, k));
             v.position = pourHome; v.rotation = pourHr;
@@ -842,6 +854,35 @@ public class Room3 : MonoBehaviour
     }
 
     Vector3 Mouth(string node) { var t = T(node); if (t == null) return Vector3.zero; var b = BoundsOf(t); return new Vector3(b.center.x, b.max.y, b.center.z); }
+    // 2026-11-30 (user: "약병을 따를 때 물 따르는 것이랑 옵젝이 겹치고"): the vessel was placed by a guessed height, so
+    // its body hung over the cylinder and the poured thread came out of its side. The real mouth of a vessel standing
+    // upright (top centre of what is shown, cap left out), in its own space; then the tipped vessel is placed so that
+    // mouth is just above and inside the target's rim, the body away from it, and the thread falls from that mouth.
+    Vector3 MouthLocal(Transform v)
+    {
+        Bounds b = default; bool any = false;
+        foreach (var r in v.GetComponentsInChildren<Renderer>(false))
+        {
+            if (!r.enabled || r.name.Contains("__cap") || r.transform.parent != null && r.transform.parent.name.Contains("__cap")) continue;
+            if (!any) { b = r.bounds; any = true; } else b.Encapsulate(r.bounds);
+        }
+        if (!any) b = BoundsOf(v);
+        return v.InverseTransformPoint(new Vector3(b.center.x, b.max.y, b.center.z));
+    }
+    public static float PourAbove = 0.06f, PourInside = 0.012f;
+    // where the vessel's position goes so that, at rotation `tipped`, its mouth (`mouthL`, measured at rotation `upright`) is at `want`
+    static Vector3 PlaceMouth(Transform v, Vector3 home, Quaternion upright, Quaternion tipped, Vector3 mouthL, Vector3 want)
+    {
+        Vector3 off = v.TransformPoint(mouthL) - v.position;                // with v at home and upright
+        return want - tipped * Quaternion.Inverse(upright) * off;
+    }
+    // the liquid surface of the cylinder now (for the falling thread)
+    Vector3 Surface(string node, Vector3 mouth)
+    {
+        var t = T(node); if (t == null) return mouth - Vector3.up * 0.05f;
+        var b = BoundsOf(t);
+        return new Vector3(mouth.x, Mathf.Lerp(b.min.y + 0.01f, b.max.y - 0.01f, Mathf.Clamp01(levelNow / 20f)), mouth.z);
+    }
     IEnumerator PourStock(int i)
     {
         var bottle = T("P08_chem_bottle_" + i); if (bottle == null) yield break;
@@ -948,7 +989,11 @@ public class Room3 : MonoBehaviour
     {
         var tank = T("P12_dev_tank"); if (tank == null) yield break;
         var sink = T("P07_dev_tray_2");
-        Vector3 over = sink != null ? new Vector3(1.92f, tank.position.y - 0.1f, tank.position.z + 0.52f) : tank.position + new Vector3(-0.3f, 0f, 0f);
+        // 2026-11-30 (user: "현상 탱크 싱크대에 부을 때도 현상 탱크가 싱크대를 통과함"): the point was 10 cm under the
+        // tank's base (0.80 m, below the rim of the sink and the wing board at 0.97 m), so the tipped tank sank into the
+        // counter. Now over the basin (x 1.92, z -0.30: the basin runs z -0.45..0) at 1.00 m: the mouth comes 6 cm above
+        // that (Pour/PlaceMouth) and the body, up and back toward the board, stays clear of it
+        Vector3 over = sink != null ? new Vector3(1.92f, 1.00f, -0.30f) : tank.position + new Vector3(-0.3f, 0.1f, 0f);
         pourOut = true;
         yield return Pour(tank, null, over, 0.11f, 0.9f, null);
         pourOut = false;
@@ -1148,35 +1193,104 @@ public class Room3 : MonoBehaviour
         var eye = insp.cam.transform;
         yield return new WaitForSeconds(1.3f);          // the shot has to be there first
         s.gameObject.SetActive(true); stripUp = s;
-        Vector3 b = eye.position + eye.forward * 0.3f + eye.up * 0.075f, a = b + eye.up * 0.08f;
-        s.rotation = restWorld[s].r;          // as it lay on the light box: flat under the eye, its length across the view
-        yield return Tw(0.5f, k => s.position = Vector3.Lerp(a, b, k));
+        // 2026-11-30 (user: "찢는 것을 눈앞에서"): held in his hands right before the eyes. It is placed in the eye's own
+        // space and goes with it: the framing may still be gliding in (it turns first now), and the dolly zoom moves the
+        // camera ~24 cm forward; placed in the room it ended behind the camera. Its face toward the eye, length across.
+        s.SetParent(eye, false);
+        // (user 2026-11-30: "거꾸로 들고 찢네": face to the eye, then turned half round in the view so the frames stand upright)
+        s.localRotation = Quaternion.Euler(0f, 0f, 180f) * Quaternion.Euler(-90f, 0f, 0f);
+        Vector3 b = new Vector3(0f, 0.012f, 0.22f), a = b + new Vector3(0f, -0.09f, 0f);      // comes up from below
+        yield return Tw(0.5f, k => s.localPosition = Vector3.Lerp(a, b, k));
     }
+    // 2026-11-30 (user: "찢는 것을 눈앞에서 찢으면 좋겠어. 짜치는 거 넣지 말고 옵젝이 찢어지는 연출을 넣어", "웃는 사진 찢는
+    // 것도 이상하게 찢는 연출"): before, the thing vanished and ready-made pieces spun through the air to the floor. Now
+    // the thing itself comes apart: its flat quad is cut in two along a ragged line across its long side (both halves
+    // share the line, so they fit), the halves are pulled apart and twist a little at the tear, hang a moment before the
+    // eyes, and drop out of sight; the ready-made pieces then lie where they always lie on the floor.
+    static GameObject HalfOf(Transform src, bool first, out Vector3 splitLocal, out Vector3 lineLocal, out Vector3 centreLocal, int seed)
+    {
+        splitLocal = lineLocal = centreLocal = Vector3.zero;
+        var mf = src.GetComponentInChildren<MeshFilter>(true); var mr = mf != null ? mf.GetComponent<MeshRenderer>() : null;
+        if (mf == null || mr == null || mf.sharedMesh == null || mf.sharedMesh.vertexCount != 4) return null;
+        var m = mf.sharedMesh; var vs = m.vertices; var uv = m.uv; var bb = m.bounds;
+        // the flat axis is the normal; of the other two the longer is torn across
+        int[] ax = { 0, 1, 2 }; System.Array.Sort(ax, (a, b) => bb.size[b].CompareTo(bb.size[a]));
+        int si = ax[0], li = ax[1], ni = ax[2];
+        float s0 = bb.min[si], s1 = bb.max[si], l0 = bb.min[li], l1 = bb.max[li], c = bb.center[ni];
+        // the UV of any point of the rectangle from its four corners
+        Vector2 Corner(bool hs, bool hl) { int best = 0; float bd = 9e9f; for (int i = 0; i < 4; i++) { float d = Mathf.Abs(vs[i][si] - (hs ? s1 : s0)) + Mathf.Abs(vs[i][li] - (hl ? l1 : l0)); if (d < bd) { bd = d; best = i; } } return uv[best]; }
+        Vector2 u00 = Corner(false, false), u10 = Corner(true, false), u01 = Corner(false, true), u11 = Corner(true, true);
+        Vector2 UV(float s, float l) { float ts = Mathf.InverseLerp(s0, s1, s), tl = Mathf.InverseLerp(l0, l1, l); return Vector2.Lerp(Vector2.Lerp(u00, u10, ts), Vector2.Lerp(u01, u11, ts), tl); }
+        Vector3 P(float s, float l) { var p = Vector3.zero; p[si] = s; p[li] = l; p[ni] = c; return p; }
+        // the ragged line, the same for both halves
+        var rnd = new System.Random(seed); const int n = 12; var jag = new float[n + 1];
+        float mid = (s0 + s1) / 2f, amp = (s1 - s0) * 0.07f;
+        for (int i = 0; i <= n; i++) jag[i] = mid + (float)(rnd.NextDouble() * 2 - 1) * amp + (i % 2 == 0 ? amp * 0.35f : -amp * 0.35f);
+        var pv = new System.Collections.Generic.List<Vector3>(); var pu = new System.Collections.Generic.List<Vector2>(); var tri = new System.Collections.Generic.List<int>();
+        float edge = first ? s0 : s1;
+        for (int i = 0; i < n; i++)
+        {
+            float la = Mathf.Lerp(l0, l1, i / (float)n), lb = Mathf.Lerp(l0, l1, (i + 1) / (float)n);
+            int k = pv.Count;
+            foreach (var q in new[] { (edge, la), (edge, lb), (jag[i + 1], lb), (jag[i], la) }) { pv.Add(P(q.Item1, q.Item2)); pu.Add(UV(q.Item1, q.Item2)); }
+            tri.AddRange(new[] { k, k + 1, k + 2, k, k + 2, k + 3, k, k + 2, k + 1, k, k + 3, k + 2 });     // both faces
+        }
+        var mesh = new Mesh { name = src.name + (first ? "_tornA" : "_tornB") };
+        mesh.SetVertices(pv); mesh.SetUVs(0, pu); mesh.SetTriangles(tri, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
+        var go = new GameObject(mesh.name);
+        go.transform.SetParent(mf.transform.parent, false);
+        go.transform.localPosition = mf.transform.localPosition; go.transform.localRotation = mf.transform.localRotation; go.transform.localScale = mf.transform.localScale;
+        go.AddComponent<MeshFilter>().sharedMesh = mesh;
+        var r = go.AddComponent<MeshRenderer>(); r.sharedMaterials = mr.sharedMaterials; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        var sv = Vector3.zero; sv[si] = 1f; splitLocal = sv; var lv = Vector3.zero; lv[li] = 1f; lineLocal = lv;
+        centreLocal = P((edge + mid) / 2f, (l0 + l1) / 2f);
+        return go;
+    }
+    public static float DevRipSlow;
+    // the thing torn in two before the eyes; `floorPieces` are put where they lie on the floor once the halves are gone
+    IEnumerator RipApart(Transform whole, string[] floorPieces, float pull, int seed)
+    {
+        var mf = whole.GetComponentInChildren<MeshFilter>(true);
+        var a = HalfOf(whole, true, out var sl, out var ll, out var ca, seed); var b = HalfOf(whole, false, out _, out _, out var cb, seed);
+        if (a == null || b == null) { if (a) Destroy(a); if (b) Destroy(b); yield break; }
+        if (DevRipSlow > 0f) Time.timeScale = DevRipSlow;          // dev: watch the rip slowly (captures)
+        var basis = mf.transform;
+        var own = mf.GetComponent<Renderer>(); own.enabled = false;          // only the paper itself (a peg on it stays)
+        Vector3 split = basis.TransformDirection(sl).normalized, line = basis.TransformDirection(ll).normalized;
+        var eye = insp.cam.transform;
+        Vector3 pa = a.transform.position, pb = b.transform.position; Quaternion ra = a.transform.rotation, rb = b.transform.rotation;
+        Vector3 wa = basis.TransformPoint(ca), wb = basis.TransformPoint(cb);
+        // the halves pull apart along the long side, the torn edges lift toward the eye a little and twist (a hand on each)
+        void Pose(float open, float tilt, float drop, float sway)
+        {
+            Quaternion qa = Quaternion.AngleAxis(-22f * tilt + sway, line), qb = Quaternion.AngleAxis(22f * tilt - sway, line);
+            Vector3 dropV = Vector3.down * drop;
+            a.transform.SetPositionAndRotation(wa + qa * (pa - wa) - split * pull * open + Vector3.up * pull * 0.25f * open + dropV, qa * ra);
+            b.transform.SetPositionAndRotation(wb + qb * (pb - wb) + split * pull * open - Vector3.up * pull * 0.2f * open + dropV * 1.15f, qb * rb);
+        }
+        // a pull that resists, then gives (0.12 s strain, 0.25 s rip), then the hands hold the halves apart
+        yield return Tw(0.12f, k => Pose(0.06f * k, 0.25f * k, 0f, 0f));
+        float t0 = Time.time;
+        for (float t = 0; t < 0.25f; t += Time.deltaTime) { float k = 1f - Mathf.Pow(1f - t / 0.25f, 3f); Pose(Mathf.Lerp(0.06f, 1f, k), Mathf.Lerp(0.25f, 1f, k), 0f, 0f); yield return null; }
+        for (float t = 0; t < 0.8f; t += Time.deltaTime) { Pose(1f, 1f, 0f, Mathf.Sin(t * 5f) * 1.2f * (1f - t / 0.8f)); yield return null; }
+        // let go: they drop out of the view (no spinning: paper slides on the air)
+        for (float t = 0; t < 0.9f; t += Time.deltaTime) { float g = t * t * 1.6f; Pose(1f + t * 0.4f, 1f + t * 0.6f, g, Mathf.Sin(t * 7f) * 4f * t); yield return null; }
+        Destroy(a); Destroy(b);
+        if (DevRipSlow > 0f) Time.timeScale = 1f;
+        own.enabled = true;         // the caller hides the whole thing now that it is gone (kept for a rewind / the next run)
+        foreach (var n in floorPieces) { var pc = T(n); if (pc == null) continue; pc.gameObject.SetActive(true); pc.position = restWorld[pc].p; pc.rotation = restWorld[pc].r; }
+    }
+
     IEnumerator TearFilm()
     {
         if (stripUp != null)
         {
             var s = stripUp; stripUp = null;
-            var eye = insp.cam.transform; Vector3 at = s.position, right = eye.right;
-            s.gameObject.SetActive(false);
             GameState.Set("film_torn");
+            yield return RipApart(s, new[] { "N11_torn_film_0__hidden", "N11_torn_film_1__hidden" }, 0.022f, 7);
+            s.gameObject.SetActive(false);
+            Rest(s);              // back under its own parent where it was (Rest puts the parent back too)
             ApplyFilm();
-            for (int i = 0; i < 2; i++)
-            {
-                var piece = T("N11_torn_film_" + i + "__hidden"); if (piece == null) continue;
-                piece.gameObject.SetActive(true);
-                int ii = i; Vector3 from = at + right * (i == 0 ? -0.028f : 0.028f), apart = from + right * (i == 0 ? -0.05f : 0.05f) - eye.up * 0.01f, b = restWorld[piece].p;
-                // the pieces keep the way they lie on the floor (flat, face up): the strip's own rotation stood them on edge to the eye
-                Quaternion r0 = restWorld[piece].r;
-                // they part before his eyes (0.35 s), hang a moment, then drop out of sight to the floor
-                StartCoroutine(Tw(2.0f, k =>
-                {
-                    float open = Mathf.Clamp01(k / 0.18f), fall = Mathf.Clamp01((k - 0.5f) / 0.5f);
-                    piece.position = Vector3.Lerp(Vector3.Lerp(from, apart, Mathf.SmoothStep(0, 1, open)), b, fall * fall);
-                    piece.rotation = Quaternion.Euler(0f, (ii == 0 ? -14f : 14f) * open * (1f - fall), 0f) * r0;
-                }));
-            }
-            yield return new WaitForSeconds(0.2f);
             yield break;
         }
         var car = T("F05_enlarger__neg_carrier");
@@ -1200,15 +1314,15 @@ public class Room3 : MonoBehaviour
     {
         GameState.Set("photo_torn");
         var line = LineNode(0);
-        Vector3 from = line != null ? line.position : Vector3.up * 1.8f;
-        if (line != null) line.gameObject.SetActive(false);
-        for (int i = 0; i < 3; i++)
+        var pieces = new[] { "N14_torn_photo_0__hidden", "N14_torn_photo_1__hidden", "N14_torn_photo_2__hidden" };
+        if (line != null)
         {
-            var piece = T("N14_torn_photo_" + i + "__hidden"); if (piece == null) continue;
-            piece.gameObject.SetActive(true);
-            Vector3 b = restWorld[piece].p; int ii = i;
-            StartCoroutine(Tw(0.9f + i * 0.2f, k => { piece.position = Vector3.Lerp(from, b, k * k) + new Vector3(Mathf.Sin(k * 7f + ii * 2f) * 0.08f * (1f - k), 0f, Mathf.Cos(k * 6f + ii) * 0.05f * (1f - k)); piece.rotation = restWorld[piece].r * Quaternion.Euler((1f - k) * 300f, (1f - k) * 140f, (1f - k) * 60f); }));
+            // torn where it hangs, filling the framed view (the pieces used to spin through the air to the floor)
+            yield return RipApart(line, pieces, 0.03f, 11);
+            line.gameObject.SetActive(false);
+            yield break;
         }
+        foreach (var n in pieces) { var pc = T(n); if (pc != null) { pc.gameObject.SetActive(true); pc.position = restWorld[pc].p; pc.rotation = restWorld[pc].r; } }
         yield return null;
     }
     // the endings look at what hangs on the line: he steps to where the prints fill the view

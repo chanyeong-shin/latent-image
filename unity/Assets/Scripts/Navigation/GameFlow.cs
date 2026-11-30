@@ -458,7 +458,6 @@ public class GameFlow : MonoBehaviour
                 TitleLight(LightType.Point, new Vector3(-1.2f, 1.6f, -0.6f), new Color(0.42f, 0.66f, 0.72f), 90f, null, 0f, 3f, false);
                 break;
             default:
-                walker.PlaceAndLook(TitleFrames[0].feet, TitleFrames[0].look);
                 StartCoroutine(TitleShots());
                 // a faint cold night fill. (The cold light under the door spreading on the floor is gone: 2026-11-24
                 // v0.5 playtest found light under the door odd, and in the game it is gone too.)
@@ -479,27 +478,75 @@ public class GameFlow : MonoBehaviour
     {
         (new Vector3(-0.15f, 0f, -1.3f), new Vector3(-0.15f, 0.75f, 2.6f)),   // the camera clear of the menu words, right of them
     };
+    // 2026-11-30 (user: "메인 타이틀 아무 데나 보여주지 말고 게임에서 의미 있는 곳들을 보여주고, 카메라 움직이는 것도
+    // 지금은 자연스럽게 안 움직임"): the one framing from the door side swayed on two sines and was put back to its
+    // start every 5.5 s (a small jump each time). Now the title walks through the places of the story, one slow push-in
+    // each (eased in and out, no sway), the room dipping into the dark between them like an eye closing: mother's
+    // process chart and notes over the sink, the trays where the picture comes up, the enlarger, the drying line under
+    // the bulb, the desk whose drawer keeps that day's camera, and the steel door. The thing sits in the right third
+    // (the title words are in the middle).
+    static readonly (Vector3 from, Vector3 to, Vector3 subject)[] TitleMoments =
+    {
+        (new Vector3(1.00f, 1.55f, 0.95f), new Vector3(1.38f, 1.47f, 0.80f), new Vector3(2.25f, 1.36f, 0.48f)),    // 엄마의 순서표와 쪽지
+        (new Vector3(1.05f, 1.62f, 1.45f), new Vector3(1.32f, 1.44f, 1.22f), new Vector3(1.86f, 0.93f, 0.62f)),    // 현상 트레이와 집게
+        (new Vector3(0.70f, 1.58f, -1.45f), new Vector3(1.02f, 1.50f, -1.72f), new Vector3(1.90f, 1.30f, -2.40f)), // 확대기
+        (new Vector3(1.55f, 1.62f, 1.10f), new Vector3(1.25f, 1.66f, 0.80f), new Vector3(-0.30f, 1.98f, -0.60f)),  // 전구 아래 건조줄 (멀리서 낮은 각도로: 가까이 올려 보면 천장 얼룩만 찼다)
+        (new Vector3(-0.55f, 1.45f, -0.20f), new Vector3(-0.90f, 1.32f, -0.55f), new Vector3(-1.93f, 0.72f, -1.30f)), // 카메라가 든 책상 서랍
+        (new Vector3(0.15f, 1.50f, -1.05f), new Vector3(-0.05f, 1.45f, -1.55f), new Vector3(-0.70f, 1.20f, -2.98f)),  // 철문
+    };
+    // 2026-11-30 (user: "타이틀에서 보여주는 게 너무 자주 바뀌지 않으면 좋겠음"): 8.5 s -> 18 s a place, the dark between slower
+    public static float TitleHold = 18f, TitleDipSec = 1.4f, TitleThird = 0.2f;
+    float titleDip;
+    // where to aim so `subject` sits right of the middle (TitleThird of the half-width, roughly)
+    static Quaternion AimRightThird(Vector3 pos, Vector3 subject, float fovDeg, float aspect)
+    {
+        var d = subject - pos;
+        var right = Vector3.Cross(Vector3.up, d).normalized;
+        float halfW = Mathf.Tan(fovDeg * Mathf.Deg2Rad / 2f) * aspect * d.magnitude;
+        return Quaternion.LookRotation(subject - right * halfW * TitleThird * 2f - pos, Vector3.up);
+    }
     IEnumerator TitleShots()
     {
         titleSince = Time.unscaledTime;
         int k = 0; printAlpha = 0f;
+        var cam = walker.head; var c = cam.GetComponent<Camera>();
+        float t0 = Time.time; bool first = true;
         while (titleOpen && string.IsNullOrEmpty(lastEnding))
         {
-            var f = TitleFrames[k];
-            const float hold = 5.5f;
-            for (float t = 0; t < hold && titleOpen; t += Time.deltaTime)
+            if (TitleFixed3.HasValue)
             {
-                var sway = new Vector3(Mathf.Sin(t * 0.7f) * 0.02f, Mathf.Sin(t * 1.1f + 1f) * 0.012f, 0f);
-                if (TitleFixed3.HasValue) f = TitleFixed3.Value;
-                walker.PlaceAndLook(f.feet, f.look + sway);
+                // an ending's room (or the brightness preview): its one framing, breathing slowly and continuously
+                var f = TitleFixed3.Value; float tt = Time.time - t0;
+                var drift = new Vector3(Mathf.Sin(tt * 0.21f) * 0.012f, Mathf.Sin(tt * 0.17f + 1f) * 0.008f, 0f);
+                cam.localPosition = walker.HeadRestLocal;          // the moments below move the head itself; back on the body
+                walker.PlaceAndLook(f.feet, f.look + drift);
+                titleDip = 0f;
+                yield return null;
+                continue;
+            }
+            var m = TitleMoments[k];
+            for (float t = 0; t < TitleHold && titleOpen && !TitleFixed3.HasValue; t += Time.deltaTime)
+            {
+                float e = Mathf.SmoothStep(0f, 1f, t / TitleHold);
+                var p = Vector3.Lerp(m.from, m.to, e);
+                // 2026-11-30 (user: "타이틀에서 카메라 약간씩 움직이는 연출 없앴어?"): the hand holding the camera comes back,
+                // slow and continuous (noise on the running clock, never reset between places)
+                float ht = (Time.time - t0) * 0.32f;
+                var hand = new Vector3(Mathf.PerlinNoise(ht, 3.1f) - 0.5f, Mathf.PerlinNoise(7.7f, ht) - 0.5f, 0f) * 0.016f;
+                var rot = AimRightThird(p, m.subject, c != null ? c.fieldOfView : 60f, c != null ? c.aspect : 16f / 9f);
+                rot *= Quaternion.Euler((Mathf.PerlinNoise(ht * 0.8f, 11.3f) - 0.5f) * 0.9f, (Mathf.PerlinNoise(5.9f, ht * 0.8f) - 0.5f) * 1.1f, (Mathf.PerlinNoise(ht * 0.6f, 2.2f) - 0.5f) * 0.5f);
+                cam.SetPositionAndRotation(p + rot * hand, rot);
+                // the dark comes up over the last TitleDipSec and goes again over the first (not at the very first shot)
+                float inA = first ? 0f : 1f - Mathf.Clamp01(t / TitleDipSec);
+                float outA = Mathf.Clamp01((t - (TitleHold - TitleDipSec)) / TitleDipSec);
+                titleDip = Mathf.SmoothStep(0f, 1f, Mathf.Max(inA, outA));
                 yield return null;
             }
-            if (!titleOpen) yield break;
-            // 2026-11-26 (user: "타이틀도 사진 찍는 연출 없애고 ... 약간씩 움직이는 것과 컷 바뀌는 것은 남겨 놓자"):
-            // no shutter blackout and no print any more, a plain cut to the next framing
-            k = (k + 1) % TitleFrames.Length;
-            if (!TitleFixed3.HasValue) walker.PlaceAndLook(TitleFrames[k].feet, TitleFrames[k].look);
+            k = (k + 1) % TitleMoments.Length; first = false;
         }
+        titleDip = 0f;
+        // the game takes the head back where the walking eye belongs
+        cam.localPosition = walker.HeadRestLocal; cam.localRotation = walker.HeadRestLocalRot;
     }
 
     // a-02 시안 1: while the brightness row is under the pointer the title shows the game's first picture: the dark
@@ -1708,6 +1755,7 @@ public class GameFlow : MonoBehaviour
                 }
                 if (white > 0.002f) { GUI.color = new Color(0.97f, 0.96f, 0.93f, white); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }
                 if (startRed > 0f) { GUI.color = new Color(1f, 0.19f, 0.125f, startRed); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }
+                if (titleDip > 0.002f) { GUI.color = new Color(0f, 0f, 0f, titleDip); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }   // under the words
             }
             GUI.color = new Color(0, 0, 0, UseFlow3 ? 0.5f * Mathf.Clamp01((tt - 3.2f) / 0.6f) : 0.62f);
             GUI.DrawTexture(new Rect(W * 0.3f, H * 0.1f, W * 0.4f, H * 0.78f), titleShade);

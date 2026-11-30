@@ -109,6 +109,7 @@ public class Flow3Play : MonoBehaviour
                     break;
                 case "auto": yield return Auto(c.Length > 1 ? c[1] : "end"); break;
                 case "click": yield return Click(c[1], true); break;
+                case "scroll": yield return Scroll(c[1], c.Length > 2 ? int.Parse(c[2]) : 1); break;
                 case "clicks":
                     for (int i = 0; i < int.Parse(c[2]); i++) { yield return Click(c[1], true); yield return new WaitForSeconds(1.5f); yield return Shot("after_" + c[1] + "_" + (i + 1)); }
                     break;
@@ -322,7 +323,15 @@ public class Flow3Play : MonoBehaviour
 
     // stand, aim, (picture), press. Returns through `clicked`.
     bool clicked;
-    IEnumerator Click(string id, bool shot)
+    // scroll ID N: aim at the thing like a click, then turn the wheel N notches 0.3 s apart (2026-11-30: winding by wheel)
+    IEnumerator Scroll(string id, int n)
+    {
+        yield return Click(id, true, false);
+        for (int i = 0; i < n; i++) { PlayInput.SetScroll(1f); yield return null; yield return null; yield return new WaitForSeconds(0.3f); }
+        Note("scroll", $"{id} x{n}");
+    }
+
+    IEnumerator Click(string id, bool shot, bool press = true)
     {
         clicked = false;
         if (insp.Current != null) { PlayInput.Press(0); yield return null; yield return null; for (int i = 0; i < 300 && (insp.Busy || insp.Current != null); i++) yield return null; }
@@ -333,10 +342,12 @@ public class Flow3Play : MonoBehaviour
         if (F != null && F.ViewHeld)
         {
             // the act holds its own framing (e-01): the dot is the framing's centre, press there as a player would
-            for (int i = 0; i < 90 && insp.Aimed != h; i++) yield return null;
+            // 2026-11-30: a framing now turns the head first, then glides (up to ~3 s from across the room)
+            for (float t = 0; t < 4f && insp.Aimed != h; t += Time.deltaTime) yield return null;
             Note("aim", $"{id} in the held view -> aimed {(insp.Aimed != null ? insp.Aimed.id : "none")}");
             if (insp.Aimed != h) { Note("FAIL", "aim mismatch in held view " + id); yield return Shot("aimfail_" + id); yield break; }
             if (shot) { yield return new WaitForSeconds(0.35f); yield return Shot("aim_" + id); }
+            if (!press) yield break;
             PlayInput.Press(0);
             yield return null; yield return null;
             clicked = true;
@@ -352,6 +363,7 @@ public class Flow3Play : MonoBehaviour
         Note("aim", $"{id} from ({feet.x:0.0},{feet.z:0.0}) dist {dist:0.00} pitch {-Mathf.Asin((look - (feet + Vector3.up * walker.head.localPosition.y)).normalized.y) * Mathf.Rad2Deg:0} -> aimed {aimed} label '{label}' action {(F != null && insp.Aimed != null && F.ActionFor(insp.Aimed) != null)}");
         if (insp.Aimed != h) { Note("FAIL", "aim mismatch " + id + " -> " + aimed); yield return Shot("aimfail_" + id); yield break; }
         if (shot) { yield return new WaitForSeconds(0.35f); yield return Shot("aim_" + id); }
+        if (!press) yield break;
         PlayInput.Press(0);
         yield return null; yield return null;
         clicked = true;
@@ -433,6 +445,21 @@ public class Flow3Play : MonoBehaviour
         float began = Time.time; int frames = 0; float units = 0;
         // a hand speed in pixels a second -> this frame's axis value (0.1 per pixel), whatever the frame rate
         void Move(float pxPerSecX, float pxPerSecY) { float dx = pxPerSecX * 0.1f * Time.deltaTime, dy = pxPerSecY * 0.1f * Time.deltaTime; PlayInput.Set(dx, dy, 0, 0); units += Mathf.Abs(dx) + Mathf.Abs(dy); frames++; }
+        if ((how == "wind" || how == "crank") && opts.Contains("wheel"))
+        {
+            // 2026-11-30: the turning acts by the mouse wheel alone (no button held): a notch every 0.3 s
+            PlayInput.Hold(false);
+            int notches = 0; bool shot = false;
+            while (F != null && F.GestureOn && Time.time - began < 60f)
+            {
+                PlayInput.SetScroll(1f); notches++; frames++;
+                yield return null; yield return null;
+                if (!shot && F.GestureProgress > 0.5f) { shot = true; yield return Shot("wheel_" + how); }
+                yield return new WaitForSeconds(0.3f);
+            }
+            Note("gesture", $"{how} by wheel: {notches} notches, {Time.time - began:0.0} s, still on {F != null && F.GestureOn}");
+            yield break;
+        }
         PlayInput.Hold(true);
         if (how == "rock" || how == "wind")
         {
