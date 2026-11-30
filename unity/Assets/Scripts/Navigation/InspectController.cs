@@ -106,7 +106,7 @@ public class InspectController : MonoBehaviour
         // a panel is up over this view (the safe dial): the mouse is for its buttons, right click / Esc still leaves
         if (LookFrozen)
         {
-            if (PlayInput.GetMouseButtonDown(1) || PlayInput.GetKeyDown(KeyCode.Escape)) Leave();
+            if ((PlayInput.GetMouseButtonDown(1) || PlayInput.GetKeyDown(KeyCode.Escape)) && !(Flow3.Instance != null && Flow3.Instance.HandsBusy)) Leave();
             return;
         }
         // 3판 l-02: any click steps back from a close look, and nothing else is used from inside it
@@ -117,7 +117,7 @@ public class InspectController : MonoBehaviour
         cam.transform.rotation = Current.InspectRotation * Quaternion.Euler(pitchOff, yawOff, 0f);
         Aimed = FindAimed();
         if (PlayInput.GetMouseButtonDown(0) && Aimed != null && Aimed != Current) ClickInInspect(Aimed);
-        else if (PlayInput.GetMouseButtonDown(1) || PlayInput.GetKeyDown(KeyCode.Escape)) Leave();
+        else if ((PlayInput.GetMouseButtonDown(1) || PlayInput.GetKeyDown(KeyCode.Escape)) && !(Flow3.Instance != null && Flow3.Instance.HandsBusy)) Leave();
     }
 
     // ---- carrying ----------------------------------------------------------------------------------------

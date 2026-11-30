@@ -231,9 +231,9 @@
         { "how": "auto", "hold": true, "before": [
           { "k": "fx", "fx": "stand:1.0/-0.15:2.0/0.78/0.4:1.2", "w": 0.4 },
           { "k": "fx", "fx": "mem:on", "w": 0.3 },
-          { "k": "mom", "t": "현상액은 물 두 번에 약 한 번 넣으면 돼.", "key": "d-01-r1-m1", "w": 0.5, "fx": "cut:B3/cut1_blur:30:96:3.0", "sec": 2.6 },
-          { "k": "mom", "t": "정지액은 아주 묽게. 스무 칸에 한 칸이야.", "key": "d-01-r1-m2", "sfx": "pour_in", "vol": 0.18, "fx": "cut:B3/cut2_blur:30:96:3.6", "sec": 3.2 },
-          { "k": "mom", "t": "정착액은 다섯 칸에 한 칸이면 돼.", "key": "d-01-r1-m3", "fx": "cut:B3/cut3_blur:30:96:3.0", "sec": 2.6 },
+          { "k": "mom", "t": "현상액은 세정액 두 칸에 원액 한 칸이면 돼.", "key": "d-01-r1-m1", "w": 0.5, "fx": "cut:B3/cut1_blur:30:96:3.0", "sec": 2.6 },
+          { "k": "mom", "t": "정지액은 아주 묽게. 세정액 네 칸에 한 칸이야.", "key": "d-01-r1-m2", "sfx": "pour_in", "vol": 0.18, "fx": "cut:B3/cut2_blur:30:96:3.6", "sec": 3.2 },
+          { "k": "mom", "t": "정착액은 세정액 세 칸에 한 칸이면 돼.", "key": "d-01-r1-m3", "fx": "cut:B3/cut3_blur:30:96:3.0", "sec": 2.6 },
           { "k": "mom", "t": "집게는 각자 자기 트레이에만 써야 해. 섞이면 독해지거든.", "key": "d-01-r1-m4", "fx": "cut:B3/cut4_blur:30:96:4.0:1:1.4", "sec": 3.6 },
           { "k": "fx", "fx": "mem:off", "w": 0.2 },
           { "k": "mono", "t": "..엄마 앞치마에서 나던 냄새.", "key": "d-01-r1-s1", "w": 0.6 },
@@ -243,9 +243,9 @@
       "groups": [
         { "name": "recall3", "lines": [
           { "k": "fx", "fx": "mem:on" },
-          { "k": "mom", "t": "현상액은 물 두 번에 약 한 번 넣으면 돼.", "key": "d-01-r5-m1", "fx": "cut:B3/cut1_blur:30:96:2.2", "sec": 2.0 },
-          { "k": "mom", "t": "정지액은 아주 묽게. 스무 칸에 한 칸이야.", "key": "d-01-r5-m2", "fx": "cut:B3/cut2_blur:30:96:2.2", "sec": 2.0 },
-          { "k": "mom", "t": "정착액은 다섯 칸에..", "key": "d-01-r5-m3x", "fx": "cut:B3/cut3_blur:30:96:3.6:0.6:1.5", "sec": 1.8 },
+          { "k": "mom", "t": "현상액은 세정액 두 칸에 원액 한 칸이면 돼.", "key": "d-01-r5-m1", "fx": "cut:B3/cut1_blur:30:96:2.2", "sec": 2.0 },
+          { "k": "mom", "t": "정지액은 아주 묽게. 세정액 네 칸에 한 칸이야.", "key": "d-01-r5-m2", "fx": "cut:B3/cut2_blur:30:96:2.2", "sec": 2.0 },
+          { "k": "mom", "t": "정착액은 세정액 세 칸에..", "key": "d-01-r5-m3x", "fx": "cut:B3/cut3_blur:30:96:3.6:0.6:1.5", "sec": 1.8 },
           { "k": "voice", "t": "그거 하나 제대로 못 하냐.", "key": "d-01-r5-v1", "min": 3, "pos": "84/26", "sec": 1.7 },
           { "k": "voice", "t": "네가 그날 사진만.", "key": "d-01-r5-v2", "min": 3, "w": 1.2, "pos": "14/64", "sec": 1.7 },
           { "k": "fx", "fx": "mem:off", "w": 0.4 },
@@ -272,24 +272,30 @@
       ]
     },
     {
-      "id": "d-02", "title": "약 타기 (시안 2): 원액 병을 누른 만큼 한 칸씩 붓는다 → 보관 병을 누르면 물이 차고 옮겨 담는다. 맞았는지 말해 주지 않는다. 조색액·세정액은 틀린 병", "objective": "엄마가 섞던 대로 약 타기",
+      "id": "d-02", "title": "약 타기 (2026-12-01 칸 방식): 원액 병을 누를 때마다 한 칸 → 세정액 병을 누르면 원액 병이 제자리로 가고 세정액을 한 칸씩 → 보관 병을 누르면 비율 확인(세정액:원액 현상 2:1, 정지 4:1, 정착 3:1), 틀리면 싱크대에 버리고 그 약부터 다시. 조색액은 틀린 병", "objective": "엄마가 섞던 대로 약 타기",
       "acts": [
-        { "how": "count", "target": "P08_chem_bottle_0", "to": "N15_storage_bottle_0", "arg": 5, "note": "0", "objective": "현상액 원액 병을 누를 때마다 실린더에 한 칸, 다 따르면 보관 병을 눌러 담기",
+        { "how": "count", "target": "P08_chem_bottle_0", "to": "N15_storage_bottle_0", "arg": 1, "with": "P08_chem_bottle_4", "dil": 2, "note": "0", "objective": "현상액 원액과 세정액을 순서표 칸 수대로 실린더에 따르고, 보관 병을 눌러 담기",
           "before": [ { "k": "thought", "t": "이제 약을 타야 한다.", "key": "d-02-r2-th1", "w": 0.6 }, { "k": "thought", "t": "순서표대로, 실린더 눈금을 세면서 따르자.", "key": "d-02-fix-th1b" } ],
-          "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" }, { "target": "P08_chem_bottle_4", "intox": 0.45, "fx": "r:pour_stock:4", "group": "wrong_bottle" } ],
+          "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "d-02-r2-capj", "sfx": "bottle_cap", "vol": 0.5, "sec": 1.4 } ] },
-        { "how": "count", "target": "P08_chem_bottle_1", "to": "N15_storage_bottle_1", "arg": 1, "note": "1", "objective": "정지액 원액 병을 누를 때마다 한 칸, 다 따르면 보관 병을 눌러 담기",
+        { "how": "count", "target": "P08_chem_bottle_1", "to": "N15_storage_bottle_1", "arg": 1, "with": "P08_chem_bottle_4", "dil": 4, "note": "1", "objective": "정지액 원액과 세정액을 순서표 칸 수대로 실린더에 따르고, 보관 병을 눌러 담기",
           "before": [ { "k": "thought", "t": "다음은 정지액.", "key": "d-02-fix-th2" } ],
-          "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" }, { "target": "P08_chem_bottle_4", "intox": 0.45, "fx": "r:pour_stock:4", "group": "wrong_bottle" } ],
+          "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "d-02-r2-capj", "sfx": "bottle_cap", "vol": 0.5, "sec": 1.4 } ] },
-        { "how": "count", "target": "P08_chem_bottle_2", "to": "N15_storage_bottle_2", "arg": 4, "note": "2", "flag": "chems_mixed", "objective": "정착액 원액 병을 누를 때마다 한 칸, 다 따르면 보관 병을 눌러 담기",
+        { "how": "count", "target": "P08_chem_bottle_2", "to": "N15_storage_bottle_2", "arg": 1, "with": "P08_chem_bottle_4", "dil": 3, "note": "2", "flag": "chems_mixed", "objective": "정착액 원액과 세정액을 순서표 칸 수대로 실린더에 따르고, 보관 병을 눌러 담기",
           "before": [ { "k": "thought", "t": "마지막은 정착액.", "key": "d-02-fix-th3" } ],
-          "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" }, { "target": "P08_chem_bottle_4", "intox": 0.45, "fx": "r:pour_stock:4", "group": "wrong_bottle" } ],
+          "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "d-02-r2-capj", "sfx": "bottle_cap", "vol": 0.5, "sec": 1.4 } ] }
       ],
       "groups": [
-        { "name": "pour_first", "note": "2026-11-30: 처음 한 칸을 따른 뒤 한 번. 끝내는 곳(보관 병)이 은은히 밝아진다", "lines": [
+        { "name": "pour_first", "note": "2026-12-01: 처음 원액 한 칸을 따른 뒤 한 번. 세정액 병이 은은히 밝아진다", "lines": [
+          { "k": "thought", "t": "원액을 다 따랐으면 세정액을 따르자.", "key": "d-02-mix-pour1" }
+        ] },
+        { "name": "dil_first", "note": "2026-12-01: 처음 세정액 한 칸을 따른 뒤 한 번. 보관 병이 은은히 밝아진다", "lines": [
           { "k": "thought", "t": "다 따랐으면 보관 병에 옮겨 담자.", "key": "d-02-fix-pour1" }
+        ] },
+        { "name": "ratio_wrong", "note": "2026-12-01: 보관 병을 눌렀는데 칸 수가 순서표와 다르면. 실린더는 싱크대에 버려지고 그 약부터 다시", "lines": [
+          { "k": "thought", "t": "..칸 수가 순서표랑 다르다. 버리고 다시 하자.", "key": "d-02-mix-wrong" }
         ] },
         { "name": "wrong_bottle", "lines": [
           { "k": "sound", "t": "[썩은 달걀 냄새]", "key": "d-02-r2-egg", "sec": 2.5 },
@@ -821,10 +827,10 @@
     { "id": "chart", "target": "D11_process_chart", "shown": true, "real": "T04 순서표 그림 (방에 있음: 가까이 보면 종이가 제 색으로 보이고 글을 겹쳐 그리지 않는다)",
       "lines": [
         { "t": "도윤이랑 약 타는 법", "key": "d-04-r2-t" },
-        { "t": "현상액은 물 둘에 약 하나", "key": "d-04-r2-d" },
-        { "t": "정지액은 스무 칸에 한 칸", "key": "d-04-r2-s" },
-        { "t": "정착액은 다섯 칸에 한 칸", "key": "d-04-r2-f" },
-        { "t": "정지액은 꼭 물 먼저. 코 대고 맡지 말기.", "key": "d-04-r2-r1", "red": true },
+        { "t": "현상액은 세정액 두 칸에 원액 한 칸", "key": "d-04-r2-d" },
+        { "t": "정지액은 세정액 네 칸에 원액 한 칸", "key": "d-04-r2-s" },
+        { "t": "정착액은 세정액 세 칸에 원액 한 칸", "key": "d-04-r2-f" },
+        { "t": "원액 먼저, 세정액은 나중에. 코 대고 맡지 말기.", "key": "d-04-r2-r1", "red": true },
         { "t": "뚜껑은 쓰고 바로 닫아. 엄마 약속.", "key": "d-04-r2-r2", "red": true },
         { "t": "필름은 현상 6분, 정지 30초, 정착 5분, 물에 10분", "key": "d-04-r2-of" },
         { "t": "인화지는 현상 1분, 정지 10초, 정착 30초, 물에 2분", "key": "d-04-r2-o" },
@@ -864,12 +870,12 @@
       "lines": [
         { "t": "현상액", "key": "d-02-r2-lb0" }, { "t": "닿으면 씻을 것", "key": "d-02-r2-lw0" },
         { "t": "정지액", "key": "d-02-r2-lb1" }, { "t": "쓰고 바로 닫을 것", "key": "d-02-r2-lw1" },
-        { "t": "스무 칸에 한 칸", "key": "d-04-r2-a2" }, { "t": "뚜껑 바로 닫아. 코 대지 말고.", "key": "d-04-r2-a3" },
+        { "t": "세정액 네 칸에 한 칸", "key": "d-04-r2-a2" }, { "t": "뚜껑 바로 닫아. 코 대지 말고.", "key": "d-04-r2-a3" },
         { "t": "정착액", "key": "d-02-r2-lb2" }, { "t": "정지액과 섞지 말 것", "key": "d-02-r2-lw2" },
         { "t": "조색액", "key": "d-02-r2-lb3" }, { "t": "산과 닿으면 독가스", "key": "d-02-r2-lw3" },
         { "t": "엄마만 쓰는 약", "key": "d-04-r2-b2" }, { "t": "도윤이는 만지지 마. 신 약 만나면 큰일 나.", "key": "d-04-r2-b3" },
-        { "t": "세정액", "key": "d-02-r2-lb4" }, { "t": "닫힌 방에서 금지", "key": "d-02-r2-lw4" },
-        { "t": "필름 닦는 약", "key": "d-04-r2-c1" }, { "t": "다 마른 필름에만", "key": "d-04-r2-c2" }, { "t": "문 닫고 열지 말 것. 어지럽다.", "key": "d-04-r2-c3" }
+        { "t": "세정액", "key": "d-02-r2-lb4" }, { "t": "원액을 묽게 할 때", "key": "d-02-r2-lw4" },
+        { "t": "약 탈 때 섞는 것", "key": "d-04-r2-c1" }, { "t": "원액 칸 수대로", "key": "d-04-r2-c2" }, { "t": "원액 먼저, 세정액은 나중에", "key": "d-04-r2-c3" }
       ] }
   ]
 }

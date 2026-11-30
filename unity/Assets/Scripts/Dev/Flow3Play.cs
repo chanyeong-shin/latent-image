@@ -110,6 +110,10 @@ public class Flow3Play : MonoBehaviour
                 case "auto": yield return Auto(c.Length > 1 ? c[1] : "end"); break;
                 case "click": yield return Click(c[1], true); break;
                 case "scroll": yield return Scroll(c[1], c.Length > 2 ? int.Parse(c[2]) : 1); break;
+                case "wheel":      // the wheel alone, wherever the eye is (2026-12-01: the first winding ignored it until the eye moved)
+                    for (int i = 0; i < int.Parse(c[1]); i++) { PlayInput.SetScroll(1f); yield return null; yield return null; yield return new WaitForSeconds(0.3f); }
+                    Note("wheel", "x" + c[1] + " count " + (F != null ? F.CountNow.ToString() : "-") + " gesture " + (F != null ? F.WaitHow : "-"));
+                    break;
                 case "clicks":
                     for (int i = 0; i < int.Parse(c[2]); i++) { yield return Click(c[1], true); yield return new WaitForSeconds(1.5f); yield return Shot("after_" + c[1] + "_" + (i + 1)); }
                     break;

@@ -67,6 +67,7 @@ public class Flow3 : MonoBehaviour
         public string how, target, alt, to, objective, fx, skipFx, flag, lateFlag, note, view;      // view: (gesture) the framed shot while the hand works      // to: (count) the thing whose click ends the counting      // skipFx: instead of fx when a wrong move skipped ahead
         public float arg, within; public bool hold;
         public Line[] before, mid, after; public Wrong[] wrong;
+        public string with; public float dil;      // (count) the second bottle (세정액) and how many of its marks go with one stock mark
     }
     [Serializable] public class Group { public string name; public Line[] lines; }
     [Serializable] public class Step { public string id, title, objective, ending; public int part; public bool sub; public Act[] acts; public Group[] groups; }
@@ -81,7 +82,7 @@ public class Flow3 : MonoBehaviour
     public static string KeyOf(Step s) => s.part > 1 ? s.id + "#" + s.part : s.id;
 
     // ------------------------------------------------------------------ state
-    class Ctx { public Step step; public Act act; public bool done, late, prompted, pouring; public int skip, nudge, count; public float began, deadline; public IFlowGesture gesture; }
+    class Ctx { public Step step; public Act act; public bool done, late, prompted, pouring; public int skip, nudge, count, count2; public float began, deadline; public IFlowGesture gesture; }
     class Snapshot { public List<string> flags; public float intox; public int levelSeen; public bool k03Done, lvl3Said; }
     // shy: it stops the moment the head turns to look for it (k-03). nag: one of the sentences that crowd in at the fork.
     class Voice { public string text, pos; public float until, size, from; public int slot, nag = -1; public bool shy; public Vector3 fwd; }
@@ -125,9 +126,17 @@ public class Flow3 : MonoBehaviour
     public string TopKey => Top != null ? KeyOf(Top.step) : "";
     public int ActIndex => Top != null && Top.act != null && Top.step.acts != null ? Array.IndexOf(Top.step.acts, Top.act) : -1;
     public string WaitHow => Top != null && Top.act != null && !Top.done ? Top.act.how : "";
-    public string WaitTarget => Top == null || Top.act == null || Top.done || !IsInput(Top.act.how) ? "" : Top.act.how == "count" && Top.count >= Mathf.RoundToInt(Top.act.arg) ? Top.act.to : TargetOf(Top.act);
+    public string WaitTarget => Top == null || Top.act == null || Top.done || !IsInput(Top.act.how) ? "" : Top.act.how == "count" ? CountNext(Top) : TargetOf(Top.act);
+    // what a count waits for next if the marks are to come out right: the stock, then the 세정액, then the storage bottle
+    string CountNext(Ctx c)
+    {
+        int need = Mathf.RoundToInt(c.act.arg);
+        if (c.count < need) return TargetOf(c.act);
+        if (!Empty(c.act.with) && c.count2 < Mathf.RoundToInt(need * c.act.dil)) return c.act.with;
+        return c.act.to;
+    }
     public bool Pouring => Top != null && Top.pouring;
-    public int CountNow => Top != null ? Top.count : 0;       // d-02: marks poured so far in a counting act
+    public int CountNow => Top != null ? Top.count * 100 + Top.count2 : 0;       // d-02: marks poured so far in a counting act (stock, 세정액)
     public bool GestureOn => Top != null && Top.gesture != null;
     public float GestureProgress => Top != null && Top.gesture != null ? Top.gesture.Progress : 0f;
     public string Objective => objective;
@@ -298,7 +307,7 @@ public class Flow3 : MonoBehaviour
         var acts = s.acts ?? new Act[0];
         for (int i = 0; i < acts.Length && !abort; i++)
         {
-            c.act = acts[i]; c.done = false; c.late = false; c.prompted = false; c.skip = 0; c.nudge = 0; c.gesture = null; c.count = 0; c.pouring = false;
+            c.act = acts[i]; c.done = false; c.late = false; c.prompted = false; c.skip = 0; c.nudge = 0; c.gesture = null; c.count = 0; c.count2 = 0; c.pouring = false;
             yield return RunAct(c);
             if (c.skip > 1) i += c.skip - 1;       // a wrong move that still went on (skipped the stop bath)
         }
@@ -687,9 +696,8 @@ public class Flow3 : MonoBehaviour
                 case "door_open": StartCoroutine(OpenDoor()); break;
                 case "door_drift": StartCoroutine(DoorDrift()); break;       // b-01: the steel door swings to under its own weight and stops a hand's breadth open
                 case "after_keep":        // e-01 시안 3: what the eye keeps of the lit bench when the light goes out (fades over 4 s)
-                    yield return new WaitForSeconds(0.2f);         // the eye is on the bench already (the act holds its view)
-                    // 2026-11-30: at 0.3 the kept picture was hardly there; the 시안 shows it plainly, then black by ~4 s
-                    ghost.KeepAfterImage(null, null); ghost.AfterAlpha = AfterKeepAlpha; ghost.AfterWant = 0f; ghost.AfterFade = AfterKeepAlpha / 4f;
+                    // 2026-12-01: taken out (user: a purple something covered the screen while winding in the dark).
+                    // The after-image camera rendered from the head, not the framing, and came out purple in the build.
                     break;
                 case "after_off": ghost.AfterWant = 0f; ghost.AfterAlpha = 0f; break;
                 case "smear":             // a-03: the line on screen goes out of focus (smear:amount:seconds)
@@ -1061,7 +1069,8 @@ public class Flow3 : MonoBehaviour
         if (c != null && c.act != null && IsInput(c.act.how) && !c.done && c.gesture == null)
         {
             if (h.id == TargetOf(c.act)) return "";
-            if (c.act.how == "count" && h.id == c.act.to && c.count > 0) return "";
+            if (c.act.how == "count" && !Empty(c.act.with) && h.id == c.act.with) return "";
+            if (c.act.how == "count" && h.id == c.act.to && c.count > 0 && (Empty(c.act.with) || c.count2 > 0)) return "";
             if (c.act.wrong != null && c.act.wrong.Any(w => Match(w.target, h.id))) return "";
         }
         if (table.extras.Any(e => e.gaze <= 0 && Match(e.target, h.id) && Ok(e))) return "";
@@ -1083,8 +1092,9 @@ public class Flow3 : MonoBehaviour
             {
                 // d-02 시안 2: each press pours one mark from the bottle; the storage bottle ends it. Nothing says
                 // whether the count was right.
-                if (h.id == TargetOf(c.act)) { if (!c.pouring) StartCoroutine(PourOne(c)); return true; }
-                if (h.id == c.act.to && c.count > 0 && !c.pouring) { StartCoroutine(PourEnd(c)); return true; }
+                if (h.id == TargetOf(c.act)) { if (!c.pouring) StartCoroutine(PourOne(c, false)); return true; }
+                if (!Empty(c.act.with) && h.id == c.act.with) { if (!c.pouring) StartCoroutine(PourOne(c, true)); return true; }
+                if (h.id == c.act.to && c.count > 0 && (Empty(c.act.with) || c.count2 > 0) && !c.pouring) { StartCoroutine(PourEnd(c)); return true; }
             }
             else if (h.id == TargetOf(c.act))
             {
@@ -1100,29 +1110,55 @@ public class Flow3 : MonoBehaviour
         return !CanInspect(h);
     }
 
-    IEnumerator PourOne(Ctx c)
+    IEnumerator PourOne(Ctx c, bool dil)
     {
         c.pouring = true;
-        c.count++;
-        var e = room != null ? room.Fx("r:pour_one:" + c.act.note) : null;
+        if (dil) c.count2++; else c.count++;
+        string bottle = dil ? c.act.with.Substring(c.act.with.LastIndexOf('_') + 1) : c.act.note;
+        var e = room != null ? room.Fx("r:pour_one:" + bottle) : null;      // switching bottles puts the other one back first
         if (e != null) yield return e;
         // 2026-11-30 (user: "약병 따르는 거 자체가 이해가 힘듦 어케 해야할지 직관적이지 못함"): he counts the marks
-        // under his breath (whether the count is right is still not said), and after the first mark the bottle that ends
-        // it begins to glow softly, with a thought the first time
-        flow.Caption(CountWord(c.count), 1.3f);
-        if (c.count == 1)
+        // under his breath, and after the first mark the next bottle begins to glow softly, with a thought the first time.
+        // 2026-12-01: stock first, then the 세정액 (the stock bottle goes back by itself), then the storage bottle.
+        bool two = !Empty(c.act.with);
+        flow.Caption(two ? (dil ? "세정액 " : "원액 ") + CountWord(dil ? c.count2 : c.count) : CountWord(c.count), 1.3f);
+        if (!dil && c.count == 1)
+        {
+            flow.GlowOn(two ? c.act.with : c.act.to, new Color(1f, 0.82f, 0.55f), 30f, 6f);
+            if (!pourHintSaid) { pourHintSaid = true; StartCoroutine(Play(GroupOf(c.step, "pour_first"))); }
+        }
+        if (dil && c.count2 == 1)
         {
             flow.GlowOn(c.act.to, new Color(1f, 0.82f, 0.55f), 30f, 6f);
-            if (!pourHintSaid) { pourHintSaid = true; StartCoroutine(Play(GroupOf(c.step, "pour_first"))); }
+            if (!dilHintSaid) { dilHintSaid = true; StartCoroutine(Play(GroupOf(c.step, "dil_first"))); }
         }
         c.pouring = false;
     }
-    bool pourHintSaid;
+    bool pourHintSaid, dilHintSaid;
     static readonly string[] Counts = { "한 칸", "두 칸", "세 칸", "네 칸", "다섯 칸", "여섯 칸", "일곱 칸", "여덟 칸", "아홉 칸", "열 칸" };
     static string CountWord(int n) => n >= 1 && n <= Counts.Length ? Counts[n - 1] : n + " 칸";
     IEnumerator PourEnd(Ctx c)
     {
         c.pouring = true;
+        if (!Empty(c.act.with))
+        {
+            // 2026-12-01 (user: "비율 실패하면 다시"): the 세정액 must be `dil` marks for every stock mark. Right: into
+            // the storage bottle. Wrong: down the sink, a thought, and the same chemical again from the start.
+            bool ok = c.count2 == Mathf.RoundToInt(c.count * c.act.dil);
+            Debug.Log($"Flow3: mixed bottle {c.act.note}: stock {c.count}, 세정액 {c.count2} (1:{c.act.dil})" + (ok ? "" : " -> wrong, again"));
+            var fx = room != null ? room.Fx(ok ? "r:pour_done:" + c.act.note : "r:pour_fail") : null;
+            if (fx != null) yield return fx;
+            if (!ok)
+            {
+                c.count = 0; c.count2 = 0;
+                yield return Play(GroupOf(c.step, "ratio_wrong"));
+                c.pouring = false;
+                yield break;
+            }
+            c.pouring = false;
+            c.done = true;
+            yield break;
+        }
         int need = Mathf.RoundToInt(c.act.arg), over = c.count - need;
         if (c.act.note == "0") over = c.count - 6;                      // developer: water is twice the stock whatever the count; only an overfull cylinder is strong
         var e = room != null ? room.Fx("r:pour_done:" + c.act.note) : null;
@@ -1246,9 +1282,16 @@ public class Flow3 : MonoBehaviour
         var how = c.act.how;
         if (how != "wind" && how != "crank" && how != "focus") return;
         if (holding || mistakeBusy || insp.Current != null || Mathf.Abs(PlayInput.Scroll) < 0.01f) return;
-        if (insp.Aimed == null || insp.Aimed.id != TargetOf(c.act)) return;
+        // 2026-12-01 (user: "처음 필름 감을 때 휠 돌리다가 안 됨. 카메라 한 번 돌렸다 해야 됨"): with the framing held on
+        // the tank the screen's centre lands on the open reel inside, which is not part of the tank's click box, so the
+        // aim was nothing until the mouse moved the eye. An act that frames its thing takes the wheel without the aim.
+        bool onIt = insp.Aimed != null && insp.Aimed.id == TargetOf(c.act);
+        if (!onIt && (Empty(c.act.view) || !shotOn)) return;
         BeginGesture(c);
     }
+    // 2026-12-01 (user: "우클릭 누르면 확대 풀리는데 풀리면 안 되는 상황, 릴 돌리는 상황"): while the hands are on a
+    // thing (a turn, a held moment) the right button does not step back from the view
+    public bool HandsBusy => running && (holding || mistakeBusy || (Top != null && Top.act != null && !Top.done && (Top.gesture != null || Top.act.how == "wind" || Top.act.how == "crank" || Top.act.how == "focus" || Top.act.how == "rock")));
 
     // the red rig switched on for the one frame the after-image camera needs (the room itself stays dark)
     void LitForAfterImage(bool on)
@@ -1273,12 +1316,10 @@ public class Flow3 : MonoBehaviour
                 {
                     // e-01 시안 3: at each notch the after-image comes back for a moment (the reel and the tank where
                     // they are now), weaker each time; a kink and it is gone
-                    if (ev == "tick")
-                    {
-                        float n = c.gesture.Progress;
-                        if (n < 0.55f) { ghost.KeepAfterImage(() => LitForAfterImage(true), () => LitForAfterImage(false)); ghost.AfterAlpha = Mathf.Lerp(0.38f, 0.18f, n / 0.55f); ghost.AfterWant = 0f; ghost.AfterFade = 0.3f; }
-                    }
-                    else if (ev == "kink") { ghost.AfterAlpha = 0f; ghost.AfterWant = 0f; }
+                    // 2026-12-01 (user: "감을 때 보라색 무언가가 화면을 가림. 이상함"): the after-image camera saw the room
+                    // from the head, not from the framing, and in the build its picture came out purple over the whole
+                    // screen. The after-image is gone; the dark stays dark.
+                    if (ev == "kink") { ghost.AfterAlpha = 0f; ghost.AfterWant = 0f; }
                 }
                 StartCoroutine(Play(GroupOf(c.step, "ev_" + ev)));
             }
@@ -1295,7 +1336,7 @@ public class Flow3 : MonoBehaviour
         if (holding || (menu != null && menu.Paused) || insp.Current != null) { c.began += Time.deltaTime; return; }
         float t = Time.time - c.began;
         // counting: once something is poured the stuck hand is shown the bottle that ends it
-        string glowAt = c.act.how == "count" && c.count > 0 && !Empty(c.act.to) ? c.act.to : TargetOf(c.act);
+        string glowAt = c.act.how == "count" && !Empty(c.act.with) ? CountNext(c) : c.act.how == "count" && c.count > 0 && !Empty(c.act.to) ? c.act.to : TargetOf(c.act);
         if (c.nudge == 0 && t > NudgeGlowAt) { c.nudge = 1; flow.GlowOn(glowAt, new Color(1f, 0.72f, 0.42f), 40f, 8f); }
         if (c.nudge == 1 && t > NudgeThoughtAt)
         {

@@ -446,6 +446,7 @@ public class Room3 : MonoBehaviour
             case "pour_stock": return PourStock(n);
             case "pour_one": return PourOneMark(n);
             case "pour_done": return PourDone(n);
+            case "pour_fail": return PourFail();
             case "store": return Store(n);
             case "reel_in": return ReelIn();
             case "tank_pour": return TankPour(n);
@@ -731,11 +732,14 @@ public class Room3 : MonoBehaviour
     }
 
     // ---- d-02: stock bottle -> cylinder -> storage bottle
-    static readonly float[] StockMarks = { 7f, 1f, 4f };       // of 20: water two to one / one in twenty / one in five
+    // 2026-12-01 (user: "약품 20칸 넣는 건 너무 많음, 물 아니라 세정액, 칸 방식으로 통일"): the cylinder holds six marks;
+    // every chemical is stock marks + 세정액 marks (developer 1+2, stop 1+4, fix 1+3)
+    public const float CylCap = 6f;
+    static readonly float[] StockMarks = { 1f, 1f, 1f };
     void Level(float marks)
     {
         var l = T("P11_graduate__liquid"); if (l == null) return;
-        var s = rest[l].s; l.localScale = new Vector3(s.x, Mathf.Max(0.002f, marks / 20f), s.z);
+        var s = rest[l].s; l.localScale = new Vector3(s.x, Mathf.Max(0.002f, marks / CylCap), s.z);
     }
     float levelNow;
     // a vessel lifted from its place, tipped over `target`'s mouth and put back; `during` gets 0..1 while it pours
@@ -797,6 +801,7 @@ public class Room3 : MonoBehaviour
     {
         var v = T("P08_chem_bottle_" + i); if (v == null) yield break;
         Vector3 mouth = Mouth("P11_graduate");
+        if (pourHeld >= 0 && pourHeld != i) yield return ReturnHeld();     // the stock goes back to its place before the 세정액
         if (pourHeld != i)
         {
             pourHeld = i; pourHome = v.position; pourHr = v.rotation;
@@ -823,14 +828,15 @@ public class Room3 : MonoBehaviour
         yield return Tw(0.1f, k => { v.rotation = Quaternion.Slerp(pourWait, pourTip, k); v.position = Vector3.Lerp(pourOverWait, pourOver, k); });
         Sfx.Play("pour", 0.3f);
         Stream(pourMouth, Surface("P11_graduate", mouth), 0.28f);
-        float from = levelNow, to = Mathf.Min(20f, levelNow + 1f);
+        float from = levelNow, to = Mathf.Min(CylCap, levelNow + 1f);
         yield return Tw(0.28f, k => { levelNow = Mathf.Lerp(from, to, k); Level(levelNow); });
         yield return Tw(0.1f, k => { v.rotation = Quaternion.Slerp(pourTip, pourWait, k); v.position = Vector3.Lerp(pourOver, pourOverWait, k); });
     }
-    IEnumerator PourDone(int i)
+    // the bottle in the hand goes back to its place and is capped
+    IEnumerator ReturnHeld()
     {
-        var v = T("P08_chem_bottle_" + i);
-        if (v != null && pourHeld == i)
+        var v = pourHeld >= 0 ? T("P08_chem_bottle_" + pourHeld) : null;
+        if (v != null)
         {
             Vector3 lift = Vector3.Lerp(pourHome, pourOverWait, 0.5f) + Vector3.up * 0.12f, p0 = v.position; Quaternion r0 = v.rotation;
             yield return Tw(0.3f, k => { v.position = Vector3.Lerp(p0, lift, k); v.rotation = Quaternion.Slerp(r0, pourHr, k); });
@@ -844,13 +850,20 @@ public class Room3 : MonoBehaviour
             }
         }
         pourHeld = -1;
-        float stock = levelNow, top = i == 0 ? Mathf.Min(20f, stock * 3f) : 20f;
-        if (top > stock + 0.01f)
-        {
-            Sfx.Play("pour", 0.35f);
-            yield return Tw(0.9f, k => { levelNow = Mathf.Lerp(stock, top, k); Level(levelNow); });
-        }
+    }
+    // the marks were right: the bottle goes back and the cylinder is emptied into the storage bottle (no water: the
+    // 세정액 was counted in by hand)
+    IEnumerator PourDone(int i)
+    {
+        yield return ReturnHeld();
         yield return Empty("N15_storage_bottle_" + i);
+    }
+    // the marks were wrong: the bottle goes back and the cylinder goes down the sink, to begin again
+    IEnumerator PourFail()
+    {
+        yield return ReturnHeld();
+        yield return new WaitForSeconds(0.3f);
+        yield return Empty(null);
     }
 
     Vector3 Mouth(string node) { var t = T(node); if (t == null) return Vector3.zero; var b = BoundsOf(t); return new Vector3(b.center.x, b.max.y, b.center.z); }
@@ -881,12 +894,12 @@ public class Room3 : MonoBehaviour
     {
         var t = T(node); if (t == null) return mouth - Vector3.up * 0.05f;
         var b = BoundsOf(t);
-        return new Vector3(mouth.x, Mathf.Lerp(b.min.y + 0.01f, b.max.y - 0.01f, Mathf.Clamp01(levelNow / 20f)), mouth.z);
+        return new Vector3(mouth.x, Mathf.Lerp(b.min.y + 0.01f, b.max.y - 0.01f, Mathf.Clamp01(levelNow / CylCap)), mouth.z);
     }
     IEnumerator PourStock(int i)
     {
         var bottle = T("P08_chem_bottle_" + i); if (bottle == null) yield break;
-        float from = levelNow, to = i < 3 ? StockMarks[i] : 6f;
+        float from = levelNow, to = i < 3 ? StockMarks[i] : CylCap;
         yield return Pour(bottle, T("P08_chem_bottle_" + i + "__cap"), Mouth("P11_graduate"), 0.19f, 0.9f, k => { levelNow = Mathf.Lerp(from, to, k); Level(levelNow); });
         if (i >= 3)       // the wrong bottle: it goes down the sink
         {
@@ -896,7 +909,7 @@ public class Room3 : MonoBehaviour
         }
         // water up to the top mark
         Sfx.Play("pour", 0.35f);
-        yield return Tw(1.0f, k => { levelNow = Mathf.Lerp(to, 20f, k); Level(levelNow); });
+        yield return Tw(1.0f, k => { levelNow = Mathf.Lerp(to, CylCap, k); Level(levelNow); });
     }
     // the cylinder emptied into a storage bottle (or, node == null, into the sink)
     IEnumerator Empty(string intoNode)

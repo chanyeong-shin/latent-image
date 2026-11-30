@@ -683,7 +683,7 @@ def verify():
         if KEYS.get(k) != v: bad += 1; out.append(f"- steps3.json이 정한 글과 다름: `{k}` {KEYS.get(k)!r}")
     used = {k for m in MANIFEST for k, _, _ in m["texts"]}
     papers = json.load(open(STEPS, encoding="utf-8"))["papers"]
-    miss = [(l["key"], l["t"]) for p in papers for l in p["lines"] if l["key"] not in used]
+    miss = [(l["key"], l["t"]) for p in papers for l in p.get("lines", []) if l["key"] not in used]
     # 순서표는 d-02 쪽 key로도 같은 글이어야 한다
     head = [f"- 그림에 넣은 글 {n}줄을 `steps3.json`의 같은 key 글과 글자 단위로 대조: 다른 것 {bad}건.",
             f"- `papers`에 있는데 그림에 없는 줄: {len(miss)}건" + ("" if not miss else " → " + ", ".join(f"`{k}` {t}" for k, t in miss)),
