@@ -430,7 +430,7 @@ public class Flow3 : MonoBehaviour
     bool radioOn, hushed, timerOn, fanJustFixed; float fanLoopAt = -1f;
     public static float TitleMusicVol = 0.45f, RoomAmbVol = 0.3f, AfterKeepAlpha = 0.6f;
     float momQuietUntil, momGrayUntil;
-    public static float MomGraySat = -100f, MomGrayVig = 0.6f, MomGrayEv = -0.25f;
+    public static float MomGraySat = -100f, MomGrayVig = 0.5f, MomGrayEv = 0.15f;      // i-01 점검: 어둡게 한 방 + 흑백이 겹쳐 사진이 안 보였다 -> 밝기는 내리지 않는다
 
     // 2026-11-30 대조(차이_목록 G1·G2): the 시안 red room is dark with only the work surface glowing red and the walls
     // and corners falling to black (mean R 45~65 against the game's 90~117); its amber is a hazy sepia-khaki with dark
@@ -1270,7 +1270,7 @@ public class Flow3 : MonoBehaviour
                 tp += new Vector3(Mathf.PerlinNoise(tt * 0.8f, 9.1f) - 0.5f, Mathf.PerlinNoise(7.3f, tt * 0.8f) - 0.5f, 0f) * 0.006f * swayK;
             }
             float k = 1f - Mathf.Exp(-Time.deltaTime / CamLag);
-            camP = Vector3.Lerp(camP, tp, k); camR = Quaternion.Slerp(camR, tr, k);
+            camP = Vector3.Lerp(camP, tp, k); camR = swayK > 0.01f ? Quaternion.Slerp(camR, tr, k) : Turn(camR, tr, k);
             cam.SetPositionAndRotation(camP, camR);
             if (shotRelease && (camP - tp).sqrMagnitude < 1e-6f && Quaternion.Angle(camR, tr) < 0.15f)
             {
@@ -1318,11 +1318,19 @@ public class Flow3 : MonoBehaviour
         {
             if (gen != shotGen) yield break;
             float e = Mathf.SmoothStep(0, 1, t);
-            shotP = Vector3.Lerp(p0, p1, e); shotR = Quaternion.Slerp(r0, r1, e); cam.fieldOfView = Mathf.Lerp(f0, fov, e);
+            shotP = Vector3.Lerp(p0, p1, e); shotR = Turn(r0, r1, e); cam.fieldOfView = Mathf.Lerp(f0, fov, e);
             yield return null;
         }
         if (gen != shotGen) yield break;
         shotP = p1; shotR = r1; cam.fieldOfView = fov;
+    }
+    // 점검(2026-11-30, b-03): a straight slerp between two views tilts the horizon on the way (the lamp over the door
+    // was seen leaning 30 degrees). The gaze turns and the up-vector turns, each on its own: level ends stay level between
+    static Quaternion Turn(Quaternion a, Quaternion b, float e)
+    {
+        Vector3 f = Vector3.Slerp(a * Vector3.forward, b * Vector3.forward, e), u = Vector3.Slerp(a * Vector3.up, b * Vector3.up, e);
+        if (Mathf.Abs(Vector3.Dot(f.normalized, Vector3.up)) < 0.985f && Mathf.Abs((a * Vector3.up).y) > 0.5f && Mathf.Abs((b * Vector3.up).y) > 0.5f) u = Vector3.up;
+        return Vector3.Cross(f, u).sqrMagnitude < 1e-5f ? Quaternion.Slerp(a, b, e) : Quaternion.LookRotation(f, u);
     }
     public static float MoveBase = 0.5f, MovePerMetre = 0.45f, MovePer90 = 0.6f;
     static float MoveTime(Vector3 p0, Quaternion r0, Vector3 p1, Quaternion r1) =>
@@ -1338,7 +1346,7 @@ public class Flow3 : MonoBehaviour
             if (gen != shotGen) yield break;
             float e = Mathf.SmoothStep(0, 1, t);
             shotP = Vector3.Lerp(p0, walker.transform.TransformPoint(walker.HeadRestLocal), e);
-            shotR = Quaternion.Slerp(r0, walker.transform.rotation * walker.HeadRestLocalRot, e);
+            shotR = Turn(r0, walker.transform.rotation * walker.HeadRestLocalRot, e);
             cam.fieldOfView = Mathf.Lerp(f0, baseFov, e);
             yield return null;
         }

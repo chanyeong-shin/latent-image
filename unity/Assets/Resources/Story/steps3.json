@@ -314,7 +314,7 @@
             { "k": "sound", "t": "[철컥]", "key": "e-01-r3-lid", "sfx": "tank_lid_lock", "vol": 0.5, "w": 1.4, "sec": 1.5 },
             { "k": "thought", "t": "뚜껑이 잠겼다. 이제 불을 켜도 된다.", "key": "e-01-r3-th3", "w": 0.8 }
           ] },
-        { "how": "click", "target": "F14_safelight", "fx": "after_off,lights_on",
+        { "how": "click", "target": "P12_dev_tank", "hold": true, "view": "1.75/1.55/-0.88:2.13/0.92/-0.88:34:0.9", "fx": "after_off,lights_on",
           "after": [
             { "k": "sound", "t": "[딸깍]", "key": "e-01-r3-off", "sfx": "switch_click", "vol": 0.5, "sec": 1.2 },
             { "k": "mono", "t": "엄마는 이걸 눈 감고도 했었지.", "key": "e-01-r3-m", "w": 1.2 }
@@ -566,7 +566,7 @@
           "after": [
             { "k": "fx", "fx": "shot:0/1.62/-2.0:0/1.869/-0.6:13.5:1.2", "has": "printed3", "w": 0.5 },
             { "k": "fx", "fx": "shot:0/1.62/-1.6:0/1.866/-0.6:11.7:1.2", "lacks": "printed3", "w": 0.5 },
-            { "k": "fx", "fx": "dim:0.62:0.5", "w": 1.3 },
+            { "k": "fx", "fx": "dim:0.85:0.5", "w": 1.3 },
             { "k": "fx", "fx": "cut:B3/cut1_blur:9:58:60:0.7:0.85:i01", "has": "printed3", "below": 3, "w": 0.6 },
             { "k": "mom", "t": "다 마르면 불 켜도 돼. 그때는 봐도 괜찮아.", "key": "i-01-r1-mom1", "below": 3, "w": 1.2, "sec": 3.4 },
             { "k": "fx", "fx": "cut:B3/cut1_blur:17:92:0.5:0.5:0.1", "min": 3, "w": 0.6 },
