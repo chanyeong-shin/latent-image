@@ -651,6 +651,8 @@ public class Room3 : MonoBehaviour
 
     // ---- c-02 / c-03: the camera in the hand
     bool held; Light handLight;
+    // the thing is in his hands now (its click box is off while held: Flow3 lets a press or the wheel act on it)
+    public bool Holds(string id) => held && id == "P18_film_camera";
     Transform Cam => T("P18_film_camera");
     IEnumerator HoldTo(Vector3 lp, Quaternion lr, float sec)
     {
@@ -696,6 +698,7 @@ public class Room3 : MonoBehaviour
     IEnumerator CrankBegin()
     {
         // from above and a little behind: the rewind crank at the top left, its arm unfolded
+        readExtra = null;        // 2026-12-01: the camera now stays in the hands from c-02; the tag was being read
         yield return HoldTo(HoldCrank, Quaternion.Euler(-58f, 0f, 0f), 0.6f);
         var arm = T("P18_film_camera__rewind_crank__arm");
         if (arm != null) { var r0 = rest[arm].r; yield return Tw(0.2f, k => arm.localRotation = r0 * Quaternion.Euler(0f, 0f, 180f * k)); }

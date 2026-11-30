@@ -420,6 +420,13 @@ public class Flow3Play : MonoBehaviour
             yield return new WaitForSeconds(0.8f);
             if (F == null || !F.Running || F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow + "/" + F.CountNow != sig) continue;
             string how = F.WaitHow;
+            // 2026-12-01: the camera stays in the hands from c-02 (its click box is off): press where the eye is
+            var r3 = FindAnyObjectByType<Room3>();
+            if (how != "click" && how != "count" && r3 != null && r3.Holds(tgt))
+            {
+                PlayInput.Press(0); yield return null; yield return null;
+                if (F.GestureOn) { Note("held", "pressed on the held " + tgt); yield return Gesture(how); yield return new WaitForSeconds(1.0f); continue; }
+            }
             yield return Click(tgt, true);
             lastShot = Time.time;
             if (!clicked)

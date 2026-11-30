@@ -1281,16 +1281,30 @@ public class Flow3 : MonoBehaviour
     {
         var how = c.act.how;
         if (how != "wind" && how != "crank" && how != "focus") return;
-        if (holding || mistakeBusy || insp.Current != null || Mathf.Abs(PlayInput.Scroll) < 0.01f) return;
+        if (holding || mistakeBusy || insp.Current != null) return;
+        // 2026-12-01 (user: "카메라 찾아서 들었는데 왜 내려짐?"): the camera stays in the hands after its back is read
+        // (c-02); its click box is off while held, so a press or the wheel starts the rewind on it
+        if (room != null && room.Holds(TargetOf(c.act)) && (Mathf.Abs(PlayInput.Scroll) > 0.01f || PlayInput.GetMouseButtonDown(0))) { BeginGesture(c); GestureTick(c); return; }
+        if (Mathf.Abs(PlayInput.Scroll) < 0.01f) return;
         // 2026-12-01 (user: "처음 필름 감을 때 휠 돌리다가 안 됨. 카메라 한 번 돌렸다 해야 됨"): with the framing held on
         // the tank the screen's centre lands on the open reel inside, which is not part of the tank's click box, so the
         // aim was nothing until the mouse moved the eye. An act that frames its thing takes the wheel without the aim.
         bool onIt = insp.Aimed != null && insp.Aimed.id == TargetOf(c.act);
         if (!onIt && (Empty(c.act.view) || !shotOn)) return;
         BeginGesture(c);
+        GestureTick(c);          // the notch that started it counts too
     }
     // 2026-12-01 (user: "우클릭 누르면 확대 풀리는데 풀리면 안 되는 상황, 릴 돌리는 상황"): while the hands are on a
     // thing (a turn, a held moment) the right button does not step back from the view
+    // 2026-12-01 (user: "필름 감는 거 아직도 이상함. 어케 해야 하는 거지?"): in the dark nothing showed how far the
+    // film had gone; the objective line counts the notches while the film winds
+    string WindProgress()
+    {
+        var c = Top;
+        if (c == null || c.act == null || c.done || c.act.how != "wind" || objective == null) return "";
+        int need = Mathf.Max(1, Mathf.RoundToInt(c.act.arg)), n = c.gesture != null ? Mathf.RoundToInt(c.gesture.Progress * need) : 0;
+        return n > 0 ? $"  ({n}/{need})" : "";
+    }
     public bool HandsBusy => running && (holding || mistakeBusy || (Top != null && Top.act != null && !Top.done && (Top.gesture != null || Top.act.how == "wind" || Top.act.how == "crank" || Top.act.how == "focus" || Top.act.how == "rock")));
 
     // the red rig switched on for the one frame the after-image camera needs (the room itself stays dark)
@@ -1355,7 +1369,7 @@ public class Flow3 : MonoBehaviour
     {
         Loops();
         if (!running) return;
-        flow.Objective3 = objectiveOff || inEnding ? null : objective;
+        flow.Objective3 = objectiveOff || inEnding ? null : objective + WindProgress();
         if (!inEnding && Has("fan_tripped"))
             AddIntox(Has("fan_fixed") ? -FallPerSecond * lateFixFactor * Time.deltaTime : RisePerSecond * Time.deltaTime);
         // k-01: each stage says itself once, the first time it is reached
@@ -1462,9 +1476,25 @@ public class Flow3 : MonoBehaviour
         if (p.Length < 2) return;
         if (insp.Current != null) insp.ForceExit();
         Vector3 pos = Vec(p[0]), look = Vec(p[1]);
+        if (TraceShots) Debug.Log($"Flow3 SHOT_TO t={Time.time:0.00} step={TopKey} from={(shotOn ? shotP : cam.transform.position)} head={!shotOn || shotLeaving || shotRelease} to={pos} arg={arg}");
         float fov = p.Length > 2 ? Num(p[2], baseFov) : baseFov, sec = p.Length > 3 ? Num(p[3], 1f) : 1f;
         Vector3 up = p.Length > 4 ? Vec(p[4]) : Vector3.up;
         bool fromHead = !shotOn || shotLeaving || shotRelease;
+        // 2026-12-01 (user: "연출 전에 카메라 약간 뒤로 갔다가 연출 진행됨"): the framings were set from about a metre off;
+        // a player standing closer saw the camera back away first. From the head the camera now never goes farther from
+        // the thing than the eye already is: same side, nearer, and the lens a little wider so the framing holds.
+        if (fromHead && sec > 0.01f && p.Length <= 4)
+        {
+            Vector3 eye0 = cam.transform.position;
+            float dNow = Vector3.Distance(eye0, look), dShot = Vector3.Distance(pos, look);
+            if (dNow + 0.03f < dShot && dNow > 0.25f && Vector3.Angle(eye0 - look, pos - look) < 75f)
+            {
+                float fov0 = p.Length > 2 ? Num(p[2], baseFov) : baseFov; if (fov0 <= 0f) fov0 = baseFov;
+                float wide = 2f * Mathf.Atan(Mathf.Tan(fov0 * 0.5f * Mathf.Deg2Rad) * dShot / dNow) * Mathf.Rad2Deg;
+                pos = look + (pos - look).normalized * dNow;
+                fov = Mathf.Min(Mathf.Max(fov0, baseFov), wide);
+            }
+        }
         shotOn = true; shotLeaving = false; freeFor = 0f;
         var rot = Quaternion.LookRotation(look - pos, up);
         shotLook = look; shotLookSet = true;
@@ -1491,6 +1521,7 @@ public class Flow3 : MonoBehaviour
         StartCoroutine(ShotTween(pos, rot, fov, sec, ++shotGen, fromHead || level ? look : (Vector3?)null, level ? look : (Vector3?)null));
     }
     public static float ShotCutDist = 2.6f, ShotRoundDeg = 100f;
+    public static bool TraceShots;      // dev: log every framed shot and every return to the head
     Vector3 shotLook; bool shotLookSet;
     // anything solid between two points (the click boxes of the Hotspot layer and triggers do not count)
     static bool Blocked(Vector3 a, Vector3 b)
@@ -1582,6 +1613,7 @@ public class Flow3 : MonoBehaviour
     {
         // 2026-11-30: coming back, the head faces what the framing showed (it had snapped back to wherever it looked
         // before the moment began, often the other way)
+        if (TraceShots) Debug.Log($"Flow3 SHOT_OFF t={Time.time:0.00} step={TopKey} from={shotP}");
         bool holdLook = shotLookSet && insp.Current == null && !inEnding; Vector3 backLook = shotLook;
         if (holdLook) walker.PlaceAndLook(walker.transform.position, shotLook);
         shotLookSet = false;
@@ -2016,11 +2048,14 @@ public class WindGesture : IFlowGesture
         sinceNotch += dt;
         // 2026-11-30 (user: "뭘 감는 액션은 스크롤로도"): the wheel winds too, one notch of film per wheel notch; a wheel
         // spun faster than the film can take only loses the extra notches (it does not kink: a wheel flick is quick by nature)
+        // 2026-12-01 (user: "필름 감는 거 아직도 이상함"): a notch closer than 0.22 s to the last was thrown away, so a
+        // natural spin lost most of its notches and the reel seemed not to answer. Every wheel notch now counts (kept
+        // over to the next frames when several come at once); only the drag can still kink.
         float sc = Mathf.Abs(PlayInput.Scroll);
-        if (sc > 0.01f)
+        if (sc > 0.01f || wheel >= 1f)
         {
-            wheel = Mathf.Min(1f, wheel + sc);
-            if (wheel >= 1f && sinceNotch >= MinInterval) { wheel = 0f; sinceNotch = 0f; count++; return "tick"; }
+            wheel = Mathf.Min(4f, wheel + sc);
+            if (wheel >= 0.99f && sinceNotch >= 0.08f) { wheel -= 1f; if (wheel < 0f) wheel = 0f; sinceNotch = 0f; count++; return "tick"; }
             return null;
         }
         if (!held || Mathf.Abs(dx) < 0.02f) return null;
