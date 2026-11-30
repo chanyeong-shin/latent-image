@@ -81,7 +81,7 @@ def text_mask(size, lines, W):
             x += cw + track
     return m
 
-def compose(bg, lines, seed, crack=1.0, ink=(236, 232, 224), shadow=0.75, glow=None, rules=None):
+def compose(bg, lines, seed, crack=1.0, ink=(236, 232, 224), shadow=0.75, glow=None, rules=None, keep_layer=None):
     W, H = bg.size
     m = Image.new("L", bg.size, 0); a = Image.new("L", bg.size, 0)
     for i, ln in enumerate(lines):
@@ -101,6 +101,11 @@ def compose(bg, lines, seed, crack=1.0, ink=(236, 232, 224), shadow=0.75, glow=N
         out.alpha_composite(Image.merge("RGBA", (Image.new("L", bg.size, glow[0]), Image.new("L", bg.size, glow[1]), Image.new("L", bg.size, glow[2]), g)))
     col = Image.new("RGBA", bg.size, ink + (255,)); col.putalpha(a)
     out.alpha_composite(col)
+    if keep_layer is not None:   # the words and their shadow alone, for the game (drawn over the live title view)
+        layer = Image.new("RGBA", bg.size, (0, 0, 0, 0))
+        layer.alpha_composite(Image.merge("RGBA", (*[Image.new("L", bg.size, 0)] * 3, sh)))
+        layer.alpha_composite(col)
+        keep_layer.append(layer)
     return out.convert("RGB")
 
 def main():
@@ -127,4 +132,26 @@ def main():
     compose(bg, variants["1_blackhan_jamsang"], seed=17, glow=(190, 30, 20, 0.55)).save(os.path.join(HERE, "mock_6_blackhan_redglow.png"))
     print("ok", W, H)
 
-main()
+def round2(bg_path_out):
+    """2026-11-30 user picked 2 (참고 그림 배치): '기억 옆 줄 이상함, 글자 전체 보기 좋게 내려 봐(지금 너무 위)'.
+    No rules; the block sits in the middle of the dark room above the menu (menu starts at 57 % of the height)."""
+    bg = background(); W, H = bg.size; S = SCALE
+    dy = 40
+    lines = [("잠상", font(BLACK, 28 * S), (34 + dy) * S, 18 * S, 0.3),
+             ("닫힌 방의", font(BLACK, 92 * S), (70 + dy) * S, 4 * S),
+             ("기억", font(BLACK, 118 * S), (162 + dy) * S, 8 * S)]
+    keep = []
+    compose(bg, lines, seed=12, keep_layer=keep).save(os.path.join(HERE, bg_path_out))
+    layer = keep[0]; box = layer.getbbox()
+    pad = 24; box = (max(0, box[0] - pad), max(0, box[1] - pad), min(W, box[2] + pad), min(H, box[3] + pad))
+    block = layer.crop(box)
+    out = os.path.join(HERE, "..", "..", "..", "unity", "Assets", "Resources", "UI", "title_block.png")
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    block.save(out)
+    # where it sits on the screen, as fractions of the screen (the game places it the same way at any size)
+    print("block", box, "cx %.4f top %.4f h %.4f" % ((box[0] + box[2]) / 2 / W, box[1] / H, (box[3] - box[1]) / H))
+
+if len(sys.argv) > 3 and sys.argv[3] == "round2":
+    round2("mock_2b_blackhan_lower.png")
+else:
+    main()

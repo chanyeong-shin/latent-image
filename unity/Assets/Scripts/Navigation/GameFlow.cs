@@ -1777,14 +1777,28 @@ public class GameFlow : MonoBehaviour
                     var t2 = new GUIStyle(mid) { fontSize = (int)(H / 34) };
                     float a1 = Mathf.Clamp01((tt - 3.6f) / 2.0f), a2 = Mathf.Clamp01((tt - 4.4f) / 1.2f);
                     if (starting3) { a1 *= 1f - fadeBlack; a2 *= 1f - fadeBlack; }
-                    float ty = UseFlow3 ? H * 0.205f : H * 0.29f, sy = UseFlow3 ? H * 0.365f : H * 0.445f;     // 시안: title at 27 %, sub-title at 39 %
-                    GUI.color = new Color(0, 0, 0, 0.55f * a1);
-                    GUI.Label(new Rect(3, ty + 3, W, H * 0.13f), "잠   상", t1);
-                    GUI.color = new Color(0.91f, 0.886f, 0.84f, a1);
-                    GUI.Label(new Rect(0, ty, W, H * 0.13f), "잠   상", t1);
-                    GUI.color = new Color(0.91f, 0.886f, 0.84f, 0.8f * a2);
-                    GUI.Label(new Rect(0, sy, W, H * 0.05f), "닫 힌  방 의  기 억", t2);
-                    GUI.color = Color.white;
+                    // 2026-11-30 (user picked 시안 2 of assets/concept/title_font_2026-11-30, the teammate's title look:
+                    // thick 검은고딕 letters, cracked white): 잠상 small on top, '닫힌 방의 / 기억' large, lower than the
+                    // 시안 ("너무 위에 있음"), no rules beside 기억. One picture with its shadow (title_block.png).
+                    if (titleBlock == null) titleBlock = Resources.Load<Texture2D>("UI/title_block");
+                    if (titleBlock != null)
+                    {
+                        float bh = H * TitleBlockH, bw = bh * titleBlock.width / titleBlock.height;
+                        GUI.color = new Color(1f, 1f, 1f, a1);
+                        GUI.DrawTexture(new Rect((W - bw) / 2f, H * TitleBlockTop, bw, bh), titleBlock);
+                        GUI.color = Color.white;
+                    }
+                    else
+                    {
+                        float ty = UseFlow3 ? H * 0.205f : H * 0.29f, sy = UseFlow3 ? H * 0.365f : H * 0.445f;     // 시안: title at 27 %, sub-title at 39 %
+                        GUI.color = new Color(0, 0, 0, 0.55f * a1);
+                        GUI.Label(new Rect(3, ty + 3, W, H * 0.13f), "잠   상", t1);
+                        GUI.color = new Color(0.91f, 0.886f, 0.84f, a1);
+                        GUI.Label(new Rect(0, ty, W, H * 0.13f), "잠   상", t1);
+                        GUI.color = new Color(0.91f, 0.886f, 0.84f, 0.8f * a2);
+                        GUI.Label(new Rect(0, sy, W, H * 0.05f), "닫 힌  방 의  기 억", t2);
+                        GUI.color = Color.white;
+                    }
                 }
             }
         }
@@ -1937,6 +1951,8 @@ public class GameFlow : MonoBehaviour
 
     // a horizontal band, solid in the middle and fading at both ends (subtitles)
     static Font penFont;
+    static Texture2D titleBlock;
+    public static float TitleBlockTop = 0.1f, TitleBlockH = 0.46f;
     static Texture2D subBand;
     static Texture2D BandTex()
     {

@@ -7,6 +7,7 @@ using UnityEngine.Rendering.HighDefinition;
 // Settings (mouse sensitivity, brightness, volume) are kept in PlayerPrefs.
 public class GameMenu : MonoBehaviour
 {
+    public static float MenuTop = 0.66f;      // the first title line's centre (was 0.58 before the title block)
     public GameFlow flow;
     public PlayerWalker walker;
     public InspectController insp;
@@ -119,7 +120,8 @@ public class GameMenu : MonoBehaviour
         bool t3 = GameFlow.UseFlow3;
         menuAlpha = flow.TitleMenuAlpha;
         if (menuAlpha <= 0.01f) return;
-        float step = t3 ? H * 0.08f : H * 0.065f, y0 = t3 ? H * 0.58f - step / 2f : H * 0.6f;
+        // 2026-11-30: the new title block (title_block.png) fills the upper half; the menu sits lower under it
+        float step = t3 ? H * 0.08f : H * 0.065f, y0 = t3 ? H * MenuTop - step / 2f : H * 0.6f;
         // over the light print of the title the white words need a soft dark ground (2026-11-24)
         if (flow.PrintAlpha > 0.01f) SoftUI.Shade(new Rect(W * 0.42f, y0 + step * 0.1f, W * 0.16f, step * (items.Count - 0.2f)), 0.55f * flow.PrintAlpha, H * 0.04f);
         for (int i = 0; i < items.Count; i++)
