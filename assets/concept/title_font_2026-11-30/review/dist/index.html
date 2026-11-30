@@ -1,0 +1,431 @@
+<title>잠상 타이틀 글꼴 시안</title>
+<style>
+:root{
+  --bg:#f6f4ef;--panel:#ffffff;--sheet:#faf8f4;--line:#dcd6ca;--fg:#1f1d1a;--dim:#5f594f;--faint:#8d8679;
+  --accent:#1f7a5c;--accent-bg:#e3f2ec;--accent-fg:#ffffff;
+  --warn:#9a6700;--warn-bg:#fff4d6;--ask:#b3261e;--ask-bg:#fdeceb;--chg-bg:#fff9e6;
+  --shadow:0 1px 2px rgba(0,0,0,.06);
+  --sans:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141312;--panel:#1d1b19;--sheet:#252220;--line:#3a3632;--fg:#ece7de;--dim:#b0a898;--faint:#7d7669;
+  --accent:#6fcfa8;--accent-bg:#17352b;--accent-fg:#0d1f18;
+  --warn:#f2cc60;--warn-bg:#33290f;--ask:#ff8a80;--ask-bg:#3a1a18;--chg-bg:#2b2616;
+  --shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#141312;--panel:#1d1b19;--sheet:#252220;--line:#3a3632;--fg:#ece7de;--dim:#b0a898;--faint:#7d7669;
+  --accent:#6fcfa8;--accent-bg:#17352b;--accent-fg:#0d1f18;
+  --warn:#f2cc60;--warn-bg:#33290f;--ask:#ff8a80;--ask-bg:#3a1a18;--chg-bg:#2b2616;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);overflow-x:hidden;word-break:keep-all;overflow-wrap:anywhere}
+button,select,textarea,input{font:inherit;color:inherit}
+button{font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:38px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+button.armed{border-color:var(--ask);color:var(--ask)}
+button:disabled{opacity:.6;cursor:default}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#meta{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--dim)}
+#status.dirty{color:var(--warn)}#status.ok{color:var(--accent)}#status.err{color:var(--ask)}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr)}
+aside{display:none}
+main{min-width:0;padding:18px 16px 40px}
+@media (min-width:960px){
+  .wrap{grid-template-columns:290px minmax(0,1fr)}
+  aside{display:block;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 84px);overflow:auto;padding:14px 4px 30px 16px}
+  main{padding:20px 24px 60px;max-width:880px}
+}
+.grp{font-size:12px;color:var(--faint);margin:14px 0 4px;font-weight:600}
+.grp:first-child{margin-top:0}
+a.it{display:flex;gap:8px;align-items:baseline;padding:7px 10px;border-radius:8px;color:var(--fg);text-decoration:none;font-size:14.5px;border:1px solid transparent}
+a.it:hover{border-color:var(--line)}
+a.it.cur{background:var(--accent-bg);border-color:var(--accent)}
+a.it .no{color:var(--faint);font-family:var(--mono);font-size:12px;flex:none;min-width:1.6em}
+a.it .tt{flex:1;min-width:0}
+a.it .mk{flex:none;font-size:13px;white-space:nowrap}
+.m-pick{color:var(--accent)}.m-redo{color:var(--warn)}.m-ask{color:var(--ask)}.m-none{color:var(--faint)}.m-note{color:var(--dim)}
+.ovlist a.it{background:var(--panel);border-color:var(--line);margin-bottom:6px;padding:10px 12px}
+.ovlist a.it .sm{display:block;font-size:12.5px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--dim);margin:8px 0 16px}
+.intro{color:var(--dim);margin:0 0 10px;white-space:pre-wrap}
+h2{font-size:21px;line-height:1.35;margin:0 0 4px}
+.sub{font-size:12.5px;color:var(--faint);margin:0 0 12px}
+h3{font-size:13.5px;color:var(--dim);font-weight:600;margin:20px 0 6px}
+.box{border-radius:8px;padding:12px 14px;margin:0 0 12px;border-left:4px solid var(--line);background:var(--panel)}
+.box.redo{border-color:var(--warn);background:var(--warn-bg)}
+.box.ask{border-color:var(--ask);background:var(--ask-bg)}
+.box b.h{display:block;margin-bottom:2px}
+.box.redo b.h{color:var(--warn)}.box.ask b.h{color:var(--ask)}
+.box .sm,.sm{font-size:13px;color:var(--dim)}
+.box img{display:block;width:100%;height:auto;margin-top:10px;border-radius:6px;cursor:zoom-in}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.opts button{text-align:left;white-space:normal}
+.opts button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+.text{margin:0 0 12px;white-space:pre-wrap}
+ul.rules{margin:0 0 12px;padding-left:20px;color:var(--dim);font-size:14.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.tabs button#bView{margin-left:auto;color:var(--dim);border-style:dashed}
+.tabs button{font-size:13.5px;padding:6px 10px;max-width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button.cur{background:var(--accent-bg);border-color:var(--accent)}
+.tabs button.ck::before{content:"\2713\00a0";color:var(--accent);font-weight:700}
+.tabs button.cm::after{content:"\00a0\270E";color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin:0 0 14px;overflow:hidden}
+.card.picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.chead .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sheet);border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.chead .badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+.chead h4{margin:0;font-size:16px;flex:1;min-width:150px}
+label.pick{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap;min-height:38px;background:var(--sheet)}
+label.pick input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.card.picked label.pick{background:var(--accent-bg);border-color:var(--accent)}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding:10px 12px 0}
+.imgs.one{grid-template-columns:1fr}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;background:var(--sheet)}
+figcaption{font-size:12.5px;color:var(--dim);margin-top:3px}
+.snippet{margin:10px 12px 0;border:1px dashed var(--line);border-radius:6px;padding:10px;overflow-x:auto;max-width:100%}
+.desc{padding:10px 12px 0;white-space:pre-wrap}
+.cbody{padding:0 12px 12px}
+textarea{width:100%;display:block;resize:vertical;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;line-height:1.5}
+textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+textarea.cmt{min-height:74px}textarea.acmt{min-height:58px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:8px 0;border-top:1px solid var(--line)}
+.ln:first-child{border-top:0}
+.ln textarea{align-self:start}
+.ln .lab{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--dim)}
+.ln .lab .k{padding:1px 8px;border-radius:999px;background:var(--sheet);border:1px solid var(--line)}
+.ln .lab .st{color:var(--warn);font-weight:600}
+.ln .acts{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ln .acts label{display:flex;gap:6px;align-items:center;font-size:13.5px;cursor:pointer;min-height:38px;white-space:nowrap}
+.ln .acts input{width:18px;height:18px;margin:0;accent-color:var(--ask)}
+.ln .acts button{font-size:12.5px;padding:4px 8px;min-height:30px}
+.ln .was,.ln .note{grid-column:1/-1;font-size:12.5px;color:var(--faint)}
+.ln.chg textarea{background:var(--chg-bg);border-color:var(--warn)}
+.ln.drop textarea{text-decoration:line-through;opacity:.55}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+.pager a{flex:0 1 48%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:var(--fg);text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.pager a.nx{text-align:right;margin-left:auto}
+.pager a:hover{border-color:var(--accent)}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+footer button{font-size:12.5px;min-height:32px;padding:4px 10px;color:var(--dim)}
+#zoom{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
+#zoom.on{display:flex}
+#zoom img{max-width:100%;max-height:100%;object-fit:contain}
+[hidden]{display:none!important}
+</style>
+<header>
+  <button id="bList" type="button" aria-label="list">&#9776;</button>
+  <h1 id="ttl"></h1>
+  <button id="bSave" type="button" class="primary"></button>
+  <div id="meta"><span id="count"></span><span id="status"></span></div>
+</header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<footer>
+  <button id="bExport" type="button" hidden></button>
+  <button id="bImport" type="button" hidden></button>
+  <button id="bResetLines" type="button"></button>
+  <button id="bResetAll" type="button"></button>
+  <input id="fImport" type="file" accept="application/json,.json" hidden>
+</footer>
+<div id="zoom"><img alt=""></div>
+<script>
+/* ---------- data (injected by scripts/build_page.py) ---------- */
+const DATA={"id": "jamsang-title-font", "title": "잠상 타이틀 글꼴 시안", "rev": 1, "intro": "팀원 타이틀 그림 느낌의 글꼴로 타이틀을 바꿔 보는 시안이에요. 바탕은 지금 게임 타이틀 화면이고, 글자만 바꿨어요.\n마음에 드는 것을 고르고(여러 개면 섞어 달라는 뜻), 고칠 점은 코멘트로 적어 주세요.", "items": [{"id": "title_font", "group": "타이틀", "title": "타이틀 글꼴", "text": "참고: 팀원 타이틀 그림. 아주 굵은 네모 고딕, 흰 글자에 금 가고 닳은 질감. 무료 글꼴 3개(검은고딕·도현·구기, OFL)를 받아 질감을 입혔어요.", "images": [{"src": "img/reference_team_title.webp", "caption": "참고: 팀원 타이틀 그림"}, {"src": "img/capture_title_2026-11-30.jpg", "caption": "지금 게임 타이틀"}], "rules": ["메뉴(게임 시작·설정·종료)는 그대로", "글꼴은 무료(OFL)"], "alts": [{"n": 1, "name": "검은고딕 · 잠상 크게", "desc": "참고 그림과 가장 닮은 굵은 네모 고딕. 지금 자리 그대로 '잠상'을 크게, 부제는 같은 글꼴로 작게. 금 간 질감은 큰 글자에 진하게, 부제엔 옅게.", "images": [{"src": "img/mock_1_blackhan_jamsang.jpg", "caption": "검은고딕 · 잠상 크게"}]}, {"n": 2, "name": "검은고딕 · 참고 그림 배치", "desc": "참고 그림처럼 '닫힌 방의 / 기억'을 크게 두 줄로, '잠상'은 위에 작게. '기억' 양옆에 가는 선.", "images": [{"src": "img/mock_2_blackhan_ref_layout.jpg", "caption": "검은고딕 · 참고 그림 배치"}]}, {"n": 3, "name": "도현", "desc": "검은고딕보다 가는 네모 고딕. 덜 무겁고 조금 더 차분함.", "images": [{"src": "img/mock_3_dohyeon.jpg", "caption": "도현"}]}, {"n": 4, "name": "구기", "desc": "각지고 모양을 낸 글꼴. 획이 얇아서 금 간 질감이 덜 보임.", "images": [{"src": "img/mock_4_gugi.jpg", "caption": "구기"}]}, {"n": 5, "name": "검은고딕 · 질감 없이", "desc": "1번과 같은데 금 간 질감 없이 깨끗하게. 질감만 비교해 보라고 넣음.", "images": [{"src": "img/mock_5_blackhan_clean.jpg", "caption": "검은고딕 · 질감 없이"}]}, {"n": 6, "name": "검은고딕 · 붉은 번짐", "desc": "1번에 안전등 같은 붉은 빛이 글자 뒤로 번짐(참고 그림의 붉은 조명 느낌).", "images": [{"src": "img/mock_6_blackhan_redglow.jpg", "caption": "검은고딕 · 붉은 번짐"}]}]}], "lang": "ko", "collection": "review"};
+/* ---------- all UI strings live here ---------- */
+const LANG={
+ko:{save:"저장",saving:"저장 중…",saved:"저장됨",saveFail:"저장 실패",dirty:"저장 안 한 변경이 있어요",
+  loaded:(t,n)=>`지난 저장을 불러왔어요 (${t}, ${n}개 항목)`,
+  localMode:"파일로 연 화면이에요. 저장을 누르면 JSON 파일로 내려받아요.",downloaded:"JSON 파일로 내려받았어요. 이 파일을 보내 주세요.",
+  imported:n=>`파일에서 ${n}개 항목을 불러왔어요`,importFail:"이 파일은 읽을 수 없어요",
+  count:(p,n,c,e)=>`고름 ${p}/${n} · 코멘트 ${c} · 고친 글 ${e}`,
+  list:"목록",overview:"전체 목록",alt:"시안",pick:"이걸로",pickMulti:"체크",
+  itemCmt:"이 항목 전체 코멘트",altCmt:n=>`시안 ${n} 코멘트`,lines:n=>`시안 ${n}의 글 (직접 고치거나 뺄 수 있어요)`,
+  drop:"빼기",restore:"되돌리기",edited:"고침",dropped:"뺌",was:"지금:",
+  redoH:"↻ 다시 확인해 주세요",oldCmt:"지난번 코멘트(반영함):",
+  askH:"❓ 정할 것",askHint:"답은 보기를 누르거나, 이 항목 맨 아래 코멘트 칸에 적어 주세요.",
+  rules:"이미 정해진 것",ref:"참고 그림",noAlts:"아직 시안이 없어요.",
+  showAll:"한꺼번에 보기",showTabs:"하나씩 보기",
+  mPick:"● 골랐음",mRedo:"↻ 다시 확인",mAsk:"❓ 정할 것",mNote:"✎ 코멘트만",mNone:"○ 아직",
+  sPick:ns=>`시안 ${ns} 고름`,sCmt:"코멘트 있음",sEdit:n=>`고친 글 ${n}`,
+  export:"JSON 내려받기",import:"JSON 불러오기",resetLines:"고친 글 전체 초기화",resetAll:"선택·코멘트 전체 초기화",again:"한 번 더 누르면 지워요",
+  prev:"←",next:"→"},
+en:{save:"Save",saving:"Saving…",saved:"Saved",saveFail:"Save failed",dirty:"Unsaved changes",
+  loaded:(t,n)=>`Loaded last save (${t}, ${n} items)`,
+  localMode:"Opened from a file. Save downloads a JSON file instead.",downloaded:"Downloaded as JSON. Send this file back.",
+  imported:n=>`Loaded ${n} items from file`,importFail:"Could not read this file",
+  count:(p,n,c,e)=>`Picked ${p}/${n} · Comments ${c} · Edited lines ${e}`,
+  list:"List",overview:"All items",alt:"Option",pick:"Pick this",pickMulti:"Pick",
+  itemCmt:"Comment on this item",altCmt:n=>`Comment on option ${n}`,lines:n=>`Text of option ${n} (edit or drop lines)`,
+  drop:"Drop",restore:"Restore",edited:"edited",dropped:"dropped",was:"Now:",
+  redoH:"↻ Please check again",oldCmt:"Your earlier comment (applied):",
+  askH:"❓ To decide",askHint:"Tap an answer, or write it in the comment box at the bottom of this item.",
+  rules:"Already decided",ref:"Reference",noAlts:"No options yet.",
+  showAll:"Show all",showTabs:"One at a time",
+  mPick:"● picked",mRedo:"↻ re-check",mAsk:"❓ decide",mNote:"✎ comment only",mNone:"○ not yet",
+  sPick:ns=>`picked ${ns}`,sCmt:"has comments",sEdit:n=>`${n} edited`,
+  export:"Download JSON",import:"Import JSON",resetLines:"Reset all line edits",resetAll:"Reset all picks & comments",again:"Press again to erase",
+  prev:"←",next:"→"}
+};
+const T=LANG[DATA.lang]||LANG.ko;
+
+/* ---------- helpers & indexes ---------- */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ITEMS=DATA.items||[];
+const ITEM={};ITEMS.forEach(it=>{ITEM[it.id]=it;it.alts=it.alts||[]});
+const LINE={},OWNER={};
+ITEMS.forEach(it=>it.alts.forEach(a=>(a.lines||[]).forEach(l=>{LINE[l.key]=Object.assign({},l,{text:l.text??"",alt:a.n,item:it.id});OWNER[l.key]=it})));
+const COL=DATA.collection||"review";
+const KEY="mockup-review:"+(DATA.id||"default");
+const pk=(id,n)=>id+":"+n;
+const now=()=>new Date().toISOString();
+const has=s=>!!(s&&String(s).trim());
+const askOf=it=>!it.ask?null:(typeof it.ask==="string"?{text:it.ask}:it.ask);
+const imgsOf=x=>(x||[]).map(i=>typeof i==="string"?{src:i}:i);
+
+/* ---------- state: a draft kept on this device ---------- */
+let state={pick:{},cmt:{},acmt:{},edit:{},drop:{},ans:{},rev:{},lrev:{},old:{},mt:{},syncedAt:"",dirty:false,view:"tabs"};
+function loadDraft(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="object")Object.keys(state).forEach(k=>{if(d[k]!==undefined&&d[k]!==null)state[k]=d[k]})}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+/* every user change goes through touch(): stamps the item so two devices can merge per item */
+function touch(id){if(id&&ITEM[id])state.mt[id]=now();state.dirty=true;persist();showDirty()}
+
+const baseText=k=>LINE[k]?LINE[k].text:"";
+const changed=k=>!!LINE[k]&&(!!state.drop[k]||(state.edit[k]!==undefined&&state.edit[k]!==baseText(k)));
+const finalText=k=>!LINE[k]||state.drop[k]?"":(state.edit[k]!==undefined?state.edit[k]:baseText(k));
+const picksOf=id=>ITEM[id].alts.filter(a=>state.pick[pk(id,a.n)]).map(a=>a.n);
+const hasCmt=id=>has(state.cmt[id])||ITEM[id].alts.some(a=>has(state.acmt[pk(id,a.n)]));
+const editsOf=id=>Object.keys(LINE).filter(k=>OWNER[k].id===id&&changed(k)).length;
+const answered=id=>has(state.ans[id])||has(state.cmt[id]);
+/* re-check = the item changed (rev > 0) and the user has not responded to the new version yet */
+const needsRedo=it=>(it.rev||0)>0&&!picksOf(it.id).length&&!hasCmt(it.id)&&!has(state.ans[it.id]);
+const needsAsk=it=>!!askOf(it)&&!answered(it.id);
+
+function clearItem(it){const pre=it.id+":";
+  [state.pick,state.acmt].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(pre))delete o[k]}));
+  delete state.cmt[it.id];delete state.ans[it.id];clearLines(it)}
+function clearLines(it){Object.keys(LINE).forEach(k=>{if(OWNER[k]===it){delete state.edit[k];delete state.drop[k]}})}
+
+/* rev: the item itself changed -> old picks/comments no longer describe what is on screen, so clear them
+   and keep the old comment only to show "already applied".
+   lrev: only the text baseline was updated from the user's own edits -> clear line drafts, keep picks/comments. */
+function applyRevisions(){
+  ITEMS.forEach(it=>{const r=it.rev||0;if((state.rev[it.id]||0)===r)return;
+    const olds=[];if(has(state.cmt[it.id]))olds.push(state.cmt[it.id].trim());
+    it.alts.forEach(a=>{const c=state.acmt[pk(it.id,a.n)];if(has(c))olds.push(T.alt+" "+a.n+": "+c.trim())});
+    Object.keys(state.acmt).forEach(k=>{if(k.startsWith(it.id+":")&&has(state.acmt[k])&&!it.alts.some(a=>pk(it.id,a.n)===k))olds.push(T.alt+" "+k.slice(it.id.length+1)+": "+state.acmt[k].trim())});
+    if(olds.length)state.old[it.id]=olds.join(" / ");else delete state.old[it.id];
+    clearItem(it);delete state.mt[it.id];state.rev[it.id]=r});
+  ITEMS.forEach(it=>{const r=it.lrev||0;if((state.lrev[it.id]||0)===r)return;clearLines(it);state.lrev[it.id]=r});
+  Object.keys(state.edit).forEach(k=>{if(LINE[k]&&state.edit[k]===baseText(k))delete state.edit[k]});
+  persist();
+}
+
+/* ---------- the saved document ---------- */
+function buildDoc(){
+  const items=ITEMS.map(it=>({id:it.id,title:it.title||"",comment:state.cmt[it.id]||"",answer:state.ans[it.id]||"",
+      alts:it.alts.map(a=>({n:a.n,name:a.name||"",picked:!!state.pick[pk(it.id,a.n)],comment:state.acmt[pk(it.id,a.n)]||""})).filter(a=>a.picked||has(a.comment))}))
+    .filter(x=>has(x.comment)||has(x.answer)||x.alts.length);
+  const lines=Object.keys(LINE).filter(changed).map(k=>{const l=LINE[k];return {key:k,item:l.item,alt:l.alt,label:l.label||"",base:l.text,final:finalText(k),drop:!!state.drop[k]}});
+  const rev={},lrev={},mt={};
+  ITEMS.forEach(it=>{if(it.rev)rev[it.id]=it.rev;if(it.lrev)lrev[it.id]=it.lrev;if(state.mt[it.id])mt[it.id]=state.mt[it.id]});
+  return {format:"mockup-review/1",id:DATA.id||"",title:DATA.title||"",build:DATA.build||"",savedAt:now(),
+    note:"items = only items with a pick/comment/answer; lines = only edited or dropped lines",
+    total:ITEMS.length,picked:ITEMS.filter(it=>picksOf(it.id).length).length,items,lines,rev,lrev,mt};
+}
+/* Merge a saved document into the local draft, item by item: the newer side wins for each item.
+   A save made against an older revision of an item is ignored for that item. force = take everything (file import). */
+function mergeSaved(d,force){
+  if(!d||typeof d!=="object"||!d.savedAt)return 0;
+  const ri={},rl={};
+  (Array.isArray(d.items)?d.items:[]).forEach(x=>{if(x&&ITEM[x.id])ri[x.id]=x});
+  (Array.isArray(d.lines)?d.lines:[]).forEach(l=>{const it=l&&OWNER[l.key];if(it)(rl[it.id]=rl[it.id]||[]).push(l)});
+  const ids=new Set(Object.keys(d.mt||{}).concat(Object.keys(ri),Object.keys(rl)));
+  let n=0;
+  ids.forEach(id=>{const it=ITEM[id];if(!it)return;
+    if((it.rev||0)!==(((d.rev||{})[id])||0))return;
+    const rmt=String((d.mt||{})[id]||d.savedAt);
+    if(!force&&rmt<=(state.mt[id]||""))return;
+    clearItem(it);
+    const x=ri[id];
+    if(x){(Array.isArray(x.alts)?x.alts:[]).forEach(a=>{if(!it.alts.some(b=>b.n===a.n))return;if(a.picked)state.pick[pk(id,a.n)]=true;if(has(a.comment))state.acmt[pk(id,a.n)]=String(a.comment)});
+      if(has(x.comment))state.cmt[id]=String(x.comment);if(has(x.answer))state.ans[id]=String(x.answer)}
+    if((it.lrev||0)===(((d.lrev||{})[id])||0))(rl[id]||[]).forEach(l=>{const L=LINE[l.key];if(!L||String(l.base??"")!==L.text)return;if(l.drop)state.drop[l.key]=true;else if(typeof l.final==="string")state.edit[l.key]=l.final});
+    state.mt[id]=rmt;n++});
+  if(d.savedAt>(state.syncedAt||""))state.syncedAt=d.savedAt;
+  persist();return n;
+}
+
+/* ---------- rendering ---------- */
+let cur="overview";const TAB={};
+function marks(it){const m=[];
+  if(needsAsk(it))m.push(`<span class="m-ask">❓</span>`);
+  if(needsRedo(it))m.push(`<span class="m-redo">↻</span>`);
+  else if(picksOf(it.id).length)m.push(`<span class="m-pick">●</span>`);
+  else if(hasCmt(it.id)||editsOf(it.id))m.push(`<span class="m-note">✎</span>`);
+  else m.push(`<span class="m-none">○</span>`);
+  return m.join(" ")}
+function listHTML(detail){
+  let h="",g=null;
+  ITEMS.forEach((it,i)=>{if((it.group||"")!==g){g=it.group||"";if(g)h+=`<div class="grp">${esc(g)}</div>`}
+    let sm="";if(detail){const p=picksOf(it.id),e=editsOf(it.id),s=[];if(p.length)s.push(T.sPick(p.join("+")));if(hasCmt(it.id))s.push(T.sCmt);if(e)s.push(T.sEdit(e));if(s.length)sm=`<span class="sm">${esc(s.join(" · "))}</span>`}
+    h+=`<a class="it${it.id===cur?" cur":""}" href="#${esc(it.id)}" data-go="${esc(it.id)}"><span class="no">${i+1}</span><span class="tt">${esc(it.title)}${sm}</span><span class="mk">${marks(it)}</span></a>`});
+  return h}
+function renderSide(){$("side").innerHTML=`<a class="it${cur==="overview"?" cur":""}" href="#" data-go="overview"><span class="no">☰</span><span class="tt">${esc(T.overview)}</span></a>`+listHTML(false)}
+function count(){const c=Object.values(state.cmt).filter(has).length+Object.values(state.acmt).filter(has).length;
+  $("count").textContent=T.count(ITEMS.filter(it=>picksOf(it.id).length).length,ITEMS.length,c,Object.keys(LINE).filter(changed).length)}
+function figs(list){const a=imgsOf(list);if(!a.length)return"";
+  return `<div class="imgs${a.length===1?" one":""}">${a.map(i=>`<figure><img src="${esc(i.src)}" alt="${esc(i.caption||"")}" data-zoom loading="lazy">${i.caption?`<figcaption>${esc(i.caption)}</figcaption>`:""}</figure>`).join("")}</div>`}
+function lineHTML(k){const l=LINE[k],v=state.edit[k]!==undefined?state.edit[k]:l.text,ch=changed(k);
+  return `<div class="ln${ch?" chg":""}${state.drop[k]?" drop":""}" data-row="${esc(k)}">
+    <div class="lab">${l.label?`<span class="k">${esc(l.label)}</span>`:""}<span class="st" data-st>${state.drop[k]?esc(T.dropped):ch?esc(T.edited):""}</span></div>
+    <textarea rows="1" data-line="${esc(k)}">${esc(v)}</textarea>
+    <div class="acts"><label><input type="checkbox" data-drop="${esc(k)}"${state.drop[k]?" checked":""}>${esc(T.drop)}</label><button type="button" data-restore="${esc(k)}"${ch?"":" hidden"}>${esc(T.restore)}</button></div>
+    ${has(l.was)&&l.was!==l.text?`<div class="was">${esc(T.was)} ${esc(l.was)}</div>`:""}${has(l.note)?`<div class="note">${esc(l.note)}</div>`:""}
+  </div>`}
+function altHTML(it,a){const k=pk(it.id,a.n),on=!!state.pick[k],one=it.pick==="one";
+  const ls=(a.lines||[]).map(l=>lineHTML(l.key)).join("");
+  /* a.html is authored by the page builder (trusted data file), never by a viewer; everything else is escaped */
+  return `<div class="card${on?" picked":""}" data-card="${esc(k)}">
+    <div class="chead"><span class="tag">${esc(T.alt)} ${a.n}</span>${a.badge?`<span class="badge">${esc(a.badge)}</span>`:""}<h4>${esc(a.name||"")}</h4>
+      <label class="pick"><input type="${one?"radio":"checkbox"}" name="pick-${esc(it.id)}" data-pick="${esc(k)}"${on?" checked":""}>${esc(one?T.pick:T.pickMulti)}</label></div>
+    ${figs(a.images)}${a.html?`<div class="snippet">${a.html}</div>`:""}${has(a.desc)?`<div class="desc">${esc(a.desc)}</div>`:""}
+    <div class="cbody"><h3>${esc(T.altCmt(a.n))}</h3><textarea class="acmt" data-acmt="${esc(k)}">${esc(state.acmt[k]||"")}</textarea>
+    ${ls?`<h3>${esc(T.lines(a.n))}</h3><div class="lines">${ls}</div>`:""}</div></div>`}
+function tabsHTML(it){const t=TAB[it.id];
+  return it.alts.map(a=>{const k=pk(it.id,a.n);return `<button type="button" data-tab="${a.n}" class="${state.view!=="all"&&a.n===t?"cur":""}${state.pick[k]?" ck":""}${has(state.acmt[k])?" cm":""}" title="${esc(a.name||"")}">${a.n} · ${esc(a.name||"")}</button>`}).join("")+(it.alts.length>1?`<button type="button" id="bView">${esc(state.view==="all"?T.showTabs:T.showAll)}</button>`:"")}
+function renderAlts(it){const box=$("alts");if(!box)return;
+  if(!it.alts.length){box.innerHTML=`<p class="sm">${esc(T.noAlts)}</p>`;return}
+  if(!it.alts.some(a=>a.n===TAB[it.id]))TAB[it.id]=(picksOf(it.id)[0])||it.alts[0].n;
+  $("tabs").innerHTML=tabsHTML(it);
+  box.innerHTML=state.view==="all"?it.alts.map(a=>altHTML(it,a)).join(""):altHTML(it,it.alts.find(a=>a.n===TAB[it.id]));
+  syncSnippets();grow()}
+function itemHTML(it){const i=ITEMS.indexOf(it),q=askOf(it),redo=(it.rev||0)>0&&(has(it.revnote)||state.old[it.id]);
+  return `<h2>${i+1}. ${esc(it.title)}</h2><p class="sub">${esc(it.group||"")}</p>
+  ${q?`<div class="box ask"><b class="h">${esc(T.askH)}</b>${esc(q.text||"")}
+     ${imgsOf(q.image?[q.image]:q.images).map(m=>`<img src="${esc(m.src)}" alt="" data-zoom>`).join("")}
+     ${(q.options||[]).length?`<div class="opts">${q.options.map(o=>`<button type="button" data-ans="${esc(o)}" class="${state.ans[it.id]===o?"on":""}">${esc(o)}</button>`).join("")}</div>`:""}
+     <div class="sm" style="margin-top:8px">${esc(T.askHint)}</div></div>`:""}
+  ${redo?`<div class="box redo"><b class="h">${esc(T.redoH)}</b>${esc(it.revnote||"")}${state.old[it.id]?`<div class="sm" style="margin-top:6px">${esc(T.oldCmt)} ${esc(state.old[it.id])}</div>`:""}</div>`:""}
+  ${has(it.text)?`<p class="text">${esc(it.text)}</p>`:""}
+  ${(it.rules||[]).length?`<h3>${esc(T.rules)}</h3><ul class="rules">${it.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
+  ${imgsOf(it.images).length?`<h3>${esc(T.ref)}</h3><div style="margin:0 -12px">${figs(it.images)}</div>`:""}
+  <div class="tabs" id="tabs"></div>
+  <div id="alts"></div>
+  <h3>${esc(T.itemCmt)}</h3><textarea class="cmt" data-cmt="${esc(it.id)}">${esc(state.cmt[it.id]||"")}</textarea>
+  <div class="pager">${i>0?`<a href="#${esc(ITEMS[i-1].id)}" data-go="${esc(ITEMS[i-1].id)}">${T.prev} ${esc(ITEMS[i-1].title)}</a>`:`<a href="#" data-go="overview">${T.prev} ${esc(T.overview)}</a>`}${i<ITEMS.length-1?`<a class="nx" href="#${esc(ITEMS[i+1].id)}" data-go="${esc(ITEMS[i+1].id)}">${esc(ITEMS[i+1].title)} ${T.next}</a>`:""}</div>`}
+function overviewHTML(){return `<h2>${esc(DATA.title||"")}</h2>${has(DATA.intro)?`<p class="intro">${esc(DATA.intro)}</p>`:""}
+  <div class="legend"><span class="m-pick">${esc(T.mPick)}</span><span class="m-redo">${esc(T.mRedo)}</span><span class="m-ask">${esc(T.mAsk)}</span><span class="m-note">${esc(T.mNote)}</span><span class="m-none">${esc(T.mNone)}</span></div>
+  <div class="ovlist">${listHTML(true)}</div>`}
+function render(){const m=$("main");
+  if(cur!=="overview"&&!ITEM[cur])cur="overview";
+  if(cur==="overview")m.innerHTML=overviewHTML();else{m.innerHTML=itemHTML(ITEM[cur]);renderAlts(ITEM[cur])}
+  renderSide();count();grow()}
+function refreshMarks(){renderSide();count();const it=ITEM[cur];if(it&&$("tabs"))$("tabs").innerHTML=tabsHTML(it)}
+function grow(){document.querySelectorAll("textarea[data-line]").forEach(t=>{t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"})}
+/* a snippet may show a line's live text: <span data-show-line="key"></span> */
+function syncSnippets(){document.querySelectorAll("[data-show-line]").forEach(e=>{e.textContent=finalText(e.dataset.showLine)})}
+function markRow(k){const r=document.querySelector(`[data-row="${CSS.escape(k)}"]`);if(!r)return;const ch=changed(k);
+  r.classList.toggle("chg",ch);r.classList.toggle("drop",!!state.drop[k]);
+  const st=r.querySelector("[data-st]");if(st)st.textContent=state.drop[k]?T.dropped:ch?T.edited:"";
+  const b=r.querySelector("[data-restore]");if(b)b.hidden=!ch}
+function go(id,push){cur=(id&&ITEM[id])?id:"overview";
+  if(push){try{history.pushState(null,"",cur==="overview"?"#":"#"+cur)}catch(e){}}
+  render();try{window.scrollTo(0,0)}catch(e){}}
+function hashId(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return""}}
+
+/* ---------- status line ---------- */
+function status(t,cls){const s=$("status");s.textContent=t||"";s.className=cls||""}
+function showDirty(){if(state.dirty)status(T.dirty,"dirty")}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest("#zoom")){$("zoom").classList.remove("on");return}
+  const z=t.closest("img[data-zoom]");if(z){const o=$("zoom");o.querySelector("img").src=z.src;o.classList.add("on");return}
+  const g=t.closest("[data-go]");if(g){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();go(g.dataset.go,true);return}
+  const it=ITEM[cur];
+  const tb=t.closest("[data-tab]");if(tb&&it){TAB[it.id]=+tb.dataset.tab;if(state.view==="all"){const c=document.querySelector(`[data-card="${CSS.escape(pk(it.id,TAB[it.id]))}"]`);if(c&&c.scrollIntoView)c.scrollIntoView({block:"start"})}else renderAlts(it);return}
+  if(t.closest("#bView")&&it){state.view=state.view==="all"?"tabs":"all";persist();render();return}
+  const an=t.closest("[data-ans]");if(an&&it){const v=an.dataset.ans;if(state.ans[it.id]===v)delete state.ans[it.id];else state.ans[it.id]=v;touch(it.id);render();return}
+  const rs=t.closest("[data-restore]");if(rs){const k=rs.dataset.restore;delete state.edit[k];delete state.drop[k];touch(OWNER[k].id);
+    const r=document.querySelector(`[data-row="${CSS.escape(k)}"]`);if(r){r.querySelector("textarea").value=baseText(k);r.querySelector("[data-drop]").checked=false}
+    markRow(k);syncSnippets();grow();refreshMarks();return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("zoom").classList.remove("on")});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
+  if(d.pick){const id=cur,it=ITEM[id];if(!it)return;
+    if(t.type==="radio")it.alts.forEach(a=>delete state.pick[pk(id,a.n)]);
+    if(t.checked)state.pick[d.pick]=true;else delete state.pick[d.pick];
+    touch(id);
+    document.querySelectorAll("[data-card]").forEach(c=>c.classList.toggle("picked",!!state.pick[c.dataset.card]));
+    refreshMarks();return}
+  if(d.drop){const k=d.drop;if(t.checked)state.drop[k]=true;else delete state.drop[k];touch(OWNER[k].id);markRow(k);syncSnippets();refreshMarks();return}
+});
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset||{};
+  if(d.line){const k=d.line;if(t.value===baseText(k))delete state.edit[k];else state.edit[k]=t.value;touch(OWNER[k].id);markRow(k);syncSnippets();count();t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px";return}
+  if(d.cmt!==undefined){state.cmt[d.cmt]=t.value;touch(d.cmt);count();return}
+  if(d.acmt!==undefined){state.acmt[d.acmt]=t.value;touch(cur);count();return}
+});
+/* marks are refreshed when a text box loses focus, so typing never re-renders the box being typed in */
+document.addEventListener("focusout",e=>{const d=(e.target&&e.target.dataset)||{};if(d.cmt!==undefined||d.acmt!==undefined||d.line)refreshMarks()});
+window.addEventListener("popstate",()=>go(hashId(),false));
+window.addEventListener("hashchange",()=>{const h=hashId();if((h||"overview")!==cur)go(h,false)});
+function twoStep(id,label,fn){const b=$(id);let armed=false,tm=0;b.textContent=label;
+  b.addEventListener("click",()=>{if(armed){clearTimeout(tm);armed=false;b.textContent=label;b.classList.remove("armed");fn()}
+    else{armed=true;b.textContent=T.again;b.classList.add("armed");tm=setTimeout(()=>{armed=false;b.textContent=label;b.classList.remove("armed")},3000)}})}
+
+/* ---------- storage: artifact database when available, JSON file otherwise ---------- */
+let db=null,dbTried=false,busy=false;
+async function getDb(){if(db)return db;try{db=(window.claude&&typeof window.claude.use==="function")?await window.claude.use("db"):null}catch(e){db=null}dbTried=true;return db}
+const snapData=r=>!r?null:(typeof r.data==="function"?(r.exists===false?null:r.data()):r);
+function download(doc){const name=(DATA.id||"review")+"-"+doc.savedAt.replace(/[:.]/g,"-")+".json";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:"application/json"}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function localUI(on){$("bExport").hidden=!on;$("bImport").hidden=!on}
+async function save(){
+  if(busy)return;busy=true;const b=$("bSave");b.disabled=true;
+  try{
+    await getDb();
+    if(!db){const doc=buildDoc();download(doc);state.dirty=false;state.syncedAt=doc.savedAt;persist();localUI(true);status(T.downloaded,"ok");return}
+    status(T.saving,"");
+    /* another device may have saved since this page was opened: fold that in first so this save does not erase it */
+    let merged=0;try{merged=mergeSaved(snapData(await db.doc(COL+"/current").get()))}catch(e){}
+    const doc=buildDoc();
+    await db.doc(COL+"/current").set(doc);
+    try{await db.collection(COL+"history").doc(doc.savedAt.replace(/[:.]/g,"-")).set(doc)}catch(e){}
+    state.dirty=false;state.syncedAt=doc.savedAt;persist();
+    if(merged)render();
+    status(T.saved+" "+new Date(doc.savedAt).toLocaleTimeString(),"ok");
+  }catch(e){status(T.saveFail+": "+((e&&(e.code||e.message))||e),"err")}
+  finally{busy=false;b.disabled=false}
+}
+async function init(){
+  await getDb();
+  if(!db){localUI(true);if(!state.dirty)status(T.localMode,"");return}
+  try{const d=snapData(await db.doc(COL+"/current").get());const n=mergeSaved(d);
+    if(n){render();if(!state.dirty)status(T.loaded(new Date(d.savedAt).toLocaleString(),n),"ok")}}catch(e){}
+}
+
+/* ---------- start ---------- */
+try{const th=new URLSearchParams(location.search).get("theme");if(th==="dark"||th==="light")document.documentElement.dataset.theme=th}catch(e){}
+$("ttl").textContent=DATA.title||"";$("bSave").textContent=T.save;$("bList").title=T.list;
+$("bExport").textContent=T.export;$("bImport").textContent=T.import;
+$("bSave").addEventListener("click",save);
+$("bList").addEventListener("click",()=>go("overview",true));
+$("bExport").addEventListener("click",()=>download(buildDoc()));
+$("bImport").addEventListener("click",()=>$("fImport").click());
+$("fImport").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const n=mergeSaved(JSON.parse(r.result),true);render();status(T.imported(n),"ok")}catch(x){status(T.importFail,"err")}};r.readAsText(f);e.target.value=""});
+twoStep("bResetLines",T.resetLines,()=>{state.edit={};state.drop={};ITEMS.forEach(it=>{state.mt[it.id]=now()});state.dirty=true;persist();render();showDirty()});
+twoStep("bResetAll",T.resetAll,()=>{state.pick={};state.cmt={};state.acmt={};state.ans={};ITEMS.forEach(it=>{state.mt[it.id]=now()});state.dirty=true;persist();render();showDirty()});
+loadDraft();applyRevisions();
+cur=ITEM[hashId()]?hashId():"overview";
+render();showDirty();
+const READY=init();
+</script>
