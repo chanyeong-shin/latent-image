@@ -1,5 +1,5 @@
 // Free walk + click-to-inspect setup for the Darkroom scene (2026-11-22, user choice).
-// Reads Assets/Room/nav_data.json (written by props/navigation.py in Blender) and:
+// Reads Assets/Room/nav_data.json (written by assets/props/navigation.py in Blender) and:
 //  - adds box colliders for walls, door and floor-standing furniture (so the player cannot walk through them)
 //  - adds a trigger box + Hotspot component (framed inspect view) to each clickable object
 //  - replaces the static PlayerCamera with a walking Player (CharacterController + PlayerWalker + InspectController)
@@ -103,7 +103,7 @@ public static class SetupFreeWalk
         return m;
     }
 
-    // stand-in: folding cutter knife for 1막 A (Blender model to come, 구현_보충안.md)
+    // stand-in: folding cutter knife for 1막 A (Blender model to come, docs/기획/구현_보충안.md)
     static void CreateKnife(Transform room, string id)
     {
         var root = new GameObject(id).transform;

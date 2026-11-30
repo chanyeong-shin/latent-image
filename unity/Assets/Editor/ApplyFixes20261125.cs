@@ -1,4 +1,4 @@
-// 2026-11-25 fix list from the 3rd/4th blind agent runs (이어하기_2026-11-24.md, 1순위), scene side.
+// 2026-11-25 fix list from the 3rd/4th blind agent runs (docs/작업노트/이어하기_2026-11-24.md, 1순위), scene side.
 // Menu Darkroom > Apply 2026-11-25 Fixes. Idempotent.
 //   - the chemical stock jug (C04) stood on the floor past the sink's end, unseen: it goes up onto the sink's
 //     south wing board next to the measuring cylinder, at working height, its hotspot with it

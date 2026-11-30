@@ -1,4 +1,4 @@
-// Fixes from the human-style playtest of 2026-11-24 (직접플레이_점검_2026-11-24.md) that change the scene.
+// Fixes from the human-style playtest of 2026-11-24 (docs/작업노트/직접플레이_점검_2026-11-24.md) that change the scene.
 // Menu Darkroom > Apply 2026-11-24 Fixes (2). Idempotent.
 //  H1  the safe (act 4's goal) sat on its crate in the south-west corner behind the large-format camera: from every
 //      spot a body can walk to it was hidden, and the crosshair kept landing on the camera (routes A and B could not

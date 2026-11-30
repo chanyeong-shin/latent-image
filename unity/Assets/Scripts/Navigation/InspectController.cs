@@ -146,7 +146,7 @@ public class InspectController : MonoBehaviour
         return CloseUp(a) ? "살펴보기" : null;
     }
 
-    // 2026-11-26 (user: "확대는 꼭 필요할 때만"; list and reasons in 확대_목록_2026-11-26.md): no close-up for switches and
+    // 2026-11-26 (user: "확대는 꼭 필요할 때만"; list and reasons in docs/작업노트/확대_목록_2026-11-26.md): no close-up for switches and
     // the door, nor for things with nothing to read or find up close. They still do what they do (open the tank, take
     // the key); with nothing to do they are only named, not clickable.
     static readonly string[] NoCloseUp = {
@@ -460,7 +460,7 @@ public class InspectController : MonoBehaviour
         else if (Held != null) DrawHeldChip(style);
     }
 
-    // 2026-11-24 UI drafts (concept/ui_2026-11-24/hud, read_s1): the aimed thing is framed by a camera's focus
+    // 2026-11-24 UI drafts (assets/concept/ui_2026-11-24/hud, read_s1): the aimed thing is framed by a camera's focus
     // brackets instead of nothing, so it is clear which object the label means; amber when it can be used now
     static readonly Color FocusAmber = new Color(1f, 0.72f, 0.3f);
     Rect? DrawFocusFrame(Hotspot h, bool usable, bool draw = true)

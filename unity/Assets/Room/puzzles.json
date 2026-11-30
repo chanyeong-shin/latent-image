@@ -1,5 +1,5 @@
 {
- "note": "기획_마스터.md 3장 전체 흐름의 물건·사용 데이터 (2026-11-22 v2). needs=그 막(이상)에서만, until=그 플래그가 서면 더 이상 안 됨. 들고 있을 때 안내 문구는 없다: 맞는 곳을 눌러야만 일어난다. 막 전환·선택 이벤트·금고 다이얼·엔딩은 GameFlow.cs. / 2026-11-24 퍼즐 보강: event:mini_<이름>은 MiniPuzzles 패널(되감기·희석·핀홀·보드1·확대기·테이프 속도·보드2). 패널은 닫았다 다시 열 수 있게 once=false, 풀면 until 플래그.",
+ "note": "docs/기획/기획_마스터.md 3장 전체 흐름의 물건·사용 데이터 (2026-11-22 v2). needs=그 막(이상)에서만, until=그 플래그가 서면 더 이상 안 됨. 들고 있을 때 안내 문구는 없다: 맞는 곳을 눌러야만 일어난다. 막 전환·선택 이벤트·금고 다이얼·엔딩은 GameFlow.cs. / 2026-11-24 퍼즐 보강: event:mini_<이름>은 MiniPuzzles 패널(되감기·희석·핀홀·보드1·확대기·테이프 속도·보드2). 패널은 닫았다 다시 열 수 있게 once=false, 풀면 until 플래그.",
  "items": [
   {
    "id": "P04_key",
@@ -162,7 +162,7 @@
    "create": "print",
    "hidden": true,
    "move_to": "P07_dev_tray_0",
-   "comment": "2막: 잘린 프레임 바깥(documents/D-07_original_uncropped)"
+   "comment": "2막: 잘린 프레임 바깥(assets/documents/D-07_original_uncropped)"
   },
   {
    "id": "NEG_three_frames",

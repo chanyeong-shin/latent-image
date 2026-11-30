@@ -1,6 +1,6 @@
 {
   "version": "3판 새 방 2026-11-29",
-  "note": "잠상 3판 단계표. Flow3.cs가 읽는다(구조 설명: unity/적용_메모_3판.md). 줄의 key는 시안(design_review/research/v5_시안/r5_*.json)의 줄 key 그대로다. k: thought 생각 / mono 혼잣말 / mom 엄마 / dad 아빠(프롤로그의 진짜 목소리) / voice 환청(취했을 때만) / sound 효과음 자막 / paper 종이 글 / news 기사 줄(화면에 남음) / fx 연출만 / todo 대사 없음.",
+  "note": "잠상 3판 단계표. Flow3.cs가 읽는다(구조 설명: unity/적용_메모_3판.md). 줄의 key는 시안(docs/design_review/research/v5_시안/r5_*.json)의 줄 key 그대로다. k: thought 생각 / mono 혼잣말 / mom 엄마 / dad 아빠(프롤로그의 진짜 목소리) / voice 환청(취했을 때만) / sound 효과음 자막 / paper 종이 글 / news 기사 줄(화면에 남음) / fx 연출만 / todo 대사 없음.",
 
   "labels": [
     { "id": "R04_door_handle", "label": "철문 손잡이" },

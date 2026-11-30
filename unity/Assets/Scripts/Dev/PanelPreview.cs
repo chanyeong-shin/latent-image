@@ -3,7 +3,7 @@ using System.IO;
 using UnityEngine;
 
 // Dev (2026-11-24 퍼즐 보강): jump straight to one hands-on panel in its act's light and capture it, before and after
-// its scripted solution, to compare against the i2i drafts in concept/puzzle_2026-11-24 without a whole playthrough.
+// its scripted solution, to compare against the i2i drafts in assets/concept/puzzle_2026-11-24 without a whole playthrough.
 // Play mode: PanelPreview.Run("enlarger") -> Assets/Screenshots/panels/<name>_0.png, _1.png
 public class PanelPreview : MonoBehaviour
 {

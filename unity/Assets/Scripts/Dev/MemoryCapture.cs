@@ -5,7 +5,7 @@ using System.Reflection;
 using UnityEngine;
 
 // Dev (2026-11-28): stage act 2 straight from the title, walk up to the sink and record the B-3 memory frame by frame
-// (Time.captureFramerate) with every sound it plays and when, so concept/memory_b3_video.py can make a video with the
+// (Time.captureFramerate) with every sound it plays and when, so assets/concept/memory_b3_video.py can make a video with the
 // sound for the user (who plays remotely). sharp: after the blurred one, also play the sharp replay.
 public class MemoryCapture : MonoBehaviour
 {

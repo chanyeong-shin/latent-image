@@ -1,7 +1,7 @@
 // Builds Assets/Scenes/Darkroom.unity from the Blender room export (2026-11-22).
-// Source: props/assemble_room.py writes room_layout.glb (room shell + every prop at its planned place + documents).
+// Source: assets/props/assemble_room.py writes room_layout.glb (room shell + every prop at its planned place + documents).
 // glTFast imports the .glb; this script instantiates it and rebuilds the Blender lighting in HDRP:
-//   per-act light rigs from models/room/조명_설계.md (same positions, colours, cone angles; Blender watts -> lumens
+//   per-act light rigs from assets/models/room/조명_설계.md (same positions, colours, cone angles; Blender watts -> lumens
 //   with one factor, WattToLumen, tuned by comparing renders), volumetric fog = Blender's haze volume, fixed exposure,
 //   ACES tonemapping, film grain and vignette. Only the act-1 rig is active; the others are prepared for the game.
 // Coordinates: the glTF export turns Blender Z-up into Y-up and glTFast mirrors X for Unity, so Blender (x, y, z)
@@ -15,7 +15,7 @@ using UnityEngine.Rendering.HighDefinition;
 public static class BuildDarkroomScene
 {
     // The one switch between the two rooms (2026-11-29). 3판: the room re-exported for the new story
-    // (models/room/3판_노드표.md). The old room is "Assets/Room/room_layout.glb" (kept; scene backup in unity/SceneBackups).
+    // (assets/models/room/3판_노드표.md). The old room is "Assets/Room/room_layout.glb" (kept; scene backup in unity/SceneBackups).
     public const string RoomAsset = "Assets/Room/room_layout_3판.glb";
     public static bool Room3 => RoomAsset.Contains("3판");
     const string ScenePath = "Assets/Scenes/Darkroom.unity";
@@ -58,7 +58,7 @@ public static class BuildDarkroomScene
         return go;
     }
 
-    // per-act rigs, values from models/room/조명_설계.md (Blender metres / watts)
+    // per-act rigs, values from assets/models/room/조명_설계.md (Blender metres / watts)
     static void BuildRigs(Transform root)
     {
         Transform Act(string n) { var t = new GameObject(n).transform; t.SetParent(root, false); return t; }
@@ -115,7 +115,7 @@ public static class BuildDarkroomScene
         foreach (Transform t in root) t.gameObject.SetActive(t.name == "Act1_Red");
     }
 
-    // 2026-11-24 overnight audit, matched to the i2i target frames in concept/fix_2026-11-24/ (Unity coordinates).
+    // 2026-11-24 overnight audit, matched to the i2i target frames in assets/concept/fix_2026-11-24/ (Unity coordinates).
     // Strict readability pass: every puzzle object has to read in its act; colours stay the plan's (red / amber /
     // green / bare bulb / teal dawn), only where the light falls changes.
     static void Fixes20261124(Transform a0, Transform a1, Transform a2, Transform a3a, Transform a3b, Transform a4)

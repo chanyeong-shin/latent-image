@@ -11,7 +11,7 @@ using UnityEngine.Rendering.HighDefinition;
 // and the print, the drying line, the pull cord, the torn film and photo, the frame.
 //  - Every lasting state is a GameState flag, and ApplyFlags() can put the whole room into the state the flags say
 //    (dev start in the middle, rewind after three wrong moves, the title room). Animations end in that same pose.
-//  - Fx("r:name[:arg]") is called from the step table. Motion values come from models/room/3판_노드표.md; each sign
+//  - Fx("r:name[:arg]") is called from the step table. Motion values come from assets/models/room/3판_노드표.md; each sign
 //    was checked by looking (the table's X-rotation signs were the other way round in Unity, see FlipX).
 //  - While a paper is read up close it shows in its own colours (emissive picture) though the room stays dim red.
 public class Room3 : MonoBehaviour

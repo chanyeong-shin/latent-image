@@ -1,5 +1,5 @@
 // Overnight audit fixes of 2026-11-24 that change the scene (menu Darkroom > Apply 2026-11-24 Fixes, idempotent).
-// Models were made and checked first (models/props/R04_door_handle_lever_preview.png, models/room/stairwell_preview*.png):
+// Models were made and checked first (assets/models/props/R04_door_handle_lever_preview.png, assets/models/room/stairwell_preview*.png):
 //  - steel door: a real lever handle with its pivot on the spindle (the old handle was a bare cylinder whose pivot sat on
 //    the door hinge, so "turning" swung it around the hinge). The old mesh stays for clicks, hidden.
 //  - intro stairwell: concrete steps with nosings, two-tone painted walls, handrail, caged bulb, high window

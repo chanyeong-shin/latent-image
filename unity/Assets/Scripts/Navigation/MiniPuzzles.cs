@@ -4,7 +4,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.Rendering.HighDefinition;
 
-// The hands-on puzzles of 기획_마스터.md 3장 that one click could not carry (2026-11-24, 퍼즐_보강_2026-11-24.md):
+// The hands-on puzzles of docs/기획/기획_마스터.md 3장 that one click could not carry (2026-11-24, docs/작업노트/퍼즐_보강_2026-11-24.md):
 // rewinding the film, mixing the chemicals, the pinhole's upside-down image, the two evidence boards, the enlarger's
 // aperture and focus, the tape speed. A use in puzzles.json raises "mini_<name>"; the view glides to the object (or
 // stays where the player stands for things held in the hand) and a panel like the safe dial opens beside it.
@@ -29,7 +29,7 @@ public class MiniPuzzles : MonoBehaviour
     static Font pen;
 
     // 2026-11-24 generated panel art (user: "생성 이미지로 패널"): each panel is a close-up picture of the real thing
-    // (concept/panel_art_2026-11-24, drawn from a layout guide so its parts sit where the controls are), and the
+    // (assets/concept/panel_art_2026-11-24, drawn from a layout guide so its parts sit where the controls are), and the
     // controls are spots on that picture. N() maps the guide's fractions to the picture on screen.
     public Rect art;
     readonly Dictionary<string, Texture2D> arts = new Dictionary<string, Texture2D>();
@@ -357,7 +357,7 @@ public class MiniPuzzles : MonoBehaviour
         public abstract IEnumerator Script();
         // default: a tall plate to the right of the object, like the safe dial
         public virtual Rect Area(float W, float H) => new Rect(W * 0.58f, H * 0.1f, W * 0.36f, H * 0.72f);
-        // 2026-11-24 UI drafts (concept/ui_2026-11-24, read_s1; user: "퍼즐의 직관성과 사용법을 모르겠다"): the numbered
+        // 2026-11-24 UI drafts (assets/concept/ui_2026-11-24, read_s1; user: "퍼즐의 직관성과 사용법을 모르겠다"): the numbered
         // steps of the panel at its foot, the current one lit, and the control(s) to touch now outlined
         public virtual string[] Steps => new[] { Help };
         public virtual string Art => null;
@@ -367,7 +367,7 @@ public class MiniPuzzles : MonoBehaviour
 
     static Texture2D Load(string res) => Resources.Load<Texture2D>("Story/puzzle/" + res);
 
-    // a self-lit picture in the room for the duration of a panel (2026-11-24 i2i drafts concept/puzzle_2026-11-24: the
+    // a self-lit picture in the room for the duration of a panel (2026-11-24 i2i drafts assets/concept/puzzle_2026-11-24: the
     // pinhole's image glows on its own ground glass, the enlarger's on the easel; not only inside the panel)
     static GameObject Glowing(string name, Vector3 pos, Quaternion rot, Vector2 size, Texture tex, float nits)
     {

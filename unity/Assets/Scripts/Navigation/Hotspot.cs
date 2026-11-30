@@ -1,7 +1,7 @@
 using UnityEngine;
 
 // One clickable object. Its framed inspect view (camera position, look-at point, FOV) comes from
-// props/navigation.py in Blender, written to Assets/Room/nav_data.json and applied by the editor menu
+// assets/props/navigation.py in Blender, written to Assets/Room/nav_data.json and applied by the editor menu
 // Darkroom > Setup Free Walk + Inspect. The object's meshes get MeshColliders + HotspotPart pointing here.
 public class Hotspot : MonoBehaviour
 {

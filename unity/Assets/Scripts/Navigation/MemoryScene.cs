@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.HighDefinition;
 
-// A remembered moment (흐름_재설계_기억중심 4장, B3_엄마와트레이_제작명세_2026-11-26.md). Control and the view are
+// A remembered moment (흐름_재설계_기억중심 4장, docs/기획/제작명세/B3_엄마와트레이_제작명세_2026-11-26.md). Control and the view are
 // taken away (the user's decision: "완전 고정"), the camera turns to a fixed framing, the safelight flickers and the
 // ears ring, and black paper cutouts of the people stand in the room as still photo cuts with their words under them.
 // Blurred the first time; after the player has done what the memory showed, the cut that was cut off comes back sharp

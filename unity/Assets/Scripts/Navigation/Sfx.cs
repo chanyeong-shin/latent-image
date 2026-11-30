@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // The game's first sounds (2026-11-28, B-3 vertical slice). Clips are synthesised stand-ins in Resources/Audio
-// (concept/memory_sounds.py), loaded by name. Three voices: the present room (fan loop, muffled during a memory),
+// (assets/concept/memory_sounds.py), loaded by name. Three voices: the present room (fan loop, muffled during a memory),
 // clear one-shots, and muffled one-shots (sounds inside a blurred memory). The master volume is the settings slider
 // (AudioListener.volume, GameMenu).
 // The spec (B3 제작명세 3-3) asked for an AudioMixer with snapshots; an AudioMixer asset cannot be authored from code

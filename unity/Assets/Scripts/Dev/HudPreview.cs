@@ -2,7 +2,7 @@ using System.Collections;
 using System.IO;
 using UnityEngine;
 
-// Dev (2026-11-24): the walking HUD in the same moment as the UI draft concept/ui_2026-11-24/hud (act 2, red tongs
+// Dev (2026-11-24): the walking HUD in the same moment as the UI draft assets/concept/ui_2026-11-24/hud (act 2, red tongs
 // in hand, aiming at the developer tray, a line of monologue and a caption), to compare the two side by side.
 // Play mode: HudPreview.Run() -> Assets/Screenshots/panels/hud.png
 public class HudPreview : MonoBehaviour

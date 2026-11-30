@@ -3,11 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-// The whole game in order (기획_마스터.md 3장): title -> opening -> acts 1-4 -> ending A/B/C -> title.
+// The whole game in order (docs/기획/기획_마스터.md 3장): title -> opening -> acts 1-4 -> ending A/B/C -> title.
 // Puzzles themselves are data (Assets/Room/puzzles.json, uses gated by act flags); this script watches the flags,
 // changes acts (light rig, latent-image transition, date card), runs the three choice events, the safe dial,
 // the 3-frame negative and the endings. No dialogue: only object names, dates and small sound captions
-// (stand-ins until there is audio, see 구현_보충안.md).
+// (stand-ins until there is audio, see docs/기획/구현_보충안.md).
 public class GameFlow : MonoBehaviour
 {
     public InspectController insp;
@@ -140,7 +140,7 @@ public class GameFlow : MonoBehaviour
     // Each step has three lines, from what to do, to where, to how; while he stays stuck the next one comes, and any
     // progress starts again from the first (user: "길을 못 찾으면 힌트를 혼잣말로 계속 알려주면 좋겠다").
     // 2026-11-26 (user: "게임을 어떻게 진행해야 하는지 모른다 ... 왼쪽 위에 목표를 표기하자"): each step also has a
-    // short objective, shown at the top left (reference concept/objective_2026-11-26/ref_*.png). The objective says
+    // short objective, shown at the top left (reference assets/concept/objective_2026-11-26/ref_*.png). The objective says
     // what; the lines he says while stuck start from where (lines[1]).
     static readonly (string[] after, string goal, string objective, string[] lines)[] Steps =
     {
@@ -214,7 +214,7 @@ public class GameFlow : MonoBehaviour
     void OnDisable() => GameState.Changed -= OnFlag;
 
     // 2026-11-28 polish (사용자 피드백 1, 4, 6): a ceiling skin that continues the walls' plaster and stains, and the
-    // hand-written papers again in Nanum Pen Script with darker ink (concept/polish_textures.py). The papers' meshes
+    // hand-written papers again in Nanum Pen Script with darker ink (assets/concept/polish_textures.py). The papers' meshes
     // come from the room model, so their textures are swapped here.
     void DressRoom()
     {
@@ -312,7 +312,7 @@ public class GameFlow : MonoBehaviour
         var lamp = a0.Find("InUseLamp")?.GetComponent<Light>();
         if (lamp != null) lamp.enabled = GameState.Has("lamp_on");
         var pilot = a0.Find("SafelightPilot")?.GetComponent<Light>();
-        // i2i draft concept/opening_2026-11-24 safelight/read_s1: the housing reads as OFF. At 3 lm the pilot still
+        // i2i draft assets/concept/opening_2026-11-24 safelight/read_s1: the housing reads as OFF. At 3 lm the pilot still
         // painted a red halo round it (the model itself has no glow), so it is a pinpoint now
         if (pilot != null) { pilot.intensity = 0.5f; pilot.range = 0.22f; }
         // (lamp read_s1): the unlit 'in use' sign above the door is readable in a little cold light
@@ -400,8 +400,8 @@ public class GameFlow : MonoBehaviour
     float startRed;
 
     // ------------------------------------------------------------------ title
-    // 2026-11-24 title staging (타이틀_개선_2026-11-24.md): the title is the room itself, framed through the viewfinder.
-    // Each variant was drafted from a layout guide with i2i (concept/title_2026-11-24), staged in Blender
+    // 2026-11-24 title staging (docs/작업노트/타이틀_개선_2026-11-24.md): the title is the room itself, framed through the viewfinder.
+    // Each variant was drafted from a layout guide with i2i (assets/concept/title_2026-11-24), staged in Blender
     // (blender.png there) and rebuilt here with title-only lights. After an ending the title stays changed until the
     // game is closed (lastEnding is static):
     //   ""  night before anything is switched on: a cold line under the steel door, two green points, silhouettes
@@ -1418,7 +1418,7 @@ public class GameFlow : MonoBehaviour
     static void SwapDocs()
     {
         if (UseFlow3) return;      // 3판: T04 is on the board already
-        // 2026-11-28: the pen-hand versions (concept/polish_textures.py; the old ones lost their yellow and pale words under amber)
+        // 2026-11-28: the pen-hand versions (assets/concept/polish_textures.py; the old ones lost their yellow and pale words under amber)
         foreach (var (id, res) in new[] { ("D11_process_chart", "Polish/docs/D-11_process_chart"), ("D15_third_person_note", "Polish/docs/D-15_third_person_note") })
         {
             var t = Resources.Load<Texture2D>(res); var o = FindRoom(id);
@@ -1598,7 +1598,7 @@ public class GameFlow : MonoBehaviour
             ? UnityEngine.SceneManagement.SceneManager.GetActiveScene().name : "Darkroom");
     }
 
-    // ------------------------------------------------------------------ stand-in objects (see 구현_보충안.md)
+    // ------------------------------------------------------------------ stand-in objects (see docs/기획/구현_보충안.md)
     void BuildStandIns()
     {
         // stand-in objects are created by the editor setup (SetupFreeWalk); here only what shows up later is hidden
@@ -1719,7 +1719,7 @@ public class GameFlow : MonoBehaviour
             {
                 // reference: a print in the developer: nothing, then a soft low-contrast image that darkens and
                 // sharpens over a few seconds (here light words on the dark room). Grain and a little halation stay.
-                // reference concept/title_photo_2026-11-24/title_in_photo/plan_s1: the shot comes out as a black-and-
+                // reference assets/concept/title_photo_2026-11-24/title_in_photo/plan_s1: the shot comes out as a black-and-
                 // white print with a white border, the title written by hand on the border ("사진 속 글씨")
                 // 2026-11-26: back to the plain words in the game's own font (no print, no handwriting)
                 {
@@ -1844,7 +1844,7 @@ public class GameFlow : MonoBehaviour
         GUI.color = Color.white;
     }
 
-    // ---- the objective at the top left (2026-11-26, reference concept/objective_2026-11-26/ref_*.png): a short line
+    // ---- the objective at the top left (2026-11-26, reference assets/concept/objective_2026-11-26/ref_*.png): a short line
     // on a soft dark plate with the focus frame's amber mark. A new objective fades the old one out, then comes in
     // with the mark bright for a moment so the change is noticed.
     string objShown; float objAlpha, objFlash;
@@ -1997,7 +1997,7 @@ public class GameFlow : MonoBehaviour
 
     // 2026-11-24 (user: "타이틀은 레퍼런스 제대로 찾거나 만들어서"): the title is the view through his SLR's finder,
     // built only from what a real one shows (reference: Wikimedia Commons "File:Nikon FE viewfinder.jpg", CC BY-SA
-    // 3.0, concept/title_viewfinder_2026-11-24): black surround with softly rounded frame corners, the shutter-speed
+    // 3.0, assets/concept/title_viewfinder_2026-11-24): black surround with softly rounded frame corners, the shutter-speed
     // scale down the left with the meter needle and the green set mark, the aperture number in a small window at the
     // top, the split-image circle with its microprism collar in the middle. Nothing the reference does not have
     // (the film strip, date imprint and light leak of the first try are gone).
@@ -2231,7 +2231,7 @@ public class GameFlow : MonoBehaviour
         GUI.DrawTexture(new Rect(W / 2, H / 2 - 12, 1, 24), Texture2D.whiteTexture);
     }
 
-    // the 3-frame strip from the safe (documents/photos/frame1-3): first as the orange negative on the light box,
+    // the 3-frame strip from the safe (assets/documents/photos/frame1-3): first as the orange negative on the light box,
     // then it reads as positive. Film base around the frames, the scratch between frame 1 and 2.
     static void DrawNegatives(float W, float H, Texture2D[] neg, Texture2D[] pos, float k)
     {
