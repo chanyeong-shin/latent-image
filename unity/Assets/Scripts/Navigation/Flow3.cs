@@ -1009,7 +1009,10 @@ public class Flow3 : MonoBehaviour
         var r = t != null ? t.GetComponentInChildren<Renderer>() : null;
         if (r == null) return;
         // hold the view where it is before the head turns under it: the shot that follows starts from here
-        if (!shotOn) { var c = insp.cam.transform; shotP = c.position; shotR = c.rotation; shotOn = true; shotLeaving = false; shotRelease = false; camInit = false; }
+        // 2026-11-30 (user: "서랍 열기 왜 이상한 곳을 봤다가 보는 거야"): camInit = false let the next LateUpdate take the
+        // camera's place AFTER the head had turned under it, so the screen jumped to the turned head for a frame and
+        // then swung back to the held view before the shot moved on. What is shown now starts from the held view itself.
+        if (!shotOn) { var c = insp.cam.transform; shotP = c.position; shotR = c.rotation; shotOn = true; shotLeaving = false; shotRelease = false; camP = shotP; camR = shotR; camInit = true; swayK = 0f; }
         walker.PlaceAndLook(walker.transform.position, r.bounds.center);
     }
 
@@ -1412,7 +1415,7 @@ public class Flow3 : MonoBehaviour
         var p = arg.Split(':');
         var cam = insp.cam;
         if (baseFov <= 0f) baseFov = cam.fieldOfView;
-        if (!shotOn) { shotP = cam.transform.position; shotR = cam.transform.rotation; camInit = false; }
+        if (!shotOn) { shotP = cam.transform.position; shotR = cam.transform.rotation; camP = shotP; camR = shotR; camInit = true; swayK = 0f; }
         if (p[0] != "off") shotRelease = false;
         if (p[0] == "off") { if (shotOn && !shotLeaving) StartCoroutine(ShotOff(p.Length > 1 ? Num(p[1], 0.8f) : 0.8f)); return; }
         if (p.Length < 2) return;
