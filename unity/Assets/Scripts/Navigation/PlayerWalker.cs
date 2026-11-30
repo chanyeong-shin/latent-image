@@ -58,6 +58,19 @@ public class PlayerWalker : MonoBehaviour
         head.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 
+    // 2026-12-01 (user: "상호작용 누르면 이상한 곳으로 카메라 갔다가 상호작용되는 거 여러 곳"): the scripted turns slid the
+    // looked-at point in a straight line from one thing to the next. When that line passed close by the eye (turning
+    // round to the door behind, stepping up to the prints) the head whipped through 100 degrees in a few frames. Here
+    // the gaze turns from one direction to the other at an even pace while the feet move from one place to the other.
+    public void PlaceAndLookArc(Vector3 feet0, Vector3 feet1, Vector3 look0, Vector3 look1, float e)
+    {
+        Vector3 up = Vector3.up * eyeHeight, feet = Vector3.Lerp(feet0, feet1, e);
+        Vector3 d0 = look0 - (feet0 + up), d1 = look1 - (feet1 + up);
+        if (d0.sqrMagnitude < 1e-4f || d1.sqrMagnitude < 1e-4f) { PlaceAndLook(feet, Vector3.Lerp(look0, look1, e)); return; }
+        Vector3 dir = Vector3.Slerp(d0.normalized, d1.normalized, e);
+        PlaceAndLook(feet, feet + up + dir * Mathf.Max(0.3f, Mathf.Lerp(d0.magnitude, d1.magnitude, e)));
+    }
+
     void Update()
     {
         yaw += PlayInput.GetAxis("Mouse X") * mouseSensitivity;

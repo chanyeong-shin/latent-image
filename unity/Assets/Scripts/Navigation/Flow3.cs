@@ -860,7 +860,7 @@ public class Flow3 : MonoBehaviour
         for (float t = 0; t < 1; t += Time.deltaTime / sec)
         {
             float e = Mathf.SmoothStep(0, 1, t);
-            walker.PlaceAndLook(Vector3.Lerp(p0, p1, e), Vector3.Lerp(l0, l1, e));
+            walker.PlaceAndLookArc(p0, p1, l0, l1, e);
             yield return null;
         }
         walker.PlaceAndLook(p1, l1);
@@ -996,7 +996,7 @@ public class Flow3 : MonoBehaviour
         {
             float e = Mathf.SmoothStep(0, 1, t);
             leaf.localRotation = Quaternion.Euler(0f, Mathf.LerpAngle(a0, 60f, e), 0f);
-            if (step) walker.PlaceAndLook(Vector3.Lerp(p0, p1, e), Vector3.Lerp(l0, l1, e));
+            if (step) walker.PlaceAndLookArc(p0, p1, l0, l1, e);
             yield return null;
         }
         leaf.localRotation = Quaternion.Euler(0f, 60f, 0f);
@@ -1433,17 +1433,23 @@ public class Flow3 : MonoBehaviour
         // swung round sideways, backwards or through a wall into the framing. Now, from the head: when the framing is far
         // or a wall/prop stands between, the eye closes for a moment and opens on the framing; otherwise the head first
         // turns to the thing (as a person would) and then leans in.
-        if (sec > 0.01f && fromHead)
+        if (sec > 0.01f)
         {
-            Vector3 c0 = cam.transform.position;
-            if (Vector3.Distance(c0, pos) > ShotCutDist || Blocked(c0, pos)) { StartCoroutine(ShotCut(pos, rot, fov, ++shotGen)); return; }
+            Vector3 c0 = fromHead ? cam.transform.position : shotP;
+            // 2026-12-01 (i-01, the bulb cord): a framing on the far side of the thing made the camera circle round it
+            // with the gaze held on it, a 180-degree swing. Going round more than 100 degrees is a blink too.
+            bool round = Vector3.Angle(c0 - look, pos - look) > ShotRoundDeg && Vector3.Distance(c0, pos) > 0.4f;
+            if ((fromHead && (Vector3.Distance(c0, pos) > ShotCutDist || Blocked(c0, pos))) || round) { StartCoroutine(ShotCut(pos, rot, fov, ++shotGen)); return; }
         }
         // 2026-11-30 (user: "카메라가 순간이동하는 부분들도 있는 것 같던데"): many shots cross the room in 0.4~0.7 s, which
         // reads as a jump. A move takes at least as long as its distance and its turn need (a cut stays a cut: 0 s)
         if (sec > 0.01f) sec = Mathf.Max(sec, MoveTime(shotP, shotR, pos, rot));
-        StartCoroutine(ShotTween(pos, rot, fov, sec, ++shotGen, fromHead ? look : (Vector3?)null));
+        // 2026-12-01: from one framing to the next as well, the eye first turns to the new thing and then goes to it
+        // holding on it (sliding the looked-at point across swung the gaze round at i-01 and d-03)
+        bool level = up == Vector3.up;
+        StartCoroutine(ShotTween(pos, rot, fov, sec, ++shotGen, fromHead || level ? look : (Vector3?)null, level ? look : (Vector3?)null));
     }
-    public static float ShotCutDist = 2.6f;
+    public static float ShotCutDist = 2.6f, ShotRoundDeg = 100f;
     Vector3 shotLook; bool shotLookSet;
     // anything solid between two points (the click boxes of the Hotspot layer and triggers do not count)
     static bool Blocked(Vector3 a, Vector3 b)
@@ -1455,7 +1461,7 @@ public class Flow3 : MonoBehaviour
         // a sphere the size of a head, stopping short of the framing (it often sits right against the thing it frames)
         return Physics.SphereCast(a, 0.06f, d / len, out _, Mathf.Max(0f, len - 0.12f), mask, QueryTriggerInteraction.Ignore);
     }
-    IEnumerator ShotTween(Vector3 p1, Quaternion r1, float fov, float sec, int gen, Vector3? turnTo = null)
+    IEnumerator ShotTween(Vector3 p1, Quaternion r1, float fov, float sec, int gen, Vector3? turnTo = null, Vector3? lookTo = null)
     {
         var cam = insp.cam; Vector3 p0 = shotP; Quaternion r0 = shotR; float f0 = cam.fieldOfView;
         zoomGoal = -1f;
@@ -1474,11 +1480,22 @@ public class Flow3 : MonoBehaviour
             r0 = shotR = rl;
             sec = Mathf.Max(0.35f, sec - t1 * 0.5f);
         }
+        // 2026-12-01 (user: "이상한 곳으로 카메라 갔다가 상호작용되는 거 여러 곳"): place and gaze were blended each on
+        // its own, so while the camera crossed the room its gaze swept over walls and corners (e-01: 52 degrees off the
+        // way). Now the eye holds on a point that slides from what was in front to what the framing looks at.
+        Vector3 L0 = Vector3.zero;
+        if (lookTo.HasValue) L0 = p0 + (r0 * Vector3.forward) * Mathf.Clamp(Vector3.Distance(p0, lookTo.Value), 0.3f, 4f);
         for (float t = 0; t < 1 && sec > 0.01f; t += Time.deltaTime / sec)
         {
             if (gen != shotGen) yield break;
             float e = Mathf.SmoothStep(0, 1, t);
-            shotP = Vector3.Lerp(p0, p1, e); shotR = Turn(r0, r1, e); cam.fieldOfView = Mathf.Lerp(f0, fov, e);
+            shotP = Vector3.Lerp(p0, p1, e); cam.fieldOfView = Mathf.Lerp(f0, fov, e);
+            shotR = Turn(r0, r1, e);
+            if (lookTo.HasValue)
+            {
+                var d = Vector3.Lerp(L0, lookTo.Value, e) - shotP;
+                if (d.sqrMagnitude > 0.01f && Mathf.Abs(Vector3.Dot(d.normalized, Vector3.up)) < 0.98f) shotR = Quaternion.LookRotation(d, Vector3.up);
+            }
             yield return null;
         }
         if (gen != shotGen) yield break;
@@ -1524,7 +1541,8 @@ public class Flow3 : MonoBehaviour
     {
         // 2026-11-30: coming back, the head faces what the framing showed (it had snapped back to wherever it looked
         // before the moment began, often the other way)
-        if (shotLookSet && insp.Current == null && !inEnding) walker.PlaceAndLook(walker.transform.position, shotLook);
+        bool holdLook = shotLookSet && insp.Current == null && !inEnding; Vector3 backLook = shotLook;
+        if (holdLook) walker.PlaceAndLook(walker.transform.position, shotLook);
         shotLookSet = false;
         Vector3 hp = walker.transform.TransformPoint(walker.HeadRestLocal);
         if (sec > 0.01f && (Vector3.Distance(shotP, hp) > ShotCutDist || Blocked(shotP, hp)))
@@ -1543,6 +1561,8 @@ public class Flow3 : MonoBehaviour
             float e = Mathf.SmoothStep(0, 1, t);
             shotP = Vector3.Lerp(p0, walker.transform.TransformPoint(walker.HeadRestLocal), e);
             shotR = Turn(r0, walker.transform.rotation * walker.HeadRestLocalRot, e);
+            // 2026-12-01: on the way back the eye stays on what was shown (the head faces it too), no sweep
+            if (holdLook) { var d = backLook - shotP; if (d.sqrMagnitude > 0.01f && Mathf.Abs(Vector3.Dot(d.normalized, Vector3.up)) < 0.98f && e < 0.85f) shotR = Quaternion.Slerp(Quaternion.LookRotation(d, Vector3.up), shotR, Mathf.Max(0f, (e - 0.6f) / 0.25f)); }
             cam.fieldOfView = Mathf.Lerp(f0, baseFov, e);
             yield return null;
         }

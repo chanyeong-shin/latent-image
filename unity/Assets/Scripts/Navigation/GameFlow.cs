@@ -743,7 +743,7 @@ public class GameFlow : MonoBehaviour
                 float e = Mathf.SmoothStep(0, 1, t);
                 var feet = Vector3.Lerp(keys[k].Item1, keys[k + 1].Item1, e);
                 feet.y += Mathf.Abs(Mathf.Sin(t * Mathf.PI * 4f)) * 0.015f;   // steps
-                walker.PlaceAndLook(feet, Vector3.Lerp(keys[k].Item2, keys[k + 1].Item2, e));
+                walker.PlaceAndLookArc(feet, feet, keys[k].Item2, keys[k + 1].Item2, e);
                 skip = PlayInput.GetMouseButtonDown(0);
                 yield return null;
             }
@@ -777,8 +777,7 @@ public class GameFlow : MonoBehaviour
             // turn back to the open door: shutting it is the player's own act (plan 7장 오프닝 조작)
             for (float t = 0; t < 1 && !skip; t += Time.deltaTime / 1.0f)
             {
-                var look = Vector3.Lerp(new Vector3(0f, 1.2f, 0.5f), new Vector3(-0.6f, 1.4f, -3f), Mathf.SmoothStep(0, 1, t));
-                walker.PlaceAndLook(inside, look);
+                walker.PlaceAndLookArc(inside, inside, new Vector3(0f, 1.2f, 0.5f), new Vector3(-0.6f, 1.4f, -3f), Mathf.SmoothStep(0, 1, t));
                 yield return null;
             }
         }

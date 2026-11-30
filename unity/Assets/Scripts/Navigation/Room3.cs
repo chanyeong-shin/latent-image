@@ -1342,7 +1342,7 @@ public class Room3 : MonoBehaviour
         Vector3 c = b.Value.center, feet = new Vector3(c.x, 0f, c.z - (b.Value.size.x > 0.5f ? 0.9f : 0.7f));     // close: a print is only 18 cm wide (they face the door side)
         var eye = insp.cam.transform;
         Vector3 p0 = walker.transform.position, l0 = eye.position + eye.forward * 1.2f;
-        yield return Tw(1.1f, k => walker.PlaceAndLook(Vector3.Lerp(p0, feet, k), Vector3.Lerp(l0, c, k)));
+        yield return Tw(1.1f, k => walker.PlaceAndLookArc(p0, feet, l0, c, k));
     }
     IEnumerator Smile()           // the third print's smile shows only now
     {
@@ -1404,7 +1404,7 @@ public class Room3 : MonoBehaviour
         if (l == null || r == null || m == null) yield break;
         var feet = walker.transform.position; var eye = insp.cam.transform;
         Vector3 from = eye.position + eye.forward * 0.8f;
-        yield return Tw(0.8f, t => walker.PlaceAndLook(feet, Vector3.Lerp(from, l.position, t)));
+        yield return Tw(0.8f, t => walker.PlaceAndLookArc(feet, feet, from, l.position, t));
         yield return Tw(2.6f, t => walker.PlaceAndLook(feet, Vector3.Lerp(l.position, r.position, t)));
         yield return Tw(1.4f, t => walker.PlaceAndLook(feet, Vector3.Lerp(r.position, m.position, t)));
     }
@@ -1434,7 +1434,7 @@ public class Room3 : MonoBehaviour
         for (int i = 0; i < sec.Length; i++)
         {
             int k = i;
-            yield return Tw(sec[i], t => walker.PlaceAndLook(Vector3.Lerp(feet[k], feet[k + 1], t), Vector3.Lerp(look[k], look[k + 1], t)));
+            yield return Tw(sec[i], t => walker.PlaceAndLookArc(feet[k], feet[k + 1], look[k], look[k + 1], t));
         }
     }
     // the torn pieces on the floor, looked straight down at from close (j-03 시안 3 20.2 s, and the murder title)
