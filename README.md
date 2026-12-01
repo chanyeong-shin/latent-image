@@ -1,4 +1,4 @@
-﻿# 잠상 : 닫힌 방의 기억 (Latent Image)
+# 잠상 : 닫힌 방의 기억 (Latent Image)
 
 ![타이틀](docs/media/title.jpg)
 
