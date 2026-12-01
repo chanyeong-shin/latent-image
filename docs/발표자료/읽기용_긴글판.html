@@ -331,15 +331,15 @@ pre.script{margin:0;font-family:var(--mono);font-size:12.5px;line-height:1.6;bac
 
   <p class="legend"><span class="flow"><span>재료·결과물</span><span class="tool">쓴 도구·모델</span><span class="me">직접 보고 정한 단계</span></span></p>
   <div class="made">
-    <article><h4>대본 파일</h4><div>
-      <div class="flow"><span class="me">시안에서 고른 연출</span><i>→</i><span>대본 한 줄 (대사·쉬는 시간·소리·카메라)</span><i>→</i><span class="tool">Flow3.cs가 한 줄씩 읽어 연기</span><i>→</i><span>게임 장면</span></div>
-      <p>대사, 대사 사이에 쉬는 시간, 효과음, 카메라를 어디로 돌릴지가 <code>steps3.json</code> 한 파일에 위에서부터 차례로 적혀 있다. "여기서 한 박자 쉬어 줘", "[훌쩍]을 넣어 줘"는 코드가 아니라 대본 한 줄을 고쳐 해결했다.</p>
+    <article><h4>진행 목록 파일</h4><div>
+      <div class="flow"><span class="me">시안에서 고른 연출</span><i>→</i><span>대본 한 줄 (대사·쉬는 시간·소리·카메라)</span><i>→</i><span class="tool">프로그램(Flow3.cs)이 위에서부터 한 줄씩 실행</span><i>→</i><span>게임 장면</span></div>
+      <p>게임에서 일어나는 일(대사, 대사 사이에 쉬는 시간, 효과음, 카메라를 어디로 돌릴지)을 <code>steps3.json</code>이라는 파일에 일어나는 순서대로 적었다. 프로그램은 이 목록을 위에서부터 한 줄씩 읽어 그대로 실행한다. "여기서 한 박자 쉬어 줘", "[훌쩍]을 넣어 줘"는 코드가 아니라 대본 한 줄을 고쳐 해결했다.</p>
       <div class="vis">
         <pre class="script">"k":"thought", "t":"사고가 나서..", "w":0.6
 "k":"sound",   "t":"[숨을 삼킨다]",
                "sfx":"breath_out", "sec":1.4
 "k":"fx",      "fx":"shot:…"   ← 시선을 떨군다</pre>
-        <figure><img src="img/film.jpg" alt="필름 세 컷 장면"><figcaption>위 세 줄이 연기된 장면.</figcaption></figure>
+        <figure><img src="img/film.jpg" alt="필름 세 컷 장면"><figcaption>위 세 줄이 실행된 장면.</figcaption></figure>
       </div>
       <p class="tool">unity/Assets/Resources/Story/steps3.json · 연출 줄 365개</p></div></article>
 

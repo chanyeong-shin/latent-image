@@ -199,7 +199,7 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
     <tr><th>무엇이 바꾸나</th><th>얼마나</th><th>이유</th></tr>
     <tr><td>환풍기가 멈춘 뒤 한 단계를 끝냄</td><td class="num">+0.13</td><td>갈림길까지 15단계 = 1.95. 고치지 않으면 거의 확실히 취한다</td></tr>
     <tr><td>멈춘 채 흐르는 시간</td><td class="num">초당 +0.0015</td><td>느긋하게 할수록 조금 더</td></tr>
-    <tr><td>실수 (트레이 순서 건너뛰기 등)</td><td class="num">+0.35</td><td>값은 코드가 아니라 대본 파일에</td></tr>
+    <tr><td>실수 (트레이 순서 건너뛰기 등)</td><td class="num">+0.35</td><td>값은 코드가 아니라 진행 목록 파일에</td></tr>
     <tr><td>환풍기를 고침</td><td class="num">초당 −0.035</td><td>고치면 빨리 깬다</td></tr>
   </table>
   <div class="grow"></div>
@@ -325,19 +325,20 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 </section>
 
 <section class="s">
-  <div class="cut">CUT 16 · 제작</div>
-  <h2>대본 파일 한 장이 게임을 연기시킨다</h2>
-  <div class="flow"><span class="me">시안에서 고른 연출</span><i>→</i><span>대본 한 줄 (대사·쉬는 시간·소리·카메라)</span><i>→</i><span class="tool">Flow3.cs가 한 줄씩 읽어 연기</span><i>→</i><span>게임 장면</span></div>
+  <div class="cut">CUT 16 · 제작 · 게임 진행</div>
+  <h2>대사와 연출은 코드가 아니라 목록 파일 하나에 적는다</h2>
+  <p>게임에서 일어나는 일을 <code>steps3.json</code>이라는 파일에 <strong>일어나는 순서대로</strong> 적었다. 프로그램은 이 목록을 위에서부터 한 줄씩 읽어 그대로 실행한다.</p>
   <div class="row grow">
-    <div class="col f1" style="justify-content:center">
-<pre>"k":"thought", "t":"사고가 나서..", "w":0.6
-"k":"sound",   "t":"[숨을 삼킨다]",
-               "sfx":"breath_out", "sec":1.4
-"k":"fx",      "fx":"shot:…"  ← 시선을 떨군다</pre>
-      <p>"여기서 한 박자 쉬어 줘", "[훌쩍]을 넣어 줘"는 코드가 아니라 <strong>대본 한 줄</strong>을 고쳐 해결했다.</p>
-      <p class="dim"><code>steps3.json</code> · 연출 줄 365개</p>
+    <div class="col f3" style="justify-content:center">
+      <table>
+        <tr><th>파일에 적힌 한 줄</th><th>게임에서 일어나는 일</th></tr>
+        <tr><td><code>"thought", "사고가 나서..", 0.6</code></td><td>도윤의 생각 "사고가 나서.."를 띄우고 0.6초 기다린다</td></tr>
+        <tr><td><code>"sound", "[숨을 삼킨다]", 1.4</code></td><td>자막과 함께 숨소리를 1.4초 낸다</td></tr>
+        <tr><td><code>"fx", "shot:…"</code></td><td>카메라를 천천히 내려 필름에서 시선을 떨군다</td></tr>
+      </table>
+      <p class="note"><strong>좋은 점:</strong> "여기서 한 박자 쉬어 줘", "[훌쩍]을 넣어 줘" 같은 수정은 프로그램을 건드리지 않고 이 파일의 한 줄만 고치면 된다. 전체 365줄.</p>
     </div>
-    <figure class="f1"><img class="fit grow" src="img/film.jpg" alt="필름 세 컷 장면"><figcaption>왼쪽 세 줄이 연기된 장면.</figcaption></figure>
+    <figure class="f2"><img class="fit grow" src="img/film.jpg" alt="필름 세 컷 장면"><figcaption>위 세 줄이 실행된 장면.</figcaption></figure>
   </div>
 </section>
 
@@ -375,7 +376,7 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
   <div class="row grow">
     <div class="col f1">
       <div class="tag">종이와 글씨</div>
-      <div class="flow"><span>대본 파일의 글</span><i>→</i><span class="tool">Python 스크립트</span><i>→</i><span>쪽지·라벨 그림</span></div>
+      <div class="flow"><span>진행 목록 파일에 적힌 글</span><i>→</i><span class="tool">Python 스크립트</span><i>→</i><span>쪽지·라벨 그림</span></div>
       <img class="contain grow" src="img/papers.jpg" alt="쪽지와 라벨 그림 모음">
       <p style="font-size:18px">대사를 "물"에서 "세정액"으로 바꾸자 쪽지와 라벨도 같이 바뀌었다.</p>
     </div>
