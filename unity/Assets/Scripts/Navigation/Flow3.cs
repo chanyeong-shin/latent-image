@@ -1371,6 +1371,9 @@ public class Flow3 : MonoBehaviour
                     // screen. The after-image is gone; the dark stays dark.
                     if (ev == "kink") { ghost.AfterAlpha = 0f; ghost.AfterWant = 0f; }
                 }
+                // 2026-12-02 (시안 wind-kink 2, user: "끼릭 하고 카메라 아래를 봤다가 다시 돌리는 게 이해가 안 됨"): no shake;
+                // the [끽] and the thought come at once, ahead of the [드륵] captions waiting in line
+                if (ev == "kink") flow.DropQueued3();
                 StartCoroutine(Play(GroupOf(c.step, "ev_" + ev)));
             }
         if (!c.gesture.Done) return;

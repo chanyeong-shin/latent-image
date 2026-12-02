@@ -340,7 +340,7 @@
         { "name": "ev_start", "lines": [ { "k": "sound", "t": "[사르륵]", "key": "e-01-r3-in", "sfx": "film_pull", "vol": 0.4, "sec": 1.4 } ] },
         { "name": "ev_tick", "lines": [ { "k": "sound", "t": "[드륵]", "key": "e-01-r3-r", "sfx": "reel_wind", "vol": 0.5, "sec": 0.8 } ] },
         { "name": "ev_kink", "lines": [
-          { "k": "sound", "t": "[끽]", "key": "e-01-r3-kink", "sfx": "reel_kink", "vol": 0.45, "fx": "shake", "sec": 1.2 },
+          { "k": "sound", "t": "[끽]", "key": "e-01-r3-kink", "sfx": "reel_kink", "vol": 0.45, "sec": 1.2 },
           { "k": "thought", "t": "필름이 꺾이는 소리다. 천천히 감아야 한다.", "key": "e-01-r3-th2" }
         ] }
       ]

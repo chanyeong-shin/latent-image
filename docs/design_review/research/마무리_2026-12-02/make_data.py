@@ -478,7 +478,74 @@ for a in dl["alts"]:
 dl["lrev"] = 1
 item("report-me").pop("ask", None)  # 1차 답: 내 것만 쓴다
 
-data = {"id": "jamsang-final-1202", "title": "잠상 마무리 시안", "build": "2차 (2026-12-02)",
+# ================= 3차 (12-02 저녁): 필름 감기의 '꺾임' =================
+I_WIND = img("now_wind_drag.jpg", "docs/design_review/research/마무리_2026-12-02/review/img/now_wind_drag.jpg")
+
+
+def mini(obj_t, cap_t="", th="", shift=0, tilt=0, note="", key=None):
+    tr = "transform:translateY(%dpx) rotate(%sdeg);" % (shift, tilt) if (shift or tilt) else ""
+    inner = ('<div style="position:absolute;inset:0;%s">' % tr
+             + '<div style="position:absolute;left:34%;top:30%;width:32%;height:46%;border:1px solid #3a342d;border-radius:5px;background:#100e0c">'
+             '<div style="position:absolute;left:22%;right:22%;top:-12%;height:22%;border-radius:50%;background:#1c1915"></div></div></div>'
+             + '<div style="position:absolute;left:3%;top:5%;font-size:10px"><span style="color:#ffb84d">▍</span> ' + obj_t + '</div>'
+             + (('<div style="position:absolute;left:4%;right:4%;bottom:22%;text-align:center;font-size:11px;line-height:1.35;color:#d1dbe6"'
+                 + (' data-show-line="%s"' % key if key else "") + '>' + th + '</div>') if th else "")
+             + (cap(cap_t) if cap_t else ""))
+    return ('<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">' + screen(inner, DARK)
+            + '<div style="font-size:11px;color:#bbb;font-family:\'Malgun Gothic\',sans-serif;text-align:center">' + note + '</div></div>')
+
+
+def seq(*frames):
+    return '<div style="display:flex;gap:6px">' + "".join(frames) + '</div>'
+
+
+OBJ = "휠을 굴려 필름을 릴에 감기"
+items.insert(0, {
+    "id": "wind-kink", "group": "추가 (12-02 저녁)", "title": "필름 감기 중 '끼릭' 하고 화면이 아래를 봤다가 돌아오는 것",
+    "text": ("지금: 왼쪽 버튼을 누른 채 좌우로 빠르게 감으면(두 번이 0.22초보다 빠르면) '필름이 꺾였다'로 친다. "
+             "[끽] 소리와 함께 화면이 0.35초 흔들리는데, 깜깜한 화면에서는 아래를 봤다가 돌아오는 것처럼 보인다. "
+             "그 뒤 \"필름이 꺾이는 소리다. 천천히 감아야 한다.\"가 나오지만 다른 소리 자막 뒤로 밀려 늦게 나올 때가 많다. "
+             "감긴 칸이 줄거나 필름이 상하는 결과는 없다. 휠로 감을 때는 생기지 않는다.\n"
+             "그래서 플레이어는 왜 화면이 움직였는지, 무엇을 잘못했는지 알 수 없다 (사용자 플레이 피드백)."),
+    "images": [{"src": I_WIND, "caption": "지금: 불을 끄고 필름을 감는 화면 (빌드). 왼쪽 위 진행 숫자, 아래 소리 자막"}],
+    "rules": ["불을 끈 동안 화면은 거의 까맣다", "휠 한 칸 = 한 칸, 8칸이면 끝 (12-01 확정)", "조작법 설명 글은 쓰지 않는다. 생각 자막과 목표 줄만"],
+    "alts": [
+        {"n": 1, "name": "꺾임을 없앤다",
+         "desc": "너무 빠른 동작은 그냥 한 칸으로 치지 않는다(휠과 같은 규칙). 소리도 흔들림도 없다. 결과가 없는 경고를 빼서 헷갈릴 일이 없다. 가장 단순하다.",
+         "html": seq(mini(OBJ + " (4/8)", "[드륵]", note="천천히 감음: 한 칸"),
+                     mini(OBJ + " (4/8)", "", note="빠르게 휘저음: 아무 일 없음, 칸도 안 오름"),
+                     mini(OBJ + " (5/8)", "[드륵]", note="다시 감으면 계속"))},
+        {"n": 2, "name": "흔들림만 없애고 바로 말한다",
+         "desc": "화면은 움직이지 않는다. [끽] 소리와 함께 생각이 기다리지 않고 바로 나온다(다른 자막보다 먼저). 칸은 줄지 않는다.",
+         "html": seq(mini(OBJ + " (4/8)", "[드륵]", note="감는 중"),
+                     mini(OBJ + " (4/8)", "[끽]", "필름이 꺾이는 소리다. 천천히 감아야 한다.", note="빠르게: 소리 + 생각이 바로", key="wk-2"),
+                     mini(OBJ + " (5/8)", "[드륵]", note="천천히 다시")),
+         "lines": [{"key": "wk-2", "label": "생각", "text": "필름이 꺾이는 소리다. 천천히 감아야 한다."}]},
+        {"n": 3, "name": "꺾이면 한 칸이 줄어든다",
+         "desc": "흔들림 없이 [끽] + 생각, 그리고 진행 숫자가 한 칸 내려간다(4/8 → 3/8). 빨리 감으면 손해라는 것이 숫자로 보인다.",
+         "html": seq(mini(OBJ + " (4/8)", "[드륵]", note="감는 중"),
+                     mini(OBJ + " <b style='color:#ff8a80'>(3/8)</b>", "[끽]", "꺾였다. 한 바퀴 풀고 다시.", note="빠르게: 한 칸 뒤로", key="wk-3"),
+                     mini(OBJ + " (4/8)", "[드륵]", note="천천히 다시")),
+         "lines": [{"key": "wk-3", "label": "생각", "text": "꺾였다. 한 바퀴 풀고 다시."}]},
+        {"n": 4, "name": "손이 잠깐 멈춘다",
+         "desc": "꺾이면 0.6초 동안 감기가 먹지 않는다(손을 멈추고 필름을 바로잡는 시간). 화면은 고정, [끽] 소리와 짧은 생각만. 칸은 줄지 않는다.",
+         "html": seq(mini(OBJ + " (4/8)", "[드륵]", note="감는 중"),
+                     mini(OBJ + " (4/8)", "[끽]", "..천천히.", note="빠르게: 0.6초 안 감김", key="wk-4"),
+                     mini(OBJ + " (5/8)", "[드륵]", note="다시 감김")),
+         "lines": [{"key": "wk-4", "label": "생각", "text": "..천천히."}]},
+        {"n": 5, "name": "감기 전에 엄마 말로 미리 알려 준다",
+         "desc": "불을 끄기 전, 엄마 목소리가 한 줄 떠오른다(흑백 연출). 그 뒤 빨리 감으면 2번처럼 소리와 생각만 나온다(흔들림 없음). 플레이어가 '빨리 감으면 안 된다'를 미리 안다.",
+         "html": seq(mini("불을 끄고 필름을 릴에 감기", "", "", note="불 끄기 직전"),
+                     '<div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px">'
+                     + screen('<div style="position:absolute;left:0;right:0;bottom:12%;text-align:center;font-size:12px"><span style="color:#ffb84d">엄마</span> '
+                              '<span data-show-line="wk-5m">릴은 천천히 감아. 급하면 필름이 꺾여.</span></div>',
+                              "radial-gradient(ellipse at 50% 40%,#555 0%,#222 60%,#0b0b0b 100%)")
+                     + '<div style="font-size:11px;color:#bbb;font-family:\'Malgun Gothic\',sans-serif;text-align:center">엄마 기억 한 줄 (흑백)</div></div>',
+                     mini(OBJ + " (4/8)", "[끽]", "필름이 꺾이는 소리다.", note="빠르게 감으면: 소리 + 생각")),
+         "lines": [{"key": "wk-5m", "label": "엄마", "text": "릴은 천천히 감아. 급하면 필름이 꺾여."}]},
+    ]})
+
+data = {"id": "jamsang-final-1202", "title": "잠상 마무리 시안", "build": "3차 (2026-12-02 저녁)",
         "intro": "마무리 작업에서 바꿀 것을 모았다. 항목마다 후보를 보고 마음에 드는 것에 표시하고, 코멘트를 달고, 글을 고쳐 저장하면 된다. 여러 개를 고르면 합쳐 달라는 뜻으로 읽는다. 정해진 것만 게임에 넣는다.",
         "items": items}
 json.dump(data, open(os.path.join(OUT, "data.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
