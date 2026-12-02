@@ -8,3 +8,7 @@
 *.csproj
 *.sln
 .vs/
+
+# 개발 중 캡처(저장소에 올리지 않음, README 그림은 docs/media)
+/Assets/Screenshots/
+/Assets/Screenshots.meta
