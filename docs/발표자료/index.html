@@ -186,9 +186,9 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
     <div class="f3 col" style="justify-content:center">
       <table>
         <tr><th>엔딩</th><th>조건</th><th>끝</th></tr>
-        <tr><td>희망</td><td>환풍기를 고쳐 맑은 채로 세 컷 모두 인화</td><td>"엄마, 마지막에는 웃고 있었구나." 그리고 찰칵</td></tr>
-        <tr><td>그대로 살기</td><td>맑은데 남은 두 컷을 뽑지 않고 문을 연다</td><td>위층 라디오 소리. 변한 것은 없다</td></tr>
-        <tr><td>살해</td><td>환풍기를 그냥 두고 취한 채 갈림길에</td><td>목소리가 "찢어 버려." 신문 기사</td></tr>
+        <tr><td>희망</td><td>필름을 찢기 전에 환풍기를 고치고, 세 컷 모두 인화</td><td>"엄마, 마지막에는 웃고 있었구나." 그리고 찰칵</td></tr>
+        <tr><td>그대로 살기</td><td>찢은 뒤에 늦게 고침 (또는 맑은데 두 컷을 뽑지 않고 나감)</td><td>위층 라디오 소리. 변한 것은 없다</td></tr>
+        <tr><td>살해</td><td>끝내 환풍기를 고치지 않음</td><td>목소리가 "찢어 버려." 신문 기사</td></tr>
       </table>
       <p class="note">첫 판은 대개 살해 엔딩이다. 고치는 법은 처음부터 엄마 쪽지에 적혀 있고, 읽고도 미룬 사람이 취한다.</p>
     </div>
@@ -199,16 +199,15 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 <section class="s">
   <div class="cut">CUT 07 · 핵심 장치</div>
   <h2>환풍기가 멈춘 암실</h2>
-  <p>암실 약품은 환기가 안 되면 실제로 사람을 취하게 한다. 체력 바나 게이지 없이, <strong>화면에 나오지 않는 숫자 하나</strong>(0~3)로 만들었다.</p>
+  <p>암실 약품은 환기가 안 되면 실제로 사람을 취하게 한다. 체력 바나 게이지 없이, <strong>환풍기를 언제 고쳤는지</strong> 하나로 엔딩이 갈린다.</p>
   <table>
-    <tr><th>무엇이 바꾸나</th><th>얼마나</th><th>이유</th></tr>
-    <tr><td>환풍기가 멈춘 뒤 한 단계를 끝냄</td><td class="num">+0.13</td><td>갈림길까지 15단계 = 1.95. 고치지 않으면 거의 확실히 취한다</td></tr>
-    <tr><td>멈춘 채 흐르는 시간</td><td class="num">초당 +0.0015</td><td>느긋하게 할수록 조금 더</td></tr>
-    <tr><td>실수 (트레이 순서 건너뛰기 등)</td><td class="num">+0.35</td><td>값은 코드가 아니라 진행 목록 파일에</td></tr>
-    <tr><td>환풍기를 고침</td><td class="num">초당 −0.035</td><td>고치면 빨리 깬다</td></tr>
+    <tr><th>상태</th><th>무엇인가</th><th>엔딩</th></tr>
+    <tr><td>일찍 고침</td><td>갈림길에서 필름 두 칸을 찢기 전에 고침</td><td>맑은 정신. 세 컷 모두 인화 → 희망</td></tr>
+    <tr><td>늦게 고침</td><td>찢은 뒤에 고침</td><td>그대로 살기</td></tr>
+    <tr><td>안 고침</td><td>끝까지 고치지 않음</td><td>살해</td></tr>
   </table>
   <div class="grow"></div>
-  <p class="note">갈림길에 선 순간 <strong>2.0 이상이면 취한 길</strong>. 그 뒤에는 바뀌지 않는다. 숫자가 계속 엔딩을 흔들면 왜 그 엔딩을 봤는지 알 수 없기 때문이다.</p>
+  <p class="note"><strong>처음에는 숨겨진 점수</strong>(단계·시간·실수마다 오르는 0~3)였다. 플레이해 보니 점수가 보이지 않아 왜 그 엔딩을 봤는지 설명이 안 됐다. 그래서 점수를 없애고 세 상태로 나눴다. 실수는 그 자리의 기침과 냄새 혼잣말로만 답한다.</p>
 </section>
 
 <section class="s">
@@ -218,6 +217,7 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
     <figure class="f3"><img class="fit grow" src="img/voices.jpg" alt="화면이 겹쳐 흔들리고 가장자리에 글이 뜬 장면"><figcaption>두 번째 카메라가 같은 장면을 따로 그려 반투명하게 어긋나게 겹친다. 들여다보는 사진만은 또렷하게 남긴다.</figcaption></figure>
     <div class="f2 col" style="justify-content:center">
       <ul>
+        <li><strong>계속 나오지 않는다.</strong> 환풍기가 멈춘 채 일을 하나 끝낼 때마다 4초만 겹쳐 흔들리고, "숨이 잘 안 쉬어진다." 같은 생각이 한 줄.</li>
         <li><strong>같은 장면, 다른 대사.</strong> 맑으면 "왜 내려왔어요.", 취했으면 "또 뭐요!"</li>
         <li><strong>돌아보면 끊긴다.</strong> 시선이 11도 넘게 돌아가면 0.08초 안에 지운다. 아무도 없다.</li>
         <li><strong>가장 무서운 순간 앞에서는</strong> 방의 모든 소리를 먼저 끈다.</li>
@@ -330,7 +330,24 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 </section>
 
 <section class="s">
-  <div class="cut">CUT 16 · 제작 · 게임 진행</div>
+  <div class="cut">CUT 16 · 제작 · 라이선스</div>
+  <h2>지금은 성능만 보고 골랐다</h2>
+  <p>과제라서 모델은 <strong>결과물의 품질과 이 PC에서 돌아가는지만</strong> 보고 골랐다. 과제를 마친 뒤 상업적으로 팔 수 있는지 공식 문서로 확인했다.</p>
+  <table>
+    <tr><th>무엇</th><th>상업적 사용</th><th>다음에 상업용으로 만든다면</th></tr>
+    <tr><td>Pixal3D (3D 소품)</td><td>가능 (MIT)</td><td>그대로. 한국·EU·영국에서 못 쓰는 Hunyuan3D는 피한다</td></tr>
+    <tr><td>MiniMax H3-Image (그림)</td><td>내 PC에서 상업적으로 쓰려면 상업 라이선스 구매 필요</td><td>FLUX.1 [schnell], Qwen-Image 같은 Apache-2.0 모델로 바꿔 다시 시험</td></tr>
+    <tr><td>YuE2 (타이틀 음악)</td><td>개인 창작자는 곡으로 수익 가능, 회사는 별도 라이선스</td><td>개인이면 그대로, 회사면 상업 라이선스 문의</td></tr>
+    <tr><td>ControlFoley (소리, 시험만)</td><td>불가 (비상업 전용)</td><td>쓰지 않는다. 효과음은 지금처럼 CC0 녹음</td></tr>
+    <tr><td>효과음 CC0 · 글꼴 OFL</td><td>가능</td><td>그대로</td></tr>
+    <tr><td>Unity Personal</td><td>매출·투자 합계 20만 달러 미만이면 가능</td><td>넘으면 Unity Pro</td></tr>
+  </table>
+  <div class="grow"></div>
+  <p class="note">2026-12-02 각 모델의 공식 저장소·모델 카드로 확인. 원문이 열리지 않은 것(H3 라이선스 원문 등)은 표에 '확인 필요'로 남겼다. 자세한 것: <code>docs/조사/라이선스_상업적사용_2026-12-02.md</code></p>
+</section>
+
+<section class="s">
+  <div class="cut">CUT 17 · 제작 · 게임 진행</div>
   <h2>대사와 연출은 코드가 아니라 목록 파일 하나에 적는다</h2>
   <p>게임에서 일어나는 일을 <code>steps3.json</code>이라는 파일에 <strong>일어나는 순서대로</strong> 적었다. 프로그램은 이 목록을 위에서부터 한 줄씩 읽어 그대로 실행한다.</p>
   <div class="row grow">
@@ -348,7 +365,7 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 </section>
 
 <section class="s">
-  <div class="cut">CUT 17 · 제작</div>
+  <div class="cut">CUT 18 · 제작</div>
   <h2>컨셉 그림에서 방까지</h2>
   <div class="flow"><span>장면 설명</span><i>→</i><span class="tool">로컬 H3-Image</span><i>→</i><span class="me">분위기 기준 고름</span><i>→</i><span class="tool">Blender 스크립트</span><i>→</i><span>방 껍데기 + 소품 배치</span><i>→</i><span class="me">렌더 확인</span><i>→</i><span class="tool">Unity HDRP</span></div>
   <div class="grid3 grow" style="align-content:center">
@@ -360,15 +377,15 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 </section>
 
 <section class="s">
-  <div class="cut">CUT 18 · 제작</div>
+  <div class="cut">CUT 19 · 제작</div>
   <h2>소품 54종: 네 방향 그림 → 3D</h2>
   <div class="flow"><span>물건 설명</span><i>→</i><span class="tool">로컬 H3-Image</span><i>→</i><span>앞·뒤·좌·우 그림 4장</span><i>→</i><span class="tool">로컬 Pixal3D</span><i>→</i><span>색 입힌 3D 모델</span><i>→</i><span class="me">네 방향 대조 검수</span></div>
   <div class="row grow">
-    <figure class="f3"><img class="contain grow" src="img/props_check.jpg" alt="상자 소품의 네 방향 그림과 3D 렌더"><figcaption>검수 시트. 윗줄은 원본 그림, 아랫줄은 같은 방향에서 찍은 3D, 오른쪽은 입체.</figcaption></figure>
+    <figure class="f3"><img class="contain grow" src="img/props_check.jpg" alt="필름 카메라의 네 방향 그림과 3D 렌더"><figcaption>그날의 필름 카메라 검수 시트. 윗줄은 앞·옆·뒤·옆 원본 그림, 아랫줄은 같은 방향에서 찍은 3D. 옆 그림의 긴 렌즈가 3D 옆모습에서 사라진 것을 이 대조로 찾았다.</figcaption></figure>
     <div class="f2 col" style="justify-content:center">
       <ul>
         <li>같은 네 장으로 모양을 만들고 <strong>색도 그대로 입혔다.</strong></li>
-        <li>정면 한 장 비교로는 못 잡던 불량(등받이가 두 개인 의자)을 <strong>네 방향 대조</strong>로 잡았다.</li>
+        <li>정면 한 장 비교로는 못 잡던 불량(옆에서 본 렌즈가 사라짐)을 <strong>네 방향 대조</strong>로 잡아, 맞지 않는 그림을 빼고 다시 만들었다.</li>
         <li>두 번 만들어도 무너진 4종(간이침대, 재단기, 머그컵, 루페)은 <strong>Blender에서 직접</strong> 만들었다.</li>
       </ul>
     </div>
@@ -376,7 +393,7 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 </section>
 
 <section class="s">
-  <div class="cut">CUT 19 · 제작</div>
+  <div class="cut">CUT 20 · 제작</div>
   <h2>종이와 사람</h2>
   <div class="row grow">
     <div class="col f1">
@@ -395,7 +412,7 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 </section>
 
 <section class="s">
-  <div class="cut">CUT 20 · 제작</div>
+  <div class="cut">CUT 21 · 제작</div>
   <h2>소리</h2>
   <div class="row grow">
     <div class="col f3">
@@ -417,7 +434,7 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 </section>
 
 <section class="s">
-  <div class="cut">CUT 21 · 검증</div>
+  <div class="cut">CUT 22 · 검증</div>
   <h2>시안과 게임을 나란히 놓고 비교한다</h2>
   <div class="flow"><span class="me">고른 시안 41개</span><i>→</i><span>시안의 정지 그림 435장</span><i>→</i><span class="tool">게임을 같은 순간·같은 구도로 캡처</span><i>→</i><span class="me">나란히 놓고 다른 곳 찾기</span><i>→</i><span>고치고 다시 비교</span></div>
   <div class="row grow" style="gap:14px">
@@ -430,26 +447,26 @@ pre{margin:0;font-family:var(--mono);font-size:16px;line-height:1.7;background:v
 </section>
 
 <section class="s">
-  <div class="cut">CUT 22 · 돌아보기</div>
+  <div class="cut">CUT 23 · 돌아보기</div>
   <h2>부딪힌 문제와 해결</h2>
   <table>
     <tr><th>문제</th><th>원인</th><th>해결</th></tr>
     <tr><td>게임 전체가 붉게 물듦</td><td>시험하다 생긴 색 필터가 씬에 저장됨</td><td>씬을 되돌리고 필터가 스스로 지워지게</td></tr>
     <tr><td>누르면 엉뚱한 곳을 봤다가 돌아옴</td><td>연출 시작에 카메라가 튀고 벽을 훑음</td><td>먼저 고개를 돌린 뒤 이동, 기록으로 전후 확인</td></tr>
-    <tr><td>불 끄고 감을 때 보라색이 화면을 가림</td><td>잔상 그림이 다른 각도로 화면을 덮음</td><td>그 잔상을 없앰</td></tr>
-    <tr><td>첫 필름 감기에서 휠이 안 먹음</td><td>물건을 겨눠야만 시작됨</td><td>겨누지 않아도 시작, (3/8) 진행 표시</td></tr>
-    <tr><td>옛 빌드를 릴리스에 올림</td><td>최신인지 확인하지 않음</td><td>올리기 전 새 코드·대사 확인 + 40초 실행</td></tr>
-    <tr><td>일부 도구가 파일을 못 찾음</td><td>한글 경로</td><td>녹화·빌드는 영문 경로로</td></tr>
+    <tr><td>필름 감을 때 탱크 위 보라색 기둥</td><td>코드로 만든 필름 띠에 재질이 없음 (에디터에선 안 보이고 빌드에서만 보라색). 처음엔 잔상 탓으로 잘못 짚음</td><td>띠를 없애고, 확인은 빌드 안에서 자동 플레이로</td></tr>
+    <tr><td>구도가 잡힌 동안 가운데 점이 엉뚱한 물건을 잡음</td><td>조준을 화면보다 먼저, 머리 위치에서 계산</td><td>화면에 보이는 구도로 조준</td></tr>
+    <tr><td>엔딩이 왜 갈렸는지 알 수 없음</td><td>보이지 않는 점수로 갈림</td><td>'환풍기를 언제 고쳤나' 세 상태로</td></tr>
+    <tr><td>옛 빌드를 릴리스에 올림</td><td>최신인지 확인하지 않음</td><td>올리기 전 새 코드·대사 확인 + 실행</td></tr>
   </table>
 </section>
 
 <section class="s">
-  <div class="cut">CUT 23 · 플레이</div>
+  <div class="cut">CUT 24 · 플레이</div>
   <h2>직접 해 보기</h2>
   <div class="row grow">
     <div class="col f1" style="justify-content:center;gap:18px">
       <p><strong>Windows 빌드</strong><br><a href="https://github.com/chanyeong-shin/latent-image/releases/tag/v1.0">github.com/chanyeong-shin/latent-image</a> → 릴리스 v1.0</p>
-      <p><strong>플레이 영상 (각 13분)</strong><br><a href="https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/hope_ending.mp4">희망 엔딩</a> · <a href="https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/murder_ending.mp4">살해 엔딩</a></p>
+      <p><strong>플레이 영상 (각 14분)</strong><br><a href="https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/hope_ending.mp4">희망 엔딩</a> · <a href="https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/stay_ending.mp4">그대로 살기 엔딩</a> · <a href="https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/murder_ending.mp4">살해 엔딩</a></p>
       <table>
         <tr><th>조작</th><th>하는 일</th></tr>
         <tr><td>WASD, 마우스</td><td>이동, 둘러보기</td></tr>
