@@ -799,6 +799,7 @@ public class Room3 : MonoBehaviour
     // d-02 시안 2: marks are counted. The first press lifts the bottle over the cylinder; every press tips it for one
     // mark; the storage bottle ends it: the bottle goes back, water comes up (developer: twice the stock; the others:
     // to the top mark) and the cylinder is emptied into the storage bottle.
+    public bool BottleOut => pourHeld >= 0;      // a stock bottle is out of its place, over the cylinder
     int pourHeld = -1; Vector3 pourHome, pourOver, pourOverWait, pourMouth; Quaternion pourHr, pourTip, pourWait; Transform pourCap; Vector3 pourCapP;
     IEnumerator PourOneMark(int i)
     {
@@ -958,9 +959,13 @@ public class Room3 : MonoBehaviour
     }
     float reelAngle;
     // the film wound onto the reel: a dark band that grows with each notch (e-01)
+    public static bool FilmBand = false;
     Transform filmRing;
     void FilmRing(float k)
     {
+        // 2026-12-02 확정안 (user's screenshot: a magenta pillar over the tank while winding): this cylinder had no
+        // material. The editor gave it the default one; the built game drew it magenta, and too big. It is not made.
+        if (FilmBand == false) return;
         var reel = nodes.TryGetValue("P12_dev_tank__reel", out var rr) ? rr : null;
         if (reel == null) return;
         if (filmRing == null)

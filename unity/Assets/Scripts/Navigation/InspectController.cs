@@ -279,7 +279,15 @@ public class InspectController : MonoBehaviour
 
     // what the centre of the screen points at: the first clickable mesh hit
     // (the player's body boxes sit on Ignore Raycast and are skipped)
-    Hotspot FindAimed() => Aim(new Ray(cam.transform.position, cam.transform.forward), reach);
+    // 2026-12-02: while a framed shot holds the eye (e-01: the tank from above), the picture comes from Flow3's
+    // LateUpdate, after this Update. Aiming from the camera here used the head's pose of this frame, not the framing
+    // on screen: the dot on the tank picked the storage bottle or nothing. Aim from what is on screen.
+    Hotspot FindAimed()
+    {
+        if (GameFlow.UseFlow3 && Flow3.Instance != null && Flow3.Instance.ShotPose(out var sp, out var sr))
+            return Aim(new Ray(sp, sr * Vector3.forward), reach);
+        return Aim(new Ray(cam.transform.position, cam.transform.forward), reach);
+    }
 
     public static Hotspot Aim(Ray ray, float reach)
     {

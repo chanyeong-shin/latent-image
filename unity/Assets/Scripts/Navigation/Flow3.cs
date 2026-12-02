@@ -31,9 +31,13 @@ public class Flow3 : MonoBehaviour
     //  - 실수는 단계표의 wrong.intox 만큼 더 오른다(트레이 순서 건너뛰기 0.35).
     //  - 환풍기를 고치면 더 오르지 않고 FallPerSecond 로 내려간다(2.5 -> 2.0 에 약 15초, 3 -> 0 에 약 85초).
     //    이미 많이 취한 채(2 이상) 고쳤으면 절반 속도로 내려간다.
-    public const float ForkThreshold = 2.0f;     // 갈림길과 문을 여는 순간, 이 값 이상이면 '취했다'
-    public const float RisePerSecond = 0.0015f;
-    public const float StepBump = 0.13f;
+    // 2026-12-02 확정안 (user: "환풍기 점수제가 아니라 켰나 늦게 켰나 안 켰나로 나눔"): the route no longer reads this
+    // number. Drunk = the fan stopped and is not mended (fixed before the two frames are torn: clear; after: 그대로
+    // 살기; never: murder). The number only sets how strong the breath, the voices and the twisted thoughts are:
+    // 0.16 for each step finished with the fan stopped (2.4 at the fork), nothing for time, nothing for mistakes.
+    public const float ForkThreshold = 2.0f;     // the ringing in the ears and the "clear again" line still use it
+    public const float RisePerSecond = 0f;
+    public const float StepBump = 0.16f;
     public const float FallPerSecond = 0.035f;    // 사용자 결정(2026-11-29 "빨리 깨게 해"): 2.5 -> 2.0 에 약 15초
     public const float LateFixFallFactor = 1f;     // 늦게 고쳐도 같은 속도로 깬다
     public const float MaxIntox = 3f;
@@ -54,6 +58,7 @@ public class Flow3 : MonoBehaviour
     public static float DevIntox = -1f;      // < 0: leave as it comes
     public static string DevRoute = "";      // after the fork: clear (one print), clear3 (three prints), torn
     public static bool DevFast;              // timers ten times faster
+    public static string DevPlay = "";       // a Flow3Play script to run from the start (command line -flow3play)
     public static bool DevHud;               // one line of state at the top right (F6 in the editor)
     public static bool HideDevHud;           // captures and recordings: the dev keys work, the line is not drawn
     static bool devRead;
@@ -116,7 +121,7 @@ public class Flow3 : MonoBehaviour
 
     public float Intox => intox;
     public int Level => Mathf.Clamp(Mathf.FloorToInt(intox), 0, 3);
-    public bool Drunk => intox >= ForkThreshold;
+    public bool Drunk => Has("fan_tripped") && !Has("fan_fixed");
     public string StepKey => running && stepIdx < table.steps.Length ? KeyOf(table.steps[stepIdx]) : "";
 
     // ---- read-only view for the scripted player (Dev/Flow3Play): what the flow is waiting for right now
@@ -275,6 +280,7 @@ public class Flow3 : MonoBehaviour
         stepIdx = Mathf.Max(0, IndexOf(DevStart));
         if (stepIdx > 0) FastForward(stepIdx);
         DevStart = "";
+        if (!Empty(DevPlay)) { Flow3Play.Root = Application.persistentDataPath + "/flow3play/"; Debug.Log("Flow3Play: " + Flow3Play.Run("cli", DevPlay)); DevPlay = ""; }
         while (stepIdx < table.steps.Length)
         {
             var s = table.steps[stepIdx];
@@ -286,7 +292,7 @@ public class Flow3 : MonoBehaviour
             yield return RunStep(s);
             if (abort) { yield return Rewind(s); continue; }
             if (!Empty(s.ending)) { yield return Finish(s.ending); yield break; }
-            if (Has("fan_tripped") && !Has("fan_fixed") && !inEnding) AddIntox(StepBump);
+            if (Has("fan_tripped") && !Has("fan_fixed") && !inEnding) { AddIntox(StepBump); Dizzy(); }
             stepIdx = jump != null ? Mathf.Max(0, IndexOf(jump)) : stepIdx + 1;
         }
         running = false;
@@ -325,6 +331,7 @@ public class Flow3 : MonoBehaviour
         if (a.hold && !IsInput(a.how)) Hold(true);        // an act that waits for a click holds only after it
         if (IsInput(a.how))
         {
+            if (a.how == "count") GameState.Set("mixing");      // the order sheet reads the line of the chemical being mixed
             var pre = StartCoroutine(Prompt(c, a.before, obj));
             c.began = Time.time;
             c.deadline = a.within > 0 ? Time.time + a.within : 0f;
@@ -1070,7 +1077,7 @@ public class Flow3 : MonoBehaviour
         {
             if (h.id == TargetOf(c.act)) return "";
             if (c.act.how == "count" && !Empty(c.act.with) && h.id == c.act.with) return "";
-            if (c.act.how == "count" && h.id == c.act.to && c.count > 0 && (Empty(c.act.with) || c.count2 > 0)) return "";
+            if (c.act.how == "count" && h.id == c.act.to) return "";      // 2026-12-02: the storage bottle is always the way out
             if (c.act.wrong != null && c.act.wrong.Any(w => Match(w.target, h.id))) return "";
         }
         if (table.extras.Any(e => e.gaze <= 0 && Match(e.target, h.id) && Ok(e))) return "";
@@ -1086,6 +1093,10 @@ public class Flow3 : MonoBehaviour
     {
         if (!running || h == null || holding || mistakeBusy) return true;
         var c = Top;
+        // 2026-12-02 확정안 (user: "이미 한 약병을 또 클릭하면 이 약은 이미 완료했어 와 같이 뜨고 확대는 안 됐으면"):
+        // a stock bottle whose chemical is already mixed answers with a thought, no close look
+        int doneMix = DoneBottle(c, h.id);
+        if (doneMix >= 0) { StartCoroutine(Play(GroupOf(table.steps.FirstOrDefault(s => s.id == "d-02"), "done_" + doneMix))); return true; }
         if (c != null && c.act != null && IsInput(c.act.how) && !c.done && c.gesture == null)
         {
             if (c.act.how == "count")
@@ -1094,7 +1105,18 @@ public class Flow3 : MonoBehaviour
                 // whether the count was right.
                 if (h.id == TargetOf(c.act)) { if (!c.pouring) StartCoroutine(PourOne(c, false)); return true; }
                 if (!Empty(c.act.with) && h.id == c.act.with) { if (!c.pouring) StartCoroutine(PourOne(c, true)); return true; }
-                if (h.id == c.act.to && c.count > 0 && (Empty(c.act.with) || c.count2 > 0) && !c.pouring) { StartCoroutine(PourEnd(c)); return true; }
+                // 2026-12-02 확정안 (user: "누르면 아직 약을 타지 않았다 와 같이 말이 나오고, 뭐라도 넣었으면 누를 수 있지만,
+                // 잘못된 비율이어서 싱크대에 쏟을 때 잘못 계량했다"): the storage bottle can always be pressed
+                if (h.id == c.act.to)
+                {
+                    if (c.pouring) return true;
+                    if (c.count == 0 && c.count2 == 0) StartCoroutine(Play(GroupOf(c.step, "store_early")));
+                    else StartCoroutine(PourEnd(c));
+                    return true;
+                }
+                // (user: "공중에 약병이 있는 도중에 조색액 클릭하면 약병 옵젝이 겹침"): while a bottle is out over the
+                // cylinder, the other bottles do not answer
+                if (IsChemBottle(h.id) && (c.pouring || (room != null && room.BottleOut))) return true;
             }
             else if (h.id == TargetOf(c.act))
             {
@@ -1109,6 +1131,20 @@ public class Flow3 : MonoBehaviour
         if (!extrasOn.Contains(e.id) && (Empty(e.call) || !extraBusy)) StartCoroutine(RunExtra(e));
         return !CanInspect(h);
     }
+
+    static bool IsChemBottle(string id) => id != null && (id.StartsWith("P08_chem_bottle_") || id.StartsWith("N15_storage_bottle_"));
+    // the stock bottle of a chemical already mixed (0 developer, 1 stop, 2 fixer), or -1
+    int DoneBottle(Ctx c, string id)
+    {
+        if (id == null || !id.StartsWith("P08_chem_bottle_")) return -1;
+        var d02 = table.steps.FirstOrDefault(s => s.id == "d-02");
+        if (d02 == null || d02.acts == null) return -1;
+        int upTo = Has("chems_mixed") ? d02.acts.Length : c != null && c.step == d02 && c.act != null ? Array.IndexOf(d02.acts, c.act) : 0;
+        for (int i = 0; i < upTo && i < d02.acts.Length; i++)
+            if (d02.acts[i].how == "count" && d02.acts[i].target == id && int.TryParse(d02.acts[i].note, out int n)) return n;
+        return -1;
+    }
+    static string ChemName(string note) => note == "0" ? "현상액" : note == "1" ? "정지액" : note == "2" ? "정착액" : "";
 
     IEnumerator PourOne(Ctx c, bool dil)
     {
@@ -1151,8 +1187,8 @@ public class Flow3 : MonoBehaviour
             if (!ok)
             {
                 c.count = 0; c.count2 = 0;
+                c.pouring = false;      // the hands are free again while he says it (clicks were dropped for 2.5 s)
                 yield return Play(GroupOf(c.step, "ratio_wrong"));
-                c.pouring = false;
                 yield break;
             }
             c.pouring = false;
@@ -1202,8 +1238,8 @@ public class Flow3 : MonoBehaviour
         if (!w.free)
         {
             wrongStreak++;
-            AddIntox(w.intox);
-            Debug.Log($"Flow3: wrong action {wrongStreak} in {KeyOf(c.step)} (+{w.intox} intox)");
+            // 2026-12-02 확정안: a mistake no longer adds to the air (only the cough and the smell answer it)
+            Debug.Log($"Flow3: wrong action {wrongStreak} in {KeyOf(c.step)}");
             if (wrongStreak >= WrongsToRewind && w.skip == 0) { abort = true; yield break; }
         }
         mistakeBusy = true;
@@ -1365,6 +1401,23 @@ public class Flow3 : MonoBehaviour
     // ------------------------------------------------------------------ every frame
     void AddIntox(float v) { intox = Mathf.Clamp(intox + v, 0f, MaxIntox); }
 
+    // 2026-12-02 확정안 (user: "화면 어지러워지는 연출 계속 나오지 않게, 주기적으로 잠깐 나오면서 숨 막히는 언급"; 시안
+    // '일을 하나 끝낼 때마다 4초' + '도윤의 생각으로'): the screen is clear; each step finished with the fan stopped
+    // brings the doubling and the dark edges for four seconds, with one of his thoughts about the air
+    float dizzyUntil; int dizzyN;
+    void Dizzy()
+    {
+        // not after the fork: from there on the voices and the endings carry it (a line about the air fell right on
+        // the start of the self-blame scene, murder run 12-02)
+        if (Level < 1 || Has("fork_clear") || Has("fork_drunk")) return;
+        dizzyUntil = Time.time + 4f;
+        var g = GroupOf("k-01", "dizzy");
+        if (g.Length > 0 && !flow.LineBusy) flow.Line3(GameFlow.LineKind.Thought, g[dizzyN++ % g.Length].t, null, 2.4f);
+    }
+    bool DizzyNow => Time.time < dizzyUntil && Drunk;
+    bool ForkDrunk => Has("fork_drunk") && !Has("fan_fixed");     // after '찢어 버려' the doubling stays, as before
+    float storeGlowNext;
+
     void Update()
     {
         Loops();
@@ -1372,6 +1425,13 @@ public class Flow3 : MonoBehaviour
         flow.Objective3 = objectiveOff || inEnding ? null : objective + WindProgress();
         if (!inEnding && Has("fan_tripped"))
             AddIntox(Has("fan_fixed") ? -FallPerSecond * lateFixFactor * Time.deltaTime : RisePerSecond * Time.deltaTime);
+        // d-02 (2026-12-02 확정안, 약병 시안 8): while a chemical is being mixed its storage bottle glows softly
+        var tc = Top;
+        if (tc != null && tc.act != null && tc.act.how == "count" && !tc.done && !Empty(tc.act.to) && Time.time > storeGlowNext)
+        {
+            flow.GlowOn(tc.act.to, new Color(1f, 0.82f, 0.55f), 18f, 4f);
+            storeGlowNext = Time.time + 5.5f;
+        }
         // k-01: each stage says itself once, the first time it is reached
         if (!inEnding && Level > levelSeen)
         {
@@ -1387,12 +1447,18 @@ public class Flow3 : MonoBehaviour
         }
         // the screen: darker at the edges from stage 2 (the doubled picture of k-01 comes with the art pass);
         // while focusing, the edges open as the picture gets sharp
-        float vig = Level >= 3 ? 0.42f : Level >= 2 ? 0.32f : 0f;        // 시안 k-01: the edges darken at 2 and close in at 3
+        // 2026-12-02 확정안: only during the four seconds after a step (and after '찢어 버려')
+        float vig = DizzyNow || ForkDrunk ? (Level >= 3 ? 0.42f : 0.32f) : 0f;
         var top = Top;
         if (focusing && top != null && top.gesture != null) vig = Mathf.Max(vig, (1f - top.gesture.Progress) * 0.5f);
         flow.Vignette = inEnding ? 0f : Mathf.MoveTowards(flow.Vignette, vig, Time.deltaTime * 0.6f);
         // k-01: the picture doubles (it clears over about six seconds once the fan runs: k-05 18.8 s)
-        if (ghost != null) ghost.Amount = inEnding ? Mathf.MoveTowards(ghost.Amount, ghostHold, Time.deltaTime * 1.5f) : Mathf.MoveTowards(ghost.Amount, intox, Time.deltaTime * 0.35f);
+        if (ghost != null)
+        {
+            float want = inEnding ? ghostHold : ForkDrunk ? Mathf.Max(2.2f, intox) : DizzyNow ? Mathf.Max(2.2f, intox) : 0f;
+            float rate = inEnding ? 1.5f : want > ghost.Amount ? 1.6f : 0.9f;
+            ghost.Amount = Mathf.MoveTowards(ghost.Amount, want, Time.deltaTime * rate);
+        }
         if (ghost != null)
         {
             // j-01 시안 2: the doubling is round the photo, the photo itself stays readable
@@ -1461,6 +1527,12 @@ public class Flow3 : MonoBehaviour
     // bulb). The walking eye cannot stand there, so for those moments the camera leaves the head: it glides to a
     // place and a field of view given in the table and comes back to the head when the moment is over.
     bool shotOn, shotLeaving, shotRelease, camInit; Vector3 shotP, camP; Quaternion shotR, camR; int shotGen; float freeFor, swayK;
+    // the pose on screen while a framed shot holds the eye (the aim uses it: InspectController.FindAimed)
+    public bool ShotPose(out Vector3 p, out Quaternion r)
+    {
+        p = camP; r = camR;
+        return shotOn && camInit && !shotRelease;
+    }
     public static float CamLag = 0.16f, SwayDeg = 0.5f;
     Act keptView;
     public bool ShotOn => shotOn;
@@ -1711,6 +1783,32 @@ public class Flow3 : MonoBehaviour
         softLm = p.Length > 1 ? Num(p[1], 4f) : 4f; softFrom = Time.time; softAct = Top != null ? Top.act : null;
     }
 
+    // d-02 (2026-12-02 확정안, user: "약을 타고 보관병을 눌러야 한다는 것을 모를 가능성이 큼. 이때만 보관병 위에 알맞게 하고
+    // 넣기를 옵젝 이름 넣는 것처럼 띄워줄 것"): over the storage bottle of the chemical being mixed, a name chip like the
+    // aim's: "현상액 보관 병  담기"
+    void DrawStoreTag(float W, float H)
+    {
+        var c = Top;
+        if (c == null || c.act == null || c.act.how != "count" || c.done || Empty(c.act.to) || holding || insp.Current != null) return;
+        if (insp.Aimed != null && insp.Aimed.id == c.act.to) return;      // the aim's own chip says it there
+        var t = GameFlow.RoomNode(c.act.to);
+        var r = t != null ? t.GetComponentInChildren<Renderer>() : null;
+        if (r == null) return;
+        var b = r.bounds;
+        Vector3 sp = insp.cam.WorldToScreenPoint(b.center + Vector3.up * (b.extents.y + 0.035f));
+        if (sp.z <= 0f) return;
+        var st = new GUIStyle(GUI.skin.label) { fontSize = Mathf.RoundToInt(H / 40f), alignment = TextAnchor.MiddleCenter, richText = true, wordWrap = false };
+        st.normal.textColor = Color.white;
+        string text = ChemName(c.act.note) + " 보관 병  <color=#ffb84d>담기</color>";
+        var size = st.CalcSize(new GUIContent(text));
+        float pad = st.fontSize * 0.6f, ch = st.fontSize * 1.8f, cw = size.x + pad * 2;
+        var chip = new Rect(Mathf.Clamp(sp.x - cw / 2f, 8f, W - cw - 8f), H - sp.y - ch, cw, ch);
+        SoftUI.Shade(new Rect(chip.x + ch * 0.3f, chip.y + ch * 0.15f, chip.width - ch * 0.6f, ch * 0.7f), 0.6f, ch * 0.45f);
+        GUI.color = new Color(1f, 1f, 1f, 0.95f);
+        GUI.Label(chip, text, st);
+        GUI.color = Color.white;
+    }
+
     // ------------------------------------------------------------------ drawing: voices, papers, the article
     void OnGUI()
     {
@@ -1718,6 +1816,7 @@ public class Flow3 : MonoBehaviour
         float W = Screen.width, H = Screen.height;
         GUI.depth = -5;
         if (pen == null) pen = Resources.Load<Font>("Fonts/NanumPenScript-Regular");
+        DrawStoreTag(W, H);
         if (picTex != null && Time.time > picFrom && Time.time < picUntil + 0.45f)
         {
             // 시안 a-04 r2: 36 % of the width at (50 %, 43 %), tilted 2 degrees, in 0.05 s, out 0.45 s
@@ -1914,6 +2013,8 @@ public class Flow3 : MonoBehaviour
             if (args[i] == "-flow3route" && i + 1 < args.Length) DevRoute = args[i + 1];
             if (args[i] == "-flow3fast") DevFast = true;
             if (args[i] == "-flow3hud") DevHud = true;
+            // 2026-12-02: the scripted player in a built game (checks that only show in a build): -flow3play "wait 3; shot a"
+            if (args[i] == "-flow3play" && i + 1 < args.Length) DevPlay = args[i + 1];
         }
         if (PlayerPrefs.HasKey("flow3_dev_step"))
         {

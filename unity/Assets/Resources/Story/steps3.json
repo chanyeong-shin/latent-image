@@ -273,11 +273,11 @@
     {
       "id": "d-02", "title": "약 타기 (2026-12-01 칸 방식): 원액 병을 누를 때마다 한 칸 → 세정액 병을 누르면 원액 병이 제자리로 가고 세정액을 한 칸씩 → 보관 병을 누르면 비율 확인(세정액:원액 현상 2:1, 정지 4:1, 정착 3:1), 틀리면 싱크대에 버리고 그 약부터 다시. 조색액은 틀린 병", "objective": "엄마가 섞던 대로 약 타기",
       "acts": [
-        { "how": "count", "target": "P08_chem_bottle_0", "to": "N15_storage_bottle_0", "arg": 1, "with": "P08_chem_bottle_4", "dil": 2, "note": "0", "objective": "현상액 원액과 세정액을 순서표 칸 수대로 실린더에 따르고, 보관 병을 눌러 담기",
+        { "how": "count", "target": "P08_chem_bottle_0", "to": "N15_storage_bottle_0", "arg": 1, "with": "P08_chem_bottle_4", "dil": 2, "note": "0", "flag": "mix1", "objective": "현상액 원액과 세정액을 순서표 칸 수대로 실린더에 따르고, 보관 병을 눌러 담기",
           "before": [ { "k": "thought", "t": "이제 약을 타야 한다.", "key": "d-02-r2-th1", "w": 0.6 }, { "k": "thought", "t": "순서표대로, 실린더 눈금을 세면서 따르자.", "key": "d-02-fix-th1b" } ],
           "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "d-02-r2-capj", "sfx": "bottle_cap", "vol": 0.5, "sec": 1.4 } ] },
-        { "how": "count", "target": "P08_chem_bottle_1", "to": "N15_storage_bottle_1", "arg": 1, "with": "P08_chem_bottle_4", "dil": 4, "note": "1", "objective": "정지액 원액과 세정액을 순서표 칸 수대로 실린더에 따르고, 보관 병을 눌러 담기",
+        { "how": "count", "target": "P08_chem_bottle_1", "to": "N15_storage_bottle_1", "arg": 1, "with": "P08_chem_bottle_4", "dil": 4, "note": "1", "flag": "mix2", "objective": "정지액 원액과 세정액을 순서표 칸 수대로 실린더에 따르고, 보관 병을 눌러 담기",
           "before": [ { "k": "thought", "t": "다음은 정지액.", "key": "d-02-fix-th2" } ],
           "wrong": [ { "target": "P08_chem_bottle_3", "intox": 0.45, "fx": "r:pour_stock:3", "group": "wrong_bottle" } ],
           "after": [ { "k": "sound", "t": "[딸깍]", "key": "d-02-r2-capj", "sfx": "bottle_cap", "vol": 0.5, "sec": 1.4 } ] },
@@ -294,8 +294,14 @@
           { "k": "thought", "t": "다 따랐으면 보관 병에 옮겨 담자.", "key": "d-02-fix-pour1" }
         ] },
         { "name": "ratio_wrong", "note": "2026-12-01: 보관 병을 눌렀는데 칸 수가 순서표와 다르면. 실린더는 싱크대에 버려지고 그 약부터 다시", "lines": [
-          { "k": "thought", "t": "..칸 수가 순서표랑 다르다. 버리고 다시 하자.", "key": "d-02-mix-wrong" }
+          { "k": "thought", "t": "..잘못 계량했다. 버리고 다시 하자.", "key": "d-02-mix-wrong" }
         ] },
+        { "name": "store_early", "note": "2026-12-02: 아무것도 안 따르고 보관 병을 눌렀을 때", "lines": [
+          { "k": "thought", "t": "아직 약을 타지 않았다.", "key": "d-02-fin-early" }
+        ] },
+        { "name": "done_0", "note": "2026-12-02: 이미 탄 약병을 다시 눌렀을 때 (확대 없이)", "lines": [ { "k": "thought", "t": "현상액은 이미 탔다.", "key": "d-02-fin-done0" } ] },
+        { "name": "done_1", "lines": [ { "k": "thought", "t": "정지액은 이미 탔다.", "key": "d-02-fin-done1" } ] },
+        { "name": "done_2", "lines": [ { "k": "thought", "t": "정착액은 이미 탔다.", "key": "d-02-fin-done2" } ] },
         { "name": "wrong_bottle", "lines": [
           { "k": "sound", "t": "[썩은 달걀 냄새]", "key": "d-02-r2-egg", "sec": 2.5 },
           { "k": "sound", "t": "[콜록, 콜록]", "key": "d-02-r2-cough", "sfx": "cough_double", "vol": 0.5, "w": 0.6, "sec": 2 },
@@ -758,16 +764,23 @@
     { "id": "h-02/남은 두 컷", "target": "F05_enlarger", "needs": "fork_clear", "lacks": "printed3,bulb_on", "flag": "printed3", "call": "h-02#4",
       "note": "맑은 길에서만. 큰 불을 켜기 전까지 누를 수 있다. 누르면 세 장 → 희망 엔딩 쪽" },
 
-    { "id": "l-02/순서표", "target": "D11_process_chart", "lacks": "chart_read", "flag": "chart_read",
-      "note": "시안 10: 종이로 다가가면 1.6초에 걸쳐 제 색이 돌아오고, 읽는 줄이 하나씩 밝아지며 생각 자막이 따라 읽는다. 빨간 펜 줄은 읽어 주지 않는다. 아무 데나 누르면 물러난다",
+    { "id": "l-02/순서표", "target": "D11_process_chart", "repeat": true, "flag": "chart_read",
+      "note": "2026-12-02 확정안: 누르는 때에 맞는 줄을 읽고 그 줄만 밝힌다. 약 타기 전에는 비율 세 줄과 빨간 줄, 약을 타는 중에는 지금 타는 약 한 줄, 약을 다 탄 뒤에는 필름·인화 시간 줄. 누를 때마다 나온다",
       "lines": [
         { "k": "sound", "t": "[사락]", "key": "l-02-r10-sfx", "sfx": "paper_rustle", "vol": 0.45, "sec": 1.0 },
-        { "k": "thought", "t": "필름은 현상 6분, 정지 30초.", "key": "l-02-r10-t1", "w": 3.4, "sec": 2.4, "fx": "row:D11_process_chart:0.545:0.603" },
-        { "k": "thought", "t": "그다음 정착 5분, 물에 10분.", "key": "l-02-r10-t2", "sec": 2.4, "fx": "row:D11_process_chart:0.545:0.66" },
-        { "k": "thought", "t": "인화지는 현상 1분, 정지 10초.", "key": "l-02-r10-t3", "sec": 2.4, "fx": "row:D11_process_chart:0.672:0.732" },
-        { "k": "thought", "t": "그다음 정착 30초, 물에 2분.", "key": "l-02-r10-t4", "sec": 2.4, "fx": "row:D11_process_chart:0.672:0.795" },
+        { "k": "thought", "t": "현상액은 세정액 두 칸에 원액 한 칸.", "key": "l-02-fin-r1", "lacks": "mixing", "w": 3.4, "sec": 2.4, "fx": "row:D11_process_chart:0.178:0.24" },
+        { "k": "thought", "t": "정지액은 세정액 네 칸에 원액 한 칸.", "key": "l-02-fin-r2", "lacks": "mixing", "sec": 2.4, "fx": "row:D11_process_chart:0.243:0.305" },
+        { "k": "thought", "t": "정착액은 세정액 세 칸에 원액 한 칸.", "key": "l-02-fin-r3", "lacks": "mixing", "sec": 2.4, "fx": "row:D11_process_chart:0.309:0.37" },
+        { "k": "thought", "t": "원액 먼저, 세정액은 나중에.", "key": "l-02-fin-r4", "lacks": "mixing", "sec": 2.4, "fx": "row:D11_process_chart:0.382:0.49" },
+        { "k": "thought", "t": "현상액은 세정액 두 칸에 원액 한 칸.", "key": "l-02-fin-m1", "has": "mixing", "lacks": "mix1", "w": 3.4, "sec": 2.6, "fx": "row:D11_process_chart:0.178:0.24" },
+        { "k": "thought", "t": "정지액은 세정액 네 칸에 원액 한 칸.", "key": "l-02-fin-m2", "has": "mix1", "lacks": "mix2", "w": 3.4, "sec": 2.6, "fx": "row:D11_process_chart:0.243:0.305" },
+        { "k": "thought", "t": "정착액은 세정액 세 칸에 원액 한 칸.", "key": "l-02-fin-m3", "has": "mix2", "lacks": "chems_mixed", "w": 3.4, "sec": 2.6, "fx": "row:D11_process_chart:0.309:0.37" },
+        { "k": "thought", "t": "필름은 현상 6분, 정지 30초.", "key": "l-02-r10-t1", "has": "chems_mixed", "w": 3.4, "sec": 2.4, "fx": "row:D11_process_chart:0.545:0.603" },
+        { "k": "thought", "t": "그다음 정착 5분, 물에 10분.", "key": "l-02-r10-t2", "has": "chems_mixed", "sec": 2.4, "fx": "row:D11_process_chart:0.545:0.66" },
+        { "k": "thought", "t": "인화지는 현상 1분, 정지 10초.", "key": "l-02-r10-t3", "has": "chems_mixed", "sec": 2.4, "fx": "row:D11_process_chart:0.672:0.732" },
+        { "k": "thought", "t": "그다음 정착 30초, 물에 2분.", "key": "l-02-r10-t4", "has": "chems_mixed", "sec": 2.4, "fx": "row:D11_process_chart:0.672:0.795" },
         { "k": "fx", "fx": "row:off", "w": 0.2 },
-        { "k": "mono", "t": "인화지는 필름보다 훨씬 짧구나. 현상 1분.", "key": "l-02-r10-s1", "w": 1.0 }
+        { "k": "mono", "t": "인화지는 필름보다 훨씬 짧구나. 현상 1분.", "key": "l-02-r10-s1", "has": "chems_mixed", "lacks": "chart_times_said", "w": 1.0 }
       ] },
 
     { "id": "l-03/집게", "target": "P10_tongs_*", "gaze": 3, "lacks": "seen_tongs_memory", "flag": "seen_tongs_memory",
@@ -788,6 +801,10 @@
           { "k": "sound", "t": "[귀가 먹먹하게 울린다]", "key": "k-01-r1-tin", "sfx": "ear_muffle", "vol": 0.5, "sec": 3 },
           { "k": "mono", "t": "..냄새가 안 난다. 아까는 분명히 났는데.", "key": "k-01-r1-m2" } ] },
         { "name": "lvl3", "lines": [ { "k": "todo", "t": "TODO(대사 없음): 3단계에 처음 올랐을 때의 한마디. 지금은 d-01의 끊긴 기억(recall3)이 대신 나온다" } ] },
+        { "name": "dizzy", "note": "2026-12-02 확정안: 환풍기가 멈춘 채 단계 하나를 끝낼 때마다 화면이 4초 겹쳐 흔들리고, 이 중 한 줄이 돌아가며 나온다", "lines": [
+          { "k": "thought", "t": "숨이 잘 안 쉬어진다.", "key": "k-01-fin-d1" },
+          { "k": "thought", "t": "공기가 무겁다.", "key": "k-01-fin-d2" },
+          { "k": "thought", "t": "머리가 띵하다.", "key": "k-01-fin-d3" } ] },
         { "name": "clear", "lines": [ { "k": "thought", "t": "..머리가 맑아졌다.", "key": "15-10(환풍기를 고친 뒤 취함이 문턱 아래로 내려온 순간, 한 번)" } ] }
       ] },
     { "id": "k-02", "title": "취할수록 꼬이는 생각 (기본안 2번: 지시 사이로 스친다)",

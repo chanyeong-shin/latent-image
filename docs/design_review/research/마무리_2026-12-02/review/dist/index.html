@@ -1,0 +1,431 @@
+<title>잠상 마무리 시안</title>
+<style>
+:root{
+  --bg:#f6f4ef;--panel:#ffffff;--sheet:#faf8f4;--line:#dcd6ca;--fg:#1f1d1a;--dim:#5f594f;--faint:#8d8679;
+  --accent:#1f7a5c;--accent-bg:#e3f2ec;--accent-fg:#ffffff;
+  --warn:#9a6700;--warn-bg:#fff4d6;--ask:#b3261e;--ask-bg:#fdeceb;--chg-bg:#fff9e6;
+  --shadow:0 1px 2px rgba(0,0,0,.06);
+  --sans:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#141312;--panel:#1d1b19;--sheet:#252220;--line:#3a3632;--fg:#ece7de;--dim:#b0a898;--faint:#7d7669;
+  --accent:#6fcfa8;--accent-bg:#17352b;--accent-fg:#0d1f18;
+  --warn:#f2cc60;--warn-bg:#33290f;--ask:#ff8a80;--ask-bg:#3a1a18;--chg-bg:#2b2616;
+  --shadow:none;
+}}
+:root[data-theme="dark"]{
+  --bg:#141312;--panel:#1d1b19;--sheet:#252220;--line:#3a3632;--fg:#ece7de;--dim:#b0a898;--faint:#7d7669;
+  --accent:#6fcfa8;--accent-bg:#17352b;--accent-fg:#0d1f18;
+  --warn:#f2cc60;--warn-bg:#33290f;--ask:#ff8a80;--ask-bg:#3a1a18;--chg-bg:#2b2616;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--sans);overflow-x:hidden;word-break:keep-all;overflow-wrap:anywhere}
+button,select,textarea,input{font:inherit;color:inherit}
+button{font-size:14px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;cursor:pointer;min-height:38px}
+button:hover{border-color:var(--accent)}
+button.primary{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:700}
+button.armed{border-color:var(--ask);color:var(--ask)}
+button:disabled{opacity:.6;cursor:default}
+header{position:sticky;top:0;z-index:40;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center}
+header h1{font-size:16px;margin:0;font-weight:700;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#meta{flex-basis:100%;display:flex;flex-wrap:wrap;gap:2px 12px;font-size:12.5px;color:var(--dim)}
+#status.dirty{color:var(--warn)}#status.ok{color:var(--accent)}#status.err{color:var(--ask)}
+.wrap{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr)}
+aside{display:none}
+main{min-width:0;padding:18px 16px 40px}
+@media (min-width:960px){
+  .wrap{grid-template-columns:290px minmax(0,1fr)}
+  aside{display:block;position:sticky;top:76px;align-self:start;max-height:calc(100vh - 84px);overflow:auto;padding:14px 4px 30px 16px}
+  main{padding:20px 24px 60px;max-width:880px}
+}
+.grp{font-size:12px;color:var(--faint);margin:14px 0 4px;font-weight:600}
+.grp:first-child{margin-top:0}
+a.it{display:flex;gap:8px;align-items:baseline;padding:7px 10px;border-radius:8px;color:var(--fg);text-decoration:none;font-size:14.5px;border:1px solid transparent}
+a.it:hover{border-color:var(--line)}
+a.it.cur{background:var(--accent-bg);border-color:var(--accent)}
+a.it .no{color:var(--faint);font-family:var(--mono);font-size:12px;flex:none;min-width:1.6em}
+a.it .tt{flex:1;min-width:0}
+a.it .mk{flex:none;font-size:13px;white-space:nowrap}
+.m-pick{color:var(--accent)}.m-redo{color:var(--warn)}.m-ask{color:var(--ask)}.m-none{color:var(--faint)}.m-note{color:var(--dim)}
+.ovlist a.it{background:var(--panel);border-color:var(--line);margin-bottom:6px;padding:10px 12px}
+.ovlist a.it .sm{display:block;font-size:12.5px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--dim);margin:8px 0 16px}
+.intro{color:var(--dim);margin:0 0 10px;white-space:pre-wrap}
+h2{font-size:21px;line-height:1.35;margin:0 0 4px}
+.sub{font-size:12.5px;color:var(--faint);margin:0 0 12px}
+h3{font-size:13.5px;color:var(--dim);font-weight:600;margin:20px 0 6px}
+.box{border-radius:8px;padding:12px 14px;margin:0 0 12px;border-left:4px solid var(--line);background:var(--panel)}
+.box.redo{border-color:var(--warn);background:var(--warn-bg)}
+.box.ask{border-color:var(--ask);background:var(--ask-bg)}
+.box b.h{display:block;margin-bottom:2px}
+.box.redo b.h{color:var(--warn)}.box.ask b.h{color:var(--ask)}
+.box .sm,.sm{font-size:13px;color:var(--dim)}
+.box img{display:block;width:100%;height:auto;margin-top:10px;border-radius:6px;cursor:zoom-in}
+.opts{display:flex;flex-direction:column;gap:6px;margin-top:10px}
+.opts button{text-align:left;white-space:normal}
+.opts button.on{background:var(--accent);color:var(--accent-fg);border-color:var(--accent);font-weight:600}
+.text{margin:0 0 12px;white-space:pre-wrap}
+ul.rules{margin:0 0 12px;padding-left:20px;color:var(--dim);font-size:14.5px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 8px}
+.tabs button#bView{margin-left:auto;color:var(--dim);border-style:dashed}
+.tabs button{font-size:13.5px;padding:6px 10px;max-width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs button.cur{background:var(--accent-bg);border-color:var(--accent)}
+.tabs button.ck::before{content:"\2713\00a0";color:var(--accent);font-weight:700}
+.tabs button.cm::after{content:"\00a0\270E";color:var(--dim)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);margin:0 0 14px;overflow:hidden}
+.card.picked{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.chead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.chead .tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--sheet);border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.chead .badge{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--warn-bg);color:var(--warn);white-space:nowrap}
+.chead h4{margin:0;font-size:16px;flex:1;min-width:150px}
+label.pick{display:flex;gap:8px;align-items:center;border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:14px;white-space:nowrap;min-height:38px;background:var(--sheet)}
+label.pick input{accent-color:var(--accent);width:18px;height:18px;margin:0}
+.card.picked label.pick{background:var(--accent-bg);border-color:var(--accent)}
+.imgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px;padding:10px 12px 0}
+.imgs.one{grid-template-columns:1fr}
+figure{margin:0}
+figure img{display:block;width:100%;height:auto;border-radius:6px;border:1px solid var(--line);cursor:zoom-in;background:var(--sheet)}
+figcaption{font-size:12.5px;color:var(--dim);margin-top:3px}
+.snippet{margin:10px 12px 0;border:1px dashed var(--line);border-radius:6px;padding:10px;overflow-x:auto;max-width:100%}
+.desc{padding:10px 12px 0;white-space:pre-wrap}
+.cbody{padding:0 12px 12px}
+textarea{width:100%;display:block;resize:vertical;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:16px;line-height:1.5}
+textarea:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+textarea.cmt{min-height:74px}textarea.acmt{min-height:58px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:8px 0;border-top:1px solid var(--line)}
+.ln:first-child{border-top:0}
+.ln textarea{align-self:start}
+.ln .lab{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--dim)}
+.ln .lab .k{padding:1px 8px;border-radius:999px;background:var(--sheet);border:1px solid var(--line)}
+.ln .lab .st{color:var(--warn);font-weight:600}
+.ln .acts{display:flex;flex-direction:column;gap:4px;align-items:flex-start}
+.ln .acts label{display:flex;gap:6px;align-items:center;font-size:13.5px;cursor:pointer;min-height:38px;white-space:nowrap}
+.ln .acts input{width:18px;height:18px;margin:0;accent-color:var(--ask)}
+.ln .acts button{font-size:12.5px;padding:4px 8px;min-height:30px}
+.ln .was,.ln .note{grid-column:1/-1;font-size:12.5px;color:var(--faint)}
+.ln.chg textarea{background:var(--chg-bg);border-color:var(--warn)}
+.ln.drop textarea{text-decoration:line-through;opacity:.55}
+.pager{display:flex;justify-content:space-between;gap:8px;margin-top:22px}
+.pager a{flex:0 1 48%;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px;color:var(--fg);text-decoration:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.pager a.nx{text-align:right;margin-left:auto}
+.pager a:hover{border-color:var(--accent)}
+footer{max-width:1180px;margin:0 auto;padding:0 16px 40px;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+footer button{font-size:12.5px;min-height:32px;padding:4px 10px;color:var(--dim)}
+#zoom{position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;padding:12px;cursor:zoom-out}
+#zoom.on{display:flex}
+#zoom img{max-width:100%;max-height:100%;object-fit:contain}
+[hidden]{display:none!important}
+</style>
+<header>
+  <button id="bList" type="button" aria-label="list">&#9776;</button>
+  <h1 id="ttl"></h1>
+  <button id="bSave" type="button" class="primary"></button>
+  <div id="meta"><span id="count"></span><span id="status"></span></div>
+</header>
+<div class="wrap"><aside id="side"></aside><main id="main"></main></div>
+<footer>
+  <button id="bExport" type="button" hidden></button>
+  <button id="bImport" type="button" hidden></button>
+  <button id="bResetLines" type="button"></button>
+  <button id="bResetAll" type="button"></button>
+  <input id="fImport" type="file" accept="application/json,.json" hidden>
+</footer>
+<div id="zoom"><img alt=""></div>
+<script>
+/* ---------- data (injected by scripts/build_page.py) ---------- */
+const DATA={"id": "jamsang-final-1202", "title": "잠상 마무리 시안", "build": "2차 (2026-12-02)", "intro": "마무리 작업에서 바꿀 것을 모았다. 항목마다 후보를 보고 마음에 드는 것에 표시하고, 코멘트를 달고, 글을 고쳐 저장하면 된다. 여러 개를 고르면 합쳐 달라는 뜻으로 읽는다. 정해진 것만 게임에 넣는다.", "items": [{"id": "purple", "group": "고칠 곳", "title": "필름 감을 때 현상 탱크 위에 보라색 기둥이 생기는 것", "rev": 1, "revnote": "보내 준 화면으로 원인을 찾았다. 보라색은 '릴에 감기는 필름 띠'였다. 후보를 새로 짰다.", "text": "원인: 휠을 굴릴 때마다 릴에 감긴 필름이 두꺼워지는 것을 보여 주려고 원기둥을 하나 만든다. 이 원기둥에 재질(색과 질감)을 붙이지 않았다. 에디터에서는 기본 재질이 자동으로 붙어 보이지 않았지만, 빌드에서는 재질이 없다는 표시인 보라색으로 그려진다. 크기 계산도 틀려 탱크보다 훨씬 크다.\n그래서 감기를 시작하면 생기고, 다 감은 뒤([드륵.. 탁])에도 남아 있다. 12월 1일에 뺀 '잔상'은 원인이 아니었다. 자동 플레이는 에디터에서 돌려 이 문제를 잡지 못했다.", "images": [{"src": "img/user_purple.jpg", "caption": "보내 준 화면: 다 감은 뒤에도 탱크 위에 보라색 원기둥이 남아 있다"}], "rules": ["게임 안에서 코드로 만드는 다른 물건(타이머 바늘, 약 줄기 등)도 빌드에서 같은 문제가 없는지 함께 점검한다", "고친 뒤에는 에디터가 아니라 빌드로 이 장면을 찍어 확인한다"], "alts": [{"n": 1, "name": "필름 띠를 제대로 보이게", "desc": "원기둥에 어두운 필름 색 재질을 붙이고, 크기를 릴 안쪽에 맞춘다. 휠 한 칸마다 릴 위의 필름이 조금씩 두꺼워진다. 다 감으면 릴과 함께 탱크 속으로 들어가 안 보인다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 60%,#16130f 0%,#070605 70%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:40%;bottom:24%;width:20%;height:40%;border:2px solid #6b6258;border-radius:6px 6px 3px 3px;background:#1c1a17\">\u003cdiv style=\"position:absolute;left:28%;right:28%;top:-14%;height:12%;background:#3a3631;border-radius:3px\">\u003c/div>\u003cdiv style=\"position:absolute;left:18%;right:18%;top:-30%;height:18%;border-radius:50%;background:#0d0a08;box-shadow:0 0 0 3px #2d2520 inset\">\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:3%;top:5%;font-size:12px\">\u003cspan style=\"color:#ffb84d\">▍\u003c/span> 휠을 굴려 필름을 릴에 감기 (5/8)\u003c/div>\u003cdiv style=\"position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:11px;color:#f4e9d8;opacity:.85\">[드륵]\u003c/div>\u003c/div>"}, {"n": 2, "name": "필름 띠를 없앤다", "desc": "어차피 깜깜해서 잘 안 보이는 장면이다. 원기둥을 아예 만들지 않는다. 감기는 것은 소리([드륵])와 왼쪽 위 진행 숫자로만 알 수 있다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 60%,#16130f 0%,#070605 70%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:3%;top:5%;font-size:12px\">\u003cspan style=\"color:#ffb84d\">▍\u003c/span> 휠을 굴려 필름을 릴에 감기 (5/8)\u003c/div>\u003cdiv style=\"position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:11px;color:#f4e9d8;opacity:.85\">[드륵]\u003c/div>\u003c/div>"}, {"n": 3, "name": "(3/8) 숫자만 조용히 바뀌게", "desc": "1·2와 함께 고를 수 있다. 지금은 휠 한 칸마다 목표 줄 전체가 지워졌다 다시 번쩍인다. 글은 그대로 두고 숫자만 바뀌게 한다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 50% 60%,#16130f 0%,#070605 70%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:3%;top:5%;font-size:12px\">\u003cspan style=\"color:#ffb84d\">▍\u003c/span> 휠을 굴려 필름을 릴에 감기 \u003cb style='color:#ffb84d'>(4/8)\u003c/b>\u003c/div>\u003c/div>"}]}, {"id": "paper", "group": "고칠 곳", "title": "약 조합 종이(순서표) 연출", "text": "지금: 약을 타다가 벽의 순서표를 누르면, 도윤이 '필름은 현상 6분, 정지 30초…'를 읽으며 종이 아래쪽(필름·인화 시간) 줄에 차례로 빛이 든다. 약을 타는 중인데 필름 이야기에 초점이 가고, 갑자기 아래 줄이 밝아져 이상하다. 비율이 적힌 윗줄은 읽지 않는다.\n(이 반응은 순서표를 처음 누를 때 한 번만 나오는데, 언제 누르든 같은 내용이다.)", "images": [{"src": "img/order_sheet.jpg", "caption": "순서표. 윗줄이 비율, 아랫줄이 필름·인화 시간"}], "rules": ["조작법 글은 쓰지 않는다. 물건에 적힌 글, 생각 자막, 목표 줄만", "사각 테두리 UI 금지 (종이는 종이로 보여야 한다)", "비율: 현상 2:1, 정지 4:1, 정착 3:1 (세정액:원액)"], "alts": [{"n": 7, "name": "누르는 때에 맞는 줄을 읽는다", "desc": "약을 타기 전·타는 동안에 누르면 비율 세 줄과 빨간 줄을 읽고 그 줄에 빛이 든다. 약을 다 탄 뒤(현상·인화 때)에 누르면 지금처럼 시간 줄을 읽는다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:28%;top:8%;width:44%;background:#efe6cf;color:#2a2018;padding:8px 12px;font-size:11px;line-height:1.7;box-shadow:0 2px 10px #000a\">\u003cdiv style=\"opacity:.35;\">\u003cb>도윤이랑 약 타는 법\u003c/b>\u003c/div>\u003cdiv style=\"opacity:.35;\">현상액은 세정액 두 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:1;background:#ffe7b3;box-shadow:0 0 10px 4px #ffe7b3\">정지액은 세정액 네 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:.35;\">정착액은 세정액 세 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:.35;\">\u003cspan style='color:#b3261e'>원액 먼저, 세정액은 나중에.\u003c/span>\u003c/div>\u003cdiv style=\"opacity:.35;\">필름은 현상 6분, 정지 30초, 정착 5분\u003c/div>\u003cdiv style=\"opacity:.35;\">인화지는 현상 1분, 정지 10초, 정착 30초\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\" data-show-line=\"paper-7-t2\">정지액은 세정액 네 칸에 원액 한 칸.\u003c/div>\u003c/div>", "lines": [{"key": "paper-7-t1", "label": "생각 (현상액 줄)", "text": "현상액은 세정액 두 칸에 원액 한 칸."}, {"key": "paper-7-t2", "label": "생각 (정지액 줄)", "text": "정지액은 세정액 네 칸에 원액 한 칸."}, {"key": "paper-7-t3", "label": "생각 (정착액 줄)", "text": "정착액은 세정액 세 칸에 원액 한 칸."}, {"key": "paper-7-t4", "label": "생각 (빨간 줄)", "text": "원액 먼저, 세정액은 나중에."}]}, {"n": 8, "name": "7과 같되 줄에 빛을 넣지 않는다", "desc": "읽는 내용은 7처럼 때에 맞춘다. 종이에 빛이 드는 연출은 없앤다. 종이는 가까이 본 그대로 두고, 생각 자막만 따라 읽는다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:28%;top:8%;width:44%;background:#efe6cf;color:#2a2018;padding:8px 12px;font-size:11px;line-height:1.7;box-shadow:0 2px 10px #000a\">\u003cdiv style=\"opacity:1;\">\u003cb>도윤이랑 약 타는 법\u003c/b>\u003c/div>\u003cdiv style=\"opacity:1;\">현상액은 세정액 두 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:1;\">정지액은 세정액 네 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:1;\">정착액은 세정액 세 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:1;\">\u003cspan style='color:#b3261e'>원액 먼저, 세정액은 나중에.\u003c/span>\u003c/div>\u003cdiv style=\"opacity:1;\">필름은 현상 6분, 정지 30초, 정착 5분\u003c/div>\u003cdiv style=\"opacity:1;\">인화지는 현상 1분, 정지 10초, 정착 30초\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\">현상액은 세정액 두 칸에 원액 한 칸.\u003c/div>\u003c/div>"}, {"n": 9, "name": "약 탈 때는 지금 타는 약의 줄만", "desc": "약을 타는 동안 누르면 지금 타는 약 한 줄(예: 정지액)만 읽고 그 줄만 밝힌다. 다른 줄은 흐리게 둔다. 가장 짧다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:3%;top:5%;font-size:12px\">\u003cspan style=\"color:#ffb84d\">▍\u003c/span> 정지액 타기\u003c/div>\u003cdiv style=\"position:absolute;left:28%;top:8%;width:44%;background:#efe6cf;color:#2a2018;padding:8px 12px;font-size:11px;line-height:1.7;box-shadow:0 2px 10px #000a\">\u003cdiv style=\"opacity:.35;\">\u003cb>도윤이랑 약 타는 법\u003c/b>\u003c/div>\u003cdiv style=\"opacity:.35;\">현상액은 세정액 두 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:1;background:#ffe7b3;box-shadow:0 0 10px 4px #ffe7b3\">정지액은 세정액 네 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:.35;\">정착액은 세정액 세 칸에 원액 한 칸\u003c/div>\u003cdiv style=\"opacity:.35;\">\u003cspan style='color:#b3261e'>원액 먼저, 세정액은 나중에.\u003c/span>\u003c/div>\u003cdiv style=\"opacity:.35;\">필름은 현상 6분, 정지 30초, 정착 5분\u003c/div>\u003cdiv style=\"opacity:.35;\">인화지는 현상 1분, 정지 10초, 정착 30초\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\">정지액은 세정액 네 칸에 원액 한 칸.\u003c/div>\u003c/div>"}], "rev": 1, "revnote": "코멘트대로 고칠 곳을 바로잡았다: 약 타는 도중 순서표를 보면 아래쪽 필름 시간 줄에 빛이 드는 것. 후보를 새로 짰다."}, {"id": "bottle", "group": "고칠 곳", "title": "약병 안내 (어느 병을 집을지)", "text": "코멘트로 받은 세 가지:\n① 약병을 들고 따르는 도중(병이 공중에 있을 때)에 조색액 같은 다른 병을 누르면 병끼리 겹친다.\n② 약을 다 따른 뒤 보관 병을 눌러야 한다는 것을 모를 가능성이 크다. 이때만 보관 병 위에 이름표처럼 할 일을 띄운다.\n③ 이미 다 탄 약병을 다시 누르면 '이 약은 이미 탔다'는 말이 나오고, 가까이 보기(확대)는 하지 않는다.\n①과 ③은 그대로 고친다. 아래 후보는 ②의 모양과 ③의 말을 고르는 것이다.", "images": [{"src": "img/now_mix_storage.jpg", "caption": "지금: 보관 병으로 옮길 때"}], "rules": ["병을 들고 따르는 동안에는 다른 병을 눌러도 반응하지 않는다 (병이 겹치지 않게)", "이미 다 탄 약병을 누르면 확대하지 않고 말만 나온다", "병 이름표는 각자 이름으로 (현상액 원액, 세정액, 보관 병)"], "alts": [{"n": 7, "name": "보관 병 위에 '담기'만", "desc": "원액과 세정액을 다 따르면 현상액 보관 병 위에 이름표 자리로 '현상액 보관 병에 담기'가 뜬다. 다른 때는 지금처럼 이름만.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:3%;top:5%;font-size:12px\">\u003cspan style=\"color:#ffb84d\">▍\u003c/span> 현상액 타기\u003c/div>\u003cdiv style=\"position:absolute;left:8%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">현상\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:16%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정지\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:24%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정착\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:32%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">조색\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:40%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">세정\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:54%;bottom:30%;width:6%;height:30%;border:1px solid #c9b8a0;border-top:0;border-radius:0 0 3px 3px\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:0;height:40%;background:#a46a3a;opacity:.7\">\u003c/div>\u003cdiv style=\"position:absolute;left:-30%;right:-30%;bottom:-16px;text-align:center;font-size:9px\">실린더\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:77%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:86%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:22%;width:24%;text-align:center;font-size:9px;opacity:.6\">보관 병\u003c/div>\u003cdiv style=\"position:absolute;left:4%;right:4%;bottom:28%;height:2px;background:#5a2a22\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:55%;width:7%;text-align:center;font-size:12px;white-space:nowrap\">\u003cspan style=\"color:#ffb84d\">\u003cspan data-show-line=\"bottle-7-tag\">현상액 보관 병에 담기\u003c/span>\u003c/span>\u003c/div>\u003c/div>", "lines": [{"key": "bottle-7-tag", "label": "보관 병 위", "text": "현상액 보관 병에 담기"}]}, {"n": 8, "name": "'담기' + 은은한 빛", "desc": "7과 같고, 그 보관 병 하나만 은은히 빛난다. 옆 보관 병은 어둡다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:3%;top:5%;font-size:12px\">\u003cspan style=\"color:#ffb84d\">▍\u003c/span> 현상액 타기\u003c/div>\u003cdiv style=\"position:absolute;left:8%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:.45\">현상\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:16%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:.45\">정지\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:24%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:.45\">정착\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:32%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:.45\">조색\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:40%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:.45\">세정\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:54%;bottom:30%;width:6%;height:30%;border:1px solid #c9b8a0;border-top:0;border-radius:0 0 3px 3px\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:0;height:40%;background:#a46a3a;opacity:.7\">\u003c/div>\u003cdiv style=\"position:absolute;left:-30%;right:-30%;bottom:-16px;text-align:center;font-size:9px\">실린더\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#4a2f22;box-shadow:0 0 14px 5px #ffd08a;\">\u003c/div>\u003cdiv style=\"position:absolute;left:77%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:86%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:22%;width:24%;text-align:center;font-size:9px;opacity:.6\">보관 병\u003c/div>\u003cdiv style=\"position:absolute;left:4%;right:4%;bottom:28%;height:2px;background:#5a2a22\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:55%;width:7%;text-align:center;font-size:12px;white-space:nowrap\">\u003cspan style=\"color:#ffb84d\">현상액 보관 병에 담기\u003c/span>\u003c/div>\u003c/div>"}, {"n": 9, "name": "'담기' + 따른 양", "desc": "보관 병 위에 따른 양까지 함께 띄운다. 맞게 탔는지 담기 전에 다시 볼 수 있다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:3%;top:5%;font-size:12px\">\u003cspan style=\"color:#ffb84d\">▍\u003c/span> 현상액 타기\u003c/div>\u003cdiv style=\"position:absolute;left:8%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">현상\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:16%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정지\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:24%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정착\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:32%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">조색\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:40%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">세정\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:54%;bottom:30%;width:6%;height:30%;border:1px solid #c9b8a0;border-top:0;border-radius:0 0 3px 3px\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:0;height:40%;background:#a46a3a;opacity:.7\">\u003c/div>\u003cdiv style=\"position:absolute;left:-30%;right:-30%;bottom:-16px;text-align:center;font-size:9px\">실린더\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:77%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:86%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:22%;width:24%;text-align:center;font-size:9px;opacity:.6\">보관 병\u003c/div>\u003cdiv style=\"position:absolute;left:4%;right:4%;bottom:28%;height:2px;background:#5a2a22\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:55%;width:7%;text-align:center;font-size:12px;white-space:nowrap\">\u003cspan style=\"color:#ffb84d\">현상액 보관 병에 담기\u003cbr>\u003cspan style='color:#e9dccb;font-size:10px'>원액 1 · 세정액 2\u003c/span>\u003c/span>\u003c/div>\u003c/div>"}], "rev": 1, "revnote": "코멘트의 세 가지를 반영해 다시 짰다: 병이 겹치는 것, 보관 병에 담기 안내, 이미 탄 약병."}, {"id": "bottle-done", "group": "고칠 곳", "pick": "one", "title": "이미 탄 약병을 다시 누르면 나오는 말", "text": "확대는 하지 않고, 아래 말이 생각 자막으로 한 번 나온다. 글을 고쳐도 된다.", "alts": [{"n": 1, "name": "약 이름을 말한다", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:8%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">현상\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:16%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정지\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:24%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정착\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:32%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">조색\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:40%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">세정\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:54%;bottom:30%;width:6%;height:30%;border:1px solid #c9b8a0;border-top:0;border-radius:0 0 3px 3px\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:0;height:40%;background:#a46a3a;opacity:.7\">\u003c/div>\u003cdiv style=\"position:absolute;left:-30%;right:-30%;bottom:-16px;text-align:center;font-size:9px\">실린더\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:77%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:86%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:22%;width:24%;text-align:center;font-size:9px;opacity:.6\">보관 병\u003c/div>\u003cdiv style=\"position:absolute;left:4%;right:4%;bottom:28%;height:2px;background:#5a2a22\">\u003c/div>\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\" data-show-line=\"bd-1\">현상액은 이미 탔다.\u003c/div>\u003c/div>", "lines": [{"key": "bd-1", "label": "생각", "text": "현상액은 이미 탔다."}]}, {"n": 2, "name": "짧게", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:8%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">현상\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:16%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정지\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:24%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정착\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:32%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">조색\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:40%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">세정\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:54%;bottom:30%;width:6%;height:30%;border:1px solid #c9b8a0;border-top:0;border-radius:0 0 3px 3px\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:0;height:40%;background:#a46a3a;opacity:.7\">\u003c/div>\u003cdiv style=\"position:absolute;left:-30%;right:-30%;bottom:-16px;text-align:center;font-size:9px\">실린더\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:77%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:86%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:22%;width:24%;text-align:center;font-size:9px;opacity:.6\">보관 병\u003c/div>\u003cdiv style=\"position:absolute;left:4%;right:4%;bottom:28%;height:2px;background:#5a2a22\">\u003c/div>\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\" data-show-line=\"bd-2\">이건 이미 했어.\u003c/div>\u003c/div>", "lines": [{"key": "bd-2", "label": "생각", "text": "이건 이미 했어."}]}, {"n": 3, "name": "다음 할 일까지", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:8%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">현상\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:16%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정지\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:24%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">정착\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:32%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">조색\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:40%;bottom:30%;width:5%;height:26%;border-radius:3px 3px 2px 2px;background:#2a1512\">\u003cdiv style=\"position:absolute;left:-40%;right:-40%;bottom:-16px;text-align:center;font-size:9px;color:#e7dccb;opacity:1\">세정\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:54%;bottom:30%;width:6%;height:30%;border:1px solid #c9b8a0;border-top:0;border-radius:0 0 3px 3px\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:0;height:40%;background:#a46a3a;opacity:.7\">\u003c/div>\u003cdiv style=\"position:absolute;left:-30%;right:-30%;bottom:-16px;text-align:center;font-size:9px\">실린더\u003c/div>\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:77%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:86%;bottom:30%;width:6%;height:22%;border-radius:3px;background:#241210;\">\u003c/div>\u003cdiv style=\"position:absolute;left:68%;bottom:22%;width:24%;text-align:center;font-size:9px;opacity:.6\">보관 병\u003c/div>\u003cdiv style=\"position:absolute;left:4%;right:4%;bottom:28%;height:2px;background:#5a2a22\">\u003c/div>\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\" data-show-line=\"bd-3\">현상액은 됐다. 다음은 정지액.\u003c/div>\u003c/div>", "lines": [{"key": "bd-3", "label": "생각", "text": "현상액은 됐다. 다음은 정지액."}]}]}, {"id": "fan-when", "group": "환풍기", "pick": "one", "title": "환풍기: '일찍'과 '늦게'를 어디서 가를까", "text": "지금은 숨겨진 점수(0~3)다. 단계마다 +0.13, 초마다 +0.0015, 실수 +0.35~0.45가 쌓이고, 갈림길에서 2.0 이상이면 취한 길이다. 이것을 없애고 '일찍 고쳤나 / 늦게 고쳤나 / 끝내 안 고쳤나' 세 가지로만 나눈다. 먼저 '늦게'의 기준을 정한다.", "images": [{"src": "img/now_fan.jpg", "caption": "환풍기 스위치를 켜면 덜덜거리다 멈춘다 (b-04)"}], "rules": ["고치는 법은 처음부터 환풍기 아래 엄마 쪽지에 적혀 있다", "갈림길(첫 사진을 다 뽑은 순간)에서 길이 정해지고 그 뒤에는 바뀌지 않는다"], "alts": [{"n": 1, "name": "약을 타기 전까지가 '일찍'", "desc": "카메라를 찾고 약을 타기 시작하기 전에 고치면 일찍. 약 냄새를 맡기 시작한 뒤에 고치면 늦게. 약품을 여는 순간이 경계라 이야기로 설명이 쉽다."}, {"n": 2, "name": "불을 끄기 전까지가 '일찍'", "desc": "약을 다 타고 불을 끄기 전까지 고치면 일찍. 깜깜한 데서 감고 탱크에 약을 붓는 동안이 가장 독한 때라는 설정."}, {"n": 3, "name": "필름 세 컷을 보기 전까지가 '일찍'", "desc": "현상이 끝나 필름을 라이트박스에 올리기 전까지. 가장 너그럽다. 감정 장면(세 컷)부터는 맑은지 아닌지가 갈려 있다."}, {"n": 4, "name": "시간으로: 멈춘 뒤 5분 안이 '일찍'", "desc": "단계가 아니라 시간으로 가른다. 느긋한 사람과 빠른 사람의 결과가 달라진다. 플레이어가 기준을 짐작하기는 어렵다."}, {"n": 5, "name": "필름 두 칸을 찢기 전까지가 '일찍'", "badge": "코멘트", "desc": "코멘트로 받은 기준. 갈림길에서 필름 두 칸을 찢기 전에 고치면 '일찍', 찢은 뒤에 고치면 '늦게', 끝까지 안 고치면 '안 고침'. '세 상태' 항목에서 고른 3번과 이어 붙이면: 일찍 → 희망(세 컷 모두 인화), 늦게 → 그대로 살기, 안 고침 → 살해."}]}, {"id": "fan-result", "group": "환풍기", "pick": "one", "title": "환풍기: 세 가지 상태에서 각각 무슨 일이 생기나", "text": "갈림길에서 어느 길로 가는지, 그 전에 어떤 증상을 겪는지.", "alts": [{"n": 1, "name": "늦게 = 겪고 나서 맑아진다", "desc": "늦게 고친 사람은 고치기 전까지 증상을 겪지만 갈림길에는 맑게 선다. 엔딩은 일찍 고친 사람과 같다.", "html": "\u003cdiv style=\"display:flex;gap:6px;font-family:'Malgun Gothic',sans-serif;color:#e8e0d2\">\u003cdiv style=\"flex:1;min-width:0;border:1px solid #5fa76a;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#8fd19b\">일찍 고침\u003c/b>\u003cbr>증상 없음.\u003cbr>갈림길: 맑음 → 희망 / 그대로 살기\u003c/div>\u003cdiv style=\"flex:1;min-width:0;border:1px solid #c9973b;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#f0c060\">늦게 고침\u003c/b>\u003cbr>고치기 전까지 숨소리·어지러움.\u003cbr>고치면 가라앉음.\u003cbr>갈림길: 맑음 → 희망 / 그대로 살기\u003c/div>\u003cdiv style=\"flex:1;min-width:0;border:1px solid #b0443c;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#ff8a80\">끝내 안 고침\u003c/b>\u003cbr>증상이 점점 심해짐.\u003cbr>갈림길: 취함 → 찢어 버려 → 살해\u003c/div>\u003c/div>"}, {"n": 2, "name": "늦게 = 맑지만 흔적이 남는다", "desc": "늦게 고치면 갈림길에서 맑게 서지만, 엄마 기억이 한 번 끊겨 들리고 아버지 목소리가 한 번 스친다. 엔딩은 같되 대사 몇 줄이 달라진다.", "html": "\u003cdiv style=\"display:flex;gap:6px;font-family:'Malgun Gothic',sans-serif;color:#e8e0d2\">\u003cdiv style=\"flex:1;min-width:0;border:1px solid #5fa76a;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#8fd19b\">일찍 고침\u003c/b>\u003cbr>증상 없음.\u003cbr>엄마 기억이 온전히 들림.\u003cbr>→ 희망 / 그대로 살기\u003c/div>\u003cdiv style=\"flex:1;min-width:0;border:1px solid #c9973b;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#f0c060\">늦게 고침\u003c/b>\u003cbr>증상 뒤 가라앉음.\u003cbr>엄마 기억 한 줄이 끊기고, 목소리가 한 번 스침.\u003cbr>→ 희망 / 그대로 살기\u003c/div>\u003cdiv style=\"flex:1;min-width:0;border:1px solid #b0443c;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#ff8a80\">끝내 안 고침\u003c/b>\u003cbr>증상이 점점 심해짐.\u003cbr>→ 살해\u003c/div>\u003c/div>"}, {"n": 3, "name": "늦게 = 희망 엔딩은 못 본다", "desc": "늦게 고치면 취하지는 않지만 남은 두 컷을 뽑을 기운이 없다. 그대로 살기 엔딩으로만 간다. 세 상태가 세 엔딩과 하나씩 짝이 된다.", "html": "\u003cdiv style=\"display:flex;gap:6px;font-family:'Malgun Gothic',sans-serif;color:#e8e0d2\">\u003cdiv style=\"flex:1;min-width:0;border:1px solid #5fa76a;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#8fd19b\">일찍 고침\u003c/b>\u003cbr>→ 희망 (세 컷 모두 인화)\u003c/div>\u003cdiv style=\"flex:1;min-width:0;border:1px solid #c9973b;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#f0c060\">늦게 고침\u003c/b>\u003cbr>→ 그대로 살기 (한 장만 뽑고 나감)\u003c/div>\u003cdiv style=\"flex:1;min-width:0;border:1px solid #b0443c;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#ff8a80\">끝내 안 고침\u003c/b>\u003cbr>→ 살해\u003c/div>\u003c/div>"}, {"n": 4, "name": "늦게 = 갈림길에서 흔들린다", "desc": "늦게 고치면 갈림길에서 '찢어 버려' 목소리가 한 번 들리지만 필름은 찢기지 않는다. 플레이어가 직접 뽑을지 문을 열지 고른다.", "html": "\u003cdiv style=\"display:flex;gap:6px;font-family:'Malgun Gothic',sans-serif;color:#e8e0d2\">\u003cdiv style=\"flex:1;min-width:0;border:1px solid #5fa76a;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#8fd19b\">일찍 고침\u003c/b>\u003cbr>갈림길이 조용함.\u003cbr>→ 희망 / 그대로 살기\u003c/div>\u003cdiv style=\"flex:1;min-width:0;border:1px solid #c9973b;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#f0c060\">늦게 고침\u003c/b>\u003cbr>갈림길에서 목소리가 한 번.\u003cbr>그래도 고를 수 있음.\u003cbr>→ 희망 / 그대로 살기\u003c/div>\u003cdiv style=\"flex:1;min-width:0;border:1px solid #b0443c;padding:8px 9px;font-size:12px;line-height:1.5\">\u003cb style=\"color:#ff8a80\">끝내 안 고침\u003c/b>\u003cbr>목소리가 화면을 채움.\u003cbr>→ 살해\u003c/div>\u003c/div>"}]}, {"id": "fan-mistake", "group": "환풍기", "pick": "one", "title": "환풍기: 점수를 없애면 실수(틀린 병, 집게 섞기)는 어떻게 하나", "text": "지금은 실수마다 점수가 +0.35~0.45 오른다. 점수가 없어지면 실수의 대가를 다시 정해야 한다.", "alts": [{"n": 1, "name": "실수는 그 자리의 연출로만", "desc": "기침, 눈 따가움, 냄새 혼잣말만 나온다. 엔딩에는 영향이 없다. 엔딩은 환풍기 하나로만 갈린다. 가장 단순하고 설명하기 쉽다."}, {"n": 2, "name": "실수 세 번이면 한 단계 나빠진다", "desc": "일찍 고쳤어도 실수가 세 번 쌓이면 '늦게 고침'으로 내려간다. 환풍기를 고쳐도 조심해야 한다."}, {"n": 3, "name": "환풍기를 안 고친 사람에게만 실수가 얹힌다", "desc": "환풍기가 돌면 실수해도 금방 빠진다(연출만). 안 고친 상태에서 실수하면 증상이 한 단계 앞당겨진다."}, {"n": 4, "name": "큰 실수는 그 자리에서 되돌린다", "desc": "세 번 연달아 틀리면 그 단계 처음으로 돌아가는 지금 규칙만 남긴다. 엔딩에는 영향 없음."}]}, {"id": "dizzy", "group": "어지러운 화면", "title": "어지러운 화면이 계속 나오지 않게: 언제, 얼마나", "text": "지금: 취하면(2.0 이상) 화면이 둘로 겹치고 좌우로 흔들리는 것이 한 번 켜지면 계속 간다. 숨소리와 이명도 계속 깔린다. 이것을 '주기적으로 잠깐'으로 바꾸고, 그때마다 숨이 막힌다는 말을 붙인다. 엔딩 장면의 연출(찢어 버려, 살해 엔딩)은 그대로 둔다.", "images": [{"src": "img/now_drunk.jpg", "caption": "지금: 겹쳐 흔들리는 화면이 계속된다"}], "rules": ["들여다보는 사진 둘레는 겹침에서 빼서 또렷하게 둔다", "깜짝 놀라게 하는 소리는 쓰지 않는다"], "alts": [{"n": 1, "name": "파도처럼: 40초마다 6초", "desc": "평소에는 화면이 깨끗하다. 40초마다 6초 동안 겹쳐 흔들리고, 그때 숨 자막이 한 줄 뜬다. 간격은 일정하다.", "html": "\u003cdiv style=\"font-family:'Malgun Gothic',sans-serif;font-size:11px;color:#bbb;padding:6px 2px 4px\">\u003cdiv style=\"position:relative;height:18px;background:#1b1b1b;border:1px solid #444\">\u003cdiv style=\"position:absolute;left:22.2%;width:3.3%;top:0;bottom:0;background:#d8342a;opacity:0.80\">\u003c/div>\u003cdiv style=\"position:absolute;left:47.8%;width:3.3%;top:0;bottom:0;background:#d8342a;opacity:0.80\">\u003c/div>\u003cdiv style=\"position:absolute;left:73.3%;width:3.3%;top:0;bottom:0;background:#d8342a;opacity:0.80\">\u003c/div>\u003cdiv style=\"position:absolute;left:96.7%;width:3.3%;top:0;bottom:0;background:#d8342a;opacity:0.80\">\u003c/div>\u003c/div>\u003cdiv style=\"position:relative;height:18px\">\u003cspan style=\"position:absolute;left:0%;top:22px;font-size:9px;color:#888\">0초\u003c/span>\u003cspan style=\"position:absolute;left:16%;top:22px;font-size:9px;color:#888\">30초\u003c/span>\u003cspan style=\"position:absolute;left:33%;top:22px;font-size:9px;color:#888\">60초\u003c/span>\u003cspan style=\"position:absolute;left:50%;top:22px;font-size:9px;color:#888\">90초\u003c/span>\u003cspan style=\"position:absolute;left:66%;top:22px;font-size:9px;color:#888\">120초\u003c/span>\u003cspan style=\"position:absolute;left:83%;top:22px;font-size:9px;color:#888\">150초\u003c/span>\u003cspan style=\"position:absolute;left:100%;top:22px;font-size:9px;color:#888\">180초\u003c/span>\u003c/div>\u003cdiv style=\"margin-top:2px\">붉은 칸 = 화면이 겹쳐 흔들리는 때. 예: 3분 동안 4번\u003c/div>\u003c/div>"}, {"n": 2, "name": "일을 하나 끝낼 때마다 4초", "desc": "시간이 아니라 행동에 맞춘다. 단계 하나를 끝내고 숨을 돌리는 순간에 4초 올라온다. 손으로 조작하는 동안에는 절대 안 나온다.", "html": "\u003cdiv style=\"font-family:'Malgun Gothic',sans-serif;font-size:11px;color:#bbb;padding:6px 2px 4px\">\u003cdiv style=\"position:relative;height:18px;background:#1b1b1b;border:1px solid #444\">\u003cdiv style=\"position:absolute;left:13.9%;width:2.2%;top:0;bottom:0;background:#d8342a;opacity:0.80\">\u003c/div>\u003cdiv style=\"position:absolute;left:38.9%;width:2.2%;top:0;bottom:0;background:#d8342a;opacity:0.80\">\u003c/div>\u003cdiv style=\"position:absolute;left:52.8%;width:2.2%;top:0;bottom:0;background:#d8342a;opacity:0.80\">\u003c/div>\u003cdiv style=\"position:absolute;left:83.3%;width:2.2%;top:0;bottom:0;background:#d8342a;opacity:0.80\">\u003c/div>\u003c/div>\u003cdiv style=\"position:relative;height:18px\">\u003cspan style=\"position:absolute;left:0%;top:22px;font-size:9px;color:#888\">0초\u003c/span>\u003cspan style=\"position:absolute;left:16%;top:22px;font-size:9px;color:#888\">30초\u003c/span>\u003cspan style=\"position:absolute;left:33%;top:22px;font-size:9px;color:#888\">60초\u003c/span>\u003cspan style=\"position:absolute;left:50%;top:22px;font-size:9px;color:#888\">90초\u003c/span>\u003cspan style=\"position:absolute;left:66%;top:22px;font-size:9px;color:#888\">120초\u003c/span>\u003cspan style=\"position:absolute;left:83%;top:22px;font-size:9px;color:#888\">150초\u003c/span>\u003cspan style=\"position:absolute;left:100%;top:22px;font-size:9px;color:#888\">180초\u003c/span>\u003c/div>\u003cdiv style=\"margin-top:2px\">붉은 칸 = 화면이 겹쳐 흔들리는 때. 단계가 끝나는 순간에만\u003c/div>\u003c/div>"}, {"n": 3, "name": "숨에 맞춰 짧게, 갈수록 잦게", "desc": "처음에는 60초에 한 번 2초. 갈림길에 가까워질수록 간격이 20초까지 줄고 길이는 5초까지 늘어난다. 점점 조여 오는 느낌.", "html": "\u003cdiv style=\"font-family:'Malgun Gothic',sans-serif;font-size:11px;color:#bbb;padding:6px 2px 4px\">\u003cdiv style=\"position:relative;height:18px;background:#1b1b1b;border:1px solid #444\">\u003cdiv style=\"position:absolute;left:16.7%;width:1.1%;top:0;bottom:0;background:#d8342a;opacity:0.61\">\u003c/div>\u003cdiv style=\"position:absolute;left:48.9%;width:1.7%;top:0;bottom:0;background:#d8342a;opacity:0.71\">\u003c/div>\u003cdiv style=\"position:absolute;left:71.1%;width:2.2%;top:0;bottom:0;background:#d8342a;opacity:0.84\">\u003c/div>\u003cdiv style=\"position:absolute;left:85.6%;width:2.8%;top:0;bottom:0;background:#d8342a;opacity:0.94\">\u003c/div>\u003cdiv style=\"position:absolute;left:96.7%;width:2.8%;top:0;bottom:0;background:#d8342a;opacity:1.00\">\u003c/div>\u003c/div>\u003cdiv style=\"position:relative;height:18px\">\u003cspan style=\"position:absolute;left:0%;top:22px;font-size:9px;color:#888\">0초\u003c/span>\u003cspan style=\"position:absolute;left:16%;top:22px;font-size:9px;color:#888\">30초\u003c/span>\u003cspan style=\"position:absolute;left:33%;top:22px;font-size:9px;color:#888\">60초\u003c/span>\u003cspan style=\"position:absolute;left:50%;top:22px;font-size:9px;color:#888\">90초\u003c/span>\u003cspan style=\"position:absolute;left:66%;top:22px;font-size:9px;color:#888\">120초\u003c/span>\u003cspan style=\"position:absolute;left:83%;top:22px;font-size:9px;color:#888\">150초\u003c/span>\u003cspan style=\"position:absolute;left:100%;top:22px;font-size:9px;color:#888\">180초\u003c/span>\u003c/div>\u003cdiv style=\"margin-top:2px\">붉은 칸 = 화면이 겹쳐 흔들리는 때. 뒤로 갈수록 잦고 길게\u003c/div>\u003c/div>"}, {"n": 4, "name": "가만히 서 있을 때만", "desc": "움직이거나 조작하는 동안에는 깨끗하다. 3초 넘게 멈춰 서면 천천히 올라오고, 다시 움직이면 가라앉는다. 플레이를 방해하지 않는다.", "html": "\u003cdiv style=\"font-family:'Malgun Gothic',sans-serif;font-size:11px;color:#bbb;padding:6px 2px 4px\">\u003cdiv style=\"position:relative;height:18px;background:#1b1b1b;border:1px solid #444\">\u003cdiv style=\"position:absolute;left:26.7%;width:5.0%;top:0;bottom:0;background:#d8342a;opacity:0.74\">\u003c/div>\u003cdiv style=\"position:absolute;left:66.7%;width:7.8%;top:0;bottom:0;background:#d8342a;opacity:0.87\">\u003c/div>\u003c/div>\u003cdiv style=\"position:relative;height:18px\">\u003cspan style=\"position:absolute;left:0%;top:22px;font-size:9px;color:#888\">0초\u003c/span>\u003cspan style=\"position:absolute;left:16%;top:22px;font-size:9px;color:#888\">30초\u003c/span>\u003cspan style=\"position:absolute;left:33%;top:22px;font-size:9px;color:#888\">60초\u003c/span>\u003cspan style=\"position:absolute;left:50%;top:22px;font-size:9px;color:#888\">90초\u003c/span>\u003cspan style=\"position:absolute;left:66%;top:22px;font-size:9px;color:#888\">120초\u003c/span>\u003cspan style=\"position:absolute;left:83%;top:22px;font-size:9px;color:#888\">150초\u003c/span>\u003cspan style=\"position:absolute;left:100%;top:22px;font-size:9px;color:#888\">180초\u003c/span>\u003c/div>\u003cdiv style=\"margin-top:2px\">붉은 칸 = 화면이 겹쳐 흔들리는 때. 멈춰 선 동안만\u003c/div>\u003c/div>"}, {"n": 5, "name": "평소에는 가장자리만, 겹침은 고비에서만", "desc": "평소 증상은 화면 가장자리가 어두워지는 것과 숨소리뿐. 둘로 겹치는 것은 정해진 고비 세 곳(필름 세 컷, 노크, 갈림길)에서만 잠깐씩 쓴다.", "html": "\u003cdiv style=\"font-family:'Malgun Gothic',sans-serif;font-size:11px;color:#bbb;padding:6px 2px 4px\">\u003cdiv style=\"position:relative;height:18px;background:#1b1b1b;border:1px solid #444\">\u003cdiv style=\"position:absolute;left:33.3%;width:2.8%;top:0;bottom:0;background:#d8342a;opacity:0.87\">\u003c/div>\u003cdiv style=\"position:absolute;left:65.6%;width:2.8%;top:0;bottom:0;background:#d8342a;opacity:0.87\">\u003c/div>\u003cdiv style=\"position:absolute;left:93.3%;width:4.4%;top:0;bottom:0;background:#d8342a;opacity:1.00\">\u003c/div>\u003c/div>\u003cdiv style=\"position:relative;height:18px\">\u003cspan style=\"position:absolute;left:0%;top:22px;font-size:9px;color:#888\">0초\u003c/span>\u003cspan style=\"position:absolute;left:16%;top:22px;font-size:9px;color:#888\">30초\u003c/span>\u003cspan style=\"position:absolute;left:33%;top:22px;font-size:9px;color:#888\">60초\u003c/span>\u003cspan style=\"position:absolute;left:50%;top:22px;font-size:9px;color:#888\">90초\u003c/span>\u003cspan style=\"position:absolute;left:66%;top:22px;font-size:9px;color:#888\">120초\u003c/span>\u003cspan style=\"position:absolute;left:83%;top:22px;font-size:9px;color:#888\">150초\u003c/span>\u003cspan style=\"position:absolute;left:100%;top:22px;font-size:9px;color:#888\">180초\u003c/span>\u003c/div>\u003cdiv style=\"margin-top:2px\">붉은 칸 = 화면이 겹쳐 흔들리는 때. 정해진 장면 세 곳에서만\u003c/div>\u003c/div>"}]}, {"id": "dizzy-lines", "group": "어지러운 화면", "title": "어지러울 때 붙는 숨 막히는 말", "text": "어지러움이 올라올 때마다 아래 중 하나가 돌아가며 나온다. 고르고, 글을 고치거나 빼 달라. 여러 개를 고르면 모두 돌아가며 쓴다.", "rules": ["소리 자막은 [대괄호], 생각은 얇은 글, 혼잣말은 따옴표 없이"], "alts": [{"n": 1, "name": "소리 자막으로만", "desc": "글은 [대괄호] 소리 자막 한 줄. 숨소리 효과음과 함께.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:3%;text-align:center;font-size:11px;color:#f4e9d8;opacity:.85\">\u003cspan data-show-line=\"dz-b1\">[숨이 막힌다]\u003c/span>\u003c/div>\u003c/div>", "lines": [{"key": "dz-b1", "label": "소리 자막", "text": "[숨이 막힌다]"}, {"key": "dz-b5", "label": "소리 자막", "text": "[숨을 몰아쉰다]"}]}, {"n": 2, "name": "도윤의 생각으로", "desc": "생각 자막이 몸 상태를 말한다. 무엇 때문인지 플레이어가 알아차리게 돕는다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\" data-show-line=\"dz-b2\">숨이 잘 안 쉬어진다.\u003c/div>\u003c/div>", "lines": [{"key": "dz-b2", "label": "생각", "text": "숨이 잘 안 쉬어진다."}, {"key": "dz-b3", "label": "생각", "text": "공기가 무겁다."}, {"key": "dz-b6", "label": "생각", "text": "머리가 띵하다."}]}, {"n": 3, "name": "환풍기를 떠올리게", "desc": "숨이 막힐 때마다 생각이 환풍기 쪽으로 간다. 고치라고 시키지는 않는다.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\" data-show-line=\"dz-b7\">..환풍기 소리가 안 난다.\u003c/div>\u003c/div>", "lines": [{"key": "dz-b7", "label": "생각", "text": "..환풍기 소리가 안 난다."}, {"key": "dz-b8", "label": "생각", "text": "약 냄새가.. 이제 안 난다."}]}, {"n": 4, "name": "혼잣말로 넘긴다", "desc": "도윤이 스스로 괜찮다고 넘긴다. '잠깐이면 돼'의 연장.", "html": "\u003cdiv style=\"position:relative;aspect-ratio:16/9;background:radial-gradient(ellipse at 55% 20%,#7a1410 0%,#3a0907 45%,#120302 100%);border-radius:4px;overflow:hidden;font-family:'Malgun Gothic',sans-serif;color:#f1ebe0\">\u003cdiv style=\"position:absolute;left:0;right:0;bottom:9%;text-align:center;font-size:13px;color:#d1dbe6\" data-show-line=\"dz-b9\">..괜찮아. 거의 다 했어.\u003c/div>\u003c/div>", "lines": [{"key": "dz-b9", "label": "혼잣말", "text": "..괜찮아. 거의 다 했어."}, {"key": "dz-b4", "label": "혼잣말", "text": "..잠깐, 잠깐만."}]}, {"n": 5, "name": "글 없이 소리와 화면만", "desc": "자막을 띄우지 않는다. 숨소리가 커졌다 잦아드는 것과 화면만으로."}], "lrev": 1}, {"id": "video", "group": "문서와 제출", "pick": "one", "title": "플레이 영상 다시 찍기", "text": "위 고친 것이 들어간 빌드로 다시 찍는다. 제출 페이지에는 '프로젝트 실행 영상 링크' 하나를 넣게 되어 있다. 지금 README에는 희망 엔딩·살해 엔딩 13분짜리 둘이 있다(11월 30일 빌드).", "alts": [{"n": 1, "name": "희망·살해 둘 다 다시 (각 13분쯤)", "desc": "지금과 같은 구성. 제출 링크에는 희망 엔딩 영상을 넣고, README에 둘 다 둔다."}, {"n": 2, "name": "세 엔딩 모두", "desc": "그대로 살기 엔딩까지 세 개. 환풍기 세 상태를 하나씩 보여 줄 수 있다."}, {"n": 3, "name": "3분 요약 하나 + 전체 둘", "desc": "제출 링크용으로 핵심 장면만 이은 3분 요약을 따로 만든다. 평가자가 끝까지 안 봐도 된다. 전체 영상 둘은 README에."}, {"n": 4, "name": "5분 요약 하나만", "desc": "전체 영상은 다시 찍지 않는다. 시작부터 갈림길까지 줄인 5분 영상 하나."}]}, {"id": "docs", "group": "문서와 제출", "single": true, "title": "README와 문서에서 고칠 것 (확인)", "text": "위 항목이 정해져 게임에 들어간 뒤에 한다. 빠진 것이 있으면 코멘트로.", "alts": [{"n": 1, "name": "이대로 고친다", "desc": "① README 3장 '약품에 취하는 장치': 점수 표를 '일찍 / 늦게 / 안 고침' 세 상태 설명으로 바꿈\n② README 2장: 약 타기 설명(종이·병 안내)과 그림 교체\n③ README 맨 위 플레이 영상과 움직이는 그림 교체\n④ 시나리오 3판, 확정 연출 체크리스트: 환풍기 규칙과 어지러움 연출 줄 고침\n⑤ 발표 자료 슬라이드: 7·8번째 장(취하는 장치)과 문제와 해결 표 고침\n⑥ 릴리스 v1.0: 새 빌드로 교체, '12월 2일 업데이트' 줄 추가\n⑦ docs/작업노트에 12월 2일 마무리 기록 추가"}]}, {"id": "report-team", "group": "문서와 제출", "pick": "one", "title": "팀 공통 보고서 (T1~T5, 50점) 구성", "text": "제출 페이지 기준: 팀 공통 보고서 PDF 1개(6MB 이하) + 팀원별 개인 보고서 PDF. 마감 12월 8일(화) 오후 3시.\nT1 기획 의도·목표 8점 / T2 핵심 기능 구현 15점(입력→처리→결과를 코드와 화면으로) / T3 사용 흐름·기본 완성도 12점 / T4 기획 대비 결과·한계 8점(완료·일부 완료·변경과 이유, 남은 한계를 정직하게) / T5 실행 안내·자료 연결 7점.\n커밋 횟수, 분량, AI 사용 횟수, 그래픽의 화려함은 점수가 아니라고 적혀 있다.", "rules": ["근거는 작업 기록, GitHub 기록, README, 시안 페이지 저장 기록에서 가져온다", "'AI가 다 했다' 식 표현은 쓰지 않는다. 무엇을 지시하고 결정했는지로 쓴다"], "alts": [{"n": 1, "name": "평가 항목 순서 그대로", "desc": "제목을 T1~T5 그대로 달아 채점하기 쉽게 쓴다. 8쪽쯤.\nT1 누구에게 어떤 경험을: 네 가지 약속, 만들 범위(방 하나, 인화 한 번)\nT2 핵심 기능 셋을 입력→처리→결과로: ① 진행 목록 파일을 읽어 실행 ② 약 타기 칸 세기와 비율 확인 ③ 환풍기 상태로 엔딩 갈림. 각각 코드 위치와 화면\nT3 타이틀부터 엔딩까지 흐름 그림, 목표 줄·생각 자막 안내, 설정·일시정지\nT4 계획 대비 표(완료/일부/변경과 이유) + 남은 한계\nT5 저장소·릴리스·영상·실행 방법·폴더 안내"}, {"n": 2, "name": "맨 앞에 한 쪽 요약표 + 본문", "desc": "첫 쪽에 T1~T5마다 '어디를 보면 되는지'(쪽 번호, 파일, 영상 시각)를 표로 둔다. 본문은 1번과 같다. 채점자가 표만 보고 찾아갈 수 있다. 9쪽쯤."}, {"n": 3, "name": "짧게 5쪽", "desc": "항목마다 한 쪽. 그림은 항목당 한두 장. 자세한 것은 README와 발표 자료 링크로 넘긴다."}]}, {"id": "report-me", "group": "문서와 제출", "single": true, "title": "개인 보고서 (I1~I5, 50점): 필요한 정보", "text": "I1 담당 작업·기여 15점 / I2 기여 근거 10점(GitHub 파일·변경 기록과 맞는지) / I3 AI에게 질문하기 7점(조건을 어떻게 전달했고 왜 고쳐 다시 물었나) / I4 AI 답 판단·직접 확인 10점(채택·수정·버림과 확인 방법) / I5 문제 해결·마무리 8점.\n개인 보고서는 팀원마다 따로 낸다. 제출 칸은 팀원 2~4명이고 학번, 이름, GitHub ID, 역할을 적는다.", "rules": ["학번·이름 같은 개인 정보는 공개 저장소에 올리지 않는다 (PDF는 저장소 밖 폴더에 둔다)"], "alts": [{"n": 1, "name": "내 개인 보고서 구성안", "desc": "I1 맡은 일: 기획·시나리오 결정, 작업 지시와 검수, 시안 선택, 플레이 테스트. 결과물이 어디에 쓰였나\nI2 근거: 커밋 기록, 시안 페이지 저장 기록(3판 8번 저장), 작업 기록 날짜별 줄, 플레이 피드백 문서\nI3 질문하기: 말로만 지시하던 것 → HTML 시안 페이지 방식으로 바꾼 이유와 예 (엄마 대사 연출, 약 타기 '20칸은 많다')\nI4 판단·확인: 채택(흑백 연출), 수정(타이틀 글씨 위치), 버림(사실적 얼굴, 합성 효과음, 새 타이틀곡 12개). 직접 플레이와 시안·게임 대조로 확인\nI5 문제 해결: 화면이 엉뚱한 곳을 봄, 보라색, 옛 빌드 업로드 → 시도·관찰·바꾼 것·남은 한계·배운 점"}]}], "lang": "ko", "collection": "review"};
+/* ---------- all UI strings live here ---------- */
+const LANG={
+ko:{save:"저장",saving:"저장 중…",saved:"저장됨",saveFail:"저장 실패",dirty:"저장 안 한 변경이 있어요",
+  loaded:(t,n)=>`지난 저장을 불러왔어요 (${t}, ${n}개 항목)`,
+  localMode:"파일로 연 화면이에요. 저장을 누르면 JSON 파일로 내려받아요.",downloaded:"JSON 파일로 내려받았어요. 이 파일을 보내 주세요.",
+  imported:n=>`파일에서 ${n}개 항목을 불러왔어요`,importFail:"이 파일은 읽을 수 없어요",
+  count:(p,n,c,e)=>`고름 ${p}/${n} · 코멘트 ${c} · 고친 글 ${e}`,
+  list:"목록",overview:"전체 목록",alt:"시안",pick:"이걸로",pickMulti:"체크",
+  itemCmt:"이 항목 전체 코멘트",altCmt:n=>`시안 ${n} 코멘트`,lines:n=>`시안 ${n}의 글 (직접 고치거나 뺄 수 있어요)`,
+  drop:"빼기",restore:"되돌리기",edited:"고침",dropped:"뺌",was:"지금:",
+  redoH:"↻ 다시 확인해 주세요",oldCmt:"지난번 코멘트(반영함):",
+  askH:"❓ 정할 것",askHint:"답은 보기를 누르거나, 이 항목 맨 아래 코멘트 칸에 적어 주세요.",
+  rules:"이미 정해진 것",ref:"참고 그림",noAlts:"아직 시안이 없어요.",
+  showAll:"한꺼번에 보기",showTabs:"하나씩 보기",
+  mPick:"● 골랐음",mRedo:"↻ 다시 확인",mAsk:"❓ 정할 것",mNote:"✎ 코멘트만",mNone:"○ 아직",
+  sPick:ns=>`시안 ${ns} 고름`,sCmt:"코멘트 있음",sEdit:n=>`고친 글 ${n}`,
+  export:"JSON 내려받기",import:"JSON 불러오기",resetLines:"고친 글 전체 초기화",resetAll:"선택·코멘트 전체 초기화",again:"한 번 더 누르면 지워요",
+  prev:"←",next:"→"},
+en:{save:"Save",saving:"Saving…",saved:"Saved",saveFail:"Save failed",dirty:"Unsaved changes",
+  loaded:(t,n)=>`Loaded last save (${t}, ${n} items)`,
+  localMode:"Opened from a file. Save downloads a JSON file instead.",downloaded:"Downloaded as JSON. Send this file back.",
+  imported:n=>`Loaded ${n} items from file`,importFail:"Could not read this file",
+  count:(p,n,c,e)=>`Picked ${p}/${n} · Comments ${c} · Edited lines ${e}`,
+  list:"List",overview:"All items",alt:"Option",pick:"Pick this",pickMulti:"Pick",
+  itemCmt:"Comment on this item",altCmt:n=>`Comment on option ${n}`,lines:n=>`Text of option ${n} (edit or drop lines)`,
+  drop:"Drop",restore:"Restore",edited:"edited",dropped:"dropped",was:"Now:",
+  redoH:"↻ Please check again",oldCmt:"Your earlier comment (applied):",
+  askH:"❓ To decide",askHint:"Tap an answer, or write it in the comment box at the bottom of this item.",
+  rules:"Already decided",ref:"Reference",noAlts:"No options yet.",
+  showAll:"Show all",showTabs:"One at a time",
+  mPick:"● picked",mRedo:"↻ re-check",mAsk:"❓ decide",mNote:"✎ comment only",mNone:"○ not yet",
+  sPick:ns=>`picked ${ns}`,sCmt:"has comments",sEdit:n=>`${n} edited`,
+  export:"Download JSON",import:"Import JSON",resetLines:"Reset all line edits",resetAll:"Reset all picks & comments",again:"Press again to erase",
+  prev:"←",next:"→"}
+};
+const T=LANG[DATA.lang]||LANG.ko;
+
+/* ---------- helpers & indexes ---------- */
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+const ITEMS=DATA.items||[];
+const ITEM={};ITEMS.forEach(it=>{ITEM[it.id]=it;it.alts=it.alts||[]});
+const LINE={},OWNER={};
+ITEMS.forEach(it=>it.alts.forEach(a=>(a.lines||[]).forEach(l=>{LINE[l.key]=Object.assign({},l,{text:l.text??"",alt:a.n,item:it.id});OWNER[l.key]=it})));
+const COL=DATA.collection||"review";
+const KEY="mockup-review:"+(DATA.id||"default");
+const pk=(id,n)=>id+":"+n;
+const now=()=>new Date().toISOString();
+const has=s=>!!(s&&String(s).trim());
+const askOf=it=>!it.ask?null:(typeof it.ask==="string"?{text:it.ask}:it.ask);
+const imgsOf=x=>(x||[]).map(i=>typeof i==="string"?{src:i}:i);
+
+/* ---------- state: a draft kept on this device ---------- */
+let state={pick:{},cmt:{},acmt:{},edit:{},drop:{},ans:{},rev:{},lrev:{},old:{},mt:{},syncedAt:"",dirty:false,view:"tabs"};
+function loadDraft(){try{const d=JSON.parse(localStorage.getItem(KEY)||"null");if(d&&typeof d==="object")Object.keys(state).forEach(k=>{if(d[k]!==undefined&&d[k]!==null)state[k]=d[k]})}catch(e){}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(state))}catch(e){}}
+/* every user change goes through touch(): stamps the item so two devices can merge per item */
+function touch(id){if(id&&ITEM[id])state.mt[id]=now();state.dirty=true;persist();showDirty()}
+
+const baseText=k=>LINE[k]?LINE[k].text:"";
+const changed=k=>!!LINE[k]&&(!!state.drop[k]||(state.edit[k]!==undefined&&state.edit[k]!==baseText(k)));
+const finalText=k=>!LINE[k]||state.drop[k]?"":(state.edit[k]!==undefined?state.edit[k]:baseText(k));
+const picksOf=id=>ITEM[id].alts.filter(a=>state.pick[pk(id,a.n)]).map(a=>a.n);
+const hasCmt=id=>has(state.cmt[id])||ITEM[id].alts.some(a=>has(state.acmt[pk(id,a.n)]));
+const editsOf=id=>Object.keys(LINE).filter(k=>OWNER[k].id===id&&changed(k)).length;
+const answered=id=>has(state.ans[id])||has(state.cmt[id]);
+/* re-check = the item changed (rev > 0) and the user has not responded to the new version yet */
+const needsRedo=it=>(it.rev||0)>0&&!picksOf(it.id).length&&!hasCmt(it.id)&&!has(state.ans[it.id]);
+const needsAsk=it=>!!askOf(it)&&!answered(it.id);
+
+function clearItem(it){const pre=it.id+":";
+  [state.pick,state.acmt].forEach(o=>Object.keys(o).forEach(k=>{if(k.startsWith(pre))delete o[k]}));
+  delete state.cmt[it.id];delete state.ans[it.id];clearLines(it)}
+function clearLines(it){Object.keys(LINE).forEach(k=>{if(OWNER[k]===it){delete state.edit[k];delete state.drop[k]}})}
+
+/* rev: the item itself changed -> old picks/comments no longer describe what is on screen, so clear them
+   and keep the old comment only to show "already applied".
+   lrev: only the text baseline was updated from the user's own edits -> clear line drafts, keep picks/comments. */
+function applyRevisions(){
+  ITEMS.forEach(it=>{const r=it.rev||0;if((state.rev[it.id]||0)===r)return;
+    const olds=[];if(has(state.cmt[it.id]))olds.push(state.cmt[it.id].trim());
+    it.alts.forEach(a=>{const c=state.acmt[pk(it.id,a.n)];if(has(c))olds.push(T.alt+" "+a.n+": "+c.trim())});
+    Object.keys(state.acmt).forEach(k=>{if(k.startsWith(it.id+":")&&has(state.acmt[k])&&!it.alts.some(a=>pk(it.id,a.n)===k))olds.push(T.alt+" "+k.slice(it.id.length+1)+": "+state.acmt[k].trim())});
+    if(olds.length)state.old[it.id]=olds.join(" / ");else delete state.old[it.id];
+    clearItem(it);delete state.mt[it.id];state.rev[it.id]=r});
+  ITEMS.forEach(it=>{const r=it.lrev||0;if((state.lrev[it.id]||0)===r)return;clearLines(it);state.lrev[it.id]=r});
+  Object.keys(state.edit).forEach(k=>{if(LINE[k]&&state.edit[k]===baseText(k))delete state.edit[k]});
+  persist();
+}
+
+/* ---------- the saved document ---------- */
+function buildDoc(){
+  const items=ITEMS.map(it=>({id:it.id,title:it.title||"",comment:state.cmt[it.id]||"",answer:state.ans[it.id]||"",
+      alts:it.alts.map(a=>({n:a.n,name:a.name||"",picked:!!state.pick[pk(it.id,a.n)],comment:state.acmt[pk(it.id,a.n)]||""})).filter(a=>a.picked||has(a.comment))}))
+    .filter(x=>has(x.comment)||has(x.answer)||x.alts.length);
+  const lines=Object.keys(LINE).filter(changed).map(k=>{const l=LINE[k];return {key:k,item:l.item,alt:l.alt,label:l.label||"",base:l.text,final:finalText(k),drop:!!state.drop[k]}});
+  const rev={},lrev={},mt={};
+  ITEMS.forEach(it=>{if(it.rev)rev[it.id]=it.rev;if(it.lrev)lrev[it.id]=it.lrev;if(state.mt[it.id])mt[it.id]=state.mt[it.id]});
+  return {format:"mockup-review/1",id:DATA.id||"",title:DATA.title||"",build:DATA.build||"",savedAt:now(),
+    note:"items = only items with a pick/comment/answer; lines = only edited or dropped lines",
+    total:ITEMS.length,picked:ITEMS.filter(it=>picksOf(it.id).length).length,items,lines,rev,lrev,mt};
+}
+/* Merge a saved document into the local draft, item by item: the newer side wins for each item.
+   A save made against an older revision of an item is ignored for that item. force = take everything (file import). */
+function mergeSaved(d,force){
+  if(!d||typeof d!=="object"||!d.savedAt)return 0;
+  const ri={},rl={};
+  (Array.isArray(d.items)?d.items:[]).forEach(x=>{if(x&&ITEM[x.id])ri[x.id]=x});
+  (Array.isArray(d.lines)?d.lines:[]).forEach(l=>{const it=l&&OWNER[l.key];if(it)(rl[it.id]=rl[it.id]||[]).push(l)});
+  const ids=new Set(Object.keys(d.mt||{}).concat(Object.keys(ri),Object.keys(rl)));
+  let n=0;
+  ids.forEach(id=>{const it=ITEM[id];if(!it)return;
+    if((it.rev||0)!==(((d.rev||{})[id])||0))return;
+    const rmt=String((d.mt||{})[id]||d.savedAt);
+    if(!force&&rmt<=(state.mt[id]||""))return;
+    clearItem(it);
+    const x=ri[id];
+    if(x){(Array.isArray(x.alts)?x.alts:[]).forEach(a=>{if(!it.alts.some(b=>b.n===a.n))return;if(a.picked)state.pick[pk(id,a.n)]=true;if(has(a.comment))state.acmt[pk(id,a.n)]=String(a.comment)});
+      if(has(x.comment))state.cmt[id]=String(x.comment);if(has(x.answer))state.ans[id]=String(x.answer)}
+    if((it.lrev||0)===(((d.lrev||{})[id])||0))(rl[id]||[]).forEach(l=>{const L=LINE[l.key];if(!L||String(l.base??"")!==L.text)return;if(l.drop)state.drop[l.key]=true;else if(typeof l.final==="string")state.edit[l.key]=l.final});
+    state.mt[id]=rmt;n++});
+  if(d.savedAt>(state.syncedAt||""))state.syncedAt=d.savedAt;
+  persist();return n;
+}
+
+/* ---------- rendering ---------- */
+let cur="overview";const TAB={};
+function marks(it){const m=[];
+  if(needsAsk(it))m.push(`<span class="m-ask">❓</span>`);
+  if(needsRedo(it))m.push(`<span class="m-redo">↻</span>`);
+  else if(picksOf(it.id).length)m.push(`<span class="m-pick">●</span>`);
+  else if(hasCmt(it.id)||editsOf(it.id))m.push(`<span class="m-note">✎</span>`);
+  else m.push(`<span class="m-none">○</span>`);
+  return m.join(" ")}
+function listHTML(detail){
+  let h="",g=null;
+  ITEMS.forEach((it,i)=>{if((it.group||"")!==g){g=it.group||"";if(g)h+=`<div class="grp">${esc(g)}</div>`}
+    let sm="";if(detail){const p=picksOf(it.id),e=editsOf(it.id),s=[];if(p.length)s.push(T.sPick(p.join("+")));if(hasCmt(it.id))s.push(T.sCmt);if(e)s.push(T.sEdit(e));if(s.length)sm=`<span class="sm">${esc(s.join(" · "))}</span>`}
+    h+=`<a class="it${it.id===cur?" cur":""}" href="#${esc(it.id)}" data-go="${esc(it.id)}"><span class="no">${i+1}</span><span class="tt">${esc(it.title)}${sm}</span><span class="mk">${marks(it)}</span></a>`});
+  return h}
+function renderSide(){$("side").innerHTML=`<a class="it${cur==="overview"?" cur":""}" href="#" data-go="overview"><span class="no">☰</span><span class="tt">${esc(T.overview)}</span></a>`+listHTML(false)}
+function count(){const c=Object.values(state.cmt).filter(has).length+Object.values(state.acmt).filter(has).length;
+  $("count").textContent=T.count(ITEMS.filter(it=>picksOf(it.id).length).length,ITEMS.length,c,Object.keys(LINE).filter(changed).length)}
+function figs(list){const a=imgsOf(list);if(!a.length)return"";
+  return `<div class="imgs${a.length===1?" one":""}">${a.map(i=>`<figure><img src="${esc(i.src)}" alt="${esc(i.caption||"")}" data-zoom loading="lazy">${i.caption?`<figcaption>${esc(i.caption)}</figcaption>`:""}</figure>`).join("")}</div>`}
+function lineHTML(k){const l=LINE[k],v=state.edit[k]!==undefined?state.edit[k]:l.text,ch=changed(k);
+  return `<div class="ln${ch?" chg":""}${state.drop[k]?" drop":""}" data-row="${esc(k)}">
+    <div class="lab">${l.label?`<span class="k">${esc(l.label)}</span>`:""}<span class="st" data-st>${state.drop[k]?esc(T.dropped):ch?esc(T.edited):""}</span></div>
+    <textarea rows="1" data-line="${esc(k)}">${esc(v)}</textarea>
+    <div class="acts"><label><input type="checkbox" data-drop="${esc(k)}"${state.drop[k]?" checked":""}>${esc(T.drop)}</label><button type="button" data-restore="${esc(k)}"${ch?"":" hidden"}>${esc(T.restore)}</button></div>
+    ${has(l.was)&&l.was!==l.text?`<div class="was">${esc(T.was)} ${esc(l.was)}</div>`:""}${has(l.note)?`<div class="note">${esc(l.note)}</div>`:""}
+  </div>`}
+function altHTML(it,a){const k=pk(it.id,a.n),on=!!state.pick[k],one=it.pick==="one";
+  const ls=(a.lines||[]).map(l=>lineHTML(l.key)).join("");
+  /* a.html is authored by the page builder (trusted data file), never by a viewer; everything else is escaped */
+  return `<div class="card${on?" picked":""}" data-card="${esc(k)}">
+    <div class="chead"><span class="tag">${esc(T.alt)} ${a.n}</span>${a.badge?`<span class="badge">${esc(a.badge)}</span>`:""}<h4>${esc(a.name||"")}</h4>
+      <label class="pick"><input type="${one?"radio":"checkbox"}" name="pick-${esc(it.id)}" data-pick="${esc(k)}"${on?" checked":""}>${esc(one?T.pick:T.pickMulti)}</label></div>
+    ${figs(a.images)}${a.html?`<div class="snippet">${a.html}</div>`:""}${has(a.desc)?`<div class="desc">${esc(a.desc)}</div>`:""}
+    <div class="cbody"><h3>${esc(T.altCmt(a.n))}</h3><textarea class="acmt" data-acmt="${esc(k)}">${esc(state.acmt[k]||"")}</textarea>
+    ${ls?`<h3>${esc(T.lines(a.n))}</h3><div class="lines">${ls}</div>`:""}</div></div>`}
+function tabsHTML(it){const t=TAB[it.id];
+  return it.alts.map(a=>{const k=pk(it.id,a.n);return `<button type="button" data-tab="${a.n}" class="${state.view!=="all"&&a.n===t?"cur":""}${state.pick[k]?" ck":""}${has(state.acmt[k])?" cm":""}" title="${esc(a.name||"")}">${a.n} · ${esc(a.name||"")}</button>`}).join("")+(it.alts.length>1?`<button type="button" id="bView">${esc(state.view==="all"?T.showTabs:T.showAll)}</button>`:"")}
+function renderAlts(it){const box=$("alts");if(!box)return;
+  if(!it.alts.length){box.innerHTML=`<p class="sm">${esc(T.noAlts)}</p>`;return}
+  if(!it.alts.some(a=>a.n===TAB[it.id]))TAB[it.id]=(picksOf(it.id)[0])||it.alts[0].n;
+  $("tabs").innerHTML=tabsHTML(it);
+  box.innerHTML=state.view==="all"?it.alts.map(a=>altHTML(it,a)).join(""):altHTML(it,it.alts.find(a=>a.n===TAB[it.id]));
+  syncSnippets();grow()}
+function itemHTML(it){const i=ITEMS.indexOf(it),q=askOf(it),redo=(it.rev||0)>0&&(has(it.revnote)||state.old[it.id]);
+  return `<h2>${i+1}. ${esc(it.title)}</h2><p class="sub">${esc(it.group||"")}</p>
+  ${q?`<div class="box ask"><b class="h">${esc(T.askH)}</b>${esc(q.text||"")}
+     ${imgsOf(q.image?[q.image]:q.images).map(m=>`<img src="${esc(m.src)}" alt="" data-zoom>`).join("")}
+     ${(q.options||[]).length?`<div class="opts">${q.options.map(o=>`<button type="button" data-ans="${esc(o)}" class="${state.ans[it.id]===o?"on":""}">${esc(o)}</button>`).join("")}</div>`:""}
+     <div class="sm" style="margin-top:8px">${esc(T.askHint)}</div></div>`:""}
+  ${redo?`<div class="box redo"><b class="h">${esc(T.redoH)}</b>${esc(it.revnote||"")}${state.old[it.id]?`<div class="sm" style="margin-top:6px">${esc(T.oldCmt)} ${esc(state.old[it.id])}</div>`:""}</div>`:""}
+  ${has(it.text)?`<p class="text">${esc(it.text)}</p>`:""}
+  ${(it.rules||[]).length?`<h3>${esc(T.rules)}</h3><ul class="rules">${it.rules.map(r=>`<li>${esc(r)}</li>`).join("")}</ul>`:""}
+  ${imgsOf(it.images).length?`<h3>${esc(T.ref)}</h3><div style="margin:0 -12px">${figs(it.images)}</div>`:""}
+  <div class="tabs" id="tabs"></div>
+  <div id="alts"></div>
+  <h3>${esc(T.itemCmt)}</h3><textarea class="cmt" data-cmt="${esc(it.id)}">${esc(state.cmt[it.id]||"")}</textarea>
+  <div class="pager">${i>0?`<a href="#${esc(ITEMS[i-1].id)}" data-go="${esc(ITEMS[i-1].id)}">${T.prev} ${esc(ITEMS[i-1].title)}</a>`:`<a href="#" data-go="overview">${T.prev} ${esc(T.overview)}</a>`}${i<ITEMS.length-1?`<a class="nx" href="#${esc(ITEMS[i+1].id)}" data-go="${esc(ITEMS[i+1].id)}">${esc(ITEMS[i+1].title)} ${T.next}</a>`:""}</div>`}
+function overviewHTML(){return `<h2>${esc(DATA.title||"")}</h2>${has(DATA.intro)?`<p class="intro">${esc(DATA.intro)}</p>`:""}
+  <div class="legend"><span class="m-pick">${esc(T.mPick)}</span><span class="m-redo">${esc(T.mRedo)}</span><span class="m-ask">${esc(T.mAsk)}</span><span class="m-note">${esc(T.mNote)}</span><span class="m-none">${esc(T.mNone)}</span></div>
+  <div class="ovlist">${listHTML(true)}</div>`}
+function render(){const m=$("main");
+  if(cur!=="overview"&&!ITEM[cur])cur="overview";
+  if(cur==="overview")m.innerHTML=overviewHTML();else{m.innerHTML=itemHTML(ITEM[cur]);renderAlts(ITEM[cur])}
+  renderSide();count();grow()}
+function refreshMarks(){renderSide();count();const it=ITEM[cur];if(it&&$("tabs"))$("tabs").innerHTML=tabsHTML(it)}
+function grow(){document.querySelectorAll("textarea[data-line]").forEach(t=>{t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px"})}
+/* a snippet may show a line's live text: <span data-show-line="key"></span> */
+function syncSnippets(){document.querySelectorAll("[data-show-line]").forEach(e=>{e.textContent=finalText(e.dataset.showLine)})}
+function markRow(k){const r=document.querySelector(`[data-row="${CSS.escape(k)}"]`);if(!r)return;const ch=changed(k);
+  r.classList.toggle("chg",ch);r.classList.toggle("drop",!!state.drop[k]);
+  const st=r.querySelector("[data-st]");if(st)st.textContent=state.drop[k]?T.dropped:ch?T.edited:"";
+  const b=r.querySelector("[data-restore]");if(b)b.hidden=!ch}
+function go(id,push){cur=(id&&ITEM[id])?id:"overview";
+  if(push){try{history.pushState(null,"",cur==="overview"?"#":"#"+cur)}catch(e){}}
+  render();try{window.scrollTo(0,0)}catch(e){}}
+function hashId(){try{return decodeURIComponent(location.hash.slice(1))}catch(e){return""}}
+
+/* ---------- status line ---------- */
+function status(t,cls){const s=$("status");s.textContent=t||"";s.className=cls||""}
+function showDirty(){if(state.dirty)status(T.dirty,"dirty")}
+
+/* ---------- events ---------- */
+document.addEventListener("click",e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest("#zoom")){$("zoom").classList.remove("on");return}
+  const z=t.closest("img[data-zoom]");if(z){const o=$("zoom");o.querySelector("img").src=z.src;o.classList.add("on");return}
+  const g=t.closest("[data-go]");if(g){if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();go(g.dataset.go,true);return}
+  const it=ITEM[cur];
+  const tb=t.closest("[data-tab]");if(tb&&it){TAB[it.id]=+tb.dataset.tab;if(state.view==="all"){const c=document.querySelector(`[data-card="${CSS.escape(pk(it.id,TAB[it.id]))}"]`);if(c&&c.scrollIntoView)c.scrollIntoView({block:"start"})}else renderAlts(it);return}
+  if(t.closest("#bView")&&it){state.view=state.view==="all"?"tabs":"all";persist();render();return}
+  const an=t.closest("[data-ans]");if(an&&it){const v=an.dataset.ans;if(state.ans[it.id]===v)delete state.ans[it.id];else state.ans[it.id]=v;touch(it.id);render();return}
+  const rs=t.closest("[data-restore]");if(rs){const k=rs.dataset.restore;delete state.edit[k];delete state.drop[k];touch(OWNER[k].id);
+    const r=document.querySelector(`[data-row="${CSS.escape(k)}"]`);if(r){r.querySelector("textarea").value=baseText(k);r.querySelector("[data-drop]").checked=false}
+    markRow(k);syncSnippets();grow();refreshMarks();return}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("zoom").classList.remove("on")});
+document.addEventListener("change",e=>{const t=e.target,d=t.dataset||{};
+  if(d.pick){const id=cur,it=ITEM[id];if(!it)return;
+    if(t.type==="radio")it.alts.forEach(a=>delete state.pick[pk(id,a.n)]);
+    if(t.checked)state.pick[d.pick]=true;else delete state.pick[d.pick];
+    touch(id);
+    document.querySelectorAll("[data-card]").forEach(c=>c.classList.toggle("picked",!!state.pick[c.dataset.card]));
+    refreshMarks();return}
+  if(d.drop){const k=d.drop;if(t.checked)state.drop[k]=true;else delete state.drop[k];touch(OWNER[k].id);markRow(k);syncSnippets();refreshMarks();return}
+});
+document.addEventListener("input",e=>{const t=e.target,d=t.dataset||{};
+  if(d.line){const k=d.line;if(t.value===baseText(k))delete state.edit[k];else state.edit[k]=t.value;touch(OWNER[k].id);markRow(k);syncSnippets();count();t.style.height="auto";t.style.height=(t.scrollHeight+2)+"px";return}
+  if(d.cmt!==undefined){state.cmt[d.cmt]=t.value;touch(d.cmt);count();return}
+  if(d.acmt!==undefined){state.acmt[d.acmt]=t.value;touch(cur);count();return}
+});
+/* marks are refreshed when a text box loses focus, so typing never re-renders the box being typed in */
+document.addEventListener("focusout",e=>{const d=(e.target&&e.target.dataset)||{};if(d.cmt!==undefined||d.acmt!==undefined||d.line)refreshMarks()});
+window.addEventListener("popstate",()=>go(hashId(),false));
+window.addEventListener("hashchange",()=>{const h=hashId();if((h||"overview")!==cur)go(h,false)});
+function twoStep(id,label,fn){const b=$(id);let armed=false,tm=0;b.textContent=label;
+  b.addEventListener("click",()=>{if(armed){clearTimeout(tm);armed=false;b.textContent=label;b.classList.remove("armed");fn()}
+    else{armed=true;b.textContent=T.again;b.classList.add("armed");tm=setTimeout(()=>{armed=false;b.textContent=label;b.classList.remove("armed")},3000)}})}
+
+/* ---------- storage: artifact database when available, JSON file otherwise ---------- */
+let db=null,dbTried=false,busy=false;
+async function getDb(){if(db)return db;try{db=(window.claude&&typeof window.claude.use==="function")?await window.claude.use("db"):null}catch(e){db=null}dbTried=true;return db}
+const snapData=r=>!r?null:(typeof r.data==="function"?(r.exists===false?null:r.data()):r);
+function download(doc){const name=(DATA.id||"review")+"-"+doc.savedAt.replace(/[:.]/g,"-")+".json";
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(doc,null,2)],{type:"application/json"}));a.download=name;
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+function localUI(on){$("bExport").hidden=!on;$("bImport").hidden=!on}
+async function save(){
+  if(busy)return;busy=true;const b=$("bSave");b.disabled=true;
+  try{
+    await getDb();
+    if(!db){const doc=buildDoc();download(doc);state.dirty=false;state.syncedAt=doc.savedAt;persist();localUI(true);status(T.downloaded,"ok");return}
+    status(T.saving,"");
+    /* another device may have saved since this page was opened: fold that in first so this save does not erase it */
+    let merged=0;try{merged=mergeSaved(snapData(await db.doc(COL+"/current").get()))}catch(e){}
+    const doc=buildDoc();
+    await db.doc(COL+"/current").set(doc);
+    try{await db.collection(COL+"history").doc(doc.savedAt.replace(/[:.]/g,"-")).set(doc)}catch(e){}
+    state.dirty=false;state.syncedAt=doc.savedAt;persist();
+    if(merged)render();
+    status(T.saved+" "+new Date(doc.savedAt).toLocaleTimeString(),"ok");
+  }catch(e){status(T.saveFail+": "+((e&&(e.code||e.message))||e),"err")}
+  finally{busy=false;b.disabled=false}
+}
+async function init(){
+  await getDb();
+  if(!db){localUI(true);if(!state.dirty)status(T.localMode,"");return}
+  try{const d=snapData(await db.doc(COL+"/current").get());const n=mergeSaved(d);
+    if(n){render();if(!state.dirty)status(T.loaded(new Date(d.savedAt).toLocaleString(),n),"ok")}}catch(e){}
+}
+
+/* ---------- start ---------- */
+try{const th=new URLSearchParams(location.search).get("theme");if(th==="dark"||th==="light")document.documentElement.dataset.theme=th}catch(e){}
+$("ttl").textContent=DATA.title||"";$("bSave").textContent=T.save;$("bList").title=T.list;
+$("bExport").textContent=T.export;$("bImport").textContent=T.import;
+$("bSave").addEventListener("click",save);
+$("bList").addEventListener("click",()=>go("overview",true));
+$("bExport").addEventListener("click",()=>download(buildDoc()));
+$("bImport").addEventListener("click",()=>$("fImport").click());
+$("fImport").addEventListener("change",e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();
+  r.onload=()=>{try{const n=mergeSaved(JSON.parse(r.result),true);render();status(T.imported(n),"ok")}catch(x){status(T.importFail,"err")}};r.readAsText(f);e.target.value=""});
+twoStep("bResetLines",T.resetLines,()=>{state.edit={};state.drop={};ITEMS.forEach(it=>{state.mt[it.id]=now()});state.dirty=true;persist();render();showDirty()});
+twoStep("bResetAll",T.resetAll,()=>{state.pick={};state.cmt={};state.acmt={};state.ans={};ITEMS.forEach(it=>{state.mt[it.id]=now()});state.dirty=true;persist();render();showDirty()});
+loadDraft();applyRevisions();
+cur=ITEM[hashId()]?hashId():"overview";
+render();showDirty();
+const READY=init();
+</script>

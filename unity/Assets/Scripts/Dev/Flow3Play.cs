@@ -26,7 +26,7 @@ public class Flow3Play : MonoBehaviour
     static Flow3Play inst;
     public static bool Busy => inst != null && inst.busy;
     public static string Status => inst == null ? "not started" : string.Join("\n", inst.log.Skip(Mathf.Max(0, inst.log.Count - 25)));
-    const string StatusFile = "Temp/flow3play_status.txt";
+    static string StatusFile => Application.isEditor ? "Temp/flow3play_status.txt" : Path.Combine(Application.persistentDataPath, "flow3play_status.txt");
     public static string Root = "Assets/Screenshots/flow3_v5/";      // test shots: set to "Temp/t/"
 
     bool busy;

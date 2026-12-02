@@ -1,0 +1,230 @@
+{
+  "build": "2차 (2026-12-02)",
+  "format": "mockup-review/1",
+  "id": "jamsang-final-1202",
+  "items": [
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "필름 띠를 없앤다",
+          "picked": true
+        },
+        {
+          "comment": "",
+          "n": 3,
+          "name": "(3/8) 숫자만 조용히 바뀌게",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "purple",
+      "title": "필름 감을 때 현상 탱크 위에 보라색 기둥이 생기는 것"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 7,
+          "name": "누르는 때에 맞는 줄을 읽는다",
+          "picked": true
+        },
+        {
+          "comment": "",
+          "n": 9,
+          "name": "약 탈 때는 지금 타는 약의 줄만",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "선택한것 둘다 할수 있잖아. ",
+      "id": "paper",
+      "title": "약 조합 종이(순서표) 연출"
+    },
+    {
+      "alts": [
+        {
+          "comment": "약을 타기 시작하면 보관병위에 저렇게 뜨고 빛나서 누르게 유도 하고, 누르면 아직 약을 타지 않았다 와같이 말이 나오고, 뭐라도 넣었으면 누를수 있지만, 잘못된 비율이여서 싱크대에 쏟을때 잘못 계량했다 와 같이 말하면 좋을듯",
+          "n": 8,
+          "name": "'담기' + 은은한 빛",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "bottle",
+      "title": "약병 안내 (어느 병을 집을지)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "약 이름을 말한다",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "bottle-done",
+      "title": "이미 탄 약병을 다시 누르면 나오는 말"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 5,
+          "name": "필름 두 칸을 찢기 전까지가 '일찍'",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "필름 두개를 찢기 전까지가 일찍",
+      "id": "fan-when",
+      "title": "환풍기: '일찍'과 '늦게'를 어디서 가를까"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 3,
+          "name": "늦게 = 희망 엔딩은 못 본다",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "fan-result",
+      "title": "환풍기: 세 가지 상태에서 각각 무슨 일이 생기나"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "실수는 그 자리의 연출로만",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "fan-mistake",
+      "title": "환풍기: 점수를 없애면 실수(틀린 병, 집게 섞기)는 어떻게 하나"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "일을 하나 끝낼 때마다 4초",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "dizzy",
+      "title": "어지러운 화면이 계속 나오지 않게: 언제, 얼마나"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "도윤의 생각으로",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "dizzy-lines",
+      "title": "어지러울 때 붙는 숨 막히는 말"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 2,
+          "name": "세 엔딩 모두",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "video",
+      "title": "플레이 영상 다시 찍기"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "이대로 고친다",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "docs",
+      "title": "README와 문서에서 고칠 것 (확인)"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "평가 항목 순서 그대로",
+          "picked": true
+        }
+      ],
+      "answer": "",
+      "comment": "",
+      "id": "report-team",
+      "title": "팀 공통 보고서 (T1~T5, 50점) 구성"
+    },
+    {
+      "alts": [
+        {
+          "comment": "",
+          "n": 1,
+          "name": "내 개인 보고서 구성안",
+          "picked": true
+        }
+      ],
+      "answer": "내 것만 쓴다 (팀원은 각자 쓴다)",
+      "comment": "",
+      "id": "report-me",
+      "title": "개인 보고서 (I1~I5, 50점): 필요한 정보"
+    }
+  ],
+  "lines": [],
+  "lrev": {
+    "dizzy-lines": 1
+  },
+  "mt": {
+    "bottle": "2026-12-02T06:01:01.889Z",
+    "bottle-done": "2026-12-02T06:01:17.020Z",
+    "dizzy": "2026-12-02T05:52:57.744Z",
+    "dizzy-lines": "2026-12-02T05:53:37.624Z",
+    "docs": "2026-12-02T05:54:35.392Z",
+    "fan-mistake": "2026-12-02T05:41:37.692Z",
+    "fan-result": "2026-12-02T05:41:14.371Z",
+    "fan-when": "2026-12-02T06:02:07.952Z",
+    "paper": "2026-12-02T05:58:23.130Z",
+    "purple": "2026-12-02T05:31:34.758Z",
+    "report-me": "2026-12-02T05:55:03.576Z",
+    "report-team": "2026-12-02T05:54:45.628Z",
+    "video": "2026-12-02T05:53:34.030Z"
+  },
+  "note": "items = only items with a pick/comment/answer; lines = only edited or dropped lines",
+  "picked": 13,
+  "rev": {
+    "bottle": 1,
+    "paper": 1,
+    "purple": 1
+  },
+  "savedAt": "2026-12-02T06:02:16.547Z",
+  "title": "잠상 마무리 시안",
+  "total": 13
+}

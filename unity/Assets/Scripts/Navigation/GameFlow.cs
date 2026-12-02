@@ -1915,6 +1915,8 @@ public class GameFlow : MonoBehaviour
         var want = UseFlow3 ? (titleOpen ? null : Objective3)
                  : titleOpen || !GameState.Has("intro_done") || MemoryScene.Playing ? null : CurrentObjective();
         float dt = Time.unscaledDeltaTime;
+        // 2026-12-02 확정안: only the "(3/8)" at the end changed: the number changes in place, no fade and no flash
+        if (want != null && objShown != null && want != objShown && ObjBase(want) == ObjBase(objShown)) objShown = want;
         if (want != objShown)
         {
             objAlpha = Mathf.MoveTowards(objAlpha, 0f, dt * 4f);
@@ -1923,6 +1925,9 @@ public class GameFlow : MonoBehaviour
         else if (objShown != null) objAlpha = Mathf.MoveTowards(objAlpha, 1f, dt * 2.5f);
         objFlash = Mathf.MoveTowards(objFlash, 0f, dt * 0.5f);
     }
+
+    static readonly System.Text.RegularExpressions.Regex ObjCount = new System.Text.RegularExpressions.Regex(@"\s*\(\d+/\d+\)$");
+    static string ObjBase(string s) => ObjCount.Replace(s, "");
 
     void DrawObjective(float W, float H)
     {
