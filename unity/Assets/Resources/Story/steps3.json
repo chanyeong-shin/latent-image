@@ -628,7 +628,7 @@
           { "k": "sound", "t": "[철컥]", "key": "j-06-r5-s1", "sfx": "door_unlock_open", "vol": 0.55, "fx": "door_open", "sec": 1.2 },
           { "k": "thought", "t": "찬 공기가 들어온다. 숨이 편해진다.", "key": "j-06-r5-t2", "w": 1.4, "sec": 2.6 },
           { "k": "sound", "t": "[계단을 올라가는 발소리]", "key": "j-06-r5-s2", "sfx": "steps_stairs_up", "vol": 0.5, "w": 0.6, "fx": "r:climb", "sec": 2.2 },
-          { "k": "sound", "t": "[위층에서 라디오 소리가 새어 나온다]", "key": "j-06-r5-dad", "w": 3.2, "sec": 3.0, "fx": "radio:1" },
+          { "k": "sound", "t": "[위층에서 라디오 소리가 새어 나온다]", "key": "j-06-r5-dad", "w": 3.2, "sec": 3.0 },
           { "k": "thought", "t": "아빠 방에는 불이 켜져 있다.", "key": "j-06-r5-t3", "w": 3.4, "sec": 2.8 },
           { "k": "thought", "t": "...", "key": "j-06-r5-t3b" },
           { "k": "fx", "fx": "still", "w": 0.5 },
