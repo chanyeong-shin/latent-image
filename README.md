@@ -279,7 +279,7 @@ Unity 6000.3.22f1로 `unity/` 폴더를 연다. 메뉴 `Darkroom > Build Windows
 | 무엇 | 상업적 사용 | 다음에 상업용으로 만든다면 |
 |---|---|---|
 | Pixal3D (3D 소품) | 가능 (MIT) | 그대로. 한국·EU·영국에서 못 쓰는 Hunyuan3D는 피한다 |
-| MiniMax H3-Image (그림) | 확인 필요. 내 PC에서 상업적으로 쓰려면 상업 라이선스 구매 필요 | FLUX.1 [schnell], Qwen-Image 같은 Apache-2.0 모델 |
+| MiniMax H3-Image (그림) | 사용 지역 제한 있음. 커뮤니티 라이선스가 한국을 포함한 일부 지역(EU·영국·미국)을 적용 대상에서 제외하며, 해당 지역에서는 별도 허가가 필요 | FLUX.1 [schnell], Qwen-Image 같은 Apache-2.0 모델로 교체 |
 | YuE2 (타이틀 음악) | 개인 창작자는 곡으로 수익 가능, 회사는 별도 라이선스 | 개인이면 그대로, 회사면 상업 라이선스 문의 |
 | 효과음 (Freesound CC0), 글꼴 (OFL) | 가능 | 그대로 |
 | Unity Personal | 매출·투자 합계 20만 달러 미만이면 가능 | 넘으면 Unity Pro |
