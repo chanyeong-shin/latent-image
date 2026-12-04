@@ -702,16 +702,23 @@ public class Room3 : MonoBehaviour
     {
         // from above and a little behind: the rewind crank at the top left, its arm unfolded
         readExtra = null;        // 2026-12-01: the camera now stays in the hands from c-02; the tag was being read
+        crankTurning = true;
         yield return HoldTo(HoldCrank, Quaternion.Euler(-58f, 0f, 0f), 0.6f);
+        crankTurning = false;
         var arm = T("P18_film_camera__rewind_crank__arm");
         if (arm != null) { var r0 = rest[arm].r; yield return Tw(0.2f, k => arm.localRotation = r0 * Quaternion.Euler(0f, 0f, 180f * k)); }
     }
+    bool crankTurning;
     IEnumerator ButtonPress()
     {
         var c = Cam; var btn = T("P18_film_camera__rewind_button"); if (c == null) yield break;
+        // 2026-12-05: a quick drag pressed the button while the camera was still turning up to the crank; both moved it
+        // and it jumped back to "under" at the end. Turn over only once it is up, from where it is.
+        while (crankTurning) yield return null;
         Quaternion top = Quaternion.Euler(-58f, 0f, 0f), under = Quaternion.Euler(72f, 0f, 0f);
         Vector3 pt = HoldCrank, pu = HoldCrank + new Vector3(0f, 0.09f, 0f);
-        yield return Tw(0.3f, k => { c.localRotation = Quaternion.Slerp(top, under, k); c.localPosition = Vector3.Lerp(pt, pu, k); });
+        Quaternion r0 = c.localRotation; Vector3 p0 = c.localPosition;
+        yield return Tw(0.3f, k => { c.localRotation = Quaternion.Slerp(r0, under, k); c.localPosition = Vector3.Lerp(p0, pu, k); });
         if (btn != null) { Vector3 b0 = rest[btn].p; yield return Tw(0.12f, k => btn.localPosition = b0 + new Vector3(0f, 0.0012f * k, 0f)); }
         // 2026-12-05 (user: "지시 자막 나올때까지 내린거 유지 … 지금은 바로 올라가니까"): stay turned over on the pressed
         // button through the [딸깍] (1.2 s) until "단추가 눌렸다…" is up, then come back to the crank
