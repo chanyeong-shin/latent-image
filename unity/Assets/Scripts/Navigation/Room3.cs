@@ -469,6 +469,8 @@ public class Room3 : MonoBehaviour
             case "eyes": SetPicture(LineNode(1), t2eyes); return Nothing();
             case "lift": return Lift(n);
             case "unlift": return Unlift();
+            case "carry": return Go(Carry());
+            case "frame_in": return FrameIn();
             case "pan_prints": return PanPrints();
             case "climb": return Go(Climb());
             case "floor_look": return FloorLook();
@@ -1418,6 +1420,8 @@ public class Room3 : MonoBehaviour
         yield return Unlift();
         var nd = LineNode(k); if (nd == null) yield break;
         lifted = nd;
+        // the print going to the frame leaves its clothes-peg on the line (it hung on the paper all the way in)
+        if (k == 0) foreach (Transform c in nd) if (c.name.EndsWith("__pin")) { c.SetParent(nd.parent, true); break; }
         var eye = insp.cam.transform;
         // 47 % of the screen's width whatever the field of view is (시안 j-02 5.4 s)
         float hf = 2f * Mathf.Atan(Mathf.Tan(insp.cam.fieldOfView * 0.5f * Mathf.Deg2Rad) * insp.cam.aspect);
@@ -1432,6 +1436,68 @@ public class Room3 : MonoBehaviour
         lifted = null;
         Vector3 a = nd.position, b = restWorld[nd].p; Quaternion ra = nd.rotation, rb = restWorld[nd].r;
         yield return Tw(0.7f, t => { nd.position = Vector3.Lerp(a, b, t) + Vector3.down * Mathf.Sin(t * Mathf.PI) * 0.03f; nd.rotation = Quaternion.Slerp(ra, rb, t); });
+    }
+    // j-02 end (user 2026-12-04: "사진은 방금까지 말리고 있었는데 벽에 걸려있음"): the smiling print, already taken
+    // down (r:lift:0), is carried in the hand to the empty frame by the door and slid into it. While the view moves
+    // to the frame the print rides lower in the view so the frame shows; its size on screen holds while the lens widens.
+    bool carrying;
+    IEnumerator Carry()
+    {
+        var nd = lifted; var f = T("N16_photo_frame__hidden");
+        if (nd == null) yield break;
+        if (f != null)
+        {
+            On("N16_photo_frame__hidden", true);
+            foreach (var r in f.GetComponentsInChildren<Renderer>(true)) if (r.name.EndsWith("__picture")) r.enabled = false;
+        }
+        var cam = insp.cam; var ct = cam.transform;
+        Vector3 lp = ct.InverseTransformPoint(nd.position); Quaternion lr = Quaternion.Inverse(ct.rotation) * nd.rotation;
+        float kRef = Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad / 2f);
+        Vector3 low = lp + new Vector3(0.1f * lp.z, -0.22f * lp.z, 0f);
+        carrying = true; float t0 = Time.time;
+        while (carrying && lifted == nd)
+        {
+            float e = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((Time.time - t0) / 0.9f));
+            float s = kRef / Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad / 2f);
+            nd.position = ct.TransformPoint(Vector3.Lerp(lp, low, e) * s);
+            nd.rotation = ct.rotation * lr;
+            yield return null;
+        }
+    }
+    IEnumerator FrameIn()
+    {
+        GameState.Set("frame_up");
+        var nd = lifted; var f = T("N16_photo_frame__hidden");
+        Renderer pic = null;
+        if (f != null) foreach (var r in f.GetComponentsInChildren<Renderer>(true)) if (r.name.EndsWith("__picture")) pic = r;
+        // 2026-12-04 (user: "사진 넣으면 뿌옇게 인화된게 사라지네"): the frame shows the very print he made (its soft, flawed
+        // look), not the clean picture
+        if (pic != null) SetPicture(pic.transform, t1);
+        var ct = insp.cam.transform;
+        // wait for the view to settle on the frame
+        Vector3 last = ct.position, from = ct.position; float still = 0f, waited = 0f;
+        while ((ct.position - from).sqrMagnitude < 0.04f && waited < 3f) { yield return null; waited += Time.deltaTime; }      // the move has begun
+        last = ct.position;
+        while (still < 0.25f && waited < 8f) { yield return null; waited += Time.deltaTime; still = (ct.position - last).sqrMagnitude < 1e-7f ? still + Time.deltaTime : 0f; last = ct.position; }
+        carrying = false; lifted = null;
+        if (nd != null && pic != null)
+        {
+            Vector3 c = pic.bounds.center, toCam = (ct.position - c).normalized;
+            Vector3 a = nd.position; Quaternion ra = nd.rotation; Vector3 sa = nd.localScale;
+            Quaternion rb = Quaternion.LookRotation(-toCam, Vector3.up) * Quaternion.Inverse(Quaternion.LookRotation(ct.forward, ct.up)) * ra;
+            float big = Mathf.Max(nd.GetComponent<Renderer>().bounds.size.x, nd.GetComponent<Renderer>().bounds.size.y, nd.GetComponent<Renderer>().bounds.size.z);
+            float want = Mathf.Max(pic.bounds.size.x, pic.bounds.size.y, pic.bounds.size.z) * 1.04f;
+            Vector3 sb = sa * (want / Mathf.Max(0.001f, big));
+            Vector3 front = c + toCam * 0.03f;
+            yield return Tw(1.0f, t => { nd.position = Vector3.Lerp(a, front, t) + Vector3.up * Mathf.Sin(t * Mathf.PI) * 0.02f; nd.rotation = Quaternion.Slerp(ra, rb, t); nd.localScale = Vector3.Lerp(sa, sb, t); });
+            Sfx.Play("paper_slide", 0.35f);
+            Vector3 b2 = c + toCam * 0.002f;
+            yield return Tw(0.35f, t => nd.position = Vector3.Lerp(front, b2, t));
+            pic.enabled = true;
+            nd.gameObject.SetActive(false);
+        }
+        else if (pic != null) pic.enabled = true;
+        if (f != null) gf.GlowOn("N16_photo_frame__hidden", new Color(0.78f, 0.85f, 0.97f), 16f, 12f);      // the dawn from the open door lies on it
     }
     // the three prints looked along, left to right
     IEnumerator PanPrints()
@@ -1507,6 +1573,7 @@ public class Room3 : MonoBehaviour
     public void DressTitle(string ending)
     {
         if (room == null) return;
+        gf.TitleNoWords = ending == "hope";
         if (ending == "murder")
         {
             for (int i = 0; i < 3; i++) On("N14_torn_photo_" + i + "__hidden", true);
@@ -1521,9 +1588,27 @@ public class Room3 : MonoBehaviour
         else if (ending == "hope")
         {
             On("N16_photo_frame__hidden", true);
-            gf.TitleFixed3 = (new Vector3(-1.1f, 0f, -1.8f), new Vector3(-2.25f, 1.42f, -1.85f));      // the frame in the left third, clear of the title words
-            gf.AddTitleLight(LightType.Spot, new Vector3(-0.9f, 2.2f, -1.2f), new Color(1f, 0.86f, 0.66f), 1300f, new Vector3(-2.24f, 1.45f, -2.45f), 40f, 5f, true);
-            gf.AddTitleLight(LightType.Point, new Vector3(-0.8f, 2.3f, -0.8f), new Color(0.95f, 0.82f, 0.66f), 500f, null, 0f, 7f, false);
+            { var fr0 = T("N16_photo_frame__hidden"); if (fr0 != null) foreach (var r in fr0.GetComponentsInChildren<Renderer>(true)) if (r.name.EndsWith("__picture")) { if (t1 == null) LoadPictures(); SetPicture(r.transform, t1); } }   // his print, as it went in
+            // 2026-12-04 (user: "마지막에 바라보는거 그거 연출 그대로 가지고와서", then "게임시작관련 메뉴 다 넣어보고 높이좀
+            // 맞추고", "흑백 하지말고"): the title is the ending's last framing held, in colour: the bulb light and grade, the
+            // pale glow on the frame, the camera straight on it through the long lens (j-02 shot, fov 27). No words; the
+            // whole menu under the frame
+            ActRig.Set("Act3b_Bulb");
+            gf.TitleShot3 = (new Vector3(-1.5f, 1.44f, -2.45f), new Vector3(-2.24f, 1.44f, -2.45f), 27f);   // the eye a little lower (user: 카메라 높이로 사진 높이를): the frame clears the menu
+            gf.TitleShot3FromY = 1.5f;                 // the ending's shot height; it settles lower as the menu comes up
+            var fr = T("N16_photo_frame__hidden"); var rr = fr != null ? fr.GetComponentInChildren<Renderer>() : null;
+            if (rr != null)
+            {
+                var at = rr.bounds.center; var dir = new Vector3(-at.x, 0f, -at.z).normalized;
+                var gl = gf.AddTitleLight(LightType.Point, at + dir * 0.35f + Vector3.up * 0.25f, new Color(1f, 0.82f, 0.6f), 20f, null, 0f, 1.0f, false);   // warm (user: "좀더 따뜻하게")
+                var gv = new GameObject("title_grade_hope").AddComponent<UnityEngine.Rendering.Volume>();
+                if (gl != null) gv.transform.SetParent(gl.transform.parent, false);
+                gv.isGlobal = true; gv.priority = 70f; gv.weight = 1f;
+                var pr = ScriptableObject.CreateInstance<UnityEngine.Rendering.VolumeProfile>();
+                var ca = pr.Add<ColorAdjustments>(true); ca.saturation.Override(Flow3.BulbSat); ca.postExposure.Override(Flow3.BulbEv); ca.contrast.Override(Flow3.BulbContrast); ca.colorFilter.Override(Flow3.HopeWarmFilter);
+                var vi = pr.Add<Vignette>(true); vi.intensity.Override(Flow3.BulbVig); vi.smoothness.Override(0.5f); vi.color.Override(Color.black);
+                gv.sharedProfile = pr; gf.TitleGrade3 = ca;
+            }
         }
         // "stay" and a first run: the room as it always is
     }

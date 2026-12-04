@@ -72,6 +72,12 @@ public class GameFlow : MonoBehaviour
     public static void RigLight(string name, bool on) => SetRigLight(name, on);
     // 3판 j-05: the title room after an ending is one fixed framing (Room3.DressTitle sets it and adds its lights)
     public (Vector3 feet, Vector3 look)? TitleFixed3;
+    public (Vector3 eye, Vector3 look, float fov)? TitleShot3;   // 2026-12-04 hope: the ending's last shot held (eye, not feet)
+    public float TitleShot3FromY;
+    // 2026-12-04 (user: "되살리고 밝기만 고정"): as the eye settles the bright print rises toward the vignette and the darker
+    // lower wall comes in (the picture went 62 -> 58 in mean brightness); the exposure is raised by as much over the move
+    public UnityEngine.Rendering.HighDefinition.ColorAdjustments TitleGrade3; public static float TitleSettleEv = 0.2f;
+    public bool TitleNoWords;      // 2026-12-04 (user: 희망 타이틀은 마지막 장면 그대로, 글씨 없이 메뉴만): Room3.DressTitle sets it
     public Light AddTitleLight(LightType type, Vector3 pos, Color c, float lumen, Vector3? aim, float angle, float range, bool shadows) =>
         TitleLight(type, pos, c, lumen, aim, angle, range, shadows);
 
@@ -371,7 +377,7 @@ public class GameFlow : MonoBehaviour
     // mean colour goes R x2.15, G x0.98, B x0.65 on screen: a colour-filter multiply in post, ramped like the tint.
     // The filter works before tonemapping, so its numbers were fitted on the title screen until the shown mean
     // matched those ratios (2.15/0.98/0.65 as the filter itself gave R x6, G x0.4: a flat red).
-    public float TitleMenuAlpha => !UseFlow3 ? 1f : starting3 ? 1f - fadeBlack : Mathf.Clamp01((TitleT - 5.0f) / 0.8f);
+    public float TitleMenuAlpha => !UseFlow3 ? 1f : starting3 ? 1f - fadeBlack : Mathf.Clamp01((TitleT - (TitleShot3.HasValue ? 6.6f : 5.0f)) / 0.8f);   // hope: after the camera has settled (3.4~6.4 s)
     IEnumerator Start3()
     {
         starting3 = true;
@@ -513,6 +519,27 @@ public class GameFlow : MonoBehaviour
         float t0 = Time.time; bool first = true;
         while (titleOpen && string.IsNullOrEmpty(lastEnding))
         {
+            if (TitleShot3.HasValue)
+            {
+                var f = TitleShot3.Value; float tt = Time.time - t0;
+                // it opens where the ending's last picture was taken, so that picture melts in without a double, then the
+                // eye settles a little lower as the menu comes up
+                float dy = (TitleShot3FromY - f.eye.y) * (1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((TitleT - 3.4f) / 3f)));
+                f.eye.y += dy; f.look.y += dy;
+                if (TitleGrade3 != null && Mathf.Abs(TitleShot3FromY - f.eye.y + dy) > 1e-4f)
+                    TitleGrade3.postExposure.Override(Flow3.BulbEv + TitleSettleEv * (1f - dy / (TitleShot3FromY - (f.eye.y - dy))));
+                var drift = new Vector3(0f, Mathf.Sin(tt * 0.17f + 1f) * 0.004f, Mathf.Sin(tt * 0.21f) * 0.006f);
+                // through the walker (its Update turns the body every frame): feet under the eye, the head raised or
+                // lowered to the eye, then pitched at the look point
+                walker.PlaceAndLook(new Vector3(f.eye.x, 0f, f.eye.z), f.look + drift);
+                cam.localPosition = walker.HeadRestLocal; cam.localPosition += Vector3.up * (f.eye.y - cam.position.y);
+                var dl = f.look + drift - f.eye;
+                cam.localRotation = Quaternion.Euler(-Mathf.Atan2(dl.y, new Vector2(dl.x, dl.z).magnitude) * Mathf.Rad2Deg, 0f, 0f);
+                if (c != null) c.fieldOfView = f.fov;
+                titleDip = 0f;
+                yield return null;
+                continue;
+            }
             if (TitleFixed3.HasValue)
             {
                 // an ending's room (or the brightness preview): its one framing, breathing slowly and continuously
@@ -525,7 +552,7 @@ public class GameFlow : MonoBehaviour
                 continue;
             }
             var m = TitleMoments[k];
-            for (float t = 0; t < TitleHold && titleOpen && !TitleFixed3.HasValue; t += Time.deltaTime)
+            for (float t = 0; t < TitleHold && titleOpen && !TitleFixed3.HasValue && !TitleShot3.HasValue; t += Time.deltaTime)
             {
                 float e = Mathf.SmoothStep(0f, 1f, t / TitleHold);
                 var p = Vector3.Lerp(m.from, m.to, e);
@@ -1738,7 +1765,15 @@ public class GameFlow : MonoBehaviour
             {
                 // the white paper the room develops out of (warm white, as paper is)
                 float white = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(tt / 4f));
-                if (Flow3.EndStill != null)
+                if (TitleShot3.HasValue)
+                {
+                    // 2026-12-04 hope (user: 찰칵 뒤 멈춘 장면 빼기): out of the black straight into the title room, no frozen picture
+                    if (Flow3.EndStill != null) { Destroy(Flow3.EndStill); Flow3.EndStill = null; }
+                    white = 0f;
+                    float bk = 1f - Mathf.SmoothStep(0f, 1f, Mathf.Clamp01((tt - 0.3f) / 2.2f));
+                    if (bk > 0.002f) { GUI.color = new Color(0f, 0f, 0f, bk); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }
+                }
+                else if (Flow3.EndStill != null)
                 {
                     // 시안 j-05 4: no black, no white paper: the ending's last picture (1.4 s) melts into the title room (2 s)
                     white = 0f;
@@ -1756,8 +1791,12 @@ public class GameFlow : MonoBehaviour
                 if (startRed > 0f) { GUI.color = new Color(1f, 0.19f, 0.125f, startRed); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }
                 if (titleDip > 0.002f) { GUI.color = new Color(0f, 0f, 0f, titleDip); GUI.DrawTexture(new Rect(0, 0, W, H), Texture2D.whiteTexture); }   // under the words
             }
-            GUI.color = new Color(0, 0, 0, UseFlow3 ? 0.5f * Mathf.Clamp01((tt - 3.2f) / 0.6f) : 0.62f);
-            GUI.DrawTexture(new Rect(W * 0.3f, H * 0.1f, W * 0.4f, H * 0.78f), titleShade);
+            // the dark patch behind the title words; the hope title has no words (2026-12-04, user: "메뉴생길때 왜 약간 어두워지지")
+            if (!TitleShot3.HasValue)
+            {
+                GUI.color = new Color(0, 0, 0, UseFlow3 ? 0.5f * Mathf.Clamp01((tt - 3.2f) / 0.6f) : 0.62f);
+                GUI.DrawTexture(new Rect(W * 0.3f, H * 0.1f, W * 0.4f, H * 0.78f), titleShade);
+            }
             // 2026-11-24: back to the original title (the user: "원래 타이틀 화면에서 너무 벗어나지 않게"); the
             // film strip / finder scale tries are gone. What is new: the camera takes pictures of the room
             // (TitleShots: shutter blackouts and new framings) and the words develop like a print in the tray
@@ -1780,7 +1819,8 @@ public class GameFlow : MonoBehaviour
                     // thick 검은고딕 letters, cracked white): 잠상 small on top, '닫힌 방의 / 기억' large, lower than the
                     // 시안 ("너무 위에 있음"), no rules beside 기억. One picture with its shadow (title_block.png).
                     if (titleBlock == null) titleBlock = Resources.Load<Texture2D>("UI/title_block");
-                    if (titleBlock != null)
+                    if (TitleNoWords) { }        // hope: the ending's last shot without words, the menu under the frame
+                    else if (titleBlock != null)
                     {
                         float bh = H * TitleBlockH, bw = bh * titleBlock.width / titleBlock.height;
                         GUI.color = new Color(1f, 1f, 1f, a1);
@@ -1841,7 +1881,8 @@ public class GameFlow : MonoBehaviour
             if (monoKind == LineKind.Thought) { band = false; ms.fontSize = (int)(H / 33); ink = new Color(0.82f, 0.86f, 0.9f, monoAlpha * 0.92f); }
             else if (monoKind == LineKind.Named && !string.IsNullOrEmpty(monoWho))
             {
-                if (monoWho == "엄마") band = false;     // 2026-11-30 엄마 대사 시안 4: her line is the words alone, no band
+                // 2026-12-04 (user: "엄마 자막 나올때 뒤에 검은 게 없네 주인공 자막처럼 ... 고쳐야해"): her line has the band too
+                // (2026-11-30 엄마 대사 시안 4 had left it out)
                 shownLine = "<color=#ffb84d>" + monoWho + "</color>   " + monoLine;
                 shadowLine = monoWho + "   " + monoLine;
             }
@@ -1927,7 +1968,8 @@ public class GameFlow : MonoBehaviour
     }
 
     static readonly System.Text.RegularExpressions.Regex ObjCount = new System.Text.RegularExpressions.Regex(@"\s*\(\d+/\d+\)$");
-    static string ObjBase(string s) => ObjCount.Replace(s, "");
+    static readonly System.Text.RegularExpressions.Regex ObjClock = new System.Text.RegularExpressions.Regex(@"^\d+:\d\d\s*");
+    static string ObjBase(string s) => ObjClock.Replace(ObjCount.Replace(s, ""), "");      // a countdown ("00:39 기다리기") also changes in place
 
     void DrawObjective(float W, float H)
     {

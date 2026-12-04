@@ -51,7 +51,10 @@ public static class Sfx
         {
             if (volume <= 0f) return;
             var c = Clip(name); if (c == null) return;
-            var go = new GameObject("Loop_" + name); go.transform.SetParent(host.transform, false);
+            var go = new GameObject("Loop_" + name);
+            // 2026-12-04: music (bgm_*) lives through the scene reload between an ending and the title (the hope
+            // song plays on into the title); other loops stay with the room
+            if (name.StartsWith("bgm_")) Object.DontDestroyOnLoad(go); else go.transform.SetParent(host.transform, false);
             v = new LoopVoice { src = go.AddComponent<AudioSource>() };
             v.src.clip = c; v.src.loop = true; v.src.playOnAwake = false; v.src.spatialBlend = 0f; v.src.volume = 0f;
             loops[name] = v;

@@ -269,7 +269,7 @@ public class Flow3 : MonoBehaviour
     {
         if (running) return;
         Cursor.lockState = CursorLockMode.Locked; Cursor.visible = false;
-        flow.TitleFixed3 = null;
+        flow.TitleFixed3 = null; flow.TitleShot3 = null;
         if (room != null) room.Sync();          // whatever the title showed (torn photo, frame) is put away
         StartCoroutine(Run());
     }
@@ -369,6 +369,10 @@ public class Flow3 : MonoBehaviour
             for (float t = 0; t < dur && !abort && !devSkipWait; t += Time.deltaTime)
             {
                 timerOn = true;
+                // 2026-12-04 (user: "실제로 6분이 아닌데 … 왼쪽 위에 남은 시간 보여주자 00:00 기다리기"): the time left,
+                // on the objective line, counting down in place
+                int left = Mathf.CeilToInt(a.arg * (1f - t / dur));
+                SetObjective($"{left / 60:00}:{left % 60:00} 기다리기");
                 if (room != null) room.TimerHand(a.arg * (1f - t / dur));      // e-02: the luminous hand comes round to the top
                 if (!mid && t > dur * 0.5f) { mid = true; StartCoroutine(Play(a.mid)); }
                 yield return null;
@@ -456,6 +460,13 @@ public class Flow3 : MonoBehaviour
     bool radioOn, hushed, timerOn, fanJustFixed; float fanLoopAt = -1f;
     public static float TitleMusicVol = 0.45f, RoomAmbVol = 0.3f, AfterKeepAlpha = 0.6f;
     float momQuietUntil, momGrayUntil;
+    // 2026-12-04 (user: 희망 엔딩 "흑백 화면 되며 … 우리 만들었던 노래 중에 희망찬 노래 나오게 하고 타이틀까지 유지"):
+    // from the breath after "볼 용기가 안 나…" the picture goes black and white and the song plays; the gray holds to the
+    // end of the ending, the song on through the title until 'start'
+    bool hopeGray, hopeWarm, wasTitle; static bool hopeSong; UnityEngine.Rendering.Volume gradeHope, gradeWarm;      // the song outlives the ending's flow object
+    public static float HopeSongVol = 0.42f;
+    public static readonly Color HopeWarmFilter = new Color(1f, 0.9f, 0.76f);   // also the hope title (Room3.DressTitle)
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)] static void ResetHopeSong() => hopeSong = false;
     public static float MomGraySat = -100f, MomGrayVig = 0.5f, MomGrayEv = 0.15f;      // i-01 점검: 어둡게 한 방 + 흑백이 겹쳐 사진이 안 보였다 -> 밝기는 내리지 않는다
 
     // 2026-11-30 대조(차이_목록 G1·G2): the 시안 red room is dark with only the work surface glowing red and the walls
@@ -515,6 +526,16 @@ public class Flow3 : MonoBehaviour
         if (gradeMom.sharedProfile.TryGet(out mvg)) { mvg.intensity.Override(MomGrayVig); mvg.smoothness.Override(0.5f); mvg.color.Override(Color.black); }
         bool gray = Time.time < momGrayUntil;
         gradeMom.weight = Mathf.MoveTowards(gradeMom.weight, gray ? 1f : 0f, Time.unscaledDeltaTime / (gray ? 0.6f : 0.9f));
+        if (gradeHope == null) { gradeHope = MakeGrade("GradeHope"); gradeHope.priority = 70f; }
+        UnityEngine.Rendering.HighDefinition.ColorAdjustments hca;
+        if (gradeHope.sharedProfile.TryGet(out hca)) hca.saturation.Override(-100f);
+        if (flow.TitleMusicOn) hopeGray = false;
+        gradeHope.weight = Mathf.MoveTowards(gradeHope.weight, hopeGray ? 1f : 0f, Time.unscaledDeltaTime / (hopeGray ? 3f : 1.5f));
+        // (2026-12-04: a warm grade from her smile on was tried and taken back; the user kept the first version, the
+        // cool dawn light on the frame when the door opens. hopeWarm is not set now)
+        if (gradeWarm == null) { gradeWarm = MakeGrade("GradeWarm"); gradeWarm.priority = 71f; }
+        SetGrade(gradeWarm, BulbEv, BulbSat, BulbContrast, BulbVig, HopeWarmFilter);
+        gradeWarm.weight = Mathf.MoveTowards(gradeWarm.weight, hopeWarm ? 1f : 0f, Time.unscaledDeltaTime / 3f);
     }
     void Loops()
     {
@@ -551,7 +572,10 @@ public class Flow3 : MonoBehaviour
         // title is up; 'start' takes it down with the red cast and the black (1.2 s)
         Grade();
         bool title = flow.TitleMusicOn;
-        Sfx.Loop("bgm_title", title ? TitleMusicVol : 0f, title ? 2.5f : 1.2f);
+        if (wasTitle && !title) hopeSong = false;      // 'start': the hope song goes with the title
+        wasTitle = title;
+        Sfx.Loop("bgm_hope", hopeSong ? HopeSongVol : 0f, hopeSong ? 4f : 1.2f);
+        Sfx.Loop("bgm_title", title && !hopeSong ? TitleMusicVol : 0f, title ? 2.5f : 1.2f);
     }
 
     void Show(Line l)
@@ -634,6 +658,9 @@ public class Flow3 : MonoBehaviour
                     break;
                 case "shake": flow.Shake(0.35f); break;
                 case "objective_off": objectiveOff = true; break;
+                case "gray_on": hopeGray = true; break;
+                case "gray_off": hopeGray = false; break;        // 2026-12-04 (user: "엄마 말 끝나고도 왜 계속 흑백임")
+                case "song_on": hopeSong = true; break;
                 case "voices_clear": voices.Clear(); nagN = 0; break;
                 case "flag": GameState.Set(arg); break;
                 case "unflag": GameState.Unset(arg); break;
