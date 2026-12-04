@@ -428,7 +428,7 @@ public class Flow3Play : MonoBehaviour
     }
     IEnumerator Auto(string until)
     {
-        float lastShot = Time.time, stuck = Time.time;
+        float lastShot = Time.time, stuck = Time.time, idleFrom = -1f; bool idleSaid = false;
         autoOn = true;
         string lastSig = "";
         int tries = 0;
@@ -440,7 +440,16 @@ public class Flow3Play : MonoBehaviour
             string sig = F.TopKey + "/" + F.ActIndex + "/" + F.WaitHow + "/" + F.CountNow;
             if (sig != lastSig) { lastSig = sig; stuck = Time.time; tries = 0; }
             string tgt = F.WaitTarget;
-            bool canAct = tgt != "" && !F.Holding && !F.GestureOn && !F.Pouring && !insp.Busy && insp.enabled && (menu == null || !menu.Paused);
+            // 2026-12-04 (user: "방금 안 흔든 이유 ... 비슷한 문제 재발하지 말게"): a held view (the framed tray, the reel) is
+            // still the player's to act in once the objective is up; the bot sat out ~41 s each time waiting for the hold
+            bool canAct = tgt != "" && (!F.Holding || F.PromptDone) && !F.GestureOn && !F.Pouring && !insp.Busy && insp.enabled && (menu == null || !menu.Paused);
+            // watchdog: the objective is up and there is something to do, yet nothing is done for long: say so in the log
+            if (tgt != "" && F.PromptDone && !canAct && !F.GestureOn && !F.Pouring)
+            {
+                if (idleFrom < 0f) idleFrom = Time.time;
+                else if (Time.time - idleFrom > 6f && !idleSaid) { idleSaid = true; Note("IDLE", $"objective up {Time.time - idleFrom:0.0} s but not acting: holding {F.Holding} inspBusy {insp.Busy} insp {insp.enabled} paused {(menu != null && menu.Paused)} at {sig}"); }
+            }
+            else { idleFrom = -1f; idleSaid = false; }
             if (!canAct)
             {
                 // timers and the stairs: a picture every few seconds (lines get theirs a second after they come up)
