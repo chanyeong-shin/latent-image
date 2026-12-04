@@ -1961,7 +1961,11 @@ public class Flow3 : MonoBehaviour
         var m0 = GUI.matrix;
         GUIUtility.RotateAroundPivot(-1.5f, new Vector2(W / 2f, H / 2f));
         if (newsAt[0] <= 0f) newsAt[0] = Time.time;
-        GUI.color = new Color(1, 1, 1, Mathf.Clamp01((Time.time - newsAt[0]) / 0.6f));
+        // 2026-12-04 (user: "자택에서 부자 숨진 채 발견에서도 한번 떴다가 사라졌다가 다시 천천히 나옴"): the sheet used to fade in
+        // by its own alpha with the blank covers at the same alpha on top, and half-clear cover over half-clear sheet let
+        // the headline show through for a moment. Now sheet and covers are drawn whole and the black on top fades away.
+        float sheetIn = Mathf.Clamp01((Time.time - newsAt[0]) / 0.6f);
+        GUI.color = Color.white;
         GUI.DrawTexture(r, newsTex);
         // rows of the sheet (fractions of its height) for: date, headline, first paragraph, second paragraph
         var rows = new[] { new Vector2(0.100f, 0.142f), new Vector2(0.200f, 0.392f), new Vector2(0.400f, 0.492f), new Vector2(0.498f, 0.545f) };
@@ -1972,10 +1976,14 @@ public class Flow3 : MonoBehaviour
             float cover = i < shown ? 1f - Mathf.Clamp01((Time.time - newsAt[i]) / 0.6f) : 1f;
             if (i == 0) cover = 0f;
             if (cover <= 0.002f) continue;
-            GUI.color = new Color(1, 1, 1, cover * GUI.color.a);
+            GUI.color = new Color(1, 1, 1, cover);
             var dst = new Rect(r.x + r.width * cols[i].x, r.y + r.height * rows[i].x, r.width * (cols[i].y - cols[i].x), r.height * (rows[i].y - rows[i].x));
             GUI.DrawTextureWithTexCoords(dst, newsTex, new Rect(0.07f, 1f - 0.592f, 0.66f, 0.026f));      // the blank strip under the article
-            GUI.color = new Color(1, 1, 1, Mathf.Clamp01((Time.time - newsAt[0]) / 0.6f));
+        }
+        if (sheetIn < 1f)
+        {
+            GUI.color = new Color(0, 0, 0, 1f - sheetIn);
+            GUI.DrawTexture(new Rect(r.x - 4f, r.y - 4f, r.width + 8f, r.height + 8f), Texture2D.whiteTexture);
         }
         GUI.matrix = m0; GUI.color = Color.white;
     }

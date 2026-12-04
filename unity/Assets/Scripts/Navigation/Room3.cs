@@ -1221,7 +1221,13 @@ public class Room3 : MonoBehaviour
         // (user 2026-11-30: "거꾸로 들고 찢네": face to the eye, then turned half round in the view so the frames stand upright)
         s.localRotation = Quaternion.Euler(0f, 0f, 180f) * Quaternion.Euler(-90f, 0f, 0f);
         Vector3 b = new Vector3(0f, 0.012f, 0.22f), a = b + new Vector3(0f, -0.09f, 0f);      // comes up from below
-        yield return Tw(0.5f, k => s.localPosition = Vector3.Lerp(a, b, k));
+        // 2026-12-04 (user: "필름 찢을 때 필름이 멀어져서 찢는 게 안 보이고 소리만 남"): the dolly zoom before the tear widens
+        // the lens from about 50 to 80 degrees, and a thing held at a fixed distance in front of the eye shrank to a third
+        // and was torn behind the voices. Held in his hands it keeps its size in the view: its distance follows the lens.
+        var cam = insp.cam; float kRef = Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad / 2f);
+        Vector3 Held(Vector3 p) => p * (kRef / Mathf.Tan(cam.fieldOfView * Mathf.Deg2Rad / 2f));
+        yield return Tw(0.5f, k => s.localPosition = Held(Vector3.Lerp(a, b, k)));
+        while (stripUp == s && s != null) { s.localPosition = Held(b); yield return null; }
     }
     // 2026-11-30 (user: "찢는 것을 눈앞에서 찢으면 좋겠어. 짜치는 거 넣지 말고 옵젝이 찢어지는 연출을 넣어", "웃는 사진 찢는
     // 것도 이상하게 찢는 연출"): before, the thing vanished and ready-made pieces spun through the air to the floor. Now
@@ -1252,9 +1258,15 @@ public class Room3 : MonoBehaviour
         for (int i = 0; i < n; i++)
         {
             float la = Mathf.Lerp(l0, l1, i / (float)n), lb = Mathf.Lerp(l0, l1, (i + 1) / (float)n);
+            // both faces, each with its own vertices (2026-12-04: the two faces shared four vertices, RecalculateNormals
+            // averaged their opposite normals to nothing, and the torn halves lit as blank glowing paper)
+            var quad = new[] { (edge, la), (edge, lb), (jag[i + 1], lb), (jag[i], la) };
             int k = pv.Count;
-            foreach (var q in new[] { (edge, la), (edge, lb), (jag[i + 1], lb), (jag[i], la) }) { pv.Add(P(q.Item1, q.Item2)); pu.Add(UV(q.Item1, q.Item2)); }
-            tri.AddRange(new[] { k, k + 1, k + 2, k, k + 2, k + 3, k, k + 2, k + 1, k, k + 3, k + 2 });     // both faces
+            foreach (var q in quad) { pv.Add(P(q.Item1, q.Item2)); pu.Add(UV(q.Item1, q.Item2)); }
+            tri.AddRange(new[] { k, k + 1, k + 2, k, k + 2, k + 3 });
+            k = pv.Count;
+            foreach (var q in quad) { pv.Add(P(q.Item1, q.Item2)); pu.Add(UV(q.Item1, q.Item2)); }
+            tri.AddRange(new[] { k, k + 2, k + 1, k, k + 3, k + 2 });
         }
         var mesh = new Mesh { name = src.name + (first ? "_tornA" : "_tornB") };
         mesh.SetVertices(pv); mesh.SetUVs(0, pu); mesh.SetTriangles(tri, 0); mesh.RecalculateNormals(); mesh.RecalculateBounds();
@@ -1263,6 +1275,9 @@ public class Room3 : MonoBehaviour
         go.transform.localPosition = mf.transform.localPosition; go.transform.localRotation = mf.transform.localRotation; go.transform.localScale = mf.transform.localScale;
         go.AddComponent<MeshFilter>().sharedMesh = mesh;
         var r = go.AddComponent<MeshRenderer>(); r.sharedMaterials = mr.sharedMaterials; r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
+        // 2026-12-04 (user: "웃는 사진 찢을 때 찢자마자 이상한 사진으로 바뀜"): the print's picture is put on its renderer as a
+        // property block (SetPicture), not in the material; the halves had only the material and showed blank glowing paper
+        var pb = new MaterialPropertyBlock(); mr.GetPropertyBlock(pb); r.SetPropertyBlock(pb);
         var sv = Vector3.zero; sv[si] = 1f; splitLocal = sv; var lv = Vector3.zero; lv[li] = 1f; lineLocal = lv;
         centreLocal = P((edge + mid) / 2f, (l0 + l1) / 2f);
         return go;

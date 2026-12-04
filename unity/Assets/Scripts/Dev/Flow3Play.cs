@@ -375,6 +375,57 @@ public class Flow3Play : MonoBehaviour
 
     // ------------------------------------------------------------------ playing by the table
     Vector3? waitFrom; float waitYaw, waitBegan;
+    // 2026-12-04 (user, from the video: "기다릴 때 막 이상하게 움직임. 그냥 돌아다닐 수는 없나"): during a timer the scripted
+    // player used to walk forward, stop, walk backward and turn back and forth every 3 s. Now it walks like a person
+    // killing time: to a few things in the room in turn, stops before each, turns to look at it a while, then moves on.
+    readonly List<Vector3> wStand = new List<Vector3>(), wLook = new List<Vector3>();
+    int wi; float wArrived = -1f, wmx;
+    void WanderPlan()
+    {
+        wStand.Clear(); wLook.Clear(); wi = 0; wArrived = -1f; wmx = 0f;
+        var cc = walker.GetComponent<CharacterController>(); bool was = cc.enabled; cc.enabled = false;
+        Physics.SyncTransforms(); var reach = Walkable(); cc.enabled = was;
+        foreach (var node in new[] { "F05_enlarger", "N01_fan", "P07_dev_tray_0" })
+        {
+            var t = GameFlow.RoomNode(node); var rs = t != null ? t.GetComponentsInChildren<Renderer>() : new Renderer[0];
+            if (rs.Length == 0 || reach.Count == 0) continue;
+            var b = rs[0].bounds; foreach (var r in rs) b.Encapsulate(r.bounds);
+            var dir = new Vector3(-b.center.x, 0f, -b.center.z).normalized;
+            var feet = new Vector3(b.center.x, 0f, b.center.z) + dir * 1.0f;
+            (int, int) best = (0, 0); float bd = float.MaxValue;
+            foreach (var cell in reach) { float d = (new Vector3(cell.Item1 / 10f, 0, cell.Item2 / 10f) - feet).sqrMagnitude; if (d < bd) { bd = d; best = cell; } }
+            wStand.Add(new Vector3(best.Item1 / 10f, 0f, best.Item2 / 10f)); wLook.Add(b.center);
+        }
+        Note("timer", $"wander between {wStand.Count} places");
+    }
+    void Wander()
+    {
+        float yaw = walker.transform.eulerAngles.y;
+        if (wStand.Count == 0) { wmx = Mathf.Lerp(wmx, Mathf.Sin((Time.time - waitBegan) * 0.5f) * 0.12f, 0.05f); PlayInput.Set(wmx, 0, 0, 0); return; }
+        Vector3 p = walker.transform.position, to = wStand[wi] - p; to.y = 0f;
+        float want, fwd = 0f;
+        if (wArrived < 0f && to.magnitude > 0.2f)
+        {
+            float d = Mathf.DeltaAngle(yaw, Mathf.Atan2(to.x, to.z) * Mathf.Rad2Deg);
+            want = Mathf.Clamp(d * 0.03f, -0.5f, 0.5f);
+            if (Mathf.Abs(d) < 25f) fwd = Mathf.Clamp01(to.magnitude / 0.4f) * 0.8f + 0.2f;
+        }
+        else
+        {
+            if (wArrived < 0f) wArrived = Time.time;
+            var lk = wLook[wi] - p; lk.y = 0f;
+            float d = Mathf.DeltaAngle(yaw, Mathf.Atan2(lk.x, lk.z) * Mathf.Rad2Deg);
+            want = Mathf.Clamp(d * 0.02f, -0.3f, 0.3f) + Mathf.Sin((Time.time - wArrived) * 0.8f) * 0.05f;      // a slow look around it
+            if (Time.time - wArrived > 4f) { wi = (wi + 1) % wStand.Count; wArrived = -1f; }
+        }
+        wmx = Mathf.Lerp(wmx, want, 0.08f);          // no snapping: the head eases into a turn
+        // the eyes ahead while walking (he had aimed down at the timer and walked looking at the floor), on the thing while looking at it
+        float pitch = walker.HeadRestLocalRot.eulerAngles.x; if (pitch > 180f) pitch -= 360f;
+        float pitchWant = 8f;
+        if (wArrived >= 0f) { var e = wLook[wi] - walker.head.position; pitchWant = Mathf.Clamp(-Mathf.Atan2(e.y, new Vector2(e.x, e.z).magnitude) * Mathf.Rad2Deg, -10f, 35f); }
+        float my = Mathf.Clamp((pitch - pitchWant) * 0.02f, -0.25f, 0.25f);
+        PlayInput.Set(wmx, my, 0, fwd);
+    }
     IEnumerator Auto(string until)
     {
         float lastShot = Time.time, stuck = Time.time;
@@ -400,9 +451,8 @@ public class Flow3Play : MonoBehaviour
                 // while a timer runs the room is his: walk and look about (and say where he got to)
                 if (F.WaitHow == "wait")
                 {
-                    if (waitFrom == null) { waitFrom = walker.transform.position; waitYaw = walker.transform.eulerAngles.y; waitBegan = Time.time; Note("timer", $"began, control walker {walker.enabled} insp {insp.enabled}"); }
-                    float ph = (Time.time - waitBegan) % 6f;
-                    PlayInput.Set(ph < 3f ? 0.4f : -0.4f, 0, 0, ph < 1.5f ? 1f : ph < 3f ? 0f : ph < 4.5f ? -1f : 0f);
+                    if (waitFrom == null) { waitFrom = walker.transform.position; waitYaw = walker.transform.eulerAngles.y; waitBegan = Time.time; Note("timer", $"began, control walker {walker.enabled} insp {insp.enabled}"); WanderPlan(); }
+                    Wander();
                 }
                 if (F.WaitHow != "wait" && waitFrom != null)
                 {
