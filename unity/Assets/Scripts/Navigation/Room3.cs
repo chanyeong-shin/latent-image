@@ -713,8 +713,10 @@ public class Room3 : MonoBehaviour
         Vector3 pt = HoldCrank, pu = HoldCrank + new Vector3(0f, 0.09f, 0f);
         yield return Tw(0.3f, k => { c.localRotation = Quaternion.Slerp(top, under, k); c.localPosition = Vector3.Lerp(pt, pu, k); });
         if (btn != null) { Vector3 b0 = rest[btn].p; yield return Tw(0.12f, k => btn.localPosition = b0 + new Vector3(0f, 0.0012f * k, 0f)); }
-        yield return new WaitForSeconds(0.25f);
-        yield return Tw(0.3f, k => { c.localRotation = Quaternion.Slerp(under, top, k); c.localPosition = Vector3.Lerp(pu, pt, k); });
+        // 2026-12-05 (user: "지시 자막 나올때까지 내린거 유지 … 지금은 바로 올라가니까"): stay turned over on the pressed
+        // button through the [딸깍] (1.2 s) until "단추가 눌렸다…" is up, then come back to the crank
+        yield return new WaitForSeconds(1.35f);
+        yield return Tw(0.4f, k => { c.localRotation = Quaternion.Slerp(under, top, k); c.localPosition = Vector3.Lerp(pu, pt, k); });
     }
     IEnumerator FilmOut()
     {

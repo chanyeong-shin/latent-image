@@ -204,10 +204,10 @@
       ]
     },
     {
-      "id": "c-03", "title": "되감기: 아래로 끌어 밑 단추, 옆으로 끌어 2바퀴 반", "objective": "필름을 되감아 꺼내기",
+      "id": "c-03", "title": "되감기: 위로 끌어 밑 단추, 휠로 2바퀴 반", "objective": "필름을 되감아 꺼내기",
       "acts": [
-        { "how": "crank", "target": "P18_film_camera", "arg": 2.5, "objective": "누른 채 아래로 끌어 밑 단추를 누르고, 휠을 굴려 필름 되감기", "fx": "r:film_out",
-          "note": "누른 채 아래로 끌면 뒤집혀 밑 단추가 눌리고, 옆으로 끌면 감긴다. 단추 없이 감으면 240도에서 걸리고 0.8초 더 끌면 찢어진다(film_cracked)",
+        { "how": "crank", "target": "P18_film_camera", "arg": 2.5, "objective": "누른 채 위로 끌어 밑 단추를 누르고, 휠을 굴려 필름 되감기", "fx": "r:film_out",
+          "note": "누른 채 위로 끌면 뒤집혀 밑 단추가 눌리고, 휠로 감긴다(2026-12-05 사용자: 좌우 끌기 빼고 위로 올리기). 단추 없이 감으면 240도에서 걸리고 계속 감으면 찢어진다(film_cracked)",
           "after": [
             { "k": "mono", "t": "아직 안 잊었네, 엄마.", "key": "c-03-r1-sok", "lacks": "film_cracked" },
             { "k": "mono", "t": "..찢어지는 소리가 났어.", "key": "c-03-r1-sbad", "has": "film_cracked" },
@@ -216,7 +216,8 @@
         }
       ],
       "groups": [
-        { "name": "ev_button", "lines": [ { "k": "sound", "t": "[딸깍]", "key": "c-03-r1-btn", "sfx": "rewind_button", "vol": 0.5, "sec": 1.2 } ] },
+        { "name": "ev_button", "lines": [ { "k": "sound", "t": "[딸깍]", "key": "c-03-r1-btn", "sfx": "rewind_button", "vol": 0.5, "sec": 1.2 },
+          { "k": "thought", "t": "단추가 눌렸다. 이제 필름을 끝까지 감으면 된다.", "key": "c-03-r1-btn-next", "note": "2026-12-05 사용자: 딸깍 뒤에 할 일을 생각 자막으로" } ] },
         { "name": "ev_tick", "lines": [ { "k": "sound", "t": "[사각, 사각]", "key": "c-03-r1-crank", "sfx": "rewind_crank", "vol": 0.4, "sec": 1 } ] },
         { "name": "ev_done", "lines": [ { "k": "sound", "t": "[틱]", "key": "c-03-r1-done", "sfx": "rewind_done,camera_back_open@0.7", "vol": 0.5, "sec": 1.2 } ] },
         { "name": "ev_jam", "lines": [ { "k": "sound", "t": "[끼익]", "key": "c-03-r1-jam", "sfx": "rewind_stuck", "vol": 0.45, "sec": 1.5 } ] },

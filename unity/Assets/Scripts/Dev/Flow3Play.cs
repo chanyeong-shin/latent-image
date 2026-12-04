@@ -182,6 +182,8 @@ public class Flow3Play : MonoBehaviour
         }
         PlayInput.Hold(false);
         Note("cmd", "DONE");
+        // 2026-12-05 (user: "조작안됨"): the script is through, so the mouse and keys are the person's again
+        PlayInput.Scripted = false; PlayInput.Hold(false);
         File.WriteAllText(StatusFile, "DONE " + run);
         busy = false;
     }
@@ -554,10 +556,15 @@ public class Flow3Play : MonoBehaviour
         else if (how == "crank")
         {
             bool noButton = opts.Remove("crank=nobutton"); bool shot = false;
-            if (!noButton) for (float t = 0; t < 0.25f; t += Time.deltaTime) { Move(0, -400f); yield return null; }      // 100 px down: the button underneath
+            if (!noButton) for (float t = 0; t < 0.25f; t += Time.deltaTime) { Move(0, 400f); yield return null; }      // 100 px up: the button underneath (2026-12-05: up, not down)
+            // 2026-12-05: the crank turns by the wheel only (a sideways drag does nothing): let go, then a notch every 0.1 s
+            PlayInput.Hold(false); PlayInput.Set(0, 0, 0, 0);
+            yield return new WaitForSeconds(0.4f);
+            if (!noButton) { yield return Shot("crank_button"); yield return Quiet(6f); yield return new WaitForSeconds(0.3f); }   // read "단추가 눌렸다…" first
             while (F != null && F.GestureOn && Time.time - began < 60f)
             {
-                Move(600f, 0);
+                PlayInput.SetScroll(1f); frames++; yield return null; yield return null;
+                yield return new WaitForSeconds(0.1f);
                 if (!shot && F.GestureProgress > 0.5f) { shot = true; yield return Shot("gesture_crank"); }
                 yield return null;
             }

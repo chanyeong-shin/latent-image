@@ -2229,10 +2229,12 @@ public class CrankGesture : IFlowGesture
         string ev = null;
         if (held && !button && !torn)
         {
-            down += Mathf.Max(0f, -dy);
+            down += Mathf.Max(0f, dy);      // 2026-12-05 (user: "아래로 끌기보다 위로 올리는게 더 익숙해"): an upward drag
             if (down >= FlipTravel) { button = true; ev = "button"; }
         }
-        float turn = (held ? Mathf.Abs(dx) * DegPerUnit : 0f) + wheelTurn;
+        // 2026-12-05 (user: "좌우는 돌아가게 해놔서 조작이 이상하네 … 버튼 누르고도 좌우 되게 하지 말자"): a sideways drag no
+        // longer turns the crank at all; the wheel turns it (before the button it still catches and, kept on, tears)
+        float turn = wheelTurn;
         if (turn <= 0.2f) return ev;
         if (!button && !torn && angle + turn >= JamAt)
         {
