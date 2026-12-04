@@ -340,10 +340,15 @@ public class Flow3Play : MonoBehaviour
         clicked = false;
         if (insp.Current != null) { PlayInput.Press(0); yield return null; yield return null; for (int i = 0; i < 300 && (insp.Busy || insp.Current != null); i++) yield return null; }
         // a framed shot is still gliding back to the head: the dot is not where the head points yet
-        for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled || (F != null && F.ShotOn && !F.ViewHeld)); i++) yield return null;
+        // 2026-12-04 (user: "트레이를 또 안흔듦"): in a full run the framing of the step before (h-01's tray, d-04's tank)
+        // is still on when the next act starts, so Flow3 never marks it as the act's held view; the bot waited the whole
+        // 1200 frames (~40 s) for that mark. A framing that already has the target under the dot is the player's to press.
         var h = Hot(id);
         if (h == null) { Note("FAIL", "no hotspot " + id); yield break; }
-        if (F != null && F.ViewHeld)
+        float aimWait = Time.time;
+        for (int i = 0; i < 1200 && (insp.Busy || !insp.enabled || !walker.enabled || (F != null && F.ShotOn && !F.ViewHeld && insp.Aimed != h)); i++) yield return null;
+        if (Time.time - aimWait > 6f) Note("IDLE", $"waited {Time.time - aimWait:0.0} s for the framing before aiming at {id}");
+        if (F != null && (F.ViewHeld || (F.ShotOn && insp.Aimed == h)))
         {
             // the act holds its own framing (e-01): the dot is the framing's centre, press there as a player would
             // 2026-11-30: a framing now turns the head first, then glides (up to ~3 s from across the room)
