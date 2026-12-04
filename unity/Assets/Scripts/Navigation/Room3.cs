@@ -655,6 +655,7 @@ public class Room3 : MonoBehaviour
     bool held; Light handLight;
     // the thing is in his hands now (its click box is off while held: Flow3 lets a press or the wheel act on it)
     public bool Holds(string id) => held && id == "P18_film_camera";
+    public bool HandsFull => held;
     Transform Cam => T("P18_film_camera");
     IEnumerator HoldTo(Vector3 lp, Quaternion lr, float sec)
     {

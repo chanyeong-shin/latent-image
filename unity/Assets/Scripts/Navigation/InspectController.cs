@@ -434,6 +434,9 @@ public class InspectController : MonoBehaviour
         // no name and no frame at all
         string label3 = GameFlow.UseFlow3 && Aimed != null && Flow3.Instance != null ? Flow3.Instance.LabelFor(Aimed) : null;
         bool named = Aimed != null && (!GameFlow.UseFlow3 || label3 != null);
+        // 2026-12-05 (user: c-03 "책상 서랍" 이름표가 쪽지 글자와 겹침): the camera in the hands has its click box off, so the
+        // aim went through it to the drawer behind. While something is held up to the eye, what is behind it has no name.
+        if (GameFlow.UseFlow3 && Room3.Instance != null && Room3.Instance.HandsFull) named = false;
         if (Current == null || (Aimed != null && Aimed != Current))
         {
             GUI.color = new Color(1f, 1f, 1f, act != null ? 0.9f : 0.35f);
