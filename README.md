@@ -17,12 +17,12 @@
 
 ### 플레이 영상
 
-처음부터 엔딩까지 실제 속도로, 소리를 켜고 녹화했다(12월 2일 최종 코드, Unity 에디터에서 녹화). 셋 다 약 14분이다. 아래 움직이는 그림은 각 영상의 한 장면(소리 없음)이고, **누르면 전체 영상(mp4, 약 22MB)을 받는다.** 엔딩이 나오니 스포일러에 주의.
+처음부터 엔딩까지 실제 속도로, 소리를 켜고 녹화했다(12월 2일 최종 코드, Unity 에디터에서 녹화). 세 엔딩을 한 편(41분 47초)으로 묶어 **[유튜브](https://youtu.be/PBLTFH1zdYg)** 에 올렸고, 엔딩마다 시작 부분에 제목 화면이 있다. 아래 움직이는 그림은 각 엔딩의 한 장면(소리 없음)이고, 누르면 유튜브에서 그 엔딩이 시작하는 지점부터 재생된다. 엔딩이 나오니 스포일러에 주의.
 
 | 희망 엔딩 — 환풍기를 일찍 고치고 세 컷을 모두 인화 | 그대로 살기 엔딩 — 필름을 찢은 뒤에 늦게 고침 | 살해 엔딩 — 끝내 환풍기를 고치지 않음 |
 |---|---|---|
-| [![희망 엔딩 장면](docs/media/hope_clip.gif)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/hope_ending.mp4) | [![그대로 살기 엔딩 장면](docs/media/stay_clip.gif)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/stay_ending.mp4) | [![살해 엔딩 장면](docs/media/murder_clip.gif)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/murder_ending.mp4) |
-| [▶ 전체 영상 (14분)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/hope_ending.mp4) | [▶ 전체 영상 (14분)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/stay_ending.mp4) | [▶ 전체 영상 (14분)](https://github.com/chanyeong-shin/latent-image/raw/main/docs/media/video/murder_ending.mp4) |
+| [![희망 엔딩 장면](docs/media/hope_clip.gif)](https://youtu.be/PBLTFH1zdYg?t=5) | [![그대로 살기 엔딩 장면](docs/media/stay_clip.gif)](https://youtu.be/PBLTFH1zdYg?t=831) | [![살해 엔딩 장면](docs/media/murder_clip.gif)](https://youtu.be/PBLTFH1zdYg?t=1664) |
+| [▶ 유튜브 0:05부터](https://youtu.be/PBLTFH1zdYg?t=5) | [▶ 유튜브 13:51부터](https://youtu.be/PBLTFH1zdYg?t=831) | [▶ 유튜브 27:44부터](https://youtu.be/PBLTFH1zdYg?t=1664) |
 
 ---
 
@@ -268,7 +268,7 @@ Unity 6000.3.22f1로 `unity/` 폴더를 연다. 메뉴 `Darkroom > Build Windows
 | `docs/design_review/` | 시안 페이지, 시안 프레임, 게임과의 대조 그림과 남은 차이 목록 |
 | `docs/작업노트/` | 날짜별 점검·플레이 피드백 기록 |
 | `docs/조사/` | 레퍼런스와 연출 조사 |
-| `docs/media/` | 이 README의 그림과 플레이 영상(`video/`) |
+| `docs/media/` | 이 README의 그림과 엔딩별 플레이 영상 원본(`video/`, mp4) |
 | `docs/발표자료/` | 발표 슬라이드(`index.html`, ← → 키), 읽기용 긴 글 판, 그림 |
 | `assets/` | 방·소품 모델과 Blender 스크립트, 컨셉 그림, 게임 안 종이·사진 |
 | `audio/` | 효과음 후보와 고른 기록 |
