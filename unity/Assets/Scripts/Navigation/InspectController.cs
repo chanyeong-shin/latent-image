@@ -112,8 +112,9 @@ public class InspectController : MonoBehaviour
         // 3판 l-02: any click steps back from a close look, and nothing else is used from inside it
         if (GameFlow.UseFlow3 && PlayInput.GetMouseButtonDown(0)) { Leave(); return; }
         // limited look inside the framed view
-        yawOff = Mathf.Clamp(yawOff + PlayInput.GetAxis("Mouse X") * lookSensitivity, -Current.yawLimit, Current.yawLimit);
-        pitchOff = Mathf.Clamp(pitchOff - PlayInput.GetAxis("Mouse Y") * lookSensitivity, -Current.pitchLimit, Current.pitchLimit);
+        // 2026-12-05 (user, F10로 네 방식 비교 후 "확대는 고정이 맞는거 같음"): the close look no longer turns with the
+        // mouse (it turned slower and only so far, unlike the walking look); the framing stays as set
+        yawOff = 0f; pitchOff = 0f;
         cam.transform.rotation = Current.InspectRotation * Quaternion.Euler(pitchOff, yawOff, 0f);
         Aimed = FindAimed();
         if (PlayInput.GetMouseButtonDown(0) && Aimed != null && Aimed != Current) ClickInInspect(Aimed);

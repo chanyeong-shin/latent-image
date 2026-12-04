@@ -24,7 +24,7 @@
     { "id": "P08_chem_bottle_3", "label": "조색액 원액" }, { "id": "P08_chem_bottle_4", "label": "세정액" },
     { "id": "P11_graduate", "label": "계량 실린더" },
     { "id": "N15_storage_bottle_0", "label": "현상액 보관 병" }, { "id": "N15_storage_bottle_1", "label": "정지액 보관 병" }, { "id": "N15_storage_bottle_2", "label": "정착액 보관 병" },
-    { "id": "D11_process_chart", "label": "엄마의 순서표" },
+    { "id": "D11_process_chart", "label": "엄마의 순서표", "needs": "film_out" },
     { "id": "P14_light_box", "label": "라이트박스" },
     { "id": "F05_enlarger", "label": "확대기" },
     { "id": "P13_paper_safe", "label": "인화지 보관함" },
@@ -760,7 +760,7 @@
     { "id": "h-02/남은 두 컷", "target": "F05_enlarger", "needs": "fork_clear", "lacks": "printed3,bulb_on", "flag": "printed3", "call": "h-02#4",
       "note": "맑은 길에서만. 큰 불을 켜기 전까지 누를 수 있다. 누르면 세 장 → 희망 엔딩 쪽" },
 
-    { "id": "l-02/순서표", "target": "D11_process_chart", "repeat": true, "flag": "chart_read",
+    { "id": "l-02/순서표", "target": "D11_process_chart", "needs": "film_out", "repeat": true, "flag": "chart_read",
       "note": "2026-12-02 확정안: 누르는 때에 맞는 줄을 읽고 그 줄만 밝힌다. 약 타기 전에는 비율 세 줄과 빨간 줄, 약을 타는 중에는 지금 타는 약 한 줄, 약을 다 탄 뒤에는 필름·인화 시간 줄. 누를 때마다 나온다",
       "lines": [
         { "k": "sound", "t": "[사락]", "key": "l-02-r10-sfx", "sfx": "paper_rustle", "vol": 0.45, "sec": 1.0 },

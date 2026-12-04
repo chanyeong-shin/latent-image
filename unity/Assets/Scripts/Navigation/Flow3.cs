@@ -1119,6 +1119,12 @@ public class Flow3 : MonoBehaviour
     public bool OnClick(Hotspot h)
     {
         if (!running || h == null || holding || mistakeBusy) return true;
+        // 2026-12-05 (user: "주인공 말할 때 아래 뭔지는 보여도 클릭은 안 되게… 대사중에는 못하고 왼쪽 위에 목표가 뜨면 되게"):
+        // while a line is on screen the label still shows, but a click does nothing (two moments no longer overlap)
+        if (flow.LineBusy) return true;
+        // 2026-12-05 (user: 문 닫자마자 '도윤이랑 약 타는 법'을 읽는 장면이 나옴 → "기억 전엔 못 누름"): the chart answers
+        // only once the film is out and mother's memory of the ratios has come (d-01)
+        if (h.id == "D11_process_chart" && !Has("film_out")) return true;
         var c = Top;
         // 2026-12-02 확정안 (user: "이미 한 약병을 또 클릭하면 이 약은 이미 완료했어 와 같이 뜨고 확대는 안 됐으면"):
         // a stock bottle whose chemical is already mixed answers with a thought, no close look
@@ -1549,6 +1555,7 @@ public class Flow3 : MonoBehaviour
                 cam.localPosition = walker.HeadRestLocal; cam.localRotation = walker.HeadRestLocalRot; insp.cam.fieldOfView = baseFov;
             }
         }
+        PlayerWalker.LookFrozen = shotOn;      // 2026-12-05: no mouse look while a framed shot holds or hands the view back
         AimGlow();
     }
 

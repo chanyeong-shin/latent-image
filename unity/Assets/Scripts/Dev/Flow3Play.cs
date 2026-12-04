@@ -449,7 +449,7 @@ public class Flow3Play : MonoBehaviour
             string tgt = F.WaitTarget;
             // 2026-12-04 (user: "방금 안 흔든 이유 ... 비슷한 문제 재발하지 말게"): a held view (the framed tray, the reel) is
             // still the player's to act in once the objective is up; the bot sat out ~41 s each time waiting for the hold
-            bool canAct = tgt != "" && (!F.Holding || F.PromptDone) && !F.GestureOn && !F.Pouring && !insp.Busy && insp.enabled && (menu == null || !menu.Paused);
+            bool canAct = tgt != "" && !(flow != null && flow.LineBusy) && (!F.Holding || F.PromptDone) && !F.GestureOn && !F.Pouring && !insp.Busy && insp.enabled && (menu == null || !menu.Paused);
             // watchdog: the objective is up and there is something to do, yet nothing is done for long: say so in the log
             if (tgt != "" && F.PromptDone && !canAct && !F.GestureOn && !F.Pouring)
             {

@@ -71,10 +71,18 @@ public class PlayerWalker : MonoBehaviour
         PlaceAndLook(feet, feet + up + dir * Mathf.Max(0.3f, Mathf.Lerp(d0.magnitude, d1.magnitude, e)));
     }
 
+    // 2026-12-05 (user: "환풍기 먼지를 털거나 했을때 갑자기 감도가 이상해짐", "유사한 이벤트때 다그럼"): while a framed
+    // shot hands the view back to the head (about 0.7 s) the mouse turned the head under a camera still gliding and
+    // lagging, so the look felt half as fast and late. Flow3 sets this while a framed shot is on; the mouse waits.
+    public static bool LookFrozen;
+
     void Update()
     {
-        yaw += PlayInput.GetAxis("Mouse X") * mouseSensitivity;
-        pitch = Mathf.Clamp(pitch - PlayInput.GetAxis("Mouse Y") * mouseSensitivity, -pitchLimit, pitchLimit);
+        if (!LookFrozen)
+        {
+            yaw += PlayInput.GetAxis("Mouse X") * mouseSensitivity;
+            pitch = Mathf.Clamp(pitch - PlayInput.GetAxis("Mouse Y") * mouseSensitivity, -pitchLimit, pitchLimit);
+        }
         transform.rotation = Quaternion.Euler(0f, yaw, 0f);
 
         var input = new Vector3(PlayInput.GetAxisRaw("Horizontal"), 0f, PlayInput.GetAxisRaw("Vertical"));
